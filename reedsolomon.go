@@ -952,6 +952,9 @@ func (r *reedSolomon) codeSomeShards(matrixRows, inputs, outputs [][]byte, byteC
 		end = len(inputs[0])
 	} else if galMulGen, galMulGenXor, ok := r.hasCodeGen(byteCount, codeGenMaxInputs, codeGenMaxOutputs); len(inputs)+len(outputs) > codeGenMinShards && ok {
 		var gfni [codeGenMaxInputs * codeGenMaxOutputs]uint64
+		// Each group holds at most codeGenMaxInputs inputs and codeGenMaxOutputs
+		// outputs, so the GFNI kernels fit a group even when the whole input set is bigger.
+		galMulGroupGFNI, galMulGroupGFNIXor, useGroupGFNI := r.canGFNI(byteCount, codeGenMaxInputs, codeGenMaxOutputs)
 		end = len(inputs[0])
 		inIdx := 0
 		m := r.getTmpSlice()
@@ -969,12 +972,12 @@ func (r *reedSolomon) codeSomeShards(matrixRows, inputs, outputs [][]byte, byteC
 				if len(outPer) > codeGenMaxOutputs {
 					outPer = outPer[:codeGenMaxOutputs]
 				}
-				if useGFNI {
+				if useGroupGFNI {
 					m := genGFNIMatrix(matrixRows[outIdx:], len(inPer), inIdx, len(outPer), gfni[:])
 					if inIdx == 0 && clear {
-						start = (*galMulGFNI)(m, inPer, outPer, 0, byteCount)
+						start = (*galMulGroupGFNI)(m, inPer, outPer, 0, byteCount)
 					} else {
-						start = (*galMulGFNIXor)(m, inPer, outPer, 0, byteCount)
+						start = (*galMulGroupGFNIXor)(m, inPer, outPer, 0, byteCount)
 					}
 				} else {
 					m = genCodeGenMatrix(matrixRows[outIdx:], len(inPer), inIdx, len(outPer), r.o.vectorLength, m)
