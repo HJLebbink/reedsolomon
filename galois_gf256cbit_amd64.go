@@ -256,6 +256,73 @@ func mulGFNI_12x4_64_cbit145_u2(matrix []uint64, in [][]byte, out [][]byte, star
 //go:noescape
 func mulGFNI_12x4_64_cbit145_tail(matrix []uint64, in [][]byte, out [][]byte, start int, n int)
 
+// mulGFNI256_10x4_32_cbit_u2 takes 10 inputs and produces 4 outputs of the
+// default encode matrix of the shape, 64 bytes at a time, with the GFNI affine
+// transform of a 256-bit register. The coefficients are those of cbitMatrix10x4,
+// written as the coordinates in the basis of beta 130 of the eight Horner levels
+// of each output: the XOR sum of the inputs of one coordinate goes through an
+// affine transform by beta 130, and the levels fold into one another by XOR,
+// which is 20 affine transforms and 54 XORs per data vector instead of 40 affine
+// transforms. No kernel of the family reads matrix, which is there because every
+// kernel of the package takes it. The bytes of out from start+(n>>6)<<6 on are
+// left as they were.
+//
+//go:noescape
+func mulGFNI256_10x4_32_cbit_u2(matrix []uint64, in [][]byte, out [][]byte, start int, n int)
+
+// mulGFNI256_10x4_32_cbit_u4 takes 10 inputs and produces 4 outputs of the
+// default encode matrix of the shape, 128 bytes at a time, with the GFNI affine
+// transform of a 256-bit register. The coefficients are those of cbitMatrix10x4,
+// written as the coordinates in the basis of beta 130 of the eight Horner levels
+// of each output: the XOR sum of the inputs of one coordinate goes through an
+// affine transform by beta 130, and the levels fold into one another by XOR,
+// which is 20 affine transforms and 54 XORs per data vector instead of 40 affine
+// transforms. No kernel of the family reads matrix, which is there because every
+// kernel of the package takes it. The bytes of out from start+(n>>7)<<7 on are
+// left as they were.
+//
+//go:noescape
+func mulGFNI256_10x4_32_cbit_u4(matrix []uint64, in [][]byte, out [][]byte, start int, n int)
+
+// mulGFNI256_12x4_32_cbit_u1 takes 12 inputs and produces 4 outputs of the
+// default encode matrix of the shape, 32 bytes at a time, with the GFNI affine
+// transform of a 256-bit register. The coefficients are those of cbitMatrix12x4,
+// written as the bits of the eight Horner levels of each output: the XOR sum of
+// the inputs of one bit goes through an affine transform by 2, and the levels
+// fold into one another by XOR, which is 20 affine transforms and 66 XORs per
+// data vector instead of 48 affine transforms. No kernel of the family reads
+// matrix, which is there because every kernel of the package takes it. The bytes
+// of out from start+(n>>5)<<5 on are left as they were.
+//
+//go:noescape
+func mulGFNI256_12x4_32_cbit_u1(matrix []uint64, in [][]byte, out [][]byte, start int, n int)
+
+// mulGFNI256_12x4_32_cbit_u2 takes 12 inputs and produces 4 outputs of the
+// default encode matrix of the shape, 64 bytes at a time, with the GFNI affine
+// transform of a 256-bit register. The coefficients are those of cbitMatrix12x4,
+// written as the bits of the eight Horner levels of each output: the XOR sum of
+// the inputs of one bit goes through an affine transform by 2, and the levels
+// fold into one another by XOR, which is 20 affine transforms and 66 XORs per
+// data vector instead of 48 affine transforms. No kernel of the family reads
+// matrix, which is there because every kernel of the package takes it. The bytes
+// of out from start+(n>>6)<<6 on are left as they were.
+//
+//go:noescape
+func mulGFNI256_12x4_32_cbit_u2(matrix []uint64, in [][]byte, out [][]byte, start int, n int)
+
+// mulGFNI256_12x4_32_cbit_u4 takes 12 inputs and produces 4 outputs of the
+// default encode matrix of the shape, 128 bytes at a time, with the GFNI affine
+// transform of a 256-bit register. The coefficients are those of cbitMatrix12x4,
+// written as the bits of the eight Horner levels of each output: the XOR sum of
+// the inputs of one bit goes through an affine transform by 2, and the levels
+// fold into one another by XOR, which is 20 affine transforms and 66 XORs per
+// data vector instead of 48 affine transforms. No kernel of the family reads
+// matrix, which is there because every kernel of the package takes it. The bytes
+// of out from start+(n>>7)<<7 on are left as they were.
+//
+//go:noescape
+func mulGFNI256_12x4_32_cbit_u4(matrix []uint64, in [][]byte, out [][]byte, start int, n int)
+
 // mulAvx2_12x4_cbit_u1 takes 12 inputs and produces 4 outputs of the default
 // encode matrix of the shape, 32 bytes at a time, with a shift, a mask and an
 // XOR. The coefficients are those of cbitMatrix12x4, written as the bits of the
@@ -294,3 +361,48 @@ func mulAvx2_12x4_cbit_u2(matrix []uint64, in [][]byte, out [][]byte, start int,
 //
 //go:noescape
 func mulAvx2_12x4_cbit_u4(matrix []uint64, in [][]byte, out [][]byte, start int, n int)
+
+// mulAvx512BW_12x4_cbit_u1 takes 12 inputs and produces 4 outputs of the default
+// encode matrix of the shape, 64 bytes at a time, with an add, a mask of the
+// sign bits and a masked XOR. The coefficients are those of cbitMatrix12x4,
+// written as the bits of the eight Horner levels of each output: the XOR sum of
+// the inputs of one bit goes through a vpaddb of the vector with itself, a
+// vpmovb2m of its sign bits into a mask register and a masked XOR with the
+// reduction, and the levels fold into one another by XOR, which is 20 multiplies
+// by 2 and 66 XORs per data vector instead of 48 pairs of vpshufb lookups. No
+// kernel of the family reads matrix, which is there because every kernel of the
+// package takes it. The bytes of out from start+(n>>6)<<6 on are left as they
+// were.
+//
+//go:noescape
+func mulAvx512BW_12x4_cbit_u1(matrix []uint64, in [][]byte, out [][]byte, start int, n int)
+
+// mulAvx512BW_12x4_cbit_u2 takes 12 inputs and produces 4 outputs of the default
+// encode matrix of the shape, 128 bytes at a time, with an add, a mask of the
+// sign bits and a masked XOR. The coefficients are those of cbitMatrix12x4,
+// written as the bits of the eight Horner levels of each output: the XOR sum of
+// the inputs of one bit goes through a vpaddb of the vector with itself, a
+// vpmovb2m of its sign bits into a mask register and a masked XOR with the
+// reduction, and the levels fold into one another by XOR, which is 20 multiplies
+// by 2 and 66 XORs per data vector instead of 48 pairs of vpshufb lookups. No
+// kernel of the family reads matrix, which is there because every kernel of the
+// package takes it. The bytes of out from start+(n>>7)<<7 on are left as they
+// were.
+//
+//go:noescape
+func mulAvx512BW_12x4_cbit_u2(matrix []uint64, in [][]byte, out [][]byte, start int, n int)
+
+// mulAvx512BW_12x4_cbit_u4 takes 12 inputs and produces 4 outputs of the default
+// encode matrix of the shape, 256 bytes at a time, with an add, a mask of the
+// sign bits and a masked XOR. The coefficients are those of cbitMatrix12x4,
+// written as the bits of the eight Horner levels of each output: the XOR sum of
+// the inputs of one bit goes through a vpaddb of the vector with itself, a
+// vpmovb2m of its sign bits into a mask register and a masked XOR with the
+// reduction, and the levels fold into one another by XOR, which is 20 multiplies
+// by 2 and 66 XORs per data vector instead of 48 pairs of vpshufb lookups. No
+// kernel of the family reads matrix, which is there because every kernel of the
+// package takes it. The bytes of out from start+(n>>8)<<8 on are left as they
+// were.
+//
+//go:noescape
+func mulAvx512BW_12x4_cbit_u4(matrix []uint64, in [][]byte, out [][]byte, start int, n int)

@@ -131,6 +131,25 @@ var cbitAvx2KernelCalls = []call{
 	cbitCall("cbit_avx2_u4", 128, mulAvx2_12x4_cbit_u4),
 }
 
+// cbitGfni256KernelCalls are the kernels of the coefficient-bit family that the lowering builds
+// for the 256-bit GFNI target, with the width of their vectors in their names. The multiply by 2
+// of the Horner rule is one affine transform of 32 bytes there, where the AVX2 kernels above spend
+// a shift, a mask, an add and an XOR.
+var cbitGfni256KernelCalls = []call{
+	cbitCall("cbit_gfni256_u1", 32, mulGFNI256_12x4_32_cbit_u1),
+	cbitCall("cbit_gfni256_u2", 64, mulGFNI256_12x4_32_cbit_u2),
+	cbitCall("cbit_gfni256_u4", 128, mulGFNI256_12x4_32_cbit_u4),
+}
+
+// cbitAvx512BWKernelCalls are the kernels of the coefficient-bit family that the lowering builds
+// for AVX-512 on a CPU that has no GFNI. One data vector of that target holds twice the bytes of
+// one of the AVX2 family, so the same setting of the U knob covers twice the bytes of a block.
+var cbitAvx512BWKernelCalls = []call{
+	cbitCall("cbit_avx512bw_u1", 64, mulAvx512BW_12x4_cbit_u1),
+	cbitCall("cbit_avx512bw_u2", 128, mulAvx512BW_12x4_cbit_u2),
+	cbitCall("cbit_avx512bw_u4", 256, mulAvx512BW_12x4_cbit_u4),
+}
+
 // avx2TableVector is the vector length the nibble tables of the AVX2 kernels are built at.
 const avx2TableVector = 32
 
@@ -180,11 +199,25 @@ var cbitShape = shape{
 func init() {
 	// The pair of code generation kernels and the kernels of the AVX2 family hold 32-byte
 	// vectors, which a CPU without AVX2 faults on.
-	if !gf256Avx2CPU || !codeGen || !pshufb {
+	if gf256Avx2CPU && codeGen && pshufb {
+		cbitKernelCalls = append(cbitKernelCalls, cbitAvx2KernelCalls...)
+		cbitShape.calls = append(append(cbitShape.calls, avx2EncodeCall), cbitAvx2KernelCalls...)
+	}
+	// The kernels of the 256-bit GFNI family fault on a CPU without GFNI.
+	if gf256Gfni256CPU {
+		cbitKernelCalls = append(cbitKernelCalls, cbitGfni256KernelCalls...)
+		cbitShape.calls = append(cbitShape.calls, cbitGfni256KernelCalls...)
+	}
+}
+
+func init() {
+	// The kernels of the AVX-512 family of the coefficient-bit kind hold 64-byte vectors, which a
+	// CPU without AVX-512F, BW and VL faults on.
+	if !gf256Avx512BWCPU {
 		return
 	}
-	cbitKernelCalls = append(cbitKernelCalls, cbitAvx2KernelCalls...)
-	cbitShape.calls = append(append(cbitShape.calls, avx2EncodeCall), cbitAvx2KernelCalls...)
+	cbitKernelCalls = append(cbitKernelCalls, cbitAvx512BWKernelCalls...)
+	cbitShape.calls = append(cbitShape.calls, cbitAvx512BWKernelCalls...)
 }
 
 // cbitAvx2Shape is the 12x4 encode multiply of the default matrix as an AVX2 CPU runs it, without
@@ -195,6 +228,16 @@ var cbitAvx2Shape = shape{
 	inputs:  cbitIn,
 	outputs: cbitOut,
 	calls:   append([]call{avx2EncodeCall}, cbitAvx2KernelCalls...),
+}
+
+// cbitAvx512BWShape is the 12x4 encode multiply of the default matrix as a CPU of the AVX-512
+// servers that have no GFNI runs it: the kernels of that family beside the pair of code generation
+// kernels of the package, which is what the package runs on such a CPU today.
+var cbitAvx512BWShape = shape{
+	name:    "12x4",
+	inputs:  cbitIn,
+	outputs: cbitOut,
+	calls:   append([]call{avx2EncodeCall}, cbitAvx512BWKernelCalls...),
 }
 
 // skipUnlessAvx2Kernels skips a test of the AVX2 kernels of the coefficient-bit family on a CPU
@@ -248,4 +291,126 @@ func TestGF256CbitAVX2Encode(t *testing.T) {
 			}
 		})
 	}
+}
+
+// cbitGfni256Shape is the 12x4 encode multiply of the default matrix as the 256-bit GFNI kernels
+// of the family write it, without the kernels of the other families, which a CPU that has no
+// AVX-512 GFNI never runs.
+var cbitGfni256Shape = shape{
+	name:    "12x4",
+	inputs:  cbitIn,
+	outputs: cbitOut,
+	calls:   append([]call{}, cbitGfni256KernelCalls...),
+}
+
+// skipUnlessGfni256Kernels skips a test of the kernels of the 256-bit GFNI family on a CPU that
+// cannot run them.
+func skipUnlessGfni256Kernels(t testing.TB) {
+	if !gf256Gfni256CPU {
+		t.Skip("GFNI on the 256-bit registers not supported")
+	}
+}
+
+// TestGF256CbitGFNI256Kernel runs every kernel of the coefficient-bit family that the lowering
+// built for the 256-bit GFNI target, with the checks of checkShape, over the rows of
+// cbitMatrix12x4.
+func TestGF256CbitGFNI256Kernel(t *testing.T) {
+	skipUnlessGfni256Kernels(t)
+	checkShape(t, cbitGfni256Shape, cbitCoef())
+}
+
+// TestGF256CbitGFNI256Encode encodes random shards of 87360 bytes with New(12, 4) and compares the
+// parity the encoder writes with what a kernel of the 256-bit GFNI family writes from the same data
+// shards, over the bytes the widest kernel of that family covers.
+func TestGF256CbitGFNI256Encode(t *testing.T) {
+	skipUnlessGfni256Kernels(t)
+	e, err := New(cbitIn, cbitOut)
+	if err != nil {
+		t.Fatal(err)
+	}
+	const size = 87360
+	shards := gf256RandomShards(t, cbitIn, cbitOut, size, size)
+	if err := e.Encode(shards); err != nil {
+		t.Fatal(err)
+	}
+	block := 0
+	for _, c := range cbitGfni256KernelCalls {
+		block = max(block, c.bytes)
+	}
+	n := size &^ (block - 1)
+	for _, impl := range cbitGfni256Shape.calls {
+		t.Run(impl.name, func(t *testing.T) {
+			out := make([][]byte, cbitOut)
+			for i := range out {
+				out[i] = make([]byte, size)
+				gf256FillPattern(out[i], i)
+			}
+			impl.prep(cbitCoef())(shards[:cbitIn], out, 0, n)
+			for i := range out {
+				checkWritten(t, i, out[i], shards[cbitIn+i][:n], 0)
+			}
+		})
+	}
+}
+
+// skipUnlessAvx512BWKernels skips a test of the AVX-512 kernels of the coefficient-bit family of a
+// CPU without GFNI on a CPU that cannot run them, which is one without AVX-512F, BW and VL, or one
+// that has no code generation kernels to run beside them.
+func skipUnlessAvx512BWKernels(t testing.TB) {
+	if !gf256Avx512BWCPU {
+		t.Skip("AVX-512F, BW and VL not supported")
+	}
+	if !gf256Avx2CPU || !codeGen || !pshufb {
+		t.Skip("the kernels of the package the family is timed against are not built")
+	}
+}
+
+// TestGF256CbitAVX512BWKernel runs every kernel of the coefficient-bit family that the lowering
+// built for AVX-512 on a CPU with no GFNI, and the pair of code generation kernels of the package
+// that do the same multiply, with the checks of checkShape, over the rows of cbitMatrix12x4.
+func TestGF256CbitAVX512BWKernel(t *testing.T) {
+	skipUnlessAvx512BWKernels(t)
+	checkShape(t, cbitAvx512BWShape, cbitCoef())
+}
+
+// TestGF256CbitAVX512BWEncode encodes random shards of 87360 bytes with New(12, 4) and compares
+// the parity the encoder writes with what a kernel of the AVX-512 family of a CPU without GFNI
+// writes from the same data shards, over the bytes the widest kernel of that family covers.
+func TestGF256CbitAVX512BWEncode(t *testing.T) {
+	skipUnlessAvx512BWKernels(t)
+	e, err := New(cbitIn, cbitOut)
+	if err != nil {
+		t.Fatal(err)
+	}
+	const size = 87360
+	shards := gf256RandomShards(t, cbitIn, cbitOut, size, size)
+	if err := e.Encode(shards); err != nil {
+		t.Fatal(err)
+	}
+	block := 0
+	for _, c := range cbitAvx512BWKernelCalls {
+		block = max(block, c.bytes)
+	}
+	n := size &^ (block - 1)
+	for _, impl := range cbitAvx512BWShape.calls {
+		t.Run(impl.name, func(t *testing.T) {
+			out := make([][]byte, cbitOut)
+			for i := range out {
+				out[i] = make([]byte, size)
+				gf256FillPattern(out[i], i)
+			}
+			impl.prep(cbitCoef())(shards[:cbitIn], out, 0, n)
+			for i := range out {
+				checkWritten(t, i, out[i], shards[cbitIn+i][:n], 0)
+			}
+		})
+	}
+}
+
+// BenchmarkGF256CbitAVX512BW times the 12x4 encode multiply of the default matrix as an AVX-512
+// CPU without GFNI runs it, the kernels of that family and the pair of code generation kernels of
+// the package, with the timing of benchShape.
+func BenchmarkGF256CbitAVX512BW(b *testing.B) {
+	skipUnlessAvx512BWKernels(b)
+	b.Run(cbitAvx512BWShape.name, func(b *testing.B) { benchShape(b, cbitAvx512BWShape, cbitCoef()) })
 }

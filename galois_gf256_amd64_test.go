@@ -41,7 +41,8 @@ func gfniAddCall(name string, bytes int, fn kernel, inputs, inIdx, outputs int) 
 // testShapes returns the shapes of the table: every generated kernel of the table of the lower
 // command, with both settings of the U knob, the data vectors of one input per iteration, and both
 // of the H knob, which is h for the coefficients read before the block loop and l for the reads
-// inside it. Next to them is the avo kernel of the package that does the same multiply.
+// inside it. Next to them is the avo kernel of the package that does the same multiply, and, on a
+// CPU that has GFNI on the 256-bit registers, the kernels of that target of the shape.
 func testShapes() []shape {
 	shapes := []shape{
 		{
@@ -287,6 +288,9 @@ func testShapes() []shape {
 		},
 	}
 	shapes = append(shapes, gfniReconShapes()...)
+	for i := range shapes {
+		shapes[i].calls = append(shapes[i].calls, gfni256TableCalls[shapes[i].name]...)
+	}
 	return shapes
 }
 
@@ -346,6 +350,30 @@ func gfniReconShapes() []shape {
 		})
 	}
 	return shapes
+}
+
+// gfni256TableCalls are the kernels of the 256-bit GFNI target of the shapes its table covers, by
+// shape name. The kernels hold 32-byte vectors and reach for GFNI, so the shapes of the table hold
+// no call of them on a CPU that has neither.
+var gfni256TableCalls = map[string][]call{}
+
+func init() {
+	if !gf256Gfni256CPU {
+		return
+	}
+	gfni256TableCalls["4x4"] = []call{
+		gfniCall("gfni256_u1h", 32, mulGFNI256_4x4_32_mlir_u1h, 4, 0, 4),
+		gfniCall("gfni256_u1l", 32, mulGFNI256_4x4_32_mlir_u1l, 4, 0, 4),
+		gfniCall("gfni256_u2l", 64, mulGFNI256_4x4_32_mlir_u2l, 4, 0, 4),
+	}
+	gfni256TableCalls["10x4"] = []call{
+		gfniCall("gfni256_u2l", 64, mulGFNI256_10x4_32_mlir_u2l, 10, 0, 4),
+		gfniCall("gfni256_u4l", 128, mulGFNI256_10x4_32_mlir_u4l, 10, 0, 4),
+	}
+	gfni256TableCalls["12x4"] = []call{
+		gfniCall("gfni256_u2l", 64, mulGFNI256_12x4_32_mlir_u2l, 12, 0, 4),
+		gfniCall("gfni256_u4l", 128, mulGFNI256_12x4_32_mlir_u4l, 12, 0, 4),
+	}
 }
 
 // avo12x4 is what the package runs for 12 inputs and 4 outputs. It has no 12 input kernel: it runs

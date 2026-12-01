@@ -61,9 +61,9 @@ type cbitShape struct {
 	// name, which a shape uses while it holds no second representation.
 	tag string
 
-	// uGFNI, uNEON and uAVX2 are the settings of the U knob to generate for the target, and a nil
-	// list leaves the shape to the other targets.
-	uGFNI, uNEON, uAVX2 []int
+	// uGFNI, uGFNI256, uNEON, uAVX2 and uAVX512BW are the settings of the U knob to generate for the
+	// target, and a nil list leaves the shape to the other targets.
+	uGFNI, uGFNI256, uNEON, uAVX2, uAVX512BW []int
 
 	// tailGFNI asks for the masked kernel of the bytes a call of the shape leaves below its last
 	// whole iteration, which only the target with the masked hooks of them can write.
@@ -81,9 +81,9 @@ var cbitShapes = []cbitShape{
 	{inputs: 7, betas: [4]byte{216, 216, 216, 216}, uGFNI: []int{2}},
 	{inputs: 8, betas: [4]byte{38, 38, 38, 38}, uGFNI: []int{2}},
 	{inputs: 9, betas: [4]byte{154, 33, 242, 172}, uGFNI: []int{2}},
-	{inputs: 10, betas: [4]byte{130, 130, 130, 130}, uGFNI: []int{2}},
+	{inputs: 10, betas: [4]byte{130, 130, 130, 130}, uGFNI: []int{2}, uGFNI256: []int{2, 4}},
 	{inputs: 11, betas: [4]byte{242, 242, 242, 242}, uGFNI: []int{2}, tailGFNI: true},
-	{inputs: 12, betas: [4]byte{2, 2, 2, 2}, uGFNI: []int{1, 2}, uNEON: []int{1, 2, 4}, uAVX2: []int{1, 2, 4}},
+	{inputs: 12, betas: [4]byte{2, 2, 2, 2}, uGFNI: []int{1, 2}, uGFNI256: []int{1, 2, 4}, uNEON: []int{1, 2, 4}, uAVX2: []int{1, 2, 4}, uAVX512BW: []int{1, 2, 4}},
 	{inputs: 12, betas: [4]byte{145, 145, 145, 145}, tag: "145", uGFNI: []int{2}, tailGFNI: true},
 }
 
@@ -142,10 +142,14 @@ func (s cbitShape) vectors(f *cbitFamily) []int {
 	switch f.t {
 	case gfni512:
 		return s.uGFNI
+	case gfni256:
+		return s.uGFNI256
 	case neon:
 		return s.uNEON
 	case avx2:
 		return s.uAVX2
+	case avx512bw:
+		return s.uAVX512BW
 	}
 	return nil
 }
@@ -218,16 +222,28 @@ type cbitFamily struct {
 	phrase, step, mulNoun, tableNoun string
 }
 
-// cbitFamilies are the targets the coefficient-bit kernels are written for. The GFNI target does a
+// cbitFamilies are the targets the coefficient-bit kernels are written for. The GFNI targets do a
 // multiply by a beta as the affine transform by the bit matrix of that beta, the same instruction
-// the table kernels use with the matrix of a coefficient. The NEON and AVX2 targets do a multiply by
-// 2 as a shift, a mask and an XOR, which needs no table at all and therefore knows no other beta.
-// The two amd64 targets share one pair of files.
+// the table kernels use with the matrix of a coefficient, each on the registers of its target. The
+// NEON and AVX2 targets do a multiply by 2 as a shift, a mask and an XOR, which needs no table at
+// all and therefore knows no other beta. The two GFNI targets and the AVX2 one share one pair of
+// files of the amd64 architecture.
 var cbitFamilies = []*cbitFamily{
 	{
 		t:    gfni512,
 		mul2: "@mul", mulArg: "%mb",
 		phrase:    "with the AVX-512 GFNI affine transform",
+		step:      "an affine transform by 2",
+		mulNoun:   "affine transforms",
+		tableNoun: "affine transforms",
+	},
+	// The 256-bit GFNI family is for the x86 CPUs that have GFNI with 256-bit AVX and no AVX-512,
+	// where the package otherwise runs the AVX2 kernels below, whose multiply by 2 costs four
+	// instructions.
+	{
+		t:    gfni256,
+		mul2: "@mul", mulArg: "%mb",
+		phrase:    "with the GFNI affine transform of a 256-bit register",
 		step:      "an affine transform by 2",
 		mulNoun:   "affine transforms",
 		tableNoun: "affine transforms",
@@ -247,6 +263,18 @@ var cbitFamilies = []*cbitFamily{
 		mul2:      "@mul2",
 		phrase:    "with a shift, a mask and an XOR",
 		step:      "a shift for the top bit, a mask of the reduction and an XOR",
+		mulNoun:   "multiplies by 2",
+		tableNoun: "pairs of vpshufb lookups",
+	},
+	// The AVX-512BW family is for the x86 servers that have AVX-512 and neither form of GFNI, where
+	// the doubling of a byte reaches the mask register of a masked XOR instead of an affine
+	// transform, and one data vector holds twice the bytes of one of the AVX2 family.
+	{
+		t:      avx512bw,
+		mul2:   "@mul2",
+		phrase: "with an add, a mask of the sign bits and a masked XOR",
+		step: "a vpaddb of the vector with itself, a vpmovb2m of its sign bits into a mask register " +
+			"and a masked XOR with the reduction",
 		mulNoun:   "multiplies by 2",
 		tableNoun: "pairs of vpshufb lookups",
 	},
@@ -940,10 +968,11 @@ func cbitBody(n *cbitNet, f *cbitFamily, name string, vectors int, masked bool) 
 	cB := e.konst(f.t.width * vectors)
 
 	// The matrix operand of the affine transform: the 8x8 bit matrix of the beta of an output in
-	// each of the eight words the instruction reads, the way the target spreads one coefficient of
+	// each of the 64-bit words the instruction reads, the way the target spreads one coefficient of
 	// the matrix. A target whose hook needs no operand, because its multiply is arithmetic, has
 	// none, and the betas of such a shape are the powers of two.
 	if f.mulArg != "" {
+		laneType := fmt.Sprintf("vector<%d x i64>", f.t.lanes)
 		for _, b := range n.beta {
 			if _, ok := e.mats[b]; ok {
 				continue
@@ -951,9 +980,9 @@ func cbitBody(n *cbitNet, f *cbitFamily, name string, vectors int, masked bool) 
 			w := e.newName()
 			fmt.Fprintf(&e.pre, "  %s = arith.constant 0x%016x : i64\n", w, gfAffine(b))
 			v := e.newName()
-			fmt.Fprintf(&e.pre, "  %s = vector.broadcast %s : i64 to vector<8 x i64>\n", v, w)
+			fmt.Fprintf(&e.pre, "  %s = vector.broadcast %s : i64 to %s\n", v, w, laneType)
 			name := fmt.Sprintf("%s%d", f.mulArg, b)
-			fmt.Fprintf(&e.pre, "  %s = vector.bitcast %s : vector<8 x i64> to %s\n", name, v, e.vec)
+			fmt.Fprintf(&e.pre, "  %s = vector.bitcast %s : %s to %s\n", name, v, laneType, e.vec)
 			e.mats[b] = name
 		}
 	}

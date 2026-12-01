@@ -10,15 +10,18 @@ changes or regenerates the kernels needs the LLVM tools.
 
 ## Contents
 
-| Path                | Holds                                                       |
-| ------------------- | ----------------------------------------------------------- |
-| `mlir/body.mlir`    | the kernel body that every shape and target shares          |
-| `mlir/common.mlir`  | address helpers that the body and the targets use           |
-| `mlir/gfni512.mlir` | the loads, stores and multiplies of the AVX-512 GFNI target |
-| `mlir/neon.mlir`    | the loads, stores and multiplies of the NEON target         |
-| `xtask/`            | the developer tool that lowers, tests, times and searches   |
-| `nets/`             | the XOR network a shape keeps instead of building greedily  |
-| `tuned.json`        | the fastest variant per shape that `xtask search` measured  |
+| Path                 | Holds                                                               |
+| -------------------- | ------------------------------------------------------------------- |
+| `mlir/body.mlir`     | the kernel body that every shape and target shares                  |
+| `mlir/common.mlir`   | address helpers that the body and the targets use                   |
+| `mlir/gfni512.mlir`  | the loads, stores and multiplies of the AVX-512 GFNI target         |
+| `mlir/gfni256.mlir`  | the loads, stores and multiplies of the 256-bit GFNI target         |
+| `mlir/avx512bw.mlir` | the loads, stores and multiplies of the AVX-512 target with no GFNI |
+| `mlir/avx2.mlir`     | the loads, stores and multiplies of the AVX2 target                 |
+| `mlir/neon.mlir`     | the loads, stores and multiplies of the NEON target                 |
+| `xtask/`             | the developer tool that lowers, tests, times and searches           |
+| `nets/`              | the XOR network a shape keeps instead of building greedily          |
+| `tuned.json`         | the fastest variant per shape that `xtask search` measured          |
 
 ## Kernel families
 
@@ -26,12 +29,13 @@ changes or regenerates the kernels needs the LLVM tools.
 | --------------- | ----------------------------------------------------------------- | --------------------------------------------------- |
 | Table           | `mulGFNI_<I>x<O>_64_mlir_u<U><P>`, `mulNeon_<I>x<O>_mlir_u<U><P>` | any matrix, passed in each call                     |
 | Coefficient-bit | `mulGFNI_12x4_64_cbit_u<U>`, `mulNeon_12x4_cbit_u<U>`             | the default 12+4 parity matrix, built into the code |
+| Coefficient-bit | `mulAvx512BW_12x4_cbit_u<U>`, `mulAvx2_12x4_cbit_u<U>`            | the same matrix, for the CPUs that have no GFNI     |
 
 The parts of a name:
 
 - `<I>` and `<O>` are the counts of inputs and outputs.
 - `<U>` is the count of data vectors per input in one loop iteration. A vector is 64 bytes on
-  AVX-512 and 16 bytes on NEON.
+  AVX-512, 32 bytes on AVX2 and 16 bytes on NEON.
 - `<P>` is `h` when the kernel loads the coefficients once before the loop, and `l` when it loads
   them inside the loop.
 - The name of a kernel that XORs its result into its outputs ends in `_xor` beside the knobs. One
@@ -44,8 +48,11 @@ of each byte.
 A coefficient-bit kernel writes each output as the sum over k of 2^k times y(k). Here y(k) is the
 XOR of the inputs whose coefficient has bit k set. The tool shares XORs between the rows with a
 greedy XOR network, and it sums the terms with Horner's rule. For the 12+4 matrix this takes 66 XORs
-and 20 multiplies by 2 per vector. A multiply by 2 is one GFNI instruction on AVX-512 and a few
-plain instructions on NEON.
+and 20 multiplies by 2 per vector. A multiply by 2 is one GFNI instruction where the CPU has GFNI.
+Where it has none, the target writes it plainly: a vector added to itself, with the reduction
+polynomial 0x1d XORed into the bytes whose top bit was set. On AVX-512 that is a `vpaddb`, a
+`vpmovb2m` of the sign bits into a mask register and a masked `vpxorq`. On AVX2 and NEON it is a
+shift, a mask and an XOR.
 
 ## The XOR network of a shape
 
@@ -87,9 +94,12 @@ per data vector, where the greedy pass needs 63 XOR gates for the same outputs.
 ## How the package uses them
 
 The tables in `galois_gf256_dispatch_amd64.go` and `galois_gf256_dispatch_arm64.go` name the kernel
-each shape runs. A call runs a generated kernel when all of these hold:
+each shape runs. On amd64 there are three tables: the one of AVX-512 with GFNI, the one of AVX-512
+without GFNI and the one of AVX2. An encoder runs the table of the widest set its CPU has and its
+options leave on, so the tables never compete. A call runs a generated kernel when all of these hold:
 
-- The CPU has AVX-512 F, BW, DQ and VL with GFNI (amd64), or Advanced SIMD with SHA3 (arm64).
+- The CPU has AVX-512 F, BW, DQ and VL with GFNI, or AVX-512 F, BW and VL with neither form of GFNI,
+  or AVX2 with neither form of GFNI (amd64); on arm64 it has Advanced SIMD with SHA3.
 - The options of the encoder leave those features on.
 - The call overwrites its outputs, or it accumulates into them. The generator writes both forms:
   the plain one overwrites, and the one whose name ends in `_xor` reads an output where it writes
@@ -106,7 +116,10 @@ The bytes after the last whole loop iteration go the way the package otherwise g
 The Go assembler cannot read LLVM output, so `xtask lower` writes the machine code itself:
 
 1. `mlir-opt` lowers the kernel to the LLVM dialect. `mlir-translate`, `opt -O3` and `llc` then
-   compile it for the CPU model of the target: `sapphirerapids` on amd64, `cortex-x925` on arm64.
+   compile it for the CPU model of the target: `sapphirerapids` for the kernels of GFNI,
+   `skylake-avx512` for those of AVX-512 without GFNI, `haswell` for those of AVX2, and `cortex-x925`
+   on arm64. `llc` is also told which feature flags the target may use, so that a kernel cannot
+   reach an instruction its dispatch gate does not promise.
 2. `llvm-mc` assembles the code and its constant pool together, so the code reaches the pool without
    a relocation.
 3. The tool writes the bytes as `QUAD`, `LONG`, `WORD` and `BYTE` lines in a `NOSPLIT|NOFRAME`
@@ -160,4 +173,5 @@ of a command.
   of that form of their shape; the rest go the way the package otherwise goes.
 - The coefficient-bit kernels compute only the default 12+4 parity matrix.
 - `lower` does not read `tuned.json`. The dispatch rows are set by hand.
-- There is no AVX2 or SVE target.
+- There is no SVE target. The AVX2 and AVX-512BW targets cover the coefficient-bit family only, and
+  their tables hold the one row of 12x4, since a kernel of that family computes one fixed matrix.

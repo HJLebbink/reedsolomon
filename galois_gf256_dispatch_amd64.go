@@ -6,8 +6,8 @@ package reedsolomon
 
 import "github.com/klauspost/cpuid/v2"
 
-// The dispatch tables of the GF(2^8) matrix kernels that the MLIR lowering writes for amd64:
-// one for AVX-512 with GFNI and one for AVX2.
+// The dispatch tables of the GF(2^8) matrix kernels that the MLIR lowering writes for amd64: one
+// for AVX-512 with GFNI, one for AVX-512 without any GFNI and one for AVX2.
 
 // gf256Matrix is the element of the matrix a kernel of the table reads: the 8x8 bit matrix of
 // input j by output i at matrix[j*outputs+i], the way genGFNIMatrix fills it.
@@ -20,6 +20,17 @@ var gf256CPU = cpuid.CPU.Supports(cpuid.AVX512F, cpuid.AVX512BW, cpuid.AVX512DQ,
 // gf256Avx2CPU tells whether the CPU has the features the kernels of gf256Avx2Table are built
 // with. llc builds them for Haswell, the oldest CPU that has all of their instructions.
 var gf256Avx2CPU = cpuid.CPU.Supports(cpuid.AVX2)
+
+// gf256Gfni256CPU tells whether the CPU has the features the kernels of gf256Gfni256Table are
+// built with. llc builds them for Alder Lake, the x86 CPU with the widest instruction set of that
+// family: GFNI on 256-bit registers, with no AVX-512 anywhere in the model.
+var gf256Gfni256CPU = cpuid.CPU.Supports(cpuid.AVX2, cpuid.GFNI)
+
+// gf256Avx512BWCPU tells whether the CPU has the features the kernels of gf256Avx512BWTable are
+// built with. llc builds them for Skylake-AVX512 with AVX-512F, BW and VL and with neither DQ nor
+// GFNI named, which is the set the gate of the target promises and no more, so that the servers
+// of Skylake-SP and Cascade Lake, that have AVX-512 and no GFNI, run them.
+var gf256Avx512BWCPU = cpuid.CPU.Supports(cpuid.AVX512F, cpuid.AVX512BW, cpuid.AVX512VL)
 
 // gf256Table is the dispatch table: the fastest kernel of each shape the lowering covers,
 // measured at the shard sizes a storage server uses. The rows of a shape stand in the order
@@ -63,11 +74,40 @@ var gf256Table = []gf256KernelEntry{
 	{name: "mulGFNI_12x3_64_mlir_u2l_xor", inputs: 12, outputs: 3, bytes: 128, add: true, kernel: mulGFNI_12x3_64_mlir_u2l_xor},
 }
 
+// gf256Avx512BWTable is the table of the encoders whose widest instruction set is AVX-512 without
+// any GFNI, the servers of Skylake-SP and Cascade Lake. Its kernels compute the fixed 12x4 matrix
+// only, so a call with other coefficients finds no row and goes the way the package otherwise goes.
+//
+// The row holds the kernel of two data vectors per input. The kernels of one and of four vectors are
+// generated too and measure within 2% of it over a shard, so the choice rests on the stack, where
+// the kernel of two uses 96 bytes and the kernel of four 192.
+var gf256Avx512BWTable = []gf256KernelEntry{
+	{name: "mulAvx512BW_12x4_cbit_u2", inputs: 12, outputs: 4, bytes: 128, cbit: true, kernel: mulAvx512BW_12x4_cbit_u2},
+}
+
 // gf256Avx2Table is the table of the encoders whose widest instruction set is AVX2. Its kernels
 // compute the fixed 12x4 matrix only, so a call with other coefficients finds no row and goes
 // the way the package otherwise goes.
 var gf256Avx2Table = []gf256KernelEntry{
 	{name: "mulAvx2_12x4_cbit_u4", inputs: 12, outputs: 4, bytes: 128, cbit: true, kernel: mulAvx2_12x4_cbit_u4},
+}
+
+// gf256Gfni256Table is the table of the encoders that have GFNI on 256-bit registers and no
+// AVX-512 GFNI, which is what Alder Lake, Raptor Lake and Sierra Forest are. The kernels of the
+// table do the encode multiply of their shape on those registers, where the multiply by 2 of the
+// coefficient-bit family is one affine transform instead of the four instructions the AVX2 family
+// spends on it.
+//
+// The generic row of 10 and 12 inputs holds two data vectors, not the four of the widest kernel the
+// lowering has: with four, the kernel of 10 inputs wants 40 matrix operands and 40 data vectors in
+// the 16 vector registers of the target, and it measures a tenth below the one of two, which the
+// search of the lowering says again and the kernel benchmark confirms.
+var gf256Gfni256Table = []gf256KernelEntry{
+	{name: "mulGFNI256_4x4_32_mlir_u1l", inputs: 4, outputs: 4, bytes: 32, kernel: mulGFNI256_4x4_32_mlir_u1l},
+	{name: "mulGFNI256_10x4_32_cbit_u2", inputs: 10, outputs: 4, bytes: 64, cbit: true, kernel: mulGFNI256_10x4_32_cbit_u2},
+	{name: "mulGFNI256_10x4_32_mlir_u2l", inputs: 10, outputs: 4, bytes: 64, kernel: mulGFNI256_10x4_32_mlir_u2l},
+	{name: "mulGFNI256_12x4_32_cbit_u2", inputs: 12, outputs: 4, bytes: 64, cbit: true, kernel: mulGFNI256_12x4_32_cbit_u2},
+	{name: "mulGFNI256_12x4_32_mlir_u2l", inputs: 12, outputs: 4, bytes: 64, kernel: mulGFNI256_12x4_32_mlir_u2l},
 }
 
 // gf256CbitTable returns the parity rows of the default encode matrix of inputs data shards and
@@ -104,6 +144,21 @@ func (r *reedSolomon) gf256Gfni() bool {
 	return gf256CPU && r.o.useAvx512GFNI
 }
 
+// gf256Gfni256 reports whether the encoder runs the kernels of gf256Gfni256Table: the CPU has
+// GFNI on the 256-bit registers, the options leave them and AVX2 enabled, and no GFNI kernel of
+// gf256Table runs, since a kernel of that table does the same multiply on wider registers.
+func (r *reedSolomon) gf256Gfni256() bool {
+	return gf256Gfni256CPU && r.o.useAvxGNFI && r.o.useAVX2 && !r.o.useAvx512GFNI
+}
+
+// gf256Avx512BW reports whether the encoder runs the kernels of gf256Avx512BWTable: the CPU has the
+// features they are built with and the options leave AVX-512 enabled, and neither form of GFNI is
+// on, since the affine transform of a GFNI kernel is one instruction where these kernels need an
+// add, a mask and a masked XOR.
+func (r *reedSolomon) gf256Avx512BW() bool {
+	return gf256Avx512BWCPU && r.o.useAVX512 && !r.o.useAvx512GFNI && !r.o.useAvxGNFI
+}
+
 // gf256Avx2 reports whether the encoder runs the kernels of gf256Avx2Table: the CPU has AVX2 and
 // the options leave it enabled, and neither GFNI instruction set is on, since the kernels of
 // gf256Table are faster where they run.
@@ -113,13 +168,18 @@ func (r *reedSolomon) gf256Avx2() bool {
 
 // gf256Usable reports whether the encoder runs the kernels of one of the tables.
 func (r *reedSolomon) gf256Usable() bool {
-	return r.gf256Gfni() || r.gf256Avx2()
+	return r.gf256Gfni() || r.gf256Gfni256() || r.gf256Avx512BW() || r.gf256Avx2()
 }
 
 // gf256Rows returns the table the encoder runs.
 func (r *reedSolomon) gf256Rows() []gf256KernelEntry {
-	if r.gf256Gfni() {
+	switch {
+	case r.gf256Gfni():
 		return gf256Table
+	case r.gf256Gfni256():
+		return gf256Gfni256Table
+	case r.gf256Avx512BW():
+		return gf256Avx512BWTable
 	}
 	return gf256Avx2Table
 }

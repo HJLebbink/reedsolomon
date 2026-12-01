@@ -9,6 +9,7 @@ import (
 	"fmt"
 	"slices"
 	"strconv"
+	"strings"
 	"sync/atomic"
 	"testing"
 )
@@ -125,6 +126,11 @@ func TestGF256DispatchShapeGuard(t *testing.T) {
 // instruction set of the encoder, which is what the dispatch of the table answers to with a
 // kernel of the AVX2 family.
 var avx2Options = []Option{WithGFNI(false), WithAVX512(false), WithAVXGFNI(false)}
+
+// avx512BWOptions are the options of the benchmarks' avx512bw family: they leave AVX-512 without
+// any GFNI as the widest instruction set of the encoder, which is what the dispatch of the table
+// answers to with a kernel of the AVX-512BW family.
+var avx512BWOptions = []Option{WithGFNI(false), WithAVXGFNI(false)}
 
 // skipUnlessAvx2Dispatch skips a test of the AVX2 rows of the dispatch table where the kernels of
 // that family are not built or the CPU cannot run them.
@@ -332,11 +338,14 @@ func TestGF256DispatchAVX2Chosen(t *testing.T) {
 		{name: "4x4-default", data: 4},
 		{
 			// The kernels of GFNI with AVX are the ones the package prefers over its AVX2
-			// code generation, so the kernel of the AVX2 family must not take their shape away.
+			// code generation, so the kernel of the AVX2 family must not take their shape
+			// away. The encoder of the case does reach the fixed matrix of the shape, which
+			// the family of the 256-bit GFNI kernels serves.
 			name:    "12x4-avxgfni",
 			data:    12,
 			kernels: []Option{WithGFNI(false), WithAVX512(false)},
-			present: func() bool { return defaultOptions.useAvxGNFI },
+			fixed:   true,
+			present: func() bool { return defaultOptions.useAvxGNFI && gf256Gfni256CPU && defaultOptions.useAVX2 },
 		},
 	} {
 		for _, w := range gf256Workers {
@@ -469,6 +478,371 @@ func TestGF256DispatchAVX2Reconstruct(t *testing.T) {
 				}
 				if ran := gf256RanKernels(counts); len(ran) != 0 {
 					t.Errorf("the kernels of the AVX2 table ran for the rows of a reconstruction: got %v, want none", ran)
+				}
+				gf256CheckShards(t, ls.name+"/"+w.name, got, want)
+			})
+		}
+	}
+}
+
+// gfni256Options are the options of the benchmarks' avxgfni family: GFNI with AVX left on and the
+// AVX-512 GFNI path turned off, which is the widest instruction set of the CPUs the 256-bit GFNI
+// family is built for.
+var gfni256Options = []Option{WithGFNI(false), WithAVX512(false)}
+
+// skipUnlessGfni256Dispatch skips a test of the 256-bit rows of the dispatch where the CPU cannot
+// run them.
+func skipUnlessGfni256Dispatch(t testing.TB) {
+	if !gf256Gfni256CPU || !defaultOptions.useAvxGNFI || !defaultOptions.useAVX2 {
+		t.Skip("CPU cannot run the kernels of the 256-bit GFNI family")
+	}
+}
+
+// gf256CountGfni256Kernels wraps every kernel of the 256-bit GFNI table with a counter and returns
+// the counters by kernel name, so that a test sees which kernel of that family a call reached. The
+// table is restored when the test ends.
+func gf256CountGfni256Kernels(t *testing.T) map[string]*atomic.Int32 {
+	t.Helper()
+	counts := make(map[string]*atomic.Int32, len(gf256Gfni256Table))
+	for i := range gf256Gfni256Table {
+		var calls atomic.Int32
+		inner := gf256Gfni256Table[i].kernel
+		gf256Gfni256Table[i].kernel = func(matrix []gf256Matrix, in, out [][]byte, start, n int) {
+			calls.Add(1)
+			inner(matrix, in, out, start, n)
+		}
+		counts[gf256Gfni256Table[i].name] = &calls
+		t.Cleanup(func() { gf256Gfni256Table[i].kernel = inner })
+	}
+	return counts
+}
+
+// skipUnlessAvx512BWDispatch skips a test of the AVX-512BW rows of the dispatch table where the CPU
+// cannot run the kernels of that family.
+func skipUnlessAvx512BWDispatch(t testing.TB) {
+	if !gf256Avx512BWCPU {
+		t.Skip("CPU cannot run the kernels of the AVX-512BW family")
+	}
+}
+
+// gf256CountAvx512BWkernels wraps every kernel of the AVX-512BW table with a counter and returns the
+// counters by kernel name, so that a test sees which kernel of that family a call reached. The table
+// is restored when the test ends.
+func gf256CountAvx512BWkernels(t *testing.T) map[string]*atomic.Int32 {
+	t.Helper()
+	counts := make(map[string]*atomic.Int32, len(gf256Avx512BWTable))
+	for i := range gf256Avx512BWTable {
+		var calls atomic.Int32
+		inner := gf256Avx512BWTable[i].kernel
+		gf256Avx512BWTable[i].kernel = func(matrix []gf256Matrix, in, out [][]byte, start, n int) {
+			calls.Add(1)
+			inner(matrix, in, out, start, n)
+		}
+		counts[gf256Avx512BWTable[i].name] = &calls
+		t.Cleanup(func() { gf256Avx512BWTable[i].kernel = inner })
+	}
+	return counts
+}
+
+// gf256Gfni256RowName returns the name of the row of the 256-bit GFNI table of a shape whose cbit
+// field is cbit, and fails t when that table holds no such row.
+func gf256Gfni256RowName(t *testing.T, inputs, outputs int, cbit bool) string {
+	t.Helper()
+	for _, k := range gf256Gfni256Table {
+		if k.inputs == inputs && k.outputs == outputs && k.cbit == cbit {
+			return k.name
+		}
+	}
+	t.Fatalf("the 256-bit GFNI table holds no %dx%d row with cbit %v", inputs, outputs, cbit)
+	return ""
+}
+
+// TestGF256DispatchGFNI256Chosen shows that the encoder of the avxgfni family reaches the kernel of
+// the 256-bit GFNI family of its shape: the one of the coefficient-bit family where the rows are
+// those of the fixed matrix and the generic one where they are those of WithCauchyMatrix. Neither
+// runs when the AVX-512 GFNI path is on, since the wider kernel of the same family serves the
+// shape, nor when GFNI with AVX is turned off, where the AVX2 family has the encoder instead.
+func TestGF256DispatchGFNI256Chosen(t *testing.T) {
+	skipUnlessGfni256Dispatch(t)
+	const size = 87360
+	cauchy := []Option{WithCauchyMatrix()}
+	for _, tt := range []struct {
+		name string
+		data int
+		// kernels are the options that pick the instruction set, the 256-bit GFNI set of the
+		// benchmarks when the case names none.
+		kernels []Option
+		opts    []Option
+		// kernel is the kernel of the 256-bit GFNI family the call must reach, empty for none.
+		kernel string
+		// usable tells whether gf256Gfni256 must report the family of the encoder on.
+		usable  bool
+		present func() bool
+	}{
+		{name: "12x4-default", data: 12, usable: true},
+		{name: "12x4-cauchy", data: 12, opts: cauchy, usable: true},
+		{name: "10x4-default", data: 10, usable: true},
+		{name: "10x4-cauchy", data: 10, opts: cauchy, usable: true},
+		{name: "4x4-default", data: 4, usable: true},
+		{
+			// The kernels of the table of AVX-512 GFNI do the same multiply on wider
+			// registers, so the family of the 256-bit registers must stay out of the way.
+			name:    "12x4-avx512gfni",
+			data:    12,
+			kernels: []Option{},
+			present: func() bool { return gf256CPU && defaultOptions.useAvx512GFNI },
+		},
+		{
+			// Without GFNI the encoder stops at AVX2 and its family has the shape.
+			name:    "12x4-avx2",
+			data:    12,
+			kernels: avx2Options,
+		},
+	} {
+		t.Run(tt.name, func(t *testing.T) {
+			if tt.present != nil && !tt.present() {
+				t.Skip("the CPU has no kernels of that instruction set")
+			}
+			kernels := tt.kernels
+			if kernels == nil {
+				kernels = gfni256Options
+			}
+			e, err := New(tt.data, 4, append([]Option{WithMaxGoroutines(1)}, append(kernels, tt.opts...)...)...)
+			if err != nil {
+				t.Fatal(err)
+			}
+			r := e.(*reedSolomon)
+			if got := r.gf256Gfni256(); got != tt.usable {
+				t.Errorf("gf256Gfni256 = %v, want %v", got, tt.usable)
+			}
+			if !tt.usable {
+				if k := gf256KernelFor(r.gf256Rows(), tt.data, 4, r.parity, r.gf256Fixed, true); k != nil &&
+					strings.HasPrefix(k.name, "mulGFNI256_") {
+					t.Errorf("the gate offered the 256-bit GFNI kernel %s of a family it turned off", k.name)
+				}
+			}
+			// The kernel the call must reach is the coefficient-bit one of the shape where the
+			// rows are those of the fixed matrix, and the generic one where they are not.
+			want := ""
+			if tt.kernel == "" && tt.usable {
+				want = gf256Gfni256RowName(t, tt.data, 4, r.gf256Fixed)
+			} else if tt.kernel != "" {
+				want = tt.kernel
+			}
+			counts := gf256CountGfni256Kernels(t)
+			shards := gf256RandomShards(t, tt.data, 4, size, uint64(len(tt.name))*31+uint64(len(want)))
+			if err := e.Encode(shards); err != nil {
+				t.Fatal(err)
+			}
+			if got := gf256RanKernels(counts); !slices.Equal(got, oneName(want)) {
+				t.Errorf("the kernels of the 256-bit GFNI table that ran for %dx%d encode of %d bytes: got %v, want %v",
+					tt.data, 4, size, got, oneName(want))
+			}
+		})
+	}
+}
+
+// oneName returns the name in a slice, and nil for the empty name, which stands for no kernel.
+func oneName(name string) []string {
+	if name == "" {
+		return nil
+	}
+	return []string{name}
+}
+
+// gf256Avx512BWRowName returns the name of the row of the AVX-512BW table of a shape, or the empty
+// string when that table holds no row of it.
+func gf256Avx512BWRowName(inputs, outputs int) string {
+	for _, k := range gf256Avx512BWTable {
+		if k.inputs == inputs && k.outputs == outputs {
+			return k.name
+		}
+	}
+	return ""
+}
+
+// TestGF256DispatchAVX512BWChosen shows that an encoder that stops at AVX-512 without GFNI reaches
+// the kernel of the AVX-512BW table for the default matrix of 12x4 and none of the AVX-512 GFNI
+// rows, that a call whose rows are not those of the fixed matrix reaches neither, and that an
+// encoder that still has the kernels of GFNI reaches no kernel of the AVX-512BW family at all.
+func TestGF256DispatchAVX512BWChosen(t *testing.T) {
+	skipUnlessAvx512BWDispatch(t)
+	const size = 87360
+	for _, tt := range []struct {
+		name string
+		data int
+		// kernels are the options that pick the instruction set of the encoder, the AVX-512 set of
+		// the benchmarks when the case names none.
+		kernels []Option
+		opts    []Option
+		fixed   bool
+		row     bool
+		present func() bool
+	}{
+		{name: "12x4-default", data: 12, fixed: true, row: true},
+		{name: "12x4-cauchy", data: 12, opts: []Option{WithCauchyMatrix()}},
+		{name: "10x4-default", data: 10, fixed: true},
+		{name: "4x4-default", data: 4},
+		{
+			// The kernels of GFNI are the ones the package prefers wherever it has them, so the
+			// kernel of the AVX-512BW family must not take their shape away.
+			name:    "12x4-gfni",
+			data:    12,
+			kernels: []Option{},
+			fixed:   true,
+			present: func() bool { return gf256CPU && defaultOptions.useAvx512GFNI },
+		},
+		{
+			// The kernels of GFNI with AVX are the ones the package prefers over its AVX2 code
+			// generation, and they beat the arithmetic doubling of this family too.
+			name:    "12x4-avxgfni",
+			data:    12,
+			fixed:   true,
+			kernels: []Option{WithGFNI(false), WithAVX512(false)},
+			present: func() bool { return defaultOptions.useAvxGNFI },
+		},
+		{
+			// GFNI with AVX alone, on a CPU that also has AVX-512: the gate of the family must
+			// refuse the shape here too, since the affine transform of GFNI beats arithmetic
+			// doubling wherever the CPU has it.
+			name:    "12x4-avx512-avxgfni",
+			data:    12,
+			fixed:   true,
+			kernels: []Option{WithGFNI(false)},
+			present: func() bool { return defaultOptions.useAvxGNFI && gf256Avx512BWCPU && defaultOptions.useAVX512 },
+		},
+	} {
+		for _, w := range gf256Workers {
+			t.Run(tt.name+"/"+w.name, func(t *testing.T) {
+				if tt.present != nil && !tt.present() {
+					t.Skip("the CPU has no kernels of that instruction set")
+				}
+				kernels := tt.kernels
+				if kernels == nil {
+					kernels = avx512BWOptions
+				}
+				opts := append([]Option{w.option(size)}, kernels...)
+				opts = append(opts, tt.opts...)
+				e, err := New(tt.data, 4, opts...)
+				if err != nil {
+					t.Fatal(err)
+				}
+				if got := e.(*reedSolomon).gf256Fixed; got != tt.fixed {
+					t.Errorf("New recorded the parity rows as fixed = %v, want %v", got, tt.fixed)
+				}
+				counts := gf256CountAvx512BWkernels(t)
+				table := gf256CountKernels(t)
+				shards := gf256RandomShards(t, tt.data, 4, size, uint64(len(tt.name))*31+uint64(len(w.name)))
+				if err := e.Encode(shards); err != nil {
+					t.Fatal(err)
+				}
+				want := []string(nil)
+				if name := gf256Avx512BWRowName(tt.data, 4); tt.row {
+					if name == "" {
+						t.Fatalf("the AVX-512BW table holds no %dx%d row", tt.data, 4)
+					}
+					want = []string{name}
+				}
+				if got := gf256RanKernels(counts); !slices.Equal(got, want) {
+					t.Errorf("the kernels of the AVX-512BW table that ran for %dx%d encode of %d bytes: got %v, want %v",
+						tt.data, 4, size, got, want)
+				}
+				if tt.row {
+					if got := gf256RanKernels(table); len(got) != 0 {
+						t.Errorf("the kernels of the AVX-512 GFNI table that ran for %dx%d: got %v, want none",
+							tt.data, 4, got)
+					}
+				}
+			})
+		}
+	}
+}
+
+// TestGF256DispatchAVX512BWEncode encodes every shape of the dispatch table at every size of it
+// with the options that leave AVX-512 without GFNI as the widest instruction set, and compares the
+// parity with galMultiply over the parity rows of the encoder. The shapes the AVX-512BW table holds
+// no kernel of go the kernels of the package.
+func TestGF256DispatchAVX512BWEncode(t *testing.T) {
+	skipUnlessAvx512BWDispatch(t)
+	for _, sh := range dispatchShapes {
+		for _, size := range dispatchSizes {
+			t.Run(fmt.Sprintf("%dx%d/%d", sh.data, sh.parity, size), func(t *testing.T) {
+				base, err := New(sh.data, sh.parity, avx512BWOptions...)
+				if err != nil {
+					t.Fatal(err)
+				}
+				shards := gf256RandomShards(t, sh.data, sh.parity, size, uint64(size)*8+uint64(sh.data))
+				want := gf256Reference(base.(*reedSolomon).parity, shards[:sh.data], 0, size)
+				for _, w := range gf256Workers {
+					t.Run(w.name, func(t *testing.T) {
+						for i := sh.data; i < len(shards); i++ {
+							gf256FillPattern(shards[i], i)
+						}
+						opts := append([]Option{w.option(size)}, avx512BWOptions...)
+						e, err := New(sh.data, sh.parity, opts...)
+						if err != nil {
+							t.Fatal(err)
+						}
+						if err := e.Encode(shards); err != nil {
+							t.Fatal(err)
+						}
+						gf256CheckShards(t, w.name, shards[sh.data:], want)
+					})
+				}
+			})
+		}
+	}
+}
+
+// TestGF256DispatchAVX512BWReconstruct reconstructs 12x4 shards with the options that leave
+// AVX-512 without GFNI as the widest instruction set. The rows those calls hand codeSomeShards are
+// not the parity rows of the encoder, so the kernel of the fixed matrix must not serve them and the
+// parity of the shape must still come out right.
+func TestGF256DispatchAVX512BWReconstruct(t *testing.T) {
+	skipUnlessAvx512BWDispatch(t)
+	const data, parity, size = 12, 4, 87360
+	shards := gf256RandomShards(t, data, parity, size, 11)
+	base, err := New(data, parity, avx512BWOptions...)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := base.Encode(shards); err != nil {
+		t.Fatal(err)
+	}
+	want := make([][]byte, len(shards))
+	for i := range shards {
+		want[i] = bytes.Clone(shards[i])
+	}
+	for _, ls := range []struct {
+		name string
+		lost []int
+	}{
+		{name: "parity", lost: []int{data, data + 1, data + 2, data + 3}},
+		{name: "mixed", lost: []int{0, 1, data, data + 1}},
+		{name: "data1", lost: []int{3}},
+		{name: "data3", lost: []int{0, 5, 11}},
+		{name: "parity2", lost: []int{data, data + 3}},
+	} {
+		for _, w := range gf256Workers {
+			t.Run(ls.name+"/"+w.name, func(t *testing.T) {
+				got := make([][]byte, len(shards))
+				for i := range shards {
+					got[i] = bytes.Clone(shards[i])
+				}
+				for _, l := range ls.lost {
+					got[l] = nil
+				}
+				opts := append([]Option{w.option(size)}, avx512BWOptions...)
+				e, err := New(data, parity, opts...)
+				if err != nil {
+					t.Fatal(err)
+				}
+				counts := gf256CountAvx512BWkernels(t)
+				if err := e.Reconstruct(got); err != nil {
+					t.Fatal(err)
+				}
+				if ran := gf256RanKernels(counts); len(ran) != 0 {
+					t.Errorf("the kernels of the AVX-512BW table ran for the rows of a reconstruction: got %v, want none", ran)
 				}
 				gf256CheckShards(t, ls.name+"/"+w.name, got, want)
 			})

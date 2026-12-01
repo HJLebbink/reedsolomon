@@ -5102,6 +5102,3211 @@ TEXT ·mulGFNI_12x4_64_cbit145_tail(SB), $256-88
 	MOVQ	BP, SP
 	RET
 
+// The machine code llc wrote for mulGFNI256_10x4_32_cbit_u2 of gfni256.mlir: 1392 bytes of code and 48
+// of constant pool, entered with the arguments in the registers of the System V
+// calling convention, and 360 bytes of stack below the pointer it is entered with.
+TEXT ·mulGFNI256_10x4_32_cbit_u2Kernel(SB), NOSPLIT|NOFRAME, $0-0
+	BYTE	$0x55	// push rbp
+	WORD	$0x5741	// push r15
+	WORD	$0x5641	// push r14
+	WORD	$0x5541	// push r13
+	WORD	$0x5441	// push r12
+	BYTE	$0x53	// push rbx
+	LONG	$0x38ec8148	// sub rsp, 0x138
+	WORD	$0x0001
+	BYTE	$0x00
+	LONG	$0x06e8c149	// shr r8, 0x6
+	LONG	$0x2444894c	// mov qword ptr [rsp + 0x8], r8
+	BYTE	$0x08
+	LONG	$0x053b840f	// je 0x55b <.text+0x55b>
+	WORD	$0x0000
+	WORD	$0x8b4c	// mov r8, qword ptr [rsi]
+	BYTE	$0x06
+	LONG	$0x187e8b48	// mov rdi, qword ptr [rsi + 0x18]
+	LONG	$0x304e8b4c	// mov r9, qword ptr [rsi + 0x30]
+	LONG	$0x48568b4c	// mov r10, qword ptr [rsi + 0x48]
+	LONG	$0x605e8b4c	// mov r11, qword ptr [rsi + 0x60]
+	LONG	$0x785e8b48	// mov rbx, qword ptr [rsi + 0x78]
+	LONG	$0x90b68b4c	// mov r14, qword ptr [rsi + 0x90]
+	WORD	$0x0000
+	BYTE	$0x00
+	LONG	$0xa8be8b4c	// mov r15, qword ptr [rsi + 0xa8]
+	WORD	$0x0000
+	BYTE	$0x00
+	LONG	$0xc0a68b4c	// mov r12, qword ptr [rsi + 0xc0]
+	WORD	$0x0000
+	BYTE	$0x00
+	LONG	$0xd8b68b48	// mov rsi, qword ptr [rsi + 0xd8]
+	WORD	$0x0000
+	BYTE	$0x00
+	WORD	$0x8b4c	// mov r13, qword ptr [rdx]
+	BYTE	$0x2a
+	LONG	$0x186a8b48	// mov rbp, qword ptr [rdx + 0x18]
+	LONG	$0x30428b48	// mov rax, qword ptr [rdx + 0x30]
+	LONG	$0x48528b48	// mov rdx, qword ptr [rdx + 0x48]
+	LONG	$0x20c28348	// add rdx, 0x20
+	LONG	$0x20c08348	// add rax, 0x20
+	LONG	$0x20c58348	// add rbp, 0x20
+	LONG	$0x20c58349	// add r13, 0x20
+	LONG	$0x20c28349	// add r10, 0x20
+	LONG	$0x20c18349	// add r9, 0x20
+	LONG	$0x20c48349	// add r12, 0x20
+	LONG	$0x20c78349	// add r15, 0x20
+	LONG	$0x20c38348	// add rbx, 0x20
+	LONG	$0x20c38349	// add r11, 0x20
+	LONG	$0x20c68348	// add rsi, 0x20
+	LONG	$0x20c68349	// add r14, 0x20
+	LONG	$0x20c78348	// add rdi, 0x20
+	LONG	$0x20c08349	// add r8, 0x20
+	QUAD	$0x0004cd05597de2c4	// vpbroadcastq ymm0, qword ptr [rip + 0x4cd] # 0x570 <GoKernelCodeEnd>
+	BYTE	$0x00
+	QUAD	$0x841f0f2e66666666	// nop word ptr cs:[rax + rax]
+	LONG	$0x00000000
+	BYTE	$0x00
+	LONG	$0x6f7ec1c4	// vmovdqu ymm1, ymmword ptr [r8 + rcx - 0x20]
+	WORD	$0x084c
+	BYTE	$0xe0
+	LONG	$0x4c7ffec5	// vmovdqu ymmword ptr [rsp + 0x30], ymm1
+	WORD	$0x3024
+	LONG	$0x746f7ec5	// vmovdqu ymm14, ymmword ptr [rdi + rcx - 0x20]
+	WORD	$0xe00f
+	LONG	$0xe9ef8dc5	// vpxor ymm5, ymm14, ymm1
+	LONG	$0x6f7e41c4	// vmovdqu ymm15, ymmword ptr [r14 + rcx - 0x20]
+	WORD	$0x0e7c
+	BYTE	$0xe0
+	LONG	$0x4c6ffec5	// vmovdqu ymm1, ymmword ptr [rsi + rcx - 0x20]
+	WORD	$0xe00e
+	QUAD	$0x0000d0248c7ffec5	// vmovdqu ymmword ptr [rsp + 0xd0], ymm1
+	BYTE	$0x00
+	LONG	$0xc9ef85c5	// vpxor ymm1, ymm15, ymm1
+	LONG	$0x4c7ffec5	// vmovdqu ymmword ptr [rsp + 0x70], ymm1
+	WORD	$0x7024
+	LONG	$0xf5eff5c5	// vpxor ymm6, ymm1, ymm5
+	QUAD	$0x0000f024b47ffec5	// vmovdqu ymmword ptr [rsp + 0xf0], ymm6
+	BYTE	$0x00
+	QUAD	$0x0000b024ac7ffec5	// vmovdqu ymmword ptr [rsp + 0xb0], ymm5
+	BYTE	$0x00
+	LONG	$0x6f7e41c4	// vmovdqu ymm13, ymmword ptr [r11 + rcx - 0x20]
+	WORD	$0x0b6c
+	BYTE	$0xe0
+	LONG	$0x4c6ffec5	// vmovdqu ymm1, ymmword ptr [rbx + rcx - 0x20]
+	WORD	$0xe00b
+	LONG	$0x6f7ec1c4	// vmovdqu ymm4, ymmword ptr [r15 + rcx - 0x20]
+	WORD	$0x0f64
+	BYTE	$0xe0
+	LONG	$0x6f7ec1c4	// vmovdqu ymm2, ymmword ptr [r12 + rcx - 0x20]
+	WORD	$0x0c54
+	BYTE	$0xe0
+	LONG	$0x547ffec5	// vmovdqu ymmword ptr [rsp + 0x50], ymm2
+	WORD	$0x5024
+	LONG	$0xc4ef6dc5	// vpxor ymm8, ymm2, ymm4
+	LONG	$0x6f7e41c4	// vmovdqu ymm11, ymmword ptr [r9 + rcx - 0x20]
+	WORD	$0x095c
+	BYTE	$0xe0
+	LONG	$0x6f7ec1c4	// vmovdqu ymm7, ymmword ptr [r10 + rcx - 0x20]
+	WORD	$0x0a7c
+	BYTE	$0xe0
+	LONG	$0xe7ef25c5	// vpxor ymm12, ymm11, ymm7
+	LONG	$0xd6ef3dc5	// vpxor ymm10, ymm8, ymm6
+	LONG	$0xef2dc1c4	// vpxor ymm3, ymm10, ymm12
+	BYTE	$0xdc
+	LONG	$0xd1ef15c5	// vpxor ymm10, ymm13, ymm1
+	LONG	$0xd16ffdc5	// vmovdqa ymm2, ymm1
+	QUAD	$0x000090248c7ffec5	// vmovdqu ymmword ptr [rsp + 0x90], ymm1
+	BYTE	$0x00
+	LONG	$0xef3dc1c4	// vpxor ymm1, ymm8, ymm10
+	BYTE	$0xca
+	QUAD	$0x000110248c7ffec5	// vmovdqu ymmword ptr [rsp + 0x110], ymm1
+	BYTE	$0x00
+	LONG	$0xceeff5c5	// vpxor ymm1, ymm1, ymm6
+	LONG	$0xcef563c4	// vgf2p8affineqb ymm9, ymm1, ymm0, 0x0
+	WORD	$0x00c8
+	LONG	$0xdbefb5c5	// vpxor ymm3, ymm9, ymm3
+	LONG	$0x5c7ffec5	// vmovdqu ymmword ptr [rsp + 0x10], ymm3
+	WORD	$0x1024
+	LONG	$0xef1d41c4	// vpxor ymm9, ymm12, ymm10
+	BYTE	$0xca
+	LONG	$0xdcef85c5	// vpxor ymm3, ymm15, ymm4
+	LONG	$0xe5ef65c5	// vpxor ymm12, ymm3, ymm5
+	LONG	$0xef1d41c4	// vpxor ymm12, ymm12, ymm9
+	BYTE	$0xe1
+	LONG	$0xce9de3c4	// vgf2p8affineqb ymm6, ymm12, ymm0, 0x0
+	WORD	$0x00f0
+	LONG	$0xf6efb5c5	// vpxor ymm6, ymm9, ymm6
+	LONG	$0xcecde3c4	// vgf2p8affineqb ymm6, ymm6, ymm0, 0x0
+	WORD	$0x00f0
+	LONG	$0xc9efcdc5	// vpxor ymm1, ymm6, ymm1
+	LONG	$0xeaef8dc5	// vpxor ymm5, ymm14, ymm2
+	LONG	$0xefefd5c5	// vpxor ymm5, ymm5, ymm7
+	LONG	$0xf76f7dc5	// vmovdqa ymm14, ymm7
+	LONG	$0xd4efd5c5	// vpxor ymm2, ymm5, ymm4
+	LONG	$0x74efa5c5	// vpxor ymm6, ymm11, ymmword ptr [rsp + 0x30]
+	WORD	$0x3024
+	LONG	$0xdf7f7dc5	// vmovdqa ymm7, ymm11
+	LONG	$0xef1541c4	// vpxor ymm9, ymm13, ymm15
+	BYTE	$0xcf
+	LONG	$0xceef35c5	// vpxor ymm9, ymm9, ymm6
+	LONG	$0xcef5e3c4	// vgf2p8affineqb ymm1, ymm1, ymm0, 0x0
+	WORD	$0x00c8
+	LONG	$0xd1efedc5	// vpxor ymm2, ymm2, ymm1
+	LONG	$0xc9ef35c5	// vpxor ymm9, ymm9, ymm1
+	LONG	$0xef3dc1c4	// vpxor ymm1, ymm8, ymm13
+	BYTE	$0xcd
+	LONG	$0x6c6f7ec5	// vmovdqu ymm13, ymmword ptr [rsp + 0x70]
+	WORD	$0x7024
+	LONG	$0x446f7ec5	// vmovdqu ymm8, ymmword ptr [rsp + 0x50]
+	WORD	$0x5024
+	LONG	$0xef3dc1c4	// vpxor ymm4, ymm8, ymm13
+	BYTE	$0xe5
+	LONG	$0xe5efddc5	// vpxor ymm4, ymm4, ymm5
+	LONG	$0xdbefadc5	// vpxor ymm3, ymm10, ymm3
+	QUAD	$0x00038a2d597de2c4	// vpbroadcastq ymm5, qword ptr [rip + 0x38a] # 0x578 <GoKernelCodeEnd+0x8>
+	BYTE	$0x00
+	LONG	$0x5c6f7ec5	// vmovdqu ymm11, ymmword ptr [rsp + 0x10]
+	WORD	$0x1024
+	LONG	$0xcea5e3c4	// vgf2p8affineqb ymm5, ymm11, ymm5, 0x0
+	WORD	$0x00ed
+	LONG	$0xebefd5c5	// vpxor ymm5, ymm5, ymm3
+	LONG	$0xced5e3c4	// vgf2p8affineqb ymm5, ymm5, ymm0, 0x0
+	WORD	$0x00e8
+	LONG	$0xdbefd5c5	// vpxor ymm3, ymm5, ymm3
+	QUAD	$0x0000d0249c6f7ec5	// vmovdqu ymm11, ymmword ptr [rsp + 0xd0]
+	BYTE	$0x00
+	LONG	$0xeeefa5c5	// vpxor ymm5, ymm11, ymm6
+	LONG	$0xe9efd5c5	// vpxor ymm5, ymm5, ymm1
+	LONG	$0xceede3c4	// vgf2p8affineqb ymm2, ymm2, ymm0, 0x0
+	WORD	$0x00d0
+	LONG	$0xd5efedc5	// vpxor ymm2, ymm2, ymm5
+	LONG	$0xceb5e3c4	// vgf2p8affineqb ymm6, ymm9, ymm0, 0x0
+	WORD	$0x00f0
+	LONG	$0xf4efcdc5	// vpxor ymm6, ymm6, ymm4
+	LONG	$0xcee5e3c4	// vgf2p8affineqb ymm3, ymm3, ymm0, 0x0
+	WORD	$0x00d8
+	LONG	$0xedefe5c5	// vpxor ymm5, ymm3, ymm5
+	LONG	$0xdcefe5c5	// vpxor ymm3, ymm3, ymm4
+	LONG	$0xceede3c4	// vgf2p8affineqb ymm2, ymm2, ymm0, 0x0
+	WORD	$0x00d0
+	LONG	$0xd2ef9dc5	// vpxor ymm2, ymm12, ymm2
+	LONG	$0xcecde3c4	// vgf2p8affineqb ymm4, ymm6, ymm0, 0x0
+	WORD	$0x00e0
+	LONG	$0xe4ef9dc5	// vpxor ymm4, ymm12, ymm4
+	LONG	$0xef25c1c4	// vpxor ymm6, ymm11, ymm8
+	BYTE	$0xf0
+	LONG	$0xf6efadc5	// vpxor ymm6, ymm10, ymm6
+	LONG	$0xced5e3c4	// vgf2p8affineqb ymm5, ymm5, ymm0, 0x0
+	WORD	$0x00e8
+	LONG	$0xeeefd5c5	// vpxor ymm5, ymm5, ymm6
+	LONG	$0xcee5e3c4	// vgf2p8affineqb ymm3, ymm3, ymm0, 0x0
+	WORD	$0x00d8
+	LONG	$0xdeefe5c5	// vpxor ymm3, ymm3, ymm6
+	LONG	$0xceede3c4	// vgf2p8affineqb ymm2, ymm2, ymm0, 0x0
+	WORD	$0x00d0
+	LONG	$0xd2ef9dc5	// vpxor ymm2, ymm12, ymm2
+	LONG	$0xcedde3c4	// vgf2p8affineqb ymm4, ymm4, ymm0, 0x0
+	WORD	$0x00e0
+	LONG	$0xe4ef9dc5	// vpxor ymm4, ymm12, ymm4
+	LONG	$0xced5e3c4	// vgf2p8affineqb ymm5, ymm5, ymm0, 0x0
+	WORD	$0x00e8
+	QUAD	$0x0000b0248ceff5c5	// vpxor ymm1, ymm1, ymmword ptr [rsp + 0xb0]
+	BYTE	$0x00
+	LONG	$0xcdeff5c5	// vpxor ymm1, ymm1, ymm5
+	LONG	$0xcee5e3c4	// vgf2p8affineqb ymm3, ymm3, ymm0, 0x0
+	WORD	$0x00d8
+	QUAD	$0x00009024ac6ffec5	// vmovdqu ymm5, ymmword ptr [rsp + 0x90]
+	BYTE	$0x00
+	QUAD	$0x0000f024acefd5c5	// vpxor ymm5, ymm5, ymmword ptr [rsp + 0xf0]
+	BYTE	$0x00
+	LONG	$0xdbefd5c5	// vpxor ymm3, ymm5, ymm3
+	LONG	$0xceede3c4	// vgf2p8affineqb ymm2, ymm2, ymm0, 0x0
+	WORD	$0x00d0
+	LONG	$0xef15c1c4	// vpxor ymm5, ymm13, ymm10
+	BYTE	$0xea
+	LONG	$0xefefd5c5	// vpxor ymm5, ymm5, ymm7
+	LONG	$0xd2efd5c5	// vpxor ymm2, ymm5, ymm2
+	LONG	$0xcedde3c4	// vgf2p8affineqb ymm4, ymm4, ymm0, 0x0
+	WORD	$0x00e0
+	QUAD	$0x00011024acef8dc5	// vpxor ymm5, ymm14, ymmword ptr [rsp + 0x110]
+	BYTE	$0x00
+	LONG	$0x7f7ec1c4	// vmovdqu ymmword ptr [r13 + rcx - 0x20], ymm1
+	WORD	$0x0d4c
+	BYTE	$0xe0
+	LONG	$0x5c7ffec5	// vmovdqu ymmword ptr [rbp + rcx - 0x20], ymm3
+	WORD	$0xe00d
+	LONG	$0x547ffec5	// vmovdqu ymmword ptr [rax + rcx - 0x20], ymm2
+	WORD	$0xe008
+	LONG	$0xccefd5c5	// vpxor ymm1, ymm5, ymm4
+	LONG	$0x4c7ffec5	// vmovdqu ymmword ptr [rdx + rcx - 0x20], ymm1
+	WORD	$0xe00a
+	LONG	$0x6f7ec1c4	// vmovdqu ymm1, ymmword ptr [r8 + rcx]
+	WORD	$0x080c
+	LONG	$0x4c7ffec5	// vmovdqu ymmword ptr [rsp + 0x30], ymm1
+	WORD	$0x3024
+	LONG	$0x346f7ec5	// vmovdqu ymm14, ymmword ptr [rdi + rcx]
+	BYTE	$0x0f
+	LONG	$0xe9ef8dc5	// vpxor ymm5, ymm14, ymm1
+	LONG	$0x6f7e41c4	// vmovdqu ymm15, ymmword ptr [r14 + rcx]
+	WORD	$0x0e3c
+	LONG	$0x0c6ffec5	// vmovdqu ymm1, ymmword ptr [rsi + rcx]
+	BYTE	$0x0e
+	QUAD	$0x0000b0248c7ffec5	// vmovdqu ymmword ptr [rsp + 0xb0], ymm1
+	BYTE	$0x00
+	LONG	$0xc9ef85c5	// vpxor ymm1, ymm15, ymm1
+	LONG	$0x4c7ffec5	// vmovdqu ymmword ptr [rsp + 0x70], ymm1
+	WORD	$0x7024
+	LONG	$0xf5eff5c5	// vpxor ymm6, ymm1, ymm5
+	QUAD	$0x0000f024b47ffec5	// vmovdqu ymmword ptr [rsp + 0xf0], ymm6
+	BYTE	$0x00
+	QUAD	$0x0000d024ac7ffec5	// vmovdqu ymmword ptr [rsp + 0xd0], ymm5
+	BYTE	$0x00
+	LONG	$0x6f7e41c4	// vmovdqu ymm13, ymmword ptr [r11 + rcx]
+	WORD	$0x0b2c
+	LONG	$0x3c6ffec5	// vmovdqu ymm7, ymmword ptr [rbx + rcx]
+	BYTE	$0x0b
+	LONG	$0x6f7ec1c4	// vmovdqu ymm4, ymmword ptr [r15 + rcx]
+	WORD	$0x0f24
+	LONG	$0x6f7ec1c4	// vmovdqu ymm1, ymmword ptr [r12 + rcx]
+	WORD	$0x0c0c
+	LONG	$0x4c7ffec5	// vmovdqu ymmword ptr [rsp + 0x50], ymm1
+	WORD	$0x5024
+	LONG	$0xd4ef75c5	// vpxor ymm10, ymm1, ymm4
+	LONG	$0x6f7ec1c4	// vmovdqu ymm2, ymmword ptr [r9 + rcx]
+	WORD	$0x0914
+	LONG	$0x547ffec5	// vmovdqu ymmword ptr [rsp + 0x10], ymm2
+	WORD	$0x1024
+	LONG	$0x6f7e41c4	// vmovdqu ymm11, ymmword ptr [r10 + rcx]
+	WORD	$0x0a1c
+	LONG	$0xe2ef25c5	// vpxor ymm12, ymm11, ymm2
+	LONG	$0xceef2dc5	// vpxor ymm9, ymm10, ymm6
+	LONG	$0xef35c1c4	// vpxor ymm3, ymm9, ymm12
+	BYTE	$0xdc
+	LONG	$0xcfef15c5	// vpxor ymm9, ymm13, ymm7
+	LONG	$0xd76ffdc5	// vmovdqa ymm2, ymm7
+	QUAD	$0x00009024bc7ffec5	// vmovdqu ymmword ptr [rsp + 0x90], ymm7
+	BYTE	$0x00
+	LONG	$0xef2dc1c4	// vpxor ymm1, ymm10, ymm9
+	BYTE	$0xc9
+	QUAD	$0x000110248c7ffec5	// vmovdqu ymmword ptr [rsp + 0x110], ymm1
+	BYTE	$0x00
+	LONG	$0xceeff5c5	// vpxor ymm1, ymm1, ymm6
+	LONG	$0xcef563c4	// vgf2p8affineqb ymm8, ymm1, ymm0, 0x0
+	WORD	$0x00c0
+	LONG	$0xf3efbdc5	// vpxor ymm6, ymm8, ymm3
+	LONG	$0xef1d41c4	// vpxor ymm8, ymm12, ymm9
+	BYTE	$0xc1
+	LONG	$0xdcef85c5	// vpxor ymm3, ymm15, ymm4
+	LONG	$0xe5ef65c5	// vpxor ymm12, ymm3, ymm5
+	LONG	$0xef1d41c4	// vpxor ymm12, ymm12, ymm8
+	BYTE	$0xe0
+	LONG	$0xce9de3c4	// vgf2p8affineqb ymm7, ymm12, ymm0, 0x0
+	WORD	$0x00f8
+	LONG	$0xffefbdc5	// vpxor ymm7, ymm8, ymm7
+	LONG	$0xcec5e3c4	// vgf2p8affineqb ymm7, ymm7, ymm0, 0x0
+	WORD	$0x00f8
+	LONG	$0xc9efc5c5	// vpxor ymm1, ymm7, ymm1
+	LONG	$0xeaef8dc5	// vpxor ymm5, ymm14, ymm2
+	LONG	$0xedefa5c5	// vpxor ymm5, ymm11, ymm5
+	LONG	$0x6f7d41c4	// vmovdqa ymm14, ymm11
+	BYTE	$0xf3
+	LONG	$0xd4efd5c5	// vpxor ymm2, ymm5, ymm4
+	LONG	$0x5c6f7ec5	// vmovdqu ymm11, ymmword ptr [rsp + 0x10]
+	WORD	$0x1024
+	LONG	$0x7cefa5c5	// vpxor ymm7, ymm11, ymmword ptr [rsp + 0x30]
+	WORD	$0x3024
+	LONG	$0xef1541c4	// vpxor ymm8, ymm13, ymm15
+	BYTE	$0xc7
+	LONG	$0xc7ef3dc5	// vpxor ymm8, ymm8, ymm7
+	LONG	$0xcef5e3c4	// vgf2p8affineqb ymm1, ymm1, ymm0, 0x0
+	WORD	$0x00c8
+	LONG	$0xd1efedc5	// vpxor ymm2, ymm2, ymm1
+	LONG	$0xc1ef3dc5	// vpxor ymm8, ymm8, ymm1
+	LONG	$0xef2dc1c4	// vpxor ymm1, ymm10, ymm13
+	BYTE	$0xcd
+	LONG	$0x6c6f7ec5	// vmovdqu ymm13, ymmword ptr [rsp + 0x70]
+	WORD	$0x7024
+	LONG	$0x546f7ec5	// vmovdqu ymm10, ymmword ptr [rsp + 0x50]
+	WORD	$0x5024
+	LONG	$0xef2dc1c4	// vpxor ymm4, ymm10, ymm13
+	BYTE	$0xe5
+	LONG	$0xe5efddc5	// vpxor ymm4, ymm4, ymm5
+	LONG	$0xdbefb5c5	// vpxor ymm3, ymm9, ymm3
+	QUAD	$0x00015a2dcecde3c4	// vgf2p8affineqb ymm5, ymm6, ymmword ptr [rip + 0x15a], 0x0 # 0x580 <GoKernelCodeEnd+0x10>
+	WORD	$0x0000
+	LONG	$0xebefd5c5	// vpxor ymm5, ymm5, ymm3
+	LONG	$0xced5e3c4	// vgf2p8affineqb ymm5, ymm5, ymm0, 0x0
+	WORD	$0x00e8
+	LONG	$0xdbefd5c5	// vpxor ymm3, ymm5, ymm3
+	QUAD	$0x0000b024bc6f7ec5	// vmovdqu ymm15, ymmword ptr [rsp + 0xb0]
+	BYTE	$0x00
+	LONG	$0xefef85c5	// vpxor ymm5, ymm15, ymm7
+	LONG	$0xe9efd5c5	// vpxor ymm5, ymm5, ymm1
+	LONG	$0xceede3c4	// vgf2p8affineqb ymm2, ymm2, ymm0, 0x0
+	WORD	$0x00d0
+	LONG	$0xd5efedc5	// vpxor ymm2, ymm2, ymm5
+	LONG	$0xcebde3c4	// vgf2p8affineqb ymm6, ymm8, ymm0, 0x0
+	WORD	$0x00f0
+	LONG	$0xf4efcdc5	// vpxor ymm6, ymm6, ymm4
+	LONG	$0xcee5e3c4	// vgf2p8affineqb ymm3, ymm3, ymm0, 0x0
+	WORD	$0x00d8
+	LONG	$0xedefe5c5	// vpxor ymm5, ymm3, ymm5
+	LONG	$0xdcefe5c5	// vpxor ymm3, ymm3, ymm4
+	LONG	$0xef05c1c4	// vpxor ymm4, ymm15, ymm10
+	BYTE	$0xe2
+	LONG	$0xe4efb5c5	// vpxor ymm4, ymm9, ymm4
+	LONG	$0xced5e3c4	// vgf2p8affineqb ymm5, ymm5, ymm0, 0x0
+	WORD	$0x00e8
+	LONG	$0xecefd5c5	// vpxor ymm5, ymm5, ymm4
+	LONG	$0xcee5e3c4	// vgf2p8affineqb ymm3, ymm3, ymm0, 0x0
+	WORD	$0x00d8
+	LONG	$0xdcefe5c5	// vpxor ymm3, ymm3, ymm4
+	LONG	$0xceede3c4	// vgf2p8affineqb ymm2, ymm2, ymm0, 0x0
+	WORD	$0x00d0
+	LONG	$0xd2ef9dc5	// vpxor ymm2, ymm12, ymm2
+	LONG	$0xcecde3c4	// vgf2p8affineqb ymm4, ymm6, ymm0, 0x0
+	WORD	$0x00e0
+	LONG	$0xe4ef9dc5	// vpxor ymm4, ymm12, ymm4
+	LONG	$0xceede3c4	// vgf2p8affineqb ymm2, ymm2, ymm0, 0x0
+	WORD	$0x00d0
+	LONG	$0xd2ef9dc5	// vpxor ymm2, ymm12, ymm2
+	LONG	$0xcedde3c4	// vgf2p8affineqb ymm4, ymm4, ymm0, 0x0
+	WORD	$0x00e0
+	LONG	$0xe4ef9dc5	// vpxor ymm4, ymm12, ymm4
+	QUAD	$0x0000d0248ceff5c5	// vpxor ymm1, ymm1, ymmword ptr [rsp + 0xd0]
+	BYTE	$0x00
+	LONG	$0xced5e3c4	// vgf2p8affineqb ymm5, ymm5, ymm0, 0x0
+	WORD	$0x00e8
+	LONG	$0xcdeff5c5	// vpxor ymm1, ymm1, ymm5
+	QUAD	$0x00009024ac6ffec5	// vmovdqu ymm5, ymmword ptr [rsp + 0x90]
+	BYTE	$0x00
+	QUAD	$0x0000f024acefd5c5	// vpxor ymm5, ymm5, ymmword ptr [rsp + 0xf0]
+	BYTE	$0x00
+	LONG	$0xcee5e3c4	// vgf2p8affineqb ymm3, ymm3, ymm0, 0x0
+	WORD	$0x00d8
+	LONG	$0xdbefd5c5	// vpxor ymm3, ymm5, ymm3
+	LONG	$0xef15c1c4	// vpxor ymm5, ymm13, ymm9
+	BYTE	$0xe9
+	LONG	$0xedefa5c5	// vpxor ymm5, ymm11, ymm5
+	LONG	$0xceede3c4	// vgf2p8affineqb ymm2, ymm2, ymm0, 0x0
+	WORD	$0x00d0
+	LONG	$0xd2efd5c5	// vpxor ymm2, ymm5, ymm2
+	QUAD	$0x00011024acef8dc5	// vpxor ymm5, ymm14, ymmword ptr [rsp + 0x110]
+	BYTE	$0x00
+	LONG	$0xcedde3c4	// vgf2p8affineqb ymm4, ymm4, ymm0, 0x0
+	WORD	$0x00e0
+	LONG	$0xe4efd5c5	// vpxor ymm4, ymm5, ymm4
+	LONG	$0x7f7ec1c4	// vmovdqu ymmword ptr [r13 + rcx], ymm1
+	WORD	$0x0d4c
+	BYTE	$0x00
+	LONG	$0x5c7ffec5	// vmovdqu ymmword ptr [rbp + rcx], ymm3
+	WORD	$0x000d
+	LONG	$0x147ffec5	// vmovdqu ymmword ptr [rax + rcx], ymm2
+	BYTE	$0x08
+	LONG	$0x247ffec5	// vmovdqu ymmword ptr [rdx + rcx], ymm4
+	BYTE	$0x0a
+	LONG	$0x40c28348	// add rdx, 0x40
+	LONG	$0x40c08348	// add rax, 0x40
+	LONG	$0x40c58348	// add rbp, 0x40
+	LONG	$0x40c58349	// add r13, 0x40
+	LONG	$0x40c28349	// add r10, 0x40
+	LONG	$0x40c18349	// add r9, 0x40
+	LONG	$0x40c48349	// add r12, 0x40
+	LONG	$0x40c78349	// add r15, 0x40
+	LONG	$0x40c38348	// add rbx, 0x40
+	LONG	$0x40c38349	// add r11, 0x40
+	LONG	$0x40c68348	// add rsi, 0x40
+	LONG	$0x40c68349	// add r14, 0x40
+	LONG	$0x40c78348	// add rdi, 0x40
+	LONG	$0x40c08349	// add r8, 0x40
+	LONG	$0x244cff48	// dec qword ptr [rsp + 0x8]
+	BYTE	$0x08
+	LONG	$0xfb55850f	// jne 0xb0 <.text+0xb0>
+	WORD	$0xffff
+	LONG	$0x38c48148	// add rsp, 0x138
+	WORD	$0x0001
+	BYTE	$0x00
+	BYTE	$0x5b	// pop rbx
+	WORD	$0x5c41	// pop r12
+	WORD	$0x5d41	// pop r13
+	WORD	$0x5e41	// pop r14
+	WORD	$0x5f41	// pop r15
+	BYTE	$0x5d	// pop rbp
+	WORD	$0xf8c5	// vzeroupper
+	BYTE	$0x77
+	BYTE	$0xc3	// ret
+
+// The constant pool the kernel reads by loads relative to the instruction pointer.
+	QUAD	$0x62c5e8b2060c1831
+	QUAD	$0xd1a397fe2d5ab468
+	QUAD	$0xd1a397fe2d5ab468
+	QUAD	$0xd1a397fe2d5ab468
+	QUAD	$0xd1a397fe2d5ab468
+	QUAD	$0xd1a397fe2d5ab468
+
+// func mulGFNI256_10x4_32_cbit_u2(matrix []uint64, in [][]byte, out [][]byte, start int, n int)
+// The frame holds the 360 bytes of stack the kernel reaches, plus 128 more for the
+// return address of the call, the register save of the prologue and the alignment.
+TEXT ·mulGFNI256_10x4_32_cbit_u2(SB), $496-88
+	MOVQ	matrix_base+0(FP), DI
+	MOVQ	in_base+24(FP), SI
+	MOVQ	out_base+48(FP), DX
+	MOVQ	start+72(FP), CX
+	MOVQ	n+80(FP), R8
+	MOVQ	SP, BP
+	ANDQ	$-16, SP
+	CALL	·mulGFNI256_10x4_32_cbit_u2Kernel(SB)
+	MOVQ	BP, SP
+	RET
+
+// The machine code llc wrote for mulGFNI256_10x4_32_cbit_u4 of gfni256.mlir: 2525 bytes of code and 67
+// of constant pool, entered with the arguments in the registers of the System V
+// calling convention, and 344 bytes of stack below the pointer it is entered with.
+TEXT ·mulGFNI256_10x4_32_cbit_u4Kernel(SB), NOSPLIT|NOFRAME, $0-0
+	BYTE	$0x55	// push rbp
+	WORD	$0x5741	// push r15
+	WORD	$0x5641	// push r14
+	WORD	$0x5541	// push r13
+	WORD	$0x5441	// push r12
+	BYTE	$0x53	// push rbx
+	LONG	$0x28ec8148	// sub rsp, 0x128
+	WORD	$0x0001
+	BYTE	$0x00
+	LONG	$0x07e8c149	// shr r8, 0x7
+	QUAD	$0x000001202484894c	// mov qword ptr [rsp + 0x120], r8
+	LONG	$0x09a5840f	// je 0x9c8 <.text+0x9c8>
+	WORD	$0x0000
+	WORD	$0x8b4c	// mov r8, qword ptr [rsi]
+	BYTE	$0x06
+	LONG	$0x187e8b48	// mov rdi, qword ptr [rsi + 0x18]
+	LONG	$0x304e8b4c	// mov r9, qword ptr [rsi + 0x30]
+	LONG	$0x48568b4c	// mov r10, qword ptr [rsi + 0x48]
+	LONG	$0x605e8b4c	// mov r11, qword ptr [rsi + 0x60]
+	LONG	$0x785e8b48	// mov rbx, qword ptr [rsi + 0x78]
+	LONG	$0x90b68b4c	// mov r14, qword ptr [rsi + 0x90]
+	WORD	$0x0000
+	BYTE	$0x00
+	LONG	$0xa8be8b4c	// mov r15, qword ptr [rsi + 0xa8]
+	WORD	$0x0000
+	BYTE	$0x00
+	LONG	$0xc0a68b4c	// mov r12, qword ptr [rsi + 0xc0]
+	WORD	$0x0000
+	BYTE	$0x00
+	LONG	$0xd8b68b48	// mov rsi, qword ptr [rsi + 0xd8]
+	WORD	$0x0000
+	BYTE	$0x00
+	WORD	$0x8b4c	// mov r13, qword ptr [rdx]
+	BYTE	$0x2a
+	LONG	$0x186a8b48	// mov rbp, qword ptr [rdx + 0x18]
+	LONG	$0x30428b48	// mov rax, qword ptr [rdx + 0x30]
+	LONG	$0x48528b48	// mov rdx, qword ptr [rdx + 0x48]
+	LONG	$0x60c28348	// add rdx, 0x60
+	LONG	$0x60c08348	// add rax, 0x60
+	LONG	$0x60c58348	// add rbp, 0x60
+	LONG	$0x60c58349	// add r13, 0x60
+	LONG	$0x60c28349	// add r10, 0x60
+	LONG	$0x60c18349	// add r9, 0x60
+	LONG	$0x60c48349	// add r12, 0x60
+	LONG	$0x60c78349	// add r15, 0x60
+	LONG	$0x60c38348	// add rbx, 0x60
+	LONG	$0x60c38349	// add r11, 0x60
+	LONG	$0x60c68348	// add rsi, 0x60
+	LONG	$0x60c68349	// add r14, 0x60
+	LONG	$0x60c78348	// add rdi, 0x60
+	LONG	$0x60c08349	// add r8, 0x60
+	QUAD	$0x00093a05597de2c4	// vpbroadcastq ymm0, qword ptr [rip + 0x93a] # 0x9e0 <GoKernelCodeEnd+0x3>
+	BYTE	$0x00
+	QUAD	$0x000000841f0f2e66	// nop word ptr cs:[rax + rax]
+	WORD	$0x0000
+	LONG	$0x6f7ec1c4	// vmovdqu ymm1, ymmword ptr [r8 + rcx - 0x60]
+	WORD	$0x084c
+	BYTE	$0xa0
+	LONG	$0x4c7ffec5	// vmovdqu ymmword ptr [rsp + 0x20], ymm1
+	WORD	$0x2024
+	LONG	$0x746f7ec5	// vmovdqu ymm14, ymmword ptr [rdi + rcx - 0x60]
+	WORD	$0xa00f
+	LONG	$0xe9ef8dc5	// vpxor ymm5, ymm14, ymm1
+	LONG	$0x6f7e41c4	// vmovdqu ymm15, ymmword ptr [r14 + rcx - 0x60]
+	WORD	$0x0e7c
+	BYTE	$0xa0
+	LONG	$0x4c6ffec5	// vmovdqu ymm1, ymmword ptr [rsi + rcx - 0x60]
+	WORD	$0xa00e
+	QUAD	$0x0000c0248c7ffec5	// vmovdqu ymmword ptr [rsp + 0xc0], ymm1
+	BYTE	$0x00
+	LONG	$0xc9ef85c5	// vpxor ymm1, ymm15, ymm1
+	LONG	$0x4c7ffec5	// vmovdqu ymmword ptr [rsp + 0x60], ymm1
+	WORD	$0x6024
+	LONG	$0xf5eff5c5	// vpxor ymm6, ymm1, ymm5
+	QUAD	$0x0000e024b47ffec5	// vmovdqu ymmword ptr [rsp + 0xe0], ymm6
+	BYTE	$0x00
+	QUAD	$0x0000a024ac7ffec5	// vmovdqu ymmword ptr [rsp + 0xa0], ymm5
+	BYTE	$0x00
+	LONG	$0x6f7e41c4	// vmovdqu ymm13, ymmword ptr [r11 + rcx - 0x60]
+	WORD	$0x0b6c
+	BYTE	$0xa0
+	LONG	$0x4c6ffec5	// vmovdqu ymm1, ymmword ptr [rbx + rcx - 0x60]
+	WORD	$0xa00b
+	LONG	$0x6f7ec1c4	// vmovdqu ymm4, ymmword ptr [r15 + rcx - 0x60]
+	WORD	$0x0f64
+	BYTE	$0xa0
+	LONG	$0x6f7ec1c4	// vmovdqu ymm2, ymmword ptr [r12 + rcx - 0x60]
+	WORD	$0x0c54
+	BYTE	$0xa0
+	LONG	$0x547ffec5	// vmovdqu ymmword ptr [rsp + 0x40], ymm2
+	WORD	$0x4024
+	LONG	$0xc4ef6dc5	// vpxor ymm8, ymm2, ymm4
+	LONG	$0x6f7e41c4	// vmovdqu ymm11, ymmword ptr [r9 + rcx - 0x60]
+	WORD	$0x095c
+	BYTE	$0xa0
+	LONG	$0x6f7ec1c4	// vmovdqu ymm7, ymmword ptr [r10 + rcx - 0x60]
+	WORD	$0x0a7c
+	BYTE	$0xa0
+	LONG	$0xe7ef25c5	// vpxor ymm12, ymm11, ymm7
+	LONG	$0xd6ef3dc5	// vpxor ymm10, ymm8, ymm6
+	LONG	$0xef2dc1c4	// vpxor ymm3, ymm10, ymm12
+	BYTE	$0xdc
+	LONG	$0xd1ef15c5	// vpxor ymm10, ymm13, ymm1
+	LONG	$0xd16ffdc5	// vmovdqa ymm2, ymm1
+	QUAD	$0x000080248c7ffec5	// vmovdqu ymmword ptr [rsp + 0x80], ymm1
+	BYTE	$0x00
+	LONG	$0xef3dc1c4	// vpxor ymm1, ymm8, ymm10
+	BYTE	$0xca
+	QUAD	$0x000100248c7ffec5	// vmovdqu ymmword ptr [rsp + 0x100], ymm1
+	BYTE	$0x00
+	LONG	$0xceeff5c5	// vpxor ymm1, ymm1, ymm6
+	LONG	$0xcef563c4	// vgf2p8affineqb ymm9, ymm1, ymm0, 0x0
+	WORD	$0x00c8
+	LONG	$0xdbefb5c5	// vpxor ymm3, ymm9, ymm3
+	LONG	$0x1c7ffec5	// vmovdqu ymmword ptr [rsp], ymm3
+	BYTE	$0x24
+	LONG	$0xef1d41c4	// vpxor ymm9, ymm12, ymm10
+	BYTE	$0xca
+	LONG	$0xdcef85c5	// vpxor ymm3, ymm15, ymm4
+	LONG	$0xe5ef65c5	// vpxor ymm12, ymm3, ymm5
+	LONG	$0xef1d41c4	// vpxor ymm12, ymm12, ymm9
+	BYTE	$0xe1
+	LONG	$0xce9de3c4	// vgf2p8affineqb ymm6, ymm12, ymm0, 0x0
+	WORD	$0x00f0
+	LONG	$0xf6efb5c5	// vpxor ymm6, ymm9, ymm6
+	LONG	$0xcecde3c4	// vgf2p8affineqb ymm6, ymm6, ymm0, 0x0
+	WORD	$0x00f0
+	LONG	$0xc9efcdc5	// vpxor ymm1, ymm6, ymm1
+	LONG	$0xeaef8dc5	// vpxor ymm5, ymm14, ymm2
+	LONG	$0xefefd5c5	// vpxor ymm5, ymm5, ymm7
+	LONG	$0xf76f7dc5	// vmovdqa ymm14, ymm7
+	LONG	$0xd4efd5c5	// vpxor ymm2, ymm5, ymm4
+	LONG	$0x74efa5c5	// vpxor ymm6, ymm11, ymmword ptr [rsp + 0x20]
+	WORD	$0x2024
+	LONG	$0xdf7f7dc5	// vmovdqa ymm7, ymm11
+	LONG	$0xef1541c4	// vpxor ymm9, ymm13, ymm15
+	BYTE	$0xcf
+	LONG	$0xceef35c5	// vpxor ymm9, ymm9, ymm6
+	LONG	$0xcef5e3c4	// vgf2p8affineqb ymm1, ymm1, ymm0, 0x0
+	WORD	$0x00c8
+	LONG	$0xd1efedc5	// vpxor ymm2, ymm2, ymm1
+	LONG	$0xc9ef35c5	// vpxor ymm9, ymm9, ymm1
+	LONG	$0xef3dc1c4	// vpxor ymm1, ymm8, ymm13
+	BYTE	$0xcd
+	LONG	$0x6c6f7ec5	// vmovdqu ymm13, ymmword ptr [rsp + 0x60]
+	WORD	$0x6024
+	LONG	$0x446f7ec5	// vmovdqu ymm8, ymmword ptr [rsp + 0x40]
+	WORD	$0x4024
+	LONG	$0xef3dc1c4	// vpxor ymm4, ymm8, ymm13
+	BYTE	$0xe5
+	LONG	$0xe5efddc5	// vpxor ymm4, ymm4, ymm5
+	LONG	$0xdbefadc5	// vpxor ymm3, ymm10, ymm3
+	QUAD	$0x0007fb2d597de2c4	// vpbroadcastq ymm5, qword ptr [rip + 0x7fb] # 0x9e8 <GoKernelCodeEnd+0xb>
+	BYTE	$0x00
+	LONG	$0x1c6f7ec5	// vmovdqu ymm11, ymmword ptr [rsp]
+	BYTE	$0x24
+	LONG	$0xcea5e3c4	// vgf2p8affineqb ymm5, ymm11, ymm5, 0x0
+	WORD	$0x00ed
+	LONG	$0xebefd5c5	// vpxor ymm5, ymm5, ymm3
+	LONG	$0xced5e3c4	// vgf2p8affineqb ymm5, ymm5, ymm0, 0x0
+	WORD	$0x00e8
+	LONG	$0xdbefd5c5	// vpxor ymm3, ymm5, ymm3
+	QUAD	$0x0000c0249c6f7ec5	// vmovdqu ymm11, ymmword ptr [rsp + 0xc0]
+	BYTE	$0x00
+	LONG	$0xeeefa5c5	// vpxor ymm5, ymm11, ymm6
+	LONG	$0xe9efd5c5	// vpxor ymm5, ymm5, ymm1
+	LONG	$0xceede3c4	// vgf2p8affineqb ymm2, ymm2, ymm0, 0x0
+	WORD	$0x00d0
+	LONG	$0xd5efedc5	// vpxor ymm2, ymm2, ymm5
+	LONG	$0xceb5e3c4	// vgf2p8affineqb ymm6, ymm9, ymm0, 0x0
+	WORD	$0x00f0
+	LONG	$0xf4efcdc5	// vpxor ymm6, ymm6, ymm4
+	LONG	$0xcee5e3c4	// vgf2p8affineqb ymm3, ymm3, ymm0, 0x0
+	WORD	$0x00d8
+	LONG	$0xedefe5c5	// vpxor ymm5, ymm3, ymm5
+	LONG	$0xdcefe5c5	// vpxor ymm3, ymm3, ymm4
+	LONG	$0xceede3c4	// vgf2p8affineqb ymm2, ymm2, ymm0, 0x0
+	WORD	$0x00d0
+	LONG	$0xd2ef9dc5	// vpxor ymm2, ymm12, ymm2
+	LONG	$0xcecde3c4	// vgf2p8affineqb ymm4, ymm6, ymm0, 0x0
+	WORD	$0x00e0
+	LONG	$0xe4ef9dc5	// vpxor ymm4, ymm12, ymm4
+	LONG	$0xef25c1c4	// vpxor ymm6, ymm11, ymm8
+	BYTE	$0xf0
+	LONG	$0xf6efadc5	// vpxor ymm6, ymm10, ymm6
+	LONG	$0xced5e3c4	// vgf2p8affineqb ymm5, ymm5, ymm0, 0x0
+	WORD	$0x00e8
+	LONG	$0xeeefd5c5	// vpxor ymm5, ymm5, ymm6
+	LONG	$0xcee5e3c4	// vgf2p8affineqb ymm3, ymm3, ymm0, 0x0
+	WORD	$0x00d8
+	LONG	$0xdeefe5c5	// vpxor ymm3, ymm3, ymm6
+	LONG	$0xceede3c4	// vgf2p8affineqb ymm2, ymm2, ymm0, 0x0
+	WORD	$0x00d0
+	LONG	$0xd2ef9dc5	// vpxor ymm2, ymm12, ymm2
+	LONG	$0xcedde3c4	// vgf2p8affineqb ymm4, ymm4, ymm0, 0x0
+	WORD	$0x00e0
+	LONG	$0xe4ef9dc5	// vpxor ymm4, ymm12, ymm4
+	LONG	$0xced5e3c4	// vgf2p8affineqb ymm5, ymm5, ymm0, 0x0
+	WORD	$0x00e8
+	QUAD	$0x0000a0248ceff5c5	// vpxor ymm1, ymm1, ymmword ptr [rsp + 0xa0]
+	BYTE	$0x00
+	LONG	$0xcdeff5c5	// vpxor ymm1, ymm1, ymm5
+	LONG	$0xcee5e3c4	// vgf2p8affineqb ymm3, ymm3, ymm0, 0x0
+	WORD	$0x00d8
+	QUAD	$0x00008024ac6ffec5	// vmovdqu ymm5, ymmword ptr [rsp + 0x80]
+	BYTE	$0x00
+	QUAD	$0x0000e024acefd5c5	// vpxor ymm5, ymm5, ymmword ptr [rsp + 0xe0]
+	BYTE	$0x00
+	LONG	$0xdbefd5c5	// vpxor ymm3, ymm5, ymm3
+	LONG	$0xceede3c4	// vgf2p8affineqb ymm2, ymm2, ymm0, 0x0
+	WORD	$0x00d0
+	LONG	$0xef15c1c4	// vpxor ymm5, ymm13, ymm10
+	BYTE	$0xea
+	LONG	$0xefefd5c5	// vpxor ymm5, ymm5, ymm7
+	LONG	$0xd2efd5c5	// vpxor ymm2, ymm5, ymm2
+	LONG	$0xcedde3c4	// vgf2p8affineqb ymm4, ymm4, ymm0, 0x0
+	WORD	$0x00e0
+	QUAD	$0x00010024acef8dc5	// vpxor ymm5, ymm14, ymmword ptr [rsp + 0x100]
+	BYTE	$0x00
+	LONG	$0xe4efd5c5	// vpxor ymm4, ymm5, ymm4
+	LONG	$0x7f7ec1c4	// vmovdqu ymmword ptr [r13 + rcx - 0x60], ymm1
+	WORD	$0x0d4c
+	BYTE	$0xa0
+	LONG	$0x5c7ffec5	// vmovdqu ymmword ptr [rbp + rcx - 0x60], ymm3
+	WORD	$0xa00d
+	LONG	$0x547ffec5	// vmovdqu ymmword ptr [rax + rcx - 0x60], ymm2
+	WORD	$0xa008
+	LONG	$0x647ffec5	// vmovdqu ymmword ptr [rdx + rcx - 0x60], ymm4
+	WORD	$0xa00a
+	LONG	$0x6f7ec1c4	// vmovdqu ymm1, ymmword ptr [r8 + rcx - 0x40]
+	WORD	$0x084c
+	BYTE	$0xc0
+	LONG	$0x4c7ffec5	// vmovdqu ymmword ptr [rsp + 0x20], ymm1
+	WORD	$0x2024
+	LONG	$0x746f7ec5	// vmovdqu ymm14, ymmword ptr [rdi + rcx - 0x40]
+	WORD	$0xc00f
+	LONG	$0xe9ef8dc5	// vpxor ymm5, ymm14, ymm1
+	LONG	$0x6f7e41c4	// vmovdqu ymm15, ymmword ptr [r14 + rcx - 0x40]
+	WORD	$0x0e7c
+	BYTE	$0xc0
+	LONG	$0x4c6ffec5	// vmovdqu ymm1, ymmword ptr [rsi + rcx - 0x40]
+	WORD	$0xc00e
+	QUAD	$0x0000c0248c7ffec5	// vmovdqu ymmword ptr [rsp + 0xc0], ymm1
+	BYTE	$0x00
+	LONG	$0xc9ef85c5	// vpxor ymm1, ymm15, ymm1
+	LONG	$0x4c7ffec5	// vmovdqu ymmword ptr [rsp + 0x60], ymm1
+	WORD	$0x6024
+	LONG	$0xf5eff5c5	// vpxor ymm6, ymm1, ymm5
+	QUAD	$0x0000e024b47ffec5	// vmovdqu ymmword ptr [rsp + 0xe0], ymm6
+	BYTE	$0x00
+	QUAD	$0x0000a024ac7ffec5	// vmovdqu ymmword ptr [rsp + 0xa0], ymm5
+	BYTE	$0x00
+	LONG	$0x6f7e41c4	// vmovdqu ymm13, ymmword ptr [r11 + rcx - 0x40]
+	WORD	$0x0b6c
+	BYTE	$0xc0
+	LONG	$0x4c6ffec5	// vmovdqu ymm1, ymmword ptr [rbx + rcx - 0x40]
+	WORD	$0xc00b
+	LONG	$0x6f7ec1c4	// vmovdqu ymm4, ymmword ptr [r15 + rcx - 0x40]
+	WORD	$0x0f64
+	BYTE	$0xc0
+	LONG	$0x6f7ec1c4	// vmovdqu ymm2, ymmword ptr [r12 + rcx - 0x40]
+	WORD	$0x0c54
+	BYTE	$0xc0
+	LONG	$0x547ffec5	// vmovdqu ymmword ptr [rsp + 0x40], ymm2
+	WORD	$0x4024
+	LONG	$0xc4ef6dc5	// vpxor ymm8, ymm2, ymm4
+	LONG	$0x6f7e41c4	// vmovdqu ymm11, ymmword ptr [r9 + rcx - 0x40]
+	WORD	$0x095c
+	BYTE	$0xc0
+	LONG	$0x6f7ec1c4	// vmovdqu ymm7, ymmword ptr [r10 + rcx - 0x40]
+	WORD	$0x0a7c
+	BYTE	$0xc0
+	LONG	$0xe7ef25c5	// vpxor ymm12, ymm11, ymm7
+	LONG	$0xd6ef3dc5	// vpxor ymm10, ymm8, ymm6
+	LONG	$0xef2dc1c4	// vpxor ymm3, ymm10, ymm12
+	BYTE	$0xdc
+	LONG	$0xd1ef15c5	// vpxor ymm10, ymm13, ymm1
+	LONG	$0xd16ffdc5	// vmovdqa ymm2, ymm1
+	QUAD	$0x000080248c7ffec5	// vmovdqu ymmword ptr [rsp + 0x80], ymm1
+	BYTE	$0x00
+	LONG	$0xef3dc1c4	// vpxor ymm1, ymm8, ymm10
+	BYTE	$0xca
+	QUAD	$0x000100248c7ffec5	// vmovdqu ymmword ptr [rsp + 0x100], ymm1
+	BYTE	$0x00
+	LONG	$0xceeff5c5	// vpxor ymm1, ymm1, ymm6
+	LONG	$0xcef563c4	// vgf2p8affineqb ymm9, ymm1, ymm0, 0x0
+	WORD	$0x00c8
+	LONG	$0xdbefb5c5	// vpxor ymm3, ymm9, ymm3
+	LONG	$0x1c7ffec5	// vmovdqu ymmword ptr [rsp], ymm3
+	BYTE	$0x24
+	LONG	$0xef1d41c4	// vpxor ymm9, ymm12, ymm10
+	BYTE	$0xca
+	LONG	$0xdcef85c5	// vpxor ymm3, ymm15, ymm4
+	LONG	$0xe5ef65c5	// vpxor ymm12, ymm3, ymm5
+	LONG	$0xef1d41c4	// vpxor ymm12, ymm12, ymm9
+	BYTE	$0xe1
+	LONG	$0xce9de3c4	// vgf2p8affineqb ymm6, ymm12, ymm0, 0x0
+	WORD	$0x00f0
+	LONG	$0xf6efb5c5	// vpxor ymm6, ymm9, ymm6
+	LONG	$0xcecde3c4	// vgf2p8affineqb ymm6, ymm6, ymm0, 0x0
+	WORD	$0x00f0
+	LONG	$0xc9efcdc5	// vpxor ymm1, ymm6, ymm1
+	LONG	$0xeaef8dc5	// vpxor ymm5, ymm14, ymm2
+	LONG	$0xefefd5c5	// vpxor ymm5, ymm5, ymm7
+	LONG	$0xf76f7dc5	// vmovdqa ymm14, ymm7
+	LONG	$0xd4efd5c5	// vpxor ymm2, ymm5, ymm4
+	LONG	$0x74efa5c5	// vpxor ymm6, ymm11, ymmword ptr [rsp + 0x20]
+	WORD	$0x2024
+	LONG	$0xdf7f7dc5	// vmovdqa ymm7, ymm11
+	LONG	$0xef1541c4	// vpxor ymm9, ymm13, ymm15
+	BYTE	$0xcf
+	LONG	$0xceef35c5	// vpxor ymm9, ymm9, ymm6
+	LONG	$0xcef5e3c4	// vgf2p8affineqb ymm1, ymm1, ymm0, 0x0
+	WORD	$0x00c8
+	LONG	$0xd1efedc5	// vpxor ymm2, ymm2, ymm1
+	LONG	$0xc9ef35c5	// vpxor ymm9, ymm9, ymm1
+	LONG	$0xef3dc1c4	// vpxor ymm1, ymm8, ymm13
+	BYTE	$0xcd
+	LONG	$0x6c6f7ec5	// vmovdqu ymm13, ymmword ptr [rsp + 0x60]
+	WORD	$0x6024
+	LONG	$0x446f7ec5	// vmovdqu ymm8, ymmword ptr [rsp + 0x40]
+	WORD	$0x4024
+	LONG	$0xef3dc1c4	// vpxor ymm4, ymm8, ymm13
+	BYTE	$0xe5
+	LONG	$0xe5efddc5	// vpxor ymm4, ymm4, ymm5
+	LONG	$0xdbefadc5	// vpxor ymm3, ymm10, ymm3
+	LONG	$0x2c6ffec5	// vmovdqu ymm5, ymmword ptr [rsp]
+	BYTE	$0x24
+	QUAD	$0x0005d12dced5e3c4	// vgf2p8affineqb ymm5, ymm5, ymmword ptr [rip + 0x5d1], 0x0 # 0xa00 <GoKernelCodeEnd+0x23>
+	WORD	$0x0000
+	LONG	$0xebefd5c5	// vpxor ymm5, ymm5, ymm3
+	LONG	$0xced5e3c4	// vgf2p8affineqb ymm5, ymm5, ymm0, 0x0
+	WORD	$0x00e8
+	LONG	$0xdbefd5c5	// vpxor ymm3, ymm5, ymm3
+	QUAD	$0x0000c0249c6f7ec5	// vmovdqu ymm11, ymmword ptr [rsp + 0xc0]
+	BYTE	$0x00
+	LONG	$0xeeefa5c5	// vpxor ymm5, ymm11, ymm6
+	LONG	$0xe9efd5c5	// vpxor ymm5, ymm5, ymm1
+	LONG	$0xceede3c4	// vgf2p8affineqb ymm2, ymm2, ymm0, 0x0
+	WORD	$0x00d0
+	LONG	$0xd5efedc5	// vpxor ymm2, ymm2, ymm5
+	LONG	$0xceb5e3c4	// vgf2p8affineqb ymm6, ymm9, ymm0, 0x0
+	WORD	$0x00f0
+	LONG	$0xf4efcdc5	// vpxor ymm6, ymm6, ymm4
+	LONG	$0xcee5e3c4	// vgf2p8affineqb ymm3, ymm3, ymm0, 0x0
+	WORD	$0x00d8
+	LONG	$0xedefe5c5	// vpxor ymm5, ymm3, ymm5
+	LONG	$0xdcefe5c5	// vpxor ymm3, ymm3, ymm4
+	LONG	$0xceede3c4	// vgf2p8affineqb ymm2, ymm2, ymm0, 0x0
+	WORD	$0x00d0
+	LONG	$0xd2ef9dc5	// vpxor ymm2, ymm12, ymm2
+	LONG	$0xcecde3c4	// vgf2p8affineqb ymm4, ymm6, ymm0, 0x0
+	WORD	$0x00e0
+	LONG	$0xe4ef9dc5	// vpxor ymm4, ymm12, ymm4
+	LONG	$0xef25c1c4	// vpxor ymm6, ymm11, ymm8
+	BYTE	$0xf0
+	LONG	$0xf6efadc5	// vpxor ymm6, ymm10, ymm6
+	LONG	$0xced5e3c4	// vgf2p8affineqb ymm5, ymm5, ymm0, 0x0
+	WORD	$0x00e8
+	LONG	$0xeeefd5c5	// vpxor ymm5, ymm5, ymm6
+	LONG	$0xcee5e3c4	// vgf2p8affineqb ymm3, ymm3, ymm0, 0x0
+	WORD	$0x00d8
+	LONG	$0xdeefe5c5	// vpxor ymm3, ymm3, ymm6
+	LONG	$0xceede3c4	// vgf2p8affineqb ymm2, ymm2, ymm0, 0x0
+	WORD	$0x00d0
+	LONG	$0xd2ef9dc5	// vpxor ymm2, ymm12, ymm2
+	LONG	$0xcedde3c4	// vgf2p8affineqb ymm4, ymm4, ymm0, 0x0
+	WORD	$0x00e0
+	LONG	$0xe4ef9dc5	// vpxor ymm4, ymm12, ymm4
+	LONG	$0xced5e3c4	// vgf2p8affineqb ymm5, ymm5, ymm0, 0x0
+	WORD	$0x00e8
+	QUAD	$0x0000a0248ceff5c5	// vpxor ymm1, ymm1, ymmword ptr [rsp + 0xa0]
+	BYTE	$0x00
+	LONG	$0xcdeff5c5	// vpxor ymm1, ymm1, ymm5
+	LONG	$0xcee5e3c4	// vgf2p8affineqb ymm3, ymm3, ymm0, 0x0
+	WORD	$0x00d8
+	QUAD	$0x00008024ac6ffec5	// vmovdqu ymm5, ymmword ptr [rsp + 0x80]
+	BYTE	$0x00
+	QUAD	$0x0000e024acefd5c5	// vpxor ymm5, ymm5, ymmword ptr [rsp + 0xe0]
+	BYTE	$0x00
+	LONG	$0xdbefd5c5	// vpxor ymm3, ymm5, ymm3
+	LONG	$0xceede3c4	// vgf2p8affineqb ymm2, ymm2, ymm0, 0x0
+	WORD	$0x00d0
+	LONG	$0xef15c1c4	// vpxor ymm5, ymm13, ymm10
+	BYTE	$0xea
+	LONG	$0xefefd5c5	// vpxor ymm5, ymm5, ymm7
+	LONG	$0xd2efd5c5	// vpxor ymm2, ymm5, ymm2
+	LONG	$0xcedde3c4	// vgf2p8affineqb ymm4, ymm4, ymm0, 0x0
+	WORD	$0x00e0
+	QUAD	$0x00010024acef8dc5	// vpxor ymm5, ymm14, ymmword ptr [rsp + 0x100]
+	BYTE	$0x00
+	LONG	$0xe4efd5c5	// vpxor ymm4, ymm5, ymm4
+	LONG	$0x7f7ec1c4	// vmovdqu ymmword ptr [r13 + rcx - 0x40], ymm1
+	WORD	$0x0d4c
+	BYTE	$0xc0
+	LONG	$0x5c7ffec5	// vmovdqu ymmword ptr [rbp + rcx - 0x40], ymm3
+	WORD	$0xc00d
+	LONG	$0x547ffec5	// vmovdqu ymmword ptr [rax + rcx - 0x40], ymm2
+	WORD	$0xc008
+	LONG	$0x647ffec5	// vmovdqu ymmword ptr [rdx + rcx - 0x40], ymm4
+	WORD	$0xc00a
+	LONG	$0x6f7ec1c4	// vmovdqu ymm1, ymmword ptr [r8 + rcx - 0x20]
+	WORD	$0x084c
+	BYTE	$0xe0
+	LONG	$0x4c7ffec5	// vmovdqu ymmword ptr [rsp + 0x20], ymm1
+	WORD	$0x2024
+	LONG	$0x746f7ec5	// vmovdqu ymm14, ymmword ptr [rdi + rcx - 0x20]
+	WORD	$0xe00f
+	LONG	$0xe9ef8dc5	// vpxor ymm5, ymm14, ymm1
+	LONG	$0x6f7e41c4	// vmovdqu ymm15, ymmword ptr [r14 + rcx - 0x20]
+	WORD	$0x0e7c
+	BYTE	$0xe0
+	LONG	$0x4c6ffec5	// vmovdqu ymm1, ymmword ptr [rsi + rcx - 0x20]
+	WORD	$0xe00e
+	QUAD	$0x0000c0248c7ffec5	// vmovdqu ymmword ptr [rsp + 0xc0], ymm1
+	BYTE	$0x00
+	LONG	$0xc9ef85c5	// vpxor ymm1, ymm15, ymm1
+	LONG	$0x4c7ffec5	// vmovdqu ymmword ptr [rsp + 0x60], ymm1
+	WORD	$0x6024
+	LONG	$0xf5eff5c5	// vpxor ymm6, ymm1, ymm5
+	QUAD	$0x0000e024b47ffec5	// vmovdqu ymmword ptr [rsp + 0xe0], ymm6
+	BYTE	$0x00
+	QUAD	$0x0000a024ac7ffec5	// vmovdqu ymmword ptr [rsp + 0xa0], ymm5
+	BYTE	$0x00
+	LONG	$0x6f7e41c4	// vmovdqu ymm13, ymmword ptr [r11 + rcx - 0x20]
+	WORD	$0x0b6c
+	BYTE	$0xe0
+	LONG	$0x4c6ffec5	// vmovdqu ymm1, ymmword ptr [rbx + rcx - 0x20]
+	WORD	$0xe00b
+	LONG	$0x6f7ec1c4	// vmovdqu ymm4, ymmword ptr [r15 + rcx - 0x20]
+	WORD	$0x0f64
+	BYTE	$0xe0
+	LONG	$0x6f7ec1c4	// vmovdqu ymm2, ymmword ptr [r12 + rcx - 0x20]
+	WORD	$0x0c54
+	BYTE	$0xe0
+	LONG	$0x547ffec5	// vmovdqu ymmword ptr [rsp + 0x40], ymm2
+	WORD	$0x4024
+	LONG	$0xc4ef6dc5	// vpxor ymm8, ymm2, ymm4
+	LONG	$0x6f7e41c4	// vmovdqu ymm11, ymmword ptr [r9 + rcx - 0x20]
+	WORD	$0x095c
+	BYTE	$0xe0
+	LONG	$0x6f7ec1c4	// vmovdqu ymm7, ymmword ptr [r10 + rcx - 0x20]
+	WORD	$0x0a7c
+	BYTE	$0xe0
+	LONG	$0xe7ef25c5	// vpxor ymm12, ymm11, ymm7
+	LONG	$0xd6ef3dc5	// vpxor ymm10, ymm8, ymm6
+	LONG	$0xef2dc1c4	// vpxor ymm3, ymm10, ymm12
+	BYTE	$0xdc
+	LONG	$0xd1ef15c5	// vpxor ymm10, ymm13, ymm1
+	LONG	$0xd16ffdc5	// vmovdqa ymm2, ymm1
+	QUAD	$0x000080248c7ffec5	// vmovdqu ymmword ptr [rsp + 0x80], ymm1
+	BYTE	$0x00
+	LONG	$0xef3dc1c4	// vpxor ymm1, ymm8, ymm10
+	BYTE	$0xca
+	QUAD	$0x000100248c7ffec5	// vmovdqu ymmword ptr [rsp + 0x100], ymm1
+	BYTE	$0x00
+	LONG	$0xceeff5c5	// vpxor ymm1, ymm1, ymm6
+	LONG	$0xcef563c4	// vgf2p8affineqb ymm9, ymm1, ymm0, 0x0
+	WORD	$0x00c8
+	LONG	$0xdbefb5c5	// vpxor ymm3, ymm9, ymm3
+	LONG	$0x1c7ffec5	// vmovdqu ymmword ptr [rsp], ymm3
+	BYTE	$0x24
+	LONG	$0xef1d41c4	// vpxor ymm9, ymm12, ymm10
+	BYTE	$0xca
+	LONG	$0xdcef85c5	// vpxor ymm3, ymm15, ymm4
+	LONG	$0xe5ef65c5	// vpxor ymm12, ymm3, ymm5
+	LONG	$0xef1d41c4	// vpxor ymm12, ymm12, ymm9
+	BYTE	$0xe1
+	LONG	$0xce9de3c4	// vgf2p8affineqb ymm6, ymm12, ymm0, 0x0
+	WORD	$0x00f0
+	LONG	$0xf6efb5c5	// vpxor ymm6, ymm9, ymm6
+	LONG	$0xcecde3c4	// vgf2p8affineqb ymm6, ymm6, ymm0, 0x0
+	WORD	$0x00f0
+	LONG	$0xc9efcdc5	// vpxor ymm1, ymm6, ymm1
+	LONG	$0xeaef8dc5	// vpxor ymm5, ymm14, ymm2
+	LONG	$0xefefd5c5	// vpxor ymm5, ymm5, ymm7
+	LONG	$0xf76f7dc5	// vmovdqa ymm14, ymm7
+	LONG	$0xd4efd5c5	// vpxor ymm2, ymm5, ymm4
+	LONG	$0x74efa5c5	// vpxor ymm6, ymm11, ymmword ptr [rsp + 0x20]
+	WORD	$0x2024
+	LONG	$0xdf7f7dc5	// vmovdqa ymm7, ymm11
+	LONG	$0xef1541c4	// vpxor ymm9, ymm13, ymm15
+	BYTE	$0xcf
+	LONG	$0xceef35c5	// vpxor ymm9, ymm9, ymm6
+	LONG	$0xcef5e3c4	// vgf2p8affineqb ymm1, ymm1, ymm0, 0x0
+	WORD	$0x00c8
+	LONG	$0xd1efedc5	// vpxor ymm2, ymm2, ymm1
+	LONG	$0xc9ef35c5	// vpxor ymm9, ymm9, ymm1
+	LONG	$0xef3dc1c4	// vpxor ymm1, ymm8, ymm13
+	BYTE	$0xcd
+	LONG	$0x6c6f7ec5	// vmovdqu ymm13, ymmword ptr [rsp + 0x60]
+	WORD	$0x6024
+	LONG	$0x446f7ec5	// vmovdqu ymm8, ymmword ptr [rsp + 0x40]
+	WORD	$0x4024
+	LONG	$0xef3dc1c4	// vpxor ymm4, ymm8, ymm13
+	BYTE	$0xe5
+	LONG	$0xe5efddc5	// vpxor ymm4, ymm4, ymm5
+	LONG	$0xdbefadc5	// vpxor ymm3, ymm10, ymm3
+	LONG	$0x2c6ffec5	// vmovdqu ymm5, ymmword ptr [rsp]
+	BYTE	$0x24
+	QUAD	$0x00039a2dced5e3c4	// vgf2p8affineqb ymm5, ymm5, ymmword ptr [rip + 0x39a], 0x0 # 0xa00 <GoKernelCodeEnd+0x23>
+	WORD	$0x0000
+	LONG	$0xebefd5c5	// vpxor ymm5, ymm5, ymm3
+	LONG	$0xced5e3c4	// vgf2p8affineqb ymm5, ymm5, ymm0, 0x0
+	WORD	$0x00e8
+	LONG	$0xdbefd5c5	// vpxor ymm3, ymm5, ymm3
+	QUAD	$0x0000c0249c6f7ec5	// vmovdqu ymm11, ymmword ptr [rsp + 0xc0]
+	BYTE	$0x00
+	LONG	$0xeeefa5c5	// vpxor ymm5, ymm11, ymm6
+	LONG	$0xe9efd5c5	// vpxor ymm5, ymm5, ymm1
+	LONG	$0xceede3c4	// vgf2p8affineqb ymm2, ymm2, ymm0, 0x0
+	WORD	$0x00d0
+	LONG	$0xd5efedc5	// vpxor ymm2, ymm2, ymm5
+	LONG	$0xceb5e3c4	// vgf2p8affineqb ymm6, ymm9, ymm0, 0x0
+	WORD	$0x00f0
+	LONG	$0xf4efcdc5	// vpxor ymm6, ymm6, ymm4
+	LONG	$0xcee5e3c4	// vgf2p8affineqb ymm3, ymm3, ymm0, 0x0
+	WORD	$0x00d8
+	LONG	$0xedefe5c5	// vpxor ymm5, ymm3, ymm5
+	LONG	$0xdcefe5c5	// vpxor ymm3, ymm3, ymm4
+	LONG	$0xceede3c4	// vgf2p8affineqb ymm2, ymm2, ymm0, 0x0
+	WORD	$0x00d0
+	LONG	$0xd2ef9dc5	// vpxor ymm2, ymm12, ymm2
+	LONG	$0xcecde3c4	// vgf2p8affineqb ymm4, ymm6, ymm0, 0x0
+	WORD	$0x00e0
+	LONG	$0xe4ef9dc5	// vpxor ymm4, ymm12, ymm4
+	LONG	$0xef25c1c4	// vpxor ymm6, ymm11, ymm8
+	BYTE	$0xf0
+	LONG	$0xf6efadc5	// vpxor ymm6, ymm10, ymm6
+	LONG	$0xced5e3c4	// vgf2p8affineqb ymm5, ymm5, ymm0, 0x0
+	WORD	$0x00e8
+	LONG	$0xeeefd5c5	// vpxor ymm5, ymm5, ymm6
+	LONG	$0xcee5e3c4	// vgf2p8affineqb ymm3, ymm3, ymm0, 0x0
+	WORD	$0x00d8
+	LONG	$0xdeefe5c5	// vpxor ymm3, ymm3, ymm6
+	LONG	$0xceede3c4	// vgf2p8affineqb ymm2, ymm2, ymm0, 0x0
+	WORD	$0x00d0
+	LONG	$0xd2ef9dc5	// vpxor ymm2, ymm12, ymm2
+	LONG	$0xcedde3c4	// vgf2p8affineqb ymm4, ymm4, ymm0, 0x0
+	WORD	$0x00e0
+	LONG	$0xe4ef9dc5	// vpxor ymm4, ymm12, ymm4
+	LONG	$0xced5e3c4	// vgf2p8affineqb ymm5, ymm5, ymm0, 0x0
+	WORD	$0x00e8
+	QUAD	$0x0000a0248ceff5c5	// vpxor ymm1, ymm1, ymmword ptr [rsp + 0xa0]
+	BYTE	$0x00
+	LONG	$0xcdeff5c5	// vpxor ymm1, ymm1, ymm5
+	LONG	$0xcee5e3c4	// vgf2p8affineqb ymm3, ymm3, ymm0, 0x0
+	WORD	$0x00d8
+	QUAD	$0x00008024ac6ffec5	// vmovdqu ymm5, ymmword ptr [rsp + 0x80]
+	BYTE	$0x00
+	QUAD	$0x0000e024acefd5c5	// vpxor ymm5, ymm5, ymmword ptr [rsp + 0xe0]
+	BYTE	$0x00
+	LONG	$0xdbefd5c5	// vpxor ymm3, ymm5, ymm3
+	LONG	$0xceede3c4	// vgf2p8affineqb ymm2, ymm2, ymm0, 0x0
+	WORD	$0x00d0
+	LONG	$0xef15c1c4	// vpxor ymm5, ymm13, ymm10
+	BYTE	$0xea
+	LONG	$0xefefd5c5	// vpxor ymm5, ymm5, ymm7
+	LONG	$0xd2efd5c5	// vpxor ymm2, ymm5, ymm2
+	LONG	$0xcedde3c4	// vgf2p8affineqb ymm4, ymm4, ymm0, 0x0
+	WORD	$0x00e0
+	QUAD	$0x00010024acef8dc5	// vpxor ymm5, ymm14, ymmword ptr [rsp + 0x100]
+	BYTE	$0x00
+	LONG	$0x7f7ec1c4	// vmovdqu ymmword ptr [r13 + rcx - 0x20], ymm1
+	WORD	$0x0d4c
+	BYTE	$0xe0
+	LONG	$0x5c7ffec5	// vmovdqu ymmword ptr [rbp + rcx - 0x20], ymm3
+	WORD	$0xe00d
+	LONG	$0x547ffec5	// vmovdqu ymmword ptr [rax + rcx - 0x20], ymm2
+	WORD	$0xe008
+	LONG	$0xccefd5c5	// vpxor ymm1, ymm5, ymm4
+	LONG	$0x4c7ffec5	// vmovdqu ymmword ptr [rdx + rcx - 0x20], ymm1
+	WORD	$0xe00a
+	LONG	$0x6f7ec1c4	// vmovdqu ymm1, ymmword ptr [r8 + rcx]
+	WORD	$0x080c
+	LONG	$0x4c7ffec5	// vmovdqu ymmword ptr [rsp + 0x20], ymm1
+	WORD	$0x2024
+	LONG	$0x346f7ec5	// vmovdqu ymm14, ymmword ptr [rdi + rcx]
+	BYTE	$0x0f
+	LONG	$0xe9ef8dc5	// vpxor ymm5, ymm14, ymm1
+	LONG	$0x6f7e41c4	// vmovdqu ymm15, ymmword ptr [r14 + rcx]
+	WORD	$0x0e3c
+	LONG	$0x0c6ffec5	// vmovdqu ymm1, ymmword ptr [rsi + rcx]
+	BYTE	$0x0e
+	QUAD	$0x0000a0248c7ffec5	// vmovdqu ymmword ptr [rsp + 0xa0], ymm1
+	BYTE	$0x00
+	LONG	$0xc9ef85c5	// vpxor ymm1, ymm15, ymm1
+	LONG	$0x4c7ffec5	// vmovdqu ymmword ptr [rsp + 0x60], ymm1
+	WORD	$0x6024
+	LONG	$0xf5eff5c5	// vpxor ymm6, ymm1, ymm5
+	QUAD	$0x0000e024b47ffec5	// vmovdqu ymmword ptr [rsp + 0xe0], ymm6
+	BYTE	$0x00
+	QUAD	$0x0000c024ac7ffec5	// vmovdqu ymmword ptr [rsp + 0xc0], ymm5
+	BYTE	$0x00
+	LONG	$0x6f7e41c4	// vmovdqu ymm13, ymmword ptr [r11 + rcx]
+	WORD	$0x0b2c
+	LONG	$0x3c6ffec5	// vmovdqu ymm7, ymmword ptr [rbx + rcx]
+	BYTE	$0x0b
+	LONG	$0x6f7ec1c4	// vmovdqu ymm4, ymmword ptr [r15 + rcx]
+	WORD	$0x0f24
+	LONG	$0x6f7ec1c4	// vmovdqu ymm1, ymmword ptr [r12 + rcx]
+	WORD	$0x0c0c
+	LONG	$0x4c7ffec5	// vmovdqu ymmword ptr [rsp + 0x40], ymm1
+	WORD	$0x4024
+	LONG	$0xd4ef75c5	// vpxor ymm10, ymm1, ymm4
+	LONG	$0x6f7ec1c4	// vmovdqu ymm2, ymmword ptr [r9 + rcx]
+	WORD	$0x0914
+	LONG	$0x147ffec5	// vmovdqu ymmword ptr [rsp], ymm2
+	BYTE	$0x24
+	LONG	$0x6f7e41c4	// vmovdqu ymm11, ymmword ptr [r10 + rcx]
+	WORD	$0x0a1c
+	LONG	$0xe2ef25c5	// vpxor ymm12, ymm11, ymm2
+	LONG	$0xceef2dc5	// vpxor ymm9, ymm10, ymm6
+	LONG	$0xef35c1c4	// vpxor ymm3, ymm9, ymm12
+	BYTE	$0xdc
+	LONG	$0xcfef15c5	// vpxor ymm9, ymm13, ymm7
+	LONG	$0xd76ffdc5	// vmovdqa ymm2, ymm7
+	QUAD	$0x00008024bc7ffec5	// vmovdqu ymmword ptr [rsp + 0x80], ymm7
+	BYTE	$0x00
+	LONG	$0xef2dc1c4	// vpxor ymm1, ymm10, ymm9
+	BYTE	$0xc9
+	QUAD	$0x000100248c7ffec5	// vmovdqu ymmword ptr [rsp + 0x100], ymm1
+	BYTE	$0x00
+	LONG	$0xceeff5c5	// vpxor ymm1, ymm1, ymm6
+	LONG	$0xcef563c4	// vgf2p8affineqb ymm8, ymm1, ymm0, 0x0
+	WORD	$0x00c0
+	LONG	$0xf3efbdc5	// vpxor ymm6, ymm8, ymm3
+	LONG	$0xef1d41c4	// vpxor ymm8, ymm12, ymm9
+	BYTE	$0xc1
+	LONG	$0xdcef85c5	// vpxor ymm3, ymm15, ymm4
+	LONG	$0xe5ef65c5	// vpxor ymm12, ymm3, ymm5
+	LONG	$0xef1d41c4	// vpxor ymm12, ymm12, ymm8
+	BYTE	$0xe0
+	LONG	$0xce9de3c4	// vgf2p8affineqb ymm7, ymm12, ymm0, 0x0
+	WORD	$0x00f8
+	LONG	$0xffefbdc5	// vpxor ymm7, ymm8, ymm7
+	LONG	$0xcec5e3c4	// vgf2p8affineqb ymm7, ymm7, ymm0, 0x0
+	WORD	$0x00f8
+	LONG	$0xc9efc5c5	// vpxor ymm1, ymm7, ymm1
+	LONG	$0xeaef8dc5	// vpxor ymm5, ymm14, ymm2
+	LONG	$0xedefa5c5	// vpxor ymm5, ymm11, ymm5
+	LONG	$0x6f7d41c4	// vmovdqa ymm14, ymm11
+	BYTE	$0xf3
+	LONG	$0xd4efd5c5	// vpxor ymm2, ymm5, ymm4
+	LONG	$0x1c6f7ec5	// vmovdqu ymm11, ymmword ptr [rsp]
+	BYTE	$0x24
+	LONG	$0x7cefa5c5	// vpxor ymm7, ymm11, ymmword ptr [rsp + 0x20]
+	WORD	$0x2024
+	LONG	$0xef1541c4	// vpxor ymm8, ymm13, ymm15
+	BYTE	$0xc7
+	LONG	$0xc7ef3dc5	// vpxor ymm8, ymm8, ymm7
+	LONG	$0xcef5e3c4	// vgf2p8affineqb ymm1, ymm1, ymm0, 0x0
+	WORD	$0x00c8
+	LONG	$0xd1efedc5	// vpxor ymm2, ymm2, ymm1
+	LONG	$0xc1ef3dc5	// vpxor ymm8, ymm8, ymm1
+	LONG	$0xef2dc1c4	// vpxor ymm1, ymm10, ymm13
+	BYTE	$0xcd
+	LONG	$0x6c6f7ec5	// vmovdqu ymm13, ymmword ptr [rsp + 0x60]
+	WORD	$0x6024
+	LONG	$0x546f7ec5	// vmovdqu ymm10, ymmword ptr [rsp + 0x40]
+	WORD	$0x4024
+	LONG	$0xef2dc1c4	// vpxor ymm4, ymm10, ymm13
+	BYTE	$0xe5
+	LONG	$0xe5efddc5	// vpxor ymm4, ymm4, ymm5
+	LONG	$0xdbefb5c5	// vpxor ymm3, ymm9, ymm3
+	QUAD	$0x0001702dcecde3c4	// vgf2p8affineqb ymm5, ymm6, ymmword ptr [rip + 0x170], 0x0 # 0xa00 <GoKernelCodeEnd+0x23>
+	WORD	$0x0000
+	LONG	$0xebefd5c5	// vpxor ymm5, ymm5, ymm3
+	LONG	$0xced5e3c4	// vgf2p8affineqb ymm5, ymm5, ymm0, 0x0
+	WORD	$0x00e8
+	LONG	$0xdbefd5c5	// vpxor ymm3, ymm5, ymm3
+	QUAD	$0x0000a024bc6f7ec5	// vmovdqu ymm15, ymmword ptr [rsp + 0xa0]
+	BYTE	$0x00
+	LONG	$0xefef85c5	// vpxor ymm5, ymm15, ymm7
+	LONG	$0xe9efd5c5	// vpxor ymm5, ymm5, ymm1
+	LONG	$0xceede3c4	// vgf2p8affineqb ymm2, ymm2, ymm0, 0x0
+	WORD	$0x00d0
+	LONG	$0xd5efedc5	// vpxor ymm2, ymm2, ymm5
+	LONG	$0xcebde3c4	// vgf2p8affineqb ymm6, ymm8, ymm0, 0x0
+	WORD	$0x00f0
+	LONG	$0xf4efcdc5	// vpxor ymm6, ymm6, ymm4
+	LONG	$0xcee5e3c4	// vgf2p8affineqb ymm3, ymm3, ymm0, 0x0
+	WORD	$0x00d8
+	LONG	$0xedefe5c5	// vpxor ymm5, ymm3, ymm5
+	LONG	$0xdcefe5c5	// vpxor ymm3, ymm3, ymm4
+	LONG	$0xef05c1c4	// vpxor ymm4, ymm15, ymm10
+	BYTE	$0xe2
+	LONG	$0xe4efb5c5	// vpxor ymm4, ymm9, ymm4
+	LONG	$0xced5e3c4	// vgf2p8affineqb ymm5, ymm5, ymm0, 0x0
+	WORD	$0x00e8
+	LONG	$0xecefd5c5	// vpxor ymm5, ymm5, ymm4
+	LONG	$0xcee5e3c4	// vgf2p8affineqb ymm3, ymm3, ymm0, 0x0
+	WORD	$0x00d8
+	LONG	$0xdcefe5c5	// vpxor ymm3, ymm3, ymm4
+	LONG	$0xceede3c4	// vgf2p8affineqb ymm2, ymm2, ymm0, 0x0
+	WORD	$0x00d0
+	LONG	$0xd2ef9dc5	// vpxor ymm2, ymm12, ymm2
+	LONG	$0xcecde3c4	// vgf2p8affineqb ymm4, ymm6, ymm0, 0x0
+	WORD	$0x00e0
+	LONG	$0xe4ef9dc5	// vpxor ymm4, ymm12, ymm4
+	LONG	$0xceede3c4	// vgf2p8affineqb ymm2, ymm2, ymm0, 0x0
+	WORD	$0x00d0
+	LONG	$0xd2ef9dc5	// vpxor ymm2, ymm12, ymm2
+	LONG	$0xcedde3c4	// vgf2p8affineqb ymm4, ymm4, ymm0, 0x0
+	WORD	$0x00e0
+	LONG	$0xe4ef9dc5	// vpxor ymm4, ymm12, ymm4
+	QUAD	$0x0000c0248ceff5c5	// vpxor ymm1, ymm1, ymmword ptr [rsp + 0xc0]
+	BYTE	$0x00
+	LONG	$0xced5e3c4	// vgf2p8affineqb ymm5, ymm5, ymm0, 0x0
+	WORD	$0x00e8
+	LONG	$0xcdeff5c5	// vpxor ymm1, ymm1, ymm5
+	QUAD	$0x00008024ac6ffec5	// vmovdqu ymm5, ymmword ptr [rsp + 0x80]
+	BYTE	$0x00
+	QUAD	$0x0000e024acefd5c5	// vpxor ymm5, ymm5, ymmword ptr [rsp + 0xe0]
+	BYTE	$0x00
+	LONG	$0xcee5e3c4	// vgf2p8affineqb ymm3, ymm3, ymm0, 0x0
+	WORD	$0x00d8
+	LONG	$0xdbefd5c5	// vpxor ymm3, ymm5, ymm3
+	LONG	$0xef15c1c4	// vpxor ymm5, ymm13, ymm9
+	BYTE	$0xe9
+	LONG	$0xedefa5c5	// vpxor ymm5, ymm11, ymm5
+	LONG	$0xceede3c4	// vgf2p8affineqb ymm2, ymm2, ymm0, 0x0
+	WORD	$0x00d0
+	LONG	$0xd2efd5c5	// vpxor ymm2, ymm5, ymm2
+	QUAD	$0x00010024acef8dc5	// vpxor ymm5, ymm14, ymmword ptr [rsp + 0x100]
+	BYTE	$0x00
+	LONG	$0xcedde3c4	// vgf2p8affineqb ymm4, ymm4, ymm0, 0x0
+	WORD	$0x00e0
+	LONG	$0xe4efd5c5	// vpxor ymm4, ymm5, ymm4
+	LONG	$0x7f7ec1c4	// vmovdqu ymmword ptr [r13 + rcx], ymm1
+	WORD	$0x0d4c
+	BYTE	$0x00
+	LONG	$0x5c7ffec5	// vmovdqu ymmword ptr [rbp + rcx], ymm3
+	WORD	$0x000d
+	LONG	$0x147ffec5	// vmovdqu ymmword ptr [rax + rcx], ymm2
+	BYTE	$0x08
+	LONG	$0x247ffec5	// vmovdqu ymmword ptr [rdx + rcx], ymm4
+	BYTE	$0x0a
+	LONG	$0x80ea8348	// sub rdx, -0x80
+	LONG	$0x80e88348	// sub rax, -0x80
+	LONG	$0x80ed8348	// sub rbp, -0x80
+	LONG	$0x80ed8349	// sub r13, -0x80
+	LONG	$0x80ea8349	// sub r10, -0x80
+	LONG	$0x80e98349	// sub r9, -0x80
+	LONG	$0x80ec8349	// sub r12, -0x80
+	LONG	$0x80ef8349	// sub r15, -0x80
+	LONG	$0x80eb8348	// sub rbx, -0x80
+	LONG	$0x80eb8349	// sub r11, -0x80
+	LONG	$0x80ee8348	// sub rsi, -0x80
+	LONG	$0x80ee8349	// sub r14, -0x80
+	LONG	$0x80ef8348	// sub rdi, -0x80
+	LONG	$0x80e88349	// sub r8, -0x80
+	QUAD	$0x00000120248cff48	// dec qword ptr [rsp + 0x120]
+	LONG	$0xf6e8850f	// jne 0xb0 <.text+0xb0>
+	WORD	$0xffff
+	LONG	$0x28c48148	// add rsp, 0x128
+	WORD	$0x0001
+	BYTE	$0x00
+	BYTE	$0x5b	// pop rbx
+	WORD	$0x5c41	// pop r12
+	WORD	$0x5d41	// pop r13
+	WORD	$0x5e41	// pop r14
+	WORD	$0x5f41	// pop r15
+	BYTE	$0x5d	// pop rbp
+	WORD	$0xf8c5	// vzeroupper
+	BYTE	$0x77
+	BYTE	$0xc3	// ret
+
+// The constant pool the kernel reads by loads relative to the instruction pointer.
+	QUAD	$0xb2060c1831000000
+	QUAD	$0xfe2d5ab46862c5e8
+	QUAD	$0x0000000000d1a397
+	QUAD	$0x0000000000000000
+	QUAD	$0xfe2d5ab468000000
+	QUAD	$0xfe2d5ab468d1a397
+	QUAD	$0xfe2d5ab468d1a397
+	QUAD	$0xfe2d5ab468d1a397
+	WORD	$0xa397
+	BYTE	$0xd1
+
+// func mulGFNI256_10x4_32_cbit_u4(matrix []uint64, in [][]byte, out [][]byte, start int, n int)
+// The frame holds the 344 bytes of stack the kernel reaches, plus 128 more for the
+// return address of the call, the register save of the prologue and the alignment.
+TEXT ·mulGFNI256_10x4_32_cbit_u4(SB), $480-88
+	MOVQ	matrix_base+0(FP), DI
+	MOVQ	in_base+24(FP), SI
+	MOVQ	out_base+48(FP), DX
+	MOVQ	start+72(FP), CX
+	MOVQ	n+80(FP), R8
+	MOVQ	SP, BP
+	ANDQ	$-16, SP
+	CALL	·mulGFNI256_10x4_32_cbit_u4Kernel(SB)
+	MOVQ	BP, SP
+	RET
+
+// The machine code llc wrote for mulGFNI256_12x4_32_cbit_u1 of gfni256.mlir: 1078 bytes of code and 10
+// of constant pool, entered with the arguments in the registers of the System V
+// calling convention, and 536 bytes of stack below the pointer it is entered with.
+TEXT ·mulGFNI256_12x4_32_cbit_u1Kernel(SB), NOSPLIT|NOFRAME, $0-0
+	BYTE	$0x55	// push rbp
+	WORD	$0x5741	// push r15
+	WORD	$0x5641	// push r14
+	WORD	$0x5541	// push r13
+	WORD	$0x5441	// push r12
+	BYTE	$0x53	// push rbx
+	LONG	$0xe8ec8148	// sub rsp, 0x1e8
+	WORD	$0x0001
+	BYTE	$0x00
+	LONG	$0x05e8c149	// shr r8, 0x5
+	LONG	$0x2444894c	// mov qword ptr [rsp + 0x48], r8
+	BYTE	$0x48
+	LONG	$0x0401840f	// je 0x421 <.text+0x421>
+	WORD	$0x0000
+	WORD	$0x8b4c	// mov r9, qword ptr [rsi]
+	BYTE	$0x0e
+	LONG	$0x18568b4c	// mov r10, qword ptr [rsi + 0x18]
+	LONG	$0x305e8b4c	// mov r11, qword ptr [rsi + 0x30]
+	LONG	$0x485e8b48	// mov rbx, qword ptr [rsi + 0x48]
+	LONG	$0x60768b4c	// mov r14, qword ptr [rsi + 0x60]
+	LONG	$0x787e8b4c	// mov r15, qword ptr [rsi + 0x78]
+	LONG	$0x90a68b4c	// mov r12, qword ptr [rsi + 0x90]
+	WORD	$0x0000
+	BYTE	$0x00
+	LONG	$0xa8ae8b4c	// mov r13, qword ptr [rsi + 0xa8]
+	WORD	$0x0000
+	BYTE	$0x00
+	LONG	$0xc0868b48	// mov rax, qword ptr [rsi + 0xc0]
+	WORD	$0x0000
+	BYTE	$0x00
+	LONG	$0x24448948	// mov qword ptr [rsp + 0x40], rax
+	BYTE	$0x40
+	LONG	$0xd8868b48	// mov rax, qword ptr [rsi + 0xd8]
+	WORD	$0x0000
+	BYTE	$0x00
+	LONG	$0x24448948	// mov qword ptr [rsp + 0x38], rax
+	BYTE	$0x38
+	LONG	$0xf0868b48	// mov rax, qword ptr [rsi + 0xf0]
+	WORD	$0x0000
+	BYTE	$0x00
+	LONG	$0x24448948	// mov qword ptr [rsp + 0x30], rax
+	BYTE	$0x30
+	LONG	$0x08868b48	// mov rax, qword ptr [rsi + 0x108]
+	WORD	$0x0001
+	BYTE	$0x00
+	LONG	$0x24448948	// mov qword ptr [rsp + 0x28], rax
+	BYTE	$0x28
+	WORD	$0x8b48	// mov rax, qword ptr [rdx]
+	BYTE	$0x02
+	LONG	$0x24448948	// mov qword ptr [rsp + 0x20], rax
+	BYTE	$0x20
+	LONG	$0x18428b48	// mov rax, qword ptr [rdx + 0x18]
+	LONG	$0x24448948	// mov qword ptr [rsp + 0x18], rax
+	BYTE	$0x18
+	LONG	$0x30428b48	// mov rax, qword ptr [rdx + 0x30]
+	LONG	$0x24448948	// mov qword ptr [rsp + 0x10], rax
+	BYTE	$0x10
+	LONG	$0x48428b48	// mov rax, qword ptr [rdx + 0x48]
+	LONG	$0x24448948	// mov qword ptr [rsp + 0x8], rax
+	BYTE	$0x08
+	QUAD	$0x00039725597d62c4	// vpbroadcastq ymm12, qword ptr [rip + 0x397] # 0x438 <GoKernelCodeEnd+0x2>
+	BYTE	$0x00
+	QUAD	$0x0f2e666666666666	// nop word ptr cs:[rax + rax]
+	LONG	$0x0000841f
+	WORD	$0x0000
+	BYTE	$0x00
+	LONG	$0x244c894c	// mov qword ptr [rsp + 0x58], r9
+	BYTE	$0x58
+	LONG	$0x6f7ec1c4	// vmovdqu ymm2, ymmword ptr [r9 + rcx]
+	WORD	$0x0914
+	LONG	$0x245c8948	// mov qword ptr [rsp + 0x50], rbx
+	BYTE	$0x50
+	LONG	$0x1c6ffec5	// vmovdqu ymm3, ymmword ptr [rbx + rcx]
+	BYTE	$0x0b
+	LONG	$0xd2ef65c5	// vpxor ymm10, ymm3, ymm2
+	QUAD	$0x00012024947ffec5	// vmovdqu ymmword ptr [rsp + 0x120], ymm2
+	BYTE	$0x00
+	QUAD	$0x000100249c7ffec5	// vmovdqu ymmword ptr [rsp + 0x100], ymm3
+	BYTE	$0x00
+	WORD	$0x894c	// mov rbx, r10
+	BYTE	$0xd3
+	LONG	$0x6f7ec1c4	// vmovdqu ymm0, ymmword ptr [r10 + rcx]
+	WORD	$0x0a04
+	WORD	$0x894d	// mov r10, r11
+	BYTE	$0xda
+	LONG	$0x6f7ec1c4	// vmovdqu ymm5, ymmword ptr [r11 + rcx]
+	WORD	$0x0b2c
+	LONG	$0xc0ef55c5	// vpxor ymm8, ymm5, ymm0
+	QUAD	$0x0000e024ac7ffec5	// vmovdqu ymmword ptr [rsp + 0xe0], ymm5
+	BYTE	$0x00
+	QUAD	$0x00014024847ffec5	// vmovdqu ymmword ptr [rsp + 0x140], ymm0
+	BYTE	$0x00
+	LONG	$0xef3dc1c4	// vpxor ymm4, ymm8, ymm10
+	BYTE	$0xe2
+	QUAD	$0x0000c024a47ffec5	// vmovdqu ymmword ptr [rsp + 0xc0], ymm4
+	BYTE	$0x00
+	WORD	$0x894d	// mov r11, r14
+	BYTE	$0xf3
+	LONG	$0x6f7e41c4	// vmovdqu ymm9, ymmword ptr [r14 + rcx]
+	WORD	$0x0e0c
+	LONG	$0x6f7ec1c4	// vmovdqu ymm1, ymmword ptr [r12 + rcx]
+	WORD	$0x0c0c
+	LONG	$0xe9ef35c5	// vpxor ymm13, ymm9, ymm1
+	WORD	$0x894d	// mov r14, r15
+	BYTE	$0xfe
+	LONG	$0x6f7e41c4	// vmovdqu ymm11, ymmword ptr [r15 + rcx]
+	WORD	$0x0f1c
+	WORD	$0x894d	// mov r15, r13
+	BYTE	$0xef
+	LONG	$0x6f7e41c4	// vmovdqu ymm15, ymmword ptr [r13 + rcx]
+	WORD	$0x0d7c
+	BYTE	$0x00
+	LONG	$0xef0541c4	// vpxor ymm14, ymm15, ymm11
+	BYTE	$0xf3
+	LONG	$0xef0dc1c4	// vpxor ymm6, ymm14, ymm13
+	BYTE	$0xf5
+	LONG	$0xfcefcdc5	// vpxor ymm7, ymm6, ymm4
+	LONG	$0xcec5c3c4	// vgf2p8affineqb ymm7, ymm7, ymm12, 0x0
+	WORD	$0x00fc
+	LONG	$0xffefcdc5	// vpxor ymm7, ymm6, ymm7
+	LONG	$0xe2efb5c5	// vpxor ymm4, ymm9, ymm2
+	QUAD	$0x00016024a47ffec5	// vmovdqu ymmword ptr [rsp + 0x160], ymm4
+	BYTE	$0x00
+	LONG	$0xd0efa5c5	// vpxor ymm2, ymm11, ymm0
+	QUAD	$0x00018024947ffec5	// vmovdqu ymmword ptr [rsp + 0x180], ymm2
+	BYTE	$0x00
+	LONG	$0xcec5c3c4	// vgf2p8affineqb ymm0, ymm7, ymm12, 0x0
+	WORD	$0x00c4
+	LONG	$0xfcefedc5	// vpxor ymm7, ymm2, ymm4
+	LONG	$0xd0efc5c5	// vpxor ymm2, ymm7, ymm0
+	QUAD	$0x00008024947ffec5	// vmovdqu ymmword ptr [rsp + 0x80], ymm2
+	BYTE	$0x00
+	LONG	$0xe5eff5c5	// vpxor ymm4, ymm1, ymm5
+	QUAD	$0x0001a024a47ffec5	// vmovdqu ymmword ptr [rsp + 0x1a0], ymm4
+	BYTE	$0x00
+	LONG	$0xd3ef85c5	// vpxor ymm2, ymm15, ymm3
+	QUAD	$0x0001c024947ffec5	// vmovdqu ymmword ptr [rsp + 0x1c0], ymm2
+	BYTE	$0x00
+	LONG	$0xf4efedc5	// vpxor ymm6, ymm2, ymm4
+	LONG	$0xc0efcdc5	// vpxor ymm0, ymm6, ymm0
+	LONG	$0x447ffec5	// vmovdqu ymmword ptr [rsp + 0x60], ymm0
+	WORD	$0x6024
+	LONG	$0xef05c1c4	// vpxor ymm6, ymm15, ymm9
+	BYTE	$0xf1
+	LONG	$0xd9efa5c5	// vpxor ymm3, ymm11, ymm1
+	LONG	$0x244c8b4c	// mov r9, qword ptr [rsp + 0x30]
+	BYTE	$0x30
+	LONG	$0x6f7e41c4	// vmovdqu ymm11, ymmword ptr [r9 + rcx]
+	WORD	$0x091c
+	LONG	$0x24748b48	// mov rsi, qword ptr [rsp + 0x28]
+	BYTE	$0x28
+	LONG	$0x046ffec5	// vmovdqu ymm0, ymmword ptr [rsi + rcx]
+	BYTE	$0x0e
+	QUAD	$0x0000a024847ffec5	// vmovdqu ymmword ptr [rsp + 0xa0], ymm0
+	BYTE	$0x00
+	LONG	$0xf8ef25c5	// vpxor ymm15, ymm11, ymm0
+	LONG	$0xd6ef85c5	// vpxor ymm2, ymm15, ymm6
+	LONG	$0x246c8b4c	// mov r13, qword ptr [rsp + 0x40]
+	BYTE	$0x40
+	LONG	$0x6f7ec1c4	// vmovdqu ymm6, ymmword ptr [r13 + rcx]
+	WORD	$0x0d74
+	BYTE	$0x00
+	LONG	$0x246c8b48	// mov rbp, qword ptr [rsp + 0x38]
+	BYTE	$0x38
+	LONG	$0x7c6ffec5	// vmovdqu ymm7, ymmword ptr [rbp + rcx]
+	WORD	$0x000d
+	LONG	$0xc6efc5c5	// vpxor ymm0, ymm7, ymm6
+	LONG	$0xc8efbdc5	// vpxor ymm1, ymm8, ymm0
+	LONG	$0xd1efedc5	// vpxor ymm2, ymm2, ymm1
+	LONG	$0xc0efadc5	// vpxor ymm0, ymm10, ymm0
+	LONG	$0x6f7d41c4	// vmovdqa ymm9, ymm10
+	BYTE	$0xca
+	LONG	$0xdbef85c5	// vpxor ymm3, ymm15, ymm3
+	LONG	$0xd8efe5c5	// vpxor ymm3, ymm3, ymm0
+	QUAD	$0x00008024a46ffec5	// vmovdqu ymm4, ymmword ptr [rsp + 0x80]
+	BYTE	$0x00
+	LONG	$0xceddc3c4	// vgf2p8affineqb ymm4, ymm4, ymm12, 0x0
+	WORD	$0x00e4
+	LONG	$0xecefedc5	// vpxor ymm5, ymm2, ymm4
+	LONG	$0xe4efe5c5	// vpxor ymm4, ymm3, ymm4
+	LONG	$0x546f7ec5	// vmovdqu ymm10, ymmword ptr [rsp + 0x60]
+	WORD	$0x6024
+	LONG	$0xcead43c4	// vgf2p8affineqb ymm10, ymm10, ymm12, 0x0
+	WORD	$0x00d4
+	LONG	$0xdbefadc5	// vpxor ymm3, ymm10, ymm3
+	LONG	$0xd2efadc5	// vpxor ymm2, ymm10, ymm2
+	LONG	$0xced5c3c4	// vgf2p8affineqb ymm5, ymm5, ymm12, 0x0
+	WORD	$0x00ec
+	LONG	$0xc0ef8dc5	// vpxor ymm0, ymm14, ymm0
+	LONG	$0xc5effdc5	// vpxor ymm0, ymm0, ymm5
+	LONG	$0xceddc3c4	// vgf2p8affineqb ymm4, ymm4, ymm12, 0x0
+	WORD	$0x00e4
+	LONG	$0xc9ef95c5	// vpxor ymm1, ymm13, ymm1
+	LONG	$0xcceff5c5	// vpxor ymm1, ymm1, ymm4
+	LONG	$0xcee5c3c4	// vgf2p8affineqb ymm3, ymm3, ymm12, 0x0
+	WORD	$0x00dc
+	LONG	$0xef3dc1c4	// vpxor ymm4, ymm8, ymm14
+	BYTE	$0xe6
+	LONG	$0xe4ef85c5	// vpxor ymm4, ymm15, ymm4
+	LONG	$0xdbefddc5	// vpxor ymm3, ymm4, ymm3
+	LONG	$0xef35c1c4	// vpxor ymm4, ymm9, ymm13
+	BYTE	$0xe5
+	LONG	$0xe4ef85c5	// vpxor ymm4, ymm15, ymm4
+	LONG	$0xceedc3c4	// vgf2p8affineqb ymm2, ymm2, ymm12, 0x0
+	WORD	$0x00d4
+	LONG	$0xd2efddc5	// vpxor ymm2, ymm4, ymm2
+	QUAD	$0x0000a0248c6f7ec5	// vmovdqu ymm9, ymmword ptr [rsp + 0xa0]
+	BYTE	$0x00
+	LONG	$0xe7efb5c5	// vpxor ymm4, ymm9, ymm7
+	LONG	$0xecef95c5	// vpxor ymm5, ymm13, ymm4
+	QUAD	$0x0000c024ac6f7ec5	// vmovdqu ymm13, ymmword ptr [rsp + 0xc0]
+	BYTE	$0x00
+	LONG	$0xedef95c5	// vpxor ymm5, ymm13, ymm5
+	LONG	$0xc6ef25c5	// vpxor ymm8, ymm11, ymm6
+	LONG	$0xef0d41c4	// vpxor ymm10, ymm14, ymm8
+	BYTE	$0xd0
+	LONG	$0xef2d41c4	// vpxor ymm10, ymm10, ymm13
+	BYTE	$0xd5
+	LONG	$0xcefdc3c4	// vgf2p8affineqb ymm0, ymm0, ymm12, 0x0
+	WORD	$0x00c4
+	LONG	$0xc5effdc5	// vpxor ymm0, ymm0, ymm5
+	LONG	$0xcee5c3c4	// vgf2p8affineqb ymm3, ymm3, ymm12, 0x0
+	WORD	$0x00dc
+	LONG	$0xddefe5c5	// vpxor ymm3, ymm3, ymm5
+	LONG	$0xcef5c3c4	// vgf2p8affineqb ymm1, ymm1, ymm12, 0x0
+	WORD	$0x00cc
+	LONG	$0xc9efadc5	// vpxor ymm1, ymm10, ymm1
+	LONG	$0xceedc3c4	// vgf2p8affineqb ymm2, ymm2, ymm12, 0x0
+	WORD	$0x00d4
+	LONG	$0xd2efadc5	// vpxor ymm2, ymm10, ymm2
+	QUAD	$0x0000e024ac6ffec5	// vmovdqu ymm5, ymmword ptr [rsp + 0xe0]
+	BYTE	$0x00
+	QUAD	$0x00012024acefd5c5	// vpxor ymm5, ymm5, ymmword ptr [rsp + 0x120]
+	BYTE	$0x00
+	LONG	$0xedefbdc5	// vpxor ymm5, ymm8, ymm5
+	QUAD	$0x00010024846f7ec5	// vmovdqu ymm8, ymmword ptr [rsp + 0x100]
+	BYTE	$0x00
+	QUAD	$0x0001402484ef3dc5	// vpxor ymm8, ymm8, ymmword ptr [rsp + 0x140]
+	BYTE	$0x00
+	LONG	$0xe4efbdc5	// vpxor ymm4, ymm8, ymm4
+	LONG	$0xcefdc3c4	// vgf2p8affineqb ymm0, ymm0, ymm12, 0x0
+	WORD	$0x00c4
+	LONG	$0xc5effdc5	// vpxor ymm0, ymm0, ymm5
+	LONG	$0xcee5c3c4	// vgf2p8affineqb ymm3, ymm3, ymm12, 0x0
+	WORD	$0x00dc
+	LONG	$0xddefe5c5	// vpxor ymm3, ymm3, ymm5
+	LONG	$0xcef5c3c4	// vgf2p8affineqb ymm1, ymm1, ymm12, 0x0
+	WORD	$0x00cc
+	LONG	$0xcceff5c5	// vpxor ymm1, ymm1, ymm4
+	LONG	$0xceedc3c4	// vgf2p8affineqb ymm2, ymm2, ymm12, 0x0
+	WORD	$0x00d4
+	LONG	$0xd4efedc5	// vpxor ymm2, ymm2, ymm4
+	QUAD	$0x00016024a4efcdc5	// vpxor ymm4, ymm6, ymmword ptr [rsp + 0x160]
+	BYTE	$0x00
+	LONG	$0xcefdc3c4	// vgf2p8affineqb ymm0, ymm0, ymm12, 0x0
+	WORD	$0x00c4
+	LONG	$0xc0efddc5	// vpxor ymm0, ymm4, ymm0
+	QUAD	$0x00018024a4efc5c5	// vpxor ymm4, ymm7, ymmword ptr [rsp + 0x180]
+	BYTE	$0x00
+	LONG	$0xcef5c3c4	// vgf2p8affineqb ymm1, ymm1, ymm12, 0x0
+	WORD	$0x00cc
+	LONG	$0xc9efddc5	// vpxor ymm1, ymm4, ymm1
+	QUAD	$0x0001a024a4efa5c5	// vpxor ymm4, ymm11, ymmword ptr [rsp + 0x1a0]
+	BYTE	$0x00
+	LONG	$0xcee5c3c4	// vgf2p8affineqb ymm3, ymm3, ymm12, 0x0
+	WORD	$0x00dc
+	LONG	$0xdbefddc5	// vpxor ymm3, ymm4, ymm3
+	QUAD	$0x0001c024a4efb5c5	// vpxor ymm4, ymm9, ymmword ptr [rsp + 0x1c0]
+	BYTE	$0x00
+	LONG	$0xceedc3c4	// vgf2p8affineqb ymm2, ymm2, ymm12, 0x0
+	WORD	$0x00d4
+	LONG	$0xd2efddc5	// vpxor ymm2, ymm4, ymm2
+	LONG	$0x24548b48	// mov rdx, qword ptr [rsp + 0x20]
+	BYTE	$0x20
+	LONG	$0x047ffec5	// vmovdqu ymmword ptr [rdx + rcx], ymm0
+	BYTE	$0x0a
+	LONG	$0x24448b4c	// mov r8, qword ptr [rsp + 0x18]
+	BYTE	$0x18
+	LONG	$0x7f7ec1c4	// vmovdqu ymmword ptr [r8 + rcx], ymm1
+	WORD	$0x080c
+	LONG	$0x247c8b48	// mov rdi, qword ptr [rsp + 0x10]
+	BYTE	$0x10
+	LONG	$0x1c7ffec5	// vmovdqu ymmword ptr [rdi + rcx], ymm3
+	BYTE	$0x0f
+	LONG	$0x24448b48	// mov rax, qword ptr [rsp + 0x8]
+	BYTE	$0x08
+	LONG	$0x147ffec5	// vmovdqu ymmword ptr [rax + rcx], ymm2
+	BYTE	$0x08
+	LONG	$0x20c08348	// add rax, 0x20
+	LONG	$0x24448948	// mov qword ptr [rsp + 0x8], rax
+	BYTE	$0x08
+	LONG	$0x20c78348	// add rdi, 0x20
+	LONG	$0x247c8948	// mov qword ptr [rsp + 0x10], rdi
+	BYTE	$0x10
+	LONG	$0x20c08349	// add r8, 0x20
+	LONG	$0x2444894c	// mov qword ptr [rsp + 0x18], r8
+	BYTE	$0x18
+	LONG	$0x20c28348	// add rdx, 0x20
+	LONG	$0x24548948	// mov qword ptr [rsp + 0x20], rdx
+	BYTE	$0x20
+	LONG	$0x20c68348	// add rsi, 0x20
+	LONG	$0x24748948	// mov qword ptr [rsp + 0x28], rsi
+	BYTE	$0x28
+	LONG	$0x20c18349	// add r9, 0x20
+	LONG	$0x244c894c	// mov qword ptr [rsp + 0x30], r9
+	BYTE	$0x30
+	LONG	$0x20c58348	// add rbp, 0x20
+	LONG	$0x246c8948	// mov qword ptr [rsp + 0x38], rbp
+	BYTE	$0x38
+	LONG	$0x20c58349	// add r13, 0x20
+	LONG	$0x246c894c	// mov qword ptr [rsp + 0x40], r13
+	BYTE	$0x40
+	LONG	$0x20c78349	// add r15, 0x20
+	WORD	$0x894d	// mov r13, r15
+	BYTE	$0xfd
+	LONG	$0x20c68349	// add r14, 0x20
+	WORD	$0x894d	// mov r15, r14
+	BYTE	$0xf7
+	LONG	$0x20c48349	// add r12, 0x20
+	LONG	$0x20c38349	// add r11, 0x20
+	WORD	$0x894d	// mov r14, r11
+	BYTE	$0xde
+	LONG	$0x20c28349	// add r10, 0x20
+	WORD	$0x894d	// mov r11, r10
+	BYTE	$0xd3
+	LONG	$0x20c38348	// add rbx, 0x20
+	WORD	$0x8949	// mov r10, rbx
+	BYTE	$0xda
+	LONG	$0x245c8b48	// mov rbx, qword ptr [rsp + 0x50]
+	BYTE	$0x50
+	LONG	$0x20c38348	// add rbx, 0x20
+	LONG	$0x244c8b4c	// mov r9, qword ptr [rsp + 0x58]
+	BYTE	$0x58
+	LONG	$0x20c18349	// add r9, 0x20
+	LONG	$0x244cff48	// dec qword ptr [rsp + 0x48]
+	BYTE	$0x48
+	LONG	$0xfc8f850f	// jne 0xb0 <.text+0xb0>
+	WORD	$0xffff
+	LONG	$0xe8c48148	// add rsp, 0x1e8
+	WORD	$0x0001
+	BYTE	$0x00
+	BYTE	$0x5b	// pop rbx
+	WORD	$0x5c41	// pop r12
+	WORD	$0x5d41	// pop r13
+	WORD	$0x5e41	// pop r14
+	WORD	$0x5f41	// pop r15
+	BYTE	$0x5d	// pop rbp
+	WORD	$0xf8c5	// vzeroupper
+	BYTE	$0x77
+	BYTE	$0xc3	// ret
+
+// The constant pool the kernel reads by loads relative to the instruction pointer.
+	QUAD	$0x8284881020400000
+	WORD	$0x8001
+
+// func mulGFNI256_12x4_32_cbit_u1(matrix []uint64, in [][]byte, out [][]byte, start int, n int)
+// The frame holds the 536 bytes of stack the kernel reaches, plus 128 more for the
+// return address of the call, the register save of the prologue and the alignment.
+TEXT ·mulGFNI256_12x4_32_cbit_u1(SB), $672-88
+	MOVQ	matrix_base+0(FP), DI
+	MOVQ	in_base+24(FP), SI
+	MOVQ	out_base+48(FP), DX
+	MOVQ	start+72(FP), CX
+	MOVQ	n+80(FP), R8
+	MOVQ	SP, BP
+	ANDQ	$-16, SP
+	CALL	·mulGFNI256_12x4_32_cbit_u1Kernel(SB)
+	MOVQ	BP, SP
+	RET
+
+// The machine code llc wrote for mulGFNI256_12x4_32_cbit_u2 of gfni256.mlir: 1747 bytes of code and 13
+// of constant pool, entered with the arguments in the registers of the System V
+// calling convention, and 488 bytes of stack below the pointer it is entered with.
+TEXT ·mulGFNI256_12x4_32_cbit_u2Kernel(SB), NOSPLIT|NOFRAME, $0-0
+	BYTE	$0x55	// push rbp
+	WORD	$0x5741	// push r15
+	WORD	$0x5641	// push r14
+	WORD	$0x5541	// push r13
+	WORD	$0x5441	// push r12
+	BYTE	$0x53	// push rbx
+	LONG	$0xb8ec8148	// sub rsp, 0x1b8
+	WORD	$0x0001
+	BYTE	$0x00
+	LONG	$0x06e8c149	// shr r8, 0x6
+	LONG	$0x2444894c	// mov qword ptr [rsp + 0x38], r8
+	BYTE	$0x38
+	LONG	$0x069e840f	// je 0x6be <.text+0x6be>
+	WORD	$0x0000
+	WORD	$0x8949	// mov r9, rdx
+	BYTE	$0xd1
+	WORD	$0x8b48	// mov rax, qword ptr [rsi]
+	BYTE	$0x06
+	LONG	$0x24448948	// mov qword ptr [rsp + 0x10], rax
+	BYTE	$0x10
+	LONG	$0x18468b48	// mov rax, qword ptr [rsi + 0x18]
+	LONG	$0x24448948	// mov qword ptr [rsp + 0x8], rax
+	BYTE	$0x08
+	LONG	$0x305e8b4c	// mov r11, qword ptr [rsi + 0x30]
+	LONG	$0x485e8b48	// mov rbx, qword ptr [rsi + 0x48]
+	LONG	$0x60768b4c	// mov r14, qword ptr [rsi + 0x60]
+	LONG	$0x787e8b4c	// mov r15, qword ptr [rsi + 0x78]
+	LONG	$0x90a68b4c	// mov r12, qword ptr [rsi + 0x90]
+	WORD	$0x0000
+	BYTE	$0x00
+	LONG	$0xa8ae8b4c	// mov r13, qword ptr [rsi + 0xa8]
+	WORD	$0x0000
+	BYTE	$0x00
+	LONG	$0xc0ae8b48	// mov rbp, qword ptr [rsi + 0xc0]
+	WORD	$0x0000
+	BYTE	$0x00
+	LONG	$0xd8968b4c	// mov r10, qword ptr [rsi + 0xd8]
+	WORD	$0x0000
+	BYTE	$0x00
+	LONG	$0xf0868b48	// mov rax, qword ptr [rsi + 0xf0]
+	WORD	$0x0000
+	BYTE	$0x00
+	LONG	$0x08968b48	// mov rdx, qword ptr [rsi + 0x108]
+	WORD	$0x0001
+	BYTE	$0x00
+	WORD	$0x8b49	// mov rsi, qword ptr [r9]
+	BYTE	$0x31
+	LONG	$0x18798b49	// mov rdi, qword ptr [r9 + 0x18]
+	LONG	$0x30418b4d	// mov r8, qword ptr [r9 + 0x30]
+	LONG	$0x48498b4d	// mov r9, qword ptr [r9 + 0x48]
+	LONG	$0x20c18349	// add r9, 0x20
+	LONG	$0x244c894c	// mov qword ptr [rsp + 0x18], r9
+	BYTE	$0x18
+	LONG	$0x20c08349	// add r8, 0x20
+	LONG	$0x2444894c	// mov qword ptr [rsp + 0x20], r8
+	BYTE	$0x20
+	LONG	$0x20c78348	// add rdi, 0x20
+	LONG	$0x247c8948	// mov qword ptr [rsp + 0x28], rdi
+	BYTE	$0x28
+	LONG	$0x20c68348	// add rsi, 0x20
+	LONG	$0x24748948	// mov qword ptr [rsp + 0x30], rsi
+	BYTE	$0x30
+	LONG	$0x20c28348	// add rdx, 0x20
+	LONG	$0x20c08348	// add rax, 0x20
+	LONG	$0x20c28349	// add r10, 0x20
+	WORD	$0x894c	// mov rsi, r10
+	BYTE	$0xd6
+	LONG	$0x20c58348	// add rbp, 0x20
+	LONG	$0x20c58349	// add r13, 0x20
+	LONG	$0x20c78349	// add r15, 0x20
+	LONG	$0x20c48349	// add r12, 0x20
+	LONG	$0x20c68349	// add r14, 0x20
+	LONG	$0x20c38349	// add r11, 0x20
+	LONG	$0x24548b4c	// mov r10, qword ptr [rsp + 0x8]
+	BYTE	$0x08
+	LONG	$0x20c28349	// add r10, 0x20
+	LONG	$0x20c38348	// add rbx, 0x20
+	LONG	$0x244c8b4c	// mov r9, qword ptr [rsp + 0x10]
+	BYTE	$0x10
+	LONG	$0x20c18349	// add r9, 0x20
+	QUAD	$0x0005f105597de2c4	// vpbroadcastq ymm0, qword ptr [rip + 0x5f1] # 0x6d8 <GoKernelCodeEnd+0x5>
+	BYTE	$0x00
+	QUAD	$0x00000000841f0f66	// nop word ptr [rax + rax]
+	BYTE	$0x00
+	LONG	$0x244c894c	// mov qword ptr [rsp + 0x10], r9
+	BYTE	$0x10
+	LONG	$0x6f7ec1c4	// vmovdqu ymm5, ymmword ptr [r9 + rcx - 0x20]
+	WORD	$0x096c
+	BYTE	$0xe0
+	LONG	$0x245c8948	// mov qword ptr [rsp + 0x48], rbx
+	BYTE	$0x48
+	LONG	$0x646ffec5	// vmovdqu ymm4, ymmword ptr [rbx + rcx - 0x20]
+	WORD	$0xe00b
+	LONG	$0xddef5dc5	// vpxor ymm11, ymm4, ymm5
+	QUAD	$0x0000f024ac7ffec5	// vmovdqu ymmword ptr [rsp + 0xf0], ymm5
+	BYTE	$0x00
+	QUAD	$0x0000d024a47ffec5	// vmovdqu ymmword ptr [rsp + 0xd0], ymm4
+	BYTE	$0x00
+	LONG	$0x2454894c	// mov qword ptr [rsp + 0x8], r10
+	BYTE	$0x08
+	LONG	$0x6f7ec1c4	// vmovdqu ymm1, ymmword ptr [r10 + rcx - 0x20]
+	WORD	$0x0a4c
+	BYTE	$0xe0
+	LONG	$0x245c894c	// mov qword ptr [rsp + 0x40], r11
+	BYTE	$0x40
+	LONG	$0x6f7e41c4	// vmovdqu ymm9, ymmword ptr [r11 + rcx - 0x20]
+	WORD	$0x0b4c
+	BYTE	$0xe0
+	LONG	$0xf9ef35c5	// vpxor ymm15, ymm9, ymm1
+	QUAD	$0x0000b0248c7f7ec5	// vmovdqu ymmword ptr [rsp + 0xb0], ymm9
+	BYTE	$0x00
+	QUAD	$0x000110248c7ffec5	// vmovdqu ymmword ptr [rsp + 0x110], ymm1
+	BYTE	$0x00
+	LONG	$0xef05c1c4	// vpxor ymm6, ymm15, ymm11
+	BYTE	$0xf3
+	QUAD	$0x00009024b47ffec5	// vmovdqu ymmword ptr [rsp + 0x90], ymm6
+	BYTE	$0x00
+	LONG	$0x6f7ec1c4	// vmovdqu ymm2, ymmword ptr [r14 + rcx - 0x20]
+	WORD	$0x0e54
+	BYTE	$0xe0
+	LONG	$0x6f7ec1c4	// vmovdqu ymm3, ymmword ptr [r12 + rcx - 0x20]
+	WORD	$0x0c5c
+	BYTE	$0xe0
+	LONG	$0xeaef65c5	// vpxor ymm13, ymm3, ymm2
+	LONG	$0x6f7e41c4	// vmovdqu ymm10, ymmword ptr [r15 + rcx - 0x20]
+	WORD	$0x0f54
+	BYTE	$0xe0
+	LONG	$0x6f7e41c4	// vmovdqu ymm12, ymmword ptr [r13 + rcx - 0x20]
+	WORD	$0x0d64
+	BYTE	$0xe0
+	LONG	$0xef1d41c4	// vpxor ymm14, ymm12, ymm10
+	BYTE	$0xf2
+	LONG	$0xef0dc1c4	// vpxor ymm7, ymm14, ymm13
+	BYTE	$0xfd
+	LONG	$0xc6ef45c5	// vpxor ymm8, ymm7, ymm6
+	LONG	$0xcebd63c4	// vgf2p8affineqb ymm8, ymm8, ymm0, 0x0
+	WORD	$0x00c0
+	LONG	$0xffefbdc5	// vpxor ymm7, ymm8, ymm7
+	LONG	$0xf5efedc5	// vpxor ymm6, ymm2, ymm5
+	QUAD	$0x00013024b47ffec5	// vmovdqu ymmword ptr [rsp + 0x130], ymm6
+	BYTE	$0x00
+	LONG	$0xe9efadc5	// vpxor ymm5, ymm10, ymm1
+	QUAD	$0x00017024ac7ffec5	// vmovdqu ymmword ptr [rsp + 0x170], ymm5
+	BYTE	$0x00
+	LONG	$0xcec5e3c4	// vgf2p8affineqb ymm1, ymm7, ymm0, 0x0
+	WORD	$0x00c8
+	LONG	$0xfeefd5c5	// vpxor ymm7, ymm5, ymm6
+	LONG	$0xc1ef45c5	// vpxor ymm8, ymm7, ymm1
+	LONG	$0xf3efb5c5	// vpxor ymm6, ymm9, ymm3
+	QUAD	$0x00015024b47ffec5	// vmovdqu ymmword ptr [rsp + 0x150], ymm6
+	BYTE	$0x00
+	LONG	$0xecef9dc5	// vpxor ymm5, ymm12, ymm4
+	QUAD	$0x00019024ac7ffec5	// vmovdqu ymmword ptr [rsp + 0x190], ymm5
+	BYTE	$0x00
+	LONG	$0xfeefd5c5	// vpxor ymm7, ymm5, ymm6
+	LONG	$0xc9efc5c5	// vpxor ymm1, ymm7, ymm1
+	LONG	$0x4c7ffec5	// vmovdqu ymmword ptr [rsp + 0x50], ymm1
+	WORD	$0x5024
+	LONG	$0xcaef9dc5	// vpxor ymm1, ymm12, ymm2
+	LONG	$0xebefadc5	// vpxor ymm5, ymm10, ymm3
+	WORD	$0x8949	// mov r11, rax
+	BYTE	$0xc3
+	LONG	$0x546ffec5	// vmovdqu ymm2, ymmword ptr [rax + rcx - 0x20]
+	WORD	$0xe008
+	LONG	$0x547ffec5	// vmovdqu ymmword ptr [rsp + 0x70], ymm2
+	WORD	$0x7024
+	WORD	$0x8949	// mov r9, rdx
+	BYTE	$0xd1
+	LONG	$0x4c6f7ec5	// vmovdqu ymm9, ymmword ptr [rdx + rcx - 0x20]
+	WORD	$0xe00a
+	LONG	$0xd2efb5c5	// vpxor ymm2, ymm9, ymm2
+	LONG	$0xe2eff5c5	// vpxor ymm4, ymm1, ymm2
+	LONG	$0x546f7ec5	// vmovdqu ymm10, ymmword ptr [rbp + rcx - 0x20]
+	WORD	$0xe00d
+	LONG	$0x646f7ec5	// vmovdqu ymm12, ymmword ptr [rsi + rcx - 0x20]
+	WORD	$0xe00e
+	LONG	$0xef1dc1c4	// vpxor ymm1, ymm12, ymm10
+	BYTE	$0xca
+	LONG	$0xf1ef85c5	// vpxor ymm6, ymm15, ymm1
+	LONG	$0xe6efddc5	// vpxor ymm4, ymm4, ymm6
+	LONG	$0xd9efa5c5	// vpxor ymm3, ymm11, ymm1
+	LONG	$0xeaefd5c5	// vpxor ymm5, ymm5, ymm2
+	LONG	$0xebefd5c5	// vpxor ymm5, ymm5, ymm3
+	LONG	$0xcebde3c4	// vgf2p8affineqb ymm1, ymm8, ymm0, 0x0
+	WORD	$0x00c8
+	LONG	$0xf9efddc5	// vpxor ymm7, ymm4, ymm1
+	LONG	$0xc1ef55c5	// vpxor ymm8, ymm5, ymm1
+	LONG	$0x4c6ffec5	// vmovdqu ymm1, ymmword ptr [rsp + 0x50]
+	WORD	$0x5024
+	LONG	$0xcef5e3c4	// vgf2p8affineqb ymm1, ymm1, ymm0, 0x0
+	WORD	$0x00c8
+	LONG	$0xe9efd5c5	// vpxor ymm5, ymm5, ymm1
+	LONG	$0xc9efddc5	// vpxor ymm1, ymm4, ymm1
+	LONG	$0xcec5e3c4	// vgf2p8affineqb ymm4, ymm7, ymm0, 0x0
+	WORD	$0x00e0
+	LONG	$0xdbef8dc5	// vpxor ymm3, ymm14, ymm3
+	LONG	$0xdcefe5c5	// vpxor ymm3, ymm3, ymm4
+	LONG	$0xcebde3c4	// vgf2p8affineqb ymm4, ymm8, ymm0, 0x0
+	WORD	$0x00e0
+	LONG	$0xf6ef95c5	// vpxor ymm6, ymm13, ymm6
+	LONG	$0xe4efcdc5	// vpxor ymm4, ymm6, ymm4
+	LONG	$0xced5e3c4	// vgf2p8affineqb ymm5, ymm5, ymm0, 0x0
+	WORD	$0x00e8
+	LONG	$0xef05c1c4	// vpxor ymm6, ymm15, ymm14
+	BYTE	$0xf6
+	LONG	$0xf2efcdc5	// vpxor ymm6, ymm6, ymm2
+	LONG	$0xedefcdc5	// vpxor ymm5, ymm6, ymm5
+	LONG	$0xef25c1c4	// vpxor ymm6, ymm11, ymm13
+	BYTE	$0xf5
+	LONG	$0xd2efcdc5	// vpxor ymm2, ymm6, ymm2
+	LONG	$0xcef5e3c4	// vgf2p8affineqb ymm1, ymm1, ymm0, 0x0
+	WORD	$0x00c8
+	LONG	$0xc9efedc5	// vpxor ymm1, ymm2, ymm1
+	LONG	$0xef35c1c4	// vpxor ymm2, ymm9, ymm12
+	BYTE	$0xd4
+	LONG	$0xf2ef95c5	// vpxor ymm6, ymm13, ymm2
+	QUAD	$0x000090249c6f7ec5	// vmovdqu ymm11, ymmword ptr [rsp + 0x90]
+	BYTE	$0x00
+	LONG	$0xf6efa5c5	// vpxor ymm6, ymm11, ymm6
+	LONG	$0x6c6f7ec5	// vmovdqu ymm13, ymmword ptr [rsp + 0x70]
+	WORD	$0x7024
+	LONG	$0xef15c1c4	// vpxor ymm7, ymm13, ymm10
+	BYTE	$0xfa
+	LONG	$0xc7ef0dc5	// vpxor ymm8, ymm14, ymm7
+	LONG	$0xef3d41c4	// vpxor ymm8, ymm8, ymm11
+	BYTE	$0xc3
+	LONG	$0xcee5e3c4	// vgf2p8affineqb ymm3, ymm3, ymm0, 0x0
+	WORD	$0x00d8
+	LONG	$0xdeefe5c5	// vpxor ymm3, ymm3, ymm6
+	LONG	$0xced5e3c4	// vgf2p8affineqb ymm5, ymm5, ymm0, 0x0
+	WORD	$0x00e8
+	LONG	$0xeeefd5c5	// vpxor ymm5, ymm5, ymm6
+	LONG	$0xcedde3c4	// vgf2p8affineqb ymm4, ymm4, ymm0, 0x0
+	WORD	$0x00e0
+	LONG	$0xe4efbdc5	// vpxor ymm4, ymm8, ymm4
+	LONG	$0xcef5e3c4	// vgf2p8affineqb ymm1, ymm1, ymm0, 0x0
+	WORD	$0x00c8
+	LONG	$0xc9efbdc5	// vpxor ymm1, ymm8, ymm1
+	QUAD	$0x0000b024b46ffec5	// vmovdqu ymm6, ymmword ptr [rsp + 0xb0]
+	BYTE	$0x00
+	QUAD	$0x0000f024b4efcdc5	// vpxor ymm6, ymm6, ymmword ptr [rsp + 0xf0]
+	BYTE	$0x00
+	LONG	$0xf7efcdc5	// vpxor ymm6, ymm6, ymm7
+	QUAD	$0x0000d024bc6ffec5	// vmovdqu ymm7, ymmword ptr [rsp + 0xd0]
+	BYTE	$0x00
+	QUAD	$0x00011024bcefc5c5	// vpxor ymm7, ymm7, ymmword ptr [rsp + 0x110]
+	BYTE	$0x00
+	LONG	$0xd2efc5c5	// vpxor ymm2, ymm7, ymm2
+	LONG	$0xcee5e3c4	// vgf2p8affineqb ymm3, ymm3, ymm0, 0x0
+	WORD	$0x00d8
+	LONG	$0xdeefe5c5	// vpxor ymm3, ymm3, ymm6
+	LONG	$0xcedde3c4	// vgf2p8affineqb ymm4, ymm4, ymm0, 0x0
+	WORD	$0x00e0
+	LONG	$0xe2efddc5	// vpxor ymm4, ymm4, ymm2
+	LONG	$0xced5e3c4	// vgf2p8affineqb ymm5, ymm5, ymm0, 0x0
+	WORD	$0x00e8
+	LONG	$0xeeefd5c5	// vpxor ymm5, ymm5, ymm6
+	LONG	$0xcef5e3c4	// vgf2p8affineqb ymm1, ymm1, ymm0, 0x0
+	WORD	$0x00c8
+	LONG	$0xcaeff5c5	// vpxor ymm1, ymm1, ymm2
+	LONG	$0xcee5e3c4	// vgf2p8affineqb ymm2, ymm3, ymm0, 0x0
+	WORD	$0x00d0
+	QUAD	$0x000130249cefadc5	// vpxor ymm3, ymm10, ymmword ptr [rsp + 0x130]
+	BYTE	$0x00
+	LONG	$0xd2efe5c5	// vpxor ymm2, ymm3, ymm2
+	LONG	$0xcedde3c4	// vgf2p8affineqb ymm3, ymm4, ymm0, 0x0
+	WORD	$0x00d8
+	QUAD	$0x00017024a4ef9dc5	// vpxor ymm4, ymm12, ymmword ptr [rsp + 0x170]
+	BYTE	$0x00
+	LONG	$0xdbefddc5	// vpxor ymm3, ymm4, ymm3
+	LONG	$0xced5e3c4	// vgf2p8affineqb ymm4, ymm5, ymm0, 0x0
+	WORD	$0x00e0
+	QUAD	$0x00015024acef95c5	// vpxor ymm5, ymm13, ymmword ptr [rsp + 0x150]
+	BYTE	$0x00
+	LONG	$0xe4efd5c5	// vpxor ymm4, ymm5, ymm4
+	LONG	$0xcef5e3c4	// vgf2p8affineqb ymm1, ymm1, ymm0, 0x0
+	WORD	$0x00c8
+	QUAD	$0x00019024acefb5c5	// vpxor ymm5, ymm9, ymmword ptr [rsp + 0x190]
+	BYTE	$0x00
+	LONG	$0xc9efd5c5	// vpxor ymm1, ymm5, ymm1
+	LONG	$0x24448b4c	// mov r8, qword ptr [rsp + 0x30]
+	BYTE	$0x30
+	LONG	$0x7f7ec1c4	// vmovdqu ymmword ptr [r8 + rcx - 0x20], ymm2
+	WORD	$0x0854
+	BYTE	$0xe0
+	LONG	$0x247c8b48	// mov rdi, qword ptr [rsp + 0x28]
+	BYTE	$0x28
+	LONG	$0x5c7ffec5	// vmovdqu ymmword ptr [rdi + rcx - 0x20], ymm3
+	WORD	$0xe00f
+	LONG	$0x24548b48	// mov rdx, qword ptr [rsp + 0x20]
+	BYTE	$0x20
+	LONG	$0x647ffec5	// vmovdqu ymmword ptr [rdx + rcx - 0x20], ymm4
+	WORD	$0xe00a
+	LONG	$0x24448b48	// mov rax, qword ptr [rsp + 0x18]
+	BYTE	$0x18
+	LONG	$0x4c7ffec5	// vmovdqu ymmword ptr [rax + rcx - 0x20], ymm1
+	WORD	$0xe008
+	LONG	$0x245c8b48	// mov rbx, qword ptr [rsp + 0x10]
+	BYTE	$0x10
+	LONG	$0x1c6ffec5	// vmovdqu ymm3, ymmword ptr [rbx + rcx]
+	BYTE	$0x0b
+	LONG	$0x245c8b48	// mov rbx, qword ptr [rsp + 0x48]
+	BYTE	$0x48
+	LONG	$0x246ffec5	// vmovdqu ymm4, ymmword ptr [rbx + rcx]
+	BYTE	$0x0b
+	LONG	$0xe3ef5dc5	// vpxor ymm12, ymm4, ymm3
+	QUAD	$0x0000f0249c7ffec5	// vmovdqu ymmword ptr [rsp + 0xf0], ymm3
+	BYTE	$0x00
+	QUAD	$0x0000d024a47ffec5	// vmovdqu ymmword ptr [rsp + 0xd0], ymm4
+	BYTE	$0x00
+	LONG	$0x24548b4c	// mov r10, qword ptr [rsp + 0x8]
+	BYTE	$0x08
+	LONG	$0x6f7ec1c4	// vmovdqu ymm1, ymmword ptr [r10 + rcx]
+	WORD	$0x0a0c
+	LONG	$0x24548b4c	// mov r10, qword ptr [rsp + 0x40]
+	BYTE	$0x40
+	LONG	$0x6f7e41c4	// vmovdqu ymm8, ymmword ptr [r10 + rcx]
+	WORD	$0x0a04
+	LONG	$0xd1ef3dc5	// vpxor ymm10, ymm8, ymm1
+	QUAD	$0x0000b024847f7ec5	// vmovdqu ymmword ptr [rsp + 0xb0], ymm8
+	BYTE	$0x00
+	QUAD	$0x000110248c7ffec5	// vmovdqu ymmword ptr [rsp + 0x110], ymm1
+	BYTE	$0x00
+	LONG	$0xef2dc1c4	// vpxor ymm5, ymm10, ymm12
+	BYTE	$0xec
+	QUAD	$0x00009024ac7ffec5	// vmovdqu ymmword ptr [rsp + 0x90], ymm5
+	BYTE	$0x00
+	LONG	$0x6f7e41c4	// vmovdqu ymm9, ymmword ptr [r14 + rcx]
+	WORD	$0x0e0c
+	LONG	$0x6f7ec1c4	// vmovdqu ymm2, ymmword ptr [r12 + rcx]
+	WORD	$0x0c14
+	LONG	$0xeaef35c5	// vpxor ymm13, ymm9, ymm2
+	LONG	$0x6f7e41c4	// vmovdqu ymm11, ymmword ptr [r15 + rcx]
+	WORD	$0x0f1c
+	LONG	$0x6f7e41c4	// vmovdqu ymm15, ymmword ptr [r13 + rcx]
+	WORD	$0x0d7c
+	BYTE	$0x00
+	LONG	$0xef0541c4	// vpxor ymm14, ymm15, ymm11
+	BYTE	$0xf3
+	LONG	$0xef0dc1c4	// vpxor ymm6, ymm14, ymm13
+	BYTE	$0xf5
+	LONG	$0xfdefcdc5	// vpxor ymm7, ymm6, ymm5
+	LONG	$0xcec5e3c4	// vgf2p8affineqb ymm7, ymm7, ymm0, 0x0
+	WORD	$0x00f8
+	LONG	$0xffefcdc5	// vpxor ymm7, ymm6, ymm7
+	LONG	$0xebefb5c5	// vpxor ymm5, ymm9, ymm3
+	QUAD	$0x00013024ac7ffec5	// vmovdqu ymmword ptr [rsp + 0x130], ymm5
+	BYTE	$0x00
+	LONG	$0xd9efa5c5	// vpxor ymm3, ymm11, ymm1
+	QUAD	$0x000150249c7ffec5	// vmovdqu ymmword ptr [rsp + 0x150], ymm3
+	BYTE	$0x00
+	LONG	$0xcec5e3c4	// vgf2p8affineqb ymm1, ymm7, ymm0, 0x0
+	WORD	$0x00c8
+	LONG	$0xfdefe5c5	// vpxor ymm7, ymm3, ymm5
+	LONG	$0xf9efc5c5	// vpxor ymm7, ymm7, ymm1
+	LONG	$0xeaefbdc5	// vpxor ymm5, ymm8, ymm2
+	QUAD	$0x00017024ac7ffec5	// vmovdqu ymmword ptr [rsp + 0x170], ymm5
+	BYTE	$0x00
+	LONG	$0xdcef85c5	// vpxor ymm3, ymm15, ymm4
+	QUAD	$0x000190249c7ffec5	// vmovdqu ymmword ptr [rsp + 0x190], ymm3
+	BYTE	$0x00
+	LONG	$0xf5efe5c5	// vpxor ymm6, ymm3, ymm5
+	LONG	$0xc9efcdc5	// vpxor ymm1, ymm6, ymm1
+	LONG	$0x4c7ffec5	// vmovdqu ymmword ptr [rsp + 0x50], ymm1
+	WORD	$0x5024
+	LONG	$0xef05c1c4	// vpxor ymm3, ymm15, ymm9
+	BYTE	$0xd9
+	LONG	$0xeaefa5c5	// vpxor ymm5, ymm11, ymm2
+	LONG	$0x6f7ec1c4	// vmovdqu ymm2, ymmword ptr [r11 + rcx]
+	WORD	$0x0b14
+	LONG	$0x547ffec5	// vmovdqu ymmword ptr [rsp + 0x70], ymm2
+	WORD	$0x7024
+	LONG	$0x6f7e41c4	// vmovdqu ymm9, ymmword ptr [r9 + rcx]
+	WORD	$0x090c
+	LONG	$0xd2efb5c5	// vpxor ymm2, ymm9, ymm2
+	LONG	$0xe2efe5c5	// vpxor ymm4, ymm3, ymm2
+	LONG	$0x5c6f7ec5	// vmovdqu ymm11, ymmword ptr [rbp + rcx]
+	WORD	$0x000d
+	LONG	$0x3c6f7ec5	// vmovdqu ymm15, ymmword ptr [rsi + rcx]
+	BYTE	$0x0e
+	LONG	$0xef05c1c4	// vpxor ymm1, ymm15, ymm11
+	BYTE	$0xcb
+	LONG	$0xf1efadc5	// vpxor ymm6, ymm10, ymm1
+	LONG	$0xe6efddc5	// vpxor ymm4, ymm4, ymm6
+	LONG	$0xd9ef9dc5	// vpxor ymm3, ymm12, ymm1
+	LONG	$0xeaefd5c5	// vpxor ymm5, ymm5, ymm2
+	LONG	$0xebefd5c5	// vpxor ymm5, ymm5, ymm3
+	LONG	$0xcec5e3c4	// vgf2p8affineqb ymm1, ymm7, ymm0, 0x0
+	WORD	$0x00c8
+	LONG	$0xf9efddc5	// vpxor ymm7, ymm4, ymm1
+	LONG	$0xc1ef55c5	// vpxor ymm8, ymm5, ymm1
+	LONG	$0x4c6ffec5	// vmovdqu ymm1, ymmword ptr [rsp + 0x50]
+	WORD	$0x5024
+	LONG	$0xcef5e3c4	// vgf2p8affineqb ymm1, ymm1, ymm0, 0x0
+	WORD	$0x00c8
+	LONG	$0xe9efd5c5	// vpxor ymm5, ymm5, ymm1
+	LONG	$0xc9efddc5	// vpxor ymm1, ymm4, ymm1
+	LONG	$0xcec5e3c4	// vgf2p8affineqb ymm4, ymm7, ymm0, 0x0
+	WORD	$0x00e0
+	LONG	$0xdbef8dc5	// vpxor ymm3, ymm14, ymm3
+	LONG	$0xdcefe5c5	// vpxor ymm3, ymm3, ymm4
+	LONG	$0xcebde3c4	// vgf2p8affineqb ymm4, ymm8, ymm0, 0x0
+	WORD	$0x00e0
+	LONG	$0xf6ef95c5	// vpxor ymm6, ymm13, ymm6
+	LONG	$0xe4efcdc5	// vpxor ymm4, ymm6, ymm4
+	LONG	$0xced5e3c4	// vgf2p8affineqb ymm5, ymm5, ymm0, 0x0
+	WORD	$0x00e8
+	LONG	$0xef2dc1c4	// vpxor ymm6, ymm10, ymm14
+	BYTE	$0xf6
+	LONG	$0xf2efcdc5	// vpxor ymm6, ymm6, ymm2
+	LONG	$0xedefcdc5	// vpxor ymm5, ymm6, ymm5
+	LONG	$0xef1dc1c4	// vpxor ymm6, ymm12, ymm13
+	BYTE	$0xf5
+	LONG	$0xd2efcdc5	// vpxor ymm2, ymm6, ymm2
+	LONG	$0xcef5e3c4	// vgf2p8affineqb ymm1, ymm1, ymm0, 0x0
+	WORD	$0x00c8
+	LONG	$0xc9efedc5	// vpxor ymm1, ymm2, ymm1
+	LONG	$0xef35c1c4	// vpxor ymm2, ymm9, ymm15
+	BYTE	$0xd7
+	LONG	$0xf2ef95c5	// vpxor ymm6, ymm13, ymm2
+	QUAD	$0x00009024946f7ec5	// vmovdqu ymm10, ymmword ptr [rsp + 0x90]
+	BYTE	$0x00
+	LONG	$0xf6efadc5	// vpxor ymm6, ymm10, ymm6
+	LONG	$0x646f7ec5	// vmovdqu ymm12, ymmword ptr [rsp + 0x70]
+	WORD	$0x7024
+	LONG	$0xef1dc1c4	// vpxor ymm7, ymm12, ymm11
+	BYTE	$0xfb
+	LONG	$0xc7ef0dc5	// vpxor ymm8, ymm14, ymm7
+	LONG	$0xef3d41c4	// vpxor ymm8, ymm8, ymm10
+	BYTE	$0xc2
+	LONG	$0xcee5e3c4	// vgf2p8affineqb ymm3, ymm3, ymm0, 0x0
+	WORD	$0x00d8
+	LONG	$0xdeefe5c5	// vpxor ymm3, ymm3, ymm6
+	LONG	$0xced5e3c4	// vgf2p8affineqb ymm5, ymm5, ymm0, 0x0
+	WORD	$0x00e8
+	LONG	$0xeeefd5c5	// vpxor ymm5, ymm5, ymm6
+	LONG	$0xcedde3c4	// vgf2p8affineqb ymm4, ymm4, ymm0, 0x0
+	WORD	$0x00e0
+	LONG	$0xe4efbdc5	// vpxor ymm4, ymm8, ymm4
+	LONG	$0xcef5e3c4	// vgf2p8affineqb ymm1, ymm1, ymm0, 0x0
+	WORD	$0x00c8
+	LONG	$0xc9efbdc5	// vpxor ymm1, ymm8, ymm1
+	QUAD	$0x0000b024b46ffec5	// vmovdqu ymm6, ymmword ptr [rsp + 0xb0]
+	BYTE	$0x00
+	QUAD	$0x0000f024b4efcdc5	// vpxor ymm6, ymm6, ymmword ptr [rsp + 0xf0]
+	BYTE	$0x00
+	LONG	$0xf7efcdc5	// vpxor ymm6, ymm6, ymm7
+	QUAD	$0x0000d024bc6ffec5	// vmovdqu ymm7, ymmword ptr [rsp + 0xd0]
+	BYTE	$0x00
+	QUAD	$0x00011024bcefc5c5	// vpxor ymm7, ymm7, ymmword ptr [rsp + 0x110]
+	BYTE	$0x00
+	LONG	$0xd2efc5c5	// vpxor ymm2, ymm7, ymm2
+	LONG	$0xcee5e3c4	// vgf2p8affineqb ymm3, ymm3, ymm0, 0x0
+	WORD	$0x00d8
+	LONG	$0xdeefe5c5	// vpxor ymm3, ymm3, ymm6
+	LONG	$0xced5e3c4	// vgf2p8affineqb ymm5, ymm5, ymm0, 0x0
+	WORD	$0x00e8
+	LONG	$0xeeefd5c5	// vpxor ymm5, ymm5, ymm6
+	LONG	$0xcedde3c4	// vgf2p8affineqb ymm4, ymm4, ymm0, 0x0
+	WORD	$0x00e0
+	LONG	$0xe2efddc5	// vpxor ymm4, ymm4, ymm2
+	LONG	$0xcef5e3c4	// vgf2p8affineqb ymm1, ymm1, ymm0, 0x0
+	WORD	$0x00c8
+	LONG	$0xcaeff5c5	// vpxor ymm1, ymm1, ymm2
+	QUAD	$0x0001302494efa5c5	// vpxor ymm2, ymm11, ymmword ptr [rsp + 0x130]
+	BYTE	$0x00
+	LONG	$0xcee5e3c4	// vgf2p8affineqb ymm3, ymm3, ymm0, 0x0
+	WORD	$0x00d8
+	LONG	$0xd3efedc5	// vpxor ymm2, ymm2, ymm3
+	QUAD	$0x000150249cef85c5	// vpxor ymm3, ymm15, ymmword ptr [rsp + 0x150]
+	BYTE	$0x00
+	LONG	$0xcedde3c4	// vgf2p8affineqb ymm4, ymm4, ymm0, 0x0
+	WORD	$0x00e0
+	LONG	$0xdcefe5c5	// vpxor ymm3, ymm3, ymm4
+	QUAD	$0x00017024a4ef9dc5	// vpxor ymm4, ymm12, ymmword ptr [rsp + 0x170]
+	BYTE	$0x00
+	LONG	$0xced5e3c4	// vgf2p8affineqb ymm5, ymm5, ymm0, 0x0
+	WORD	$0x00e8
+	LONG	$0xe5efddc5	// vpxor ymm4, ymm4, ymm5
+	QUAD	$0x00019024acefb5c5	// vpxor ymm5, ymm9, ymmword ptr [rsp + 0x190]
+	BYTE	$0x00
+	LONG	$0xcef5e3c4	// vgf2p8affineqb ymm1, ymm1, ymm0, 0x0
+	WORD	$0x00c8
+	LONG	$0xc9efd5c5	// vpxor ymm1, ymm5, ymm1
+	LONG	$0x7f7ec1c4	// vmovdqu ymmword ptr [r8 + rcx], ymm2
+	WORD	$0x0814
+	LONG	$0x1c7ffec5	// vmovdqu ymmword ptr [rdi + rcx], ymm3
+	BYTE	$0x0f
+	LONG	$0x247ffec5	// vmovdqu ymmword ptr [rdx + rcx], ymm4
+	BYTE	$0x0a
+	LONG	$0x0c7ffec5	// vmovdqu ymmword ptr [rax + rcx], ymm1
+	BYTE	$0x08
+	LONG	$0x40c08348	// add rax, 0x40
+	LONG	$0x24448948	// mov qword ptr [rsp + 0x18], rax
+	BYTE	$0x18
+	LONG	$0x40c28348	// add rdx, 0x40
+	LONG	$0x24548948	// mov qword ptr [rsp + 0x20], rdx
+	BYTE	$0x20
+	LONG	$0x40c78348	// add rdi, 0x40
+	LONG	$0x247c8948	// mov qword ptr [rsp + 0x28], rdi
+	BYTE	$0x28
+	LONG	$0x40c08349	// add r8, 0x40
+	LONG	$0x2444894c	// mov qword ptr [rsp + 0x30], r8
+	BYTE	$0x30
+	LONG	$0x40c18349	// add r9, 0x40
+	WORD	$0x894c	// mov rdx, r9
+	BYTE	$0xca
+	LONG	$0x40c38349	// add r11, 0x40
+	WORD	$0x894c	// mov rax, r11
+	BYTE	$0xd8
+	LONG	$0x40c68348	// add rsi, 0x40
+	LONG	$0x40c58348	// add rbp, 0x40
+	LONG	$0x40c58349	// add r13, 0x40
+	LONG	$0x40c78349	// add r15, 0x40
+	LONG	$0x40c48349	// add r12, 0x40
+	LONG	$0x40c68349	// add r14, 0x40
+	WORD	$0x894d	// mov r11, r10
+	BYTE	$0xd3
+	LONG	$0x40c38349	// add r11, 0x40
+	LONG	$0x24548b4c	// mov r10, qword ptr [rsp + 0x8]
+	BYTE	$0x08
+	LONG	$0x40c28349	// add r10, 0x40
+	LONG	$0x40c38348	// add rbx, 0x40
+	LONG	$0x244c8b4c	// mov r9, qword ptr [rsp + 0x10]
+	BYTE	$0x10
+	LONG	$0x40c18349	// add r9, 0x40
+	LONG	$0x244cff48	// dec qword ptr [rsp + 0x38]
+	BYTE	$0x38
+	LONG	$0xfa32850f	// jne 0xf0 <.text+0xf0>
+	WORD	$0xffff
+	LONG	$0xb8c48148	// add rsp, 0x1b8
+	WORD	$0x0001
+	BYTE	$0x00
+	BYTE	$0x5b	// pop rbx
+	WORD	$0x5c41	// pop r12
+	WORD	$0x5d41	// pop r13
+	WORD	$0x5e41	// pop r14
+	WORD	$0x5f41	// pop r15
+	BYTE	$0x5d	// pop rbp
+	WORD	$0xf8c5	// vzeroupper
+	BYTE	$0x77
+	BYTE	$0xc3	// ret
+
+// The constant pool the kernel reads by loads relative to the instruction pointer.
+	QUAD	$0x1020400000000000
+	LONG	$0x01828488
+	BYTE	$0x80
+
+// func mulGFNI256_12x4_32_cbit_u2(matrix []uint64, in [][]byte, out [][]byte, start int, n int)
+// The frame holds the 488 bytes of stack the kernel reaches, plus 128 more for the
+// return address of the call, the register save of the prologue and the alignment.
+TEXT ·mulGFNI256_12x4_32_cbit_u2(SB), $624-88
+	MOVQ	matrix_base+0(FP), DI
+	MOVQ	in_base+24(FP), SI
+	MOVQ	out_base+48(FP), DX
+	MOVQ	start+72(FP), CX
+	MOVQ	n+80(FP), R8
+	MOVQ	SP, BP
+	ANDQ	$-16, SP
+	CALL	·mulGFNI256_12x4_32_cbit_u2Kernel(SB)
+	MOVQ	BP, SP
+	RET
+
+// The machine code llc wrote for mulGFNI256_12x4_32_cbit_u4 of gfni256.mlir: 3273 bytes of code and 15
+// of constant pool, entered with the arguments in the registers of the System V
+// calling convention, and 584 bytes of stack below the pointer it is entered with.
+TEXT ·mulGFNI256_12x4_32_cbit_u4Kernel(SB), NOSPLIT|NOFRAME, $0-0
+	BYTE	$0x55	// push rbp
+	WORD	$0x5741	// push r15
+	WORD	$0x5641	// push r14
+	WORD	$0x5541	// push r13
+	WORD	$0x5441	// push r12
+	BYTE	$0x53	// push rbx
+	LONG	$0x18ec8148	// sub rsp, 0x218
+	WORD	$0x0002
+	BYTE	$0x00
+	LONG	$0x07e8c149	// shr r8, 0x7
+	QUAD	$0x000001b82484894c	// mov qword ptr [rsp + 0x1b8], r8
+	LONG	$0x0c91840f	// je 0xcb4 <.text+0xcb4>
+	WORD	$0x0000
+	WORD	$0x8949	// mov r9, rdx
+	BYTE	$0xd1
+	WORD	$0x8b48	// mov rax, qword ptr [rsi]
+	BYTE	$0x06
+	LONG	$0x24448948	// mov qword ptr [rsp + 0x10], rax
+	BYTE	$0x10
+	LONG	$0x18468b48	// mov rax, qword ptr [rsi + 0x18]
+	LONG	$0x24448948	// mov qword ptr [rsp + 0x8], rax
+	BYTE	$0x08
+	LONG	$0x305e8b4c	// mov r11, qword ptr [rsi + 0x30]
+	LONG	$0x485e8b48	// mov rbx, qword ptr [rsi + 0x48]
+	LONG	$0x60768b4c	// mov r14, qword ptr [rsi + 0x60]
+	LONG	$0x787e8b4c	// mov r15, qword ptr [rsi + 0x78]
+	LONG	$0x90a68b4c	// mov r12, qword ptr [rsi + 0x90]
+	WORD	$0x0000
+	BYTE	$0x00
+	LONG	$0xa8ae8b4c	// mov r13, qword ptr [rsi + 0xa8]
+	WORD	$0x0000
+	BYTE	$0x00
+	LONG	$0xc0ae8b48	// mov rbp, qword ptr [rsi + 0xc0]
+	WORD	$0x0000
+	BYTE	$0x00
+	LONG	$0xd8968b4c	// mov r10, qword ptr [rsi + 0xd8]
+	WORD	$0x0000
+	BYTE	$0x00
+	LONG	$0xf0868b48	// mov rax, qword ptr [rsi + 0xf0]
+	WORD	$0x0000
+	BYTE	$0x00
+	LONG	$0x08968b48	// mov rdx, qword ptr [rsi + 0x108]
+	WORD	$0x0001
+	BYTE	$0x00
+	WORD	$0x8b4d	// mov r8, qword ptr [r9]
+	BYTE	$0x01
+	LONG	$0x18798b49	// mov rdi, qword ptr [r9 + 0x18]
+	LONG	$0x30718b49	// mov rsi, qword ptr [r9 + 0x30]
+	LONG	$0x48498b4d	// mov r9, qword ptr [r9 + 0x48]
+	LONG	$0x60c18349	// add r9, 0x60
+	LONG	$0x244c894c	// mov qword ptr [rsp + 0x20], r9
+	BYTE	$0x20
+	LONG	$0x60c68348	// add rsi, 0x60
+	LONG	$0x24748948	// mov qword ptr [rsp + 0x18], rsi
+	BYTE	$0x18
+	LONG	$0x60c78348	// add rdi, 0x60
+	LONG	$0x60c08349	// add r8, 0x60
+	LONG	$0x60c28348	// add rdx, 0x60
+	LONG	$0x60c08348	// add rax, 0x60
+	LONG	$0x60c28349	// add r10, 0x60
+	WORD	$0x894c	// mov rsi, r10
+	BYTE	$0xd6
+	LONG	$0x60c58348	// add rbp, 0x60
+	LONG	$0x60c58349	// add r13, 0x60
+	LONG	$0x60c78349	// add r15, 0x60
+	LONG	$0x60c48349	// add r12, 0x60
+	LONG	$0x60c68349	// add r14, 0x60
+	LONG	$0x60c38349	// add r11, 0x60
+	LONG	$0x24548b4c	// mov r10, qword ptr [rsp + 0x8]
+	BYTE	$0x08
+	LONG	$0x60c28349	// add r10, 0x60
+	LONG	$0x60c38348	// add rbx, 0x60
+	LONG	$0x244c8b4c	// mov r9, qword ptr [rsp + 0x10]
+	BYTE	$0x10
+	LONG	$0x60c18349	// add r9, 0x60
+	QUAD	$0x000bf005597de2c4	// vpbroadcastq ymm0, qword ptr [rip + 0xbf0] # 0xcd0 <GoKernelCodeEnd+0x7>
+	BYTE	$0x00
+	LONG	$0x244c894c	// mov qword ptr [rsp + 0x10], r9
+	BYTE	$0x10
+	LONG	$0x6f7ec1c4	// vmovdqu ymm5, ymmword ptr [r9 + rcx - 0x60]
+	WORD	$0x096c
+	BYTE	$0xa0
+	LONG	$0x646ffec5	// vmovdqu ymm4, ymmword ptr [rbx + rcx - 0x60]
+	WORD	$0xa00b
+	LONG	$0x245c8948	// mov qword ptr [rsp + 0x48], rbx
+	BYTE	$0x48
+	LONG	$0xddefddc5	// vpxor ymm3, ymm4, ymm5
+	LONG	$0x5c7ffec5	// vmovdqu ymmword ptr [rsp + 0x70], ymm3
+	WORD	$0x7024
+	QUAD	$0x00011024ac7ffec5	// vmovdqu ymmword ptr [rsp + 0x110], ymm5
+	BYTE	$0x00
+	QUAD	$0x0000d024a47ffec5	// vmovdqu ymmword ptr [rsp + 0xd0], ymm4
+	BYTE	$0x00
+	LONG	$0x2454894c	// mov qword ptr [rsp + 0x8], r10
+	BYTE	$0x08
+	LONG	$0x6f7ec1c4	// vmovdqu ymm1, ymmword ptr [r10 + rcx - 0x60]
+	WORD	$0x0a4c
+	BYTE	$0xa0
+	LONG	$0x6f7e41c4	// vmovdqu ymm9, ymmword ptr [r11 + rcx - 0x60]
+	WORD	$0x0b4c
+	BYTE	$0xa0
+	LONG	$0x245c894c	// mov qword ptr [rsp + 0x40], r11
+	BYTE	$0x40
+	LONG	$0xf9ef35c5	// vpxor ymm15, ymm9, ymm1
+	QUAD	$0x0000b0248c7f7ec5	// vmovdqu ymmword ptr [rsp + 0xb0], ymm9
+	BYTE	$0x00
+	QUAD	$0x0000f0248c7ffec5	// vmovdqu ymmword ptr [rsp + 0xf0], ymm1
+	BYTE	$0x00
+	LONG	$0x2474894c	// mov qword ptr [rsp + 0x38], r14
+	BYTE	$0x38
+	LONG	$0x6f7ec1c4	// vmovdqu ymm2, ymmword ptr [r14 + rcx - 0x60]
+	WORD	$0x0e54
+	BYTE	$0xa0
+	LONG	$0xf3ef85c5	// vpxor ymm6, ymm15, ymm3
+	QUAD	$0x00009024b47ffec5	// vmovdqu ymmword ptr [rsp + 0x90], ymm6
+	BYTE	$0x00
+	LONG	$0x6f7ec1c4	// vmovdqu ymm3, ymmword ptr [r12 + rcx - 0x60]
+	WORD	$0x0c5c
+	BYTE	$0xa0
+	WORD	$0x894d	// mov r14, r12
+	BYTE	$0xe6
+	QUAD	$0x000001e824a4894c	// mov qword ptr [rsp + 0x1e8], r12
+	LONG	$0xeaef65c5	// vpxor ymm13, ymm3, ymm2
+	LONG	$0x6f7e41c4	// vmovdqu ymm11, ymmword ptr [r15 + rcx - 0x60]
+	WORD	$0x0f5c
+	BYTE	$0xa0
+	WORD	$0x894d	// mov r9, r15
+	BYTE	$0xf9
+	LONG	$0x6f7e41c4	// vmovdqu ymm12, ymmword ptr [r13 + rcx - 0x60]
+	WORD	$0x0d64
+	BYTE	$0xa0
+	WORD	$0x894d	// mov r10, r13
+	BYTE	$0xea
+	LONG	$0xef1d41c4	// vpxor ymm14, ymm12, ymm11
+	BYTE	$0xf3
+	LONG	$0xef0dc1c4	// vpxor ymm7, ymm14, ymm13
+	BYTE	$0xfd
+	LONG	$0xc6ef45c5	// vpxor ymm8, ymm7, ymm6
+	LONG	$0xcebd63c4	// vgf2p8affineqb ymm8, ymm8, ymm0, 0x0
+	WORD	$0x00c0
+	LONG	$0xffefbdc5	// vpxor ymm7, ymm8, ymm7
+	LONG	$0xf5efedc5	// vpxor ymm6, ymm2, ymm5
+	QUAD	$0x00013024b47ffec5	// vmovdqu ymmword ptr [rsp + 0x130], ymm6
+	BYTE	$0x00
+	LONG	$0xe9efa5c5	// vpxor ymm5, ymm11, ymm1
+	QUAD	$0x00017024ac7ffec5	// vmovdqu ymmword ptr [rsp + 0x170], ymm5
+	BYTE	$0x00
+	LONG	$0xcec5e3c4	// vgf2p8affineqb ymm1, ymm7, ymm0, 0x0
+	WORD	$0x00c8
+	LONG	$0xfeefd5c5	// vpxor ymm7, ymm5, ymm6
+	LONG	$0xc1ef45c5	// vpxor ymm8, ymm7, ymm1
+	LONG	$0xf3efb5c5	// vpxor ymm6, ymm9, ymm3
+	QUAD	$0x00015024b47ffec5	// vmovdqu ymmword ptr [rsp + 0x150], ymm6
+	BYTE	$0x00
+	LONG	$0xecef9dc5	// vpxor ymm5, ymm12, ymm4
+	QUAD	$0x00019024ac7ffec5	// vmovdqu ymmword ptr [rsp + 0x190], ymm5
+	BYTE	$0x00
+	LONG	$0xfeefd5c5	// vpxor ymm7, ymm5, ymm6
+	LONG	$0xc9efc5c5	// vpxor ymm1, ymm7, ymm1
+	QUAD	$0x0001f0248c7ffec5	// vmovdqu ymmword ptr [rsp + 0x1f0], ymm1
+	BYTE	$0x00
+	LONG	$0xcaef9dc5	// vpxor ymm1, ymm12, ymm2
+	LONG	$0xebefa5c5	// vpxor ymm5, ymm11, ymm3
+	LONG	$0x24448948	// mov qword ptr [rsp + 0x30], rax
+	BYTE	$0x30
+	LONG	$0x646f7ec5	// vmovdqu ymm12, ymmword ptr [rax + rcx - 0x60]
+	WORD	$0xa008
+	LONG	$0x24548948	// mov qword ptr [rsp + 0x28], rdx
+	BYTE	$0x28
+	LONG	$0x546ffec5	// vmovdqu ymm2, ymmword ptr [rdx + rcx - 0x60]
+	WORD	$0xa00a
+	LONG	$0x547ffec5	// vmovdqu ymmword ptr [rsp + 0x50], ymm2
+	WORD	$0x5024
+	LONG	$0xdaef9dc5	// vpxor ymm3, ymm12, ymm2
+	LONG	$0xe3eff5c5	// vpxor ymm4, ymm1, ymm3
+	LONG	$0x546f7ec5	// vmovdqu ymm10, ymmword ptr [rbp + rcx - 0x60]
+	WORD	$0xa00d
+	QUAD	$0x000001d824b48948	// mov qword ptr [rsp + 0x1d8], rsi
+	LONG	$0x5c6f7ec5	// vmovdqu ymm11, ymmword ptr [rsi + rcx - 0x60]
+	WORD	$0xa00e
+	LONG	$0xef25c1c4	// vpxor ymm1, ymm11, ymm10
+	BYTE	$0xca
+	LONG	$0xf9ef85c5	// vpxor ymm7, ymm15, ymm1
+	LONG	$0x4c6f7ec5	// vmovdqu ymm9, ymmword ptr [rsp + 0x70]
+	WORD	$0x7024
+	LONG	$0xf1efb5c5	// vpxor ymm6, ymm9, ymm1
+	LONG	$0xe7efddc5	// vpxor ymm4, ymm4, ymm7
+	LONG	$0xebefd5c5	// vpxor ymm5, ymm5, ymm3
+	LONG	$0xeeefd5c5	// vpxor ymm5, ymm5, ymm6
+	LONG	$0xcebde3c4	// vgf2p8affineqb ymm2, ymm8, ymm0, 0x0
+	WORD	$0x00d0
+	QUAD	$0x0001f0248c6ffec5	// vmovdqu ymm1, ymmword ptr [rsp + 0x1f0]
+	BYTE	$0x00
+	LONG	$0xcef5e3c4	// vgf2p8affineqb ymm1, ymm1, ymm0, 0x0
+	WORD	$0x00c8
+	LONG	$0xc2ef5dc5	// vpxor ymm8, ymm4, ymm2
+	LONG	$0xd2efd5c5	// vpxor ymm2, ymm5, ymm2
+	LONG	$0xe9efd5c5	// vpxor ymm5, ymm5, ymm1
+	LONG	$0xc9efddc5	// vpxor ymm1, ymm4, ymm1
+	LONG	$0xcebde3c4	// vgf2p8affineqb ymm4, ymm8, ymm0, 0x0
+	WORD	$0x00e0
+	LONG	$0xf6ef8dc5	// vpxor ymm6, ymm14, ymm6
+	LONG	$0xe4efcdc5	// vpxor ymm4, ymm6, ymm4
+	LONG	$0xceede3c4	// vgf2p8affineqb ymm2, ymm2, ymm0, 0x0
+	WORD	$0x00d0
+	LONG	$0xf7ef95c5	// vpxor ymm6, ymm13, ymm7
+	LONG	$0xd2efcdc5	// vpxor ymm2, ymm6, ymm2
+	LONG	$0xced5e3c4	// vgf2p8affineqb ymm5, ymm5, ymm0, 0x0
+	WORD	$0x00e8
+	LONG	$0xef05c1c4	// vpxor ymm6, ymm15, ymm14
+	BYTE	$0xf6
+	LONG	$0xf3efcdc5	// vpxor ymm6, ymm6, ymm3
+	LONG	$0xedefcdc5	// vpxor ymm5, ymm6, ymm5
+	LONG	$0xef35c1c4	// vpxor ymm6, ymm9, ymm13
+	BYTE	$0xf5
+	LONG	$0xdbefcdc5	// vpxor ymm3, ymm6, ymm3
+	LONG	$0xcef5e3c4	// vgf2p8affineqb ymm1, ymm1, ymm0, 0x0
+	WORD	$0x00c8
+	LONG	$0xc9efe5c5	// vpxor ymm1, ymm3, ymm1
+	LONG	$0x4c6f7ec5	// vmovdqu ymm9, ymmword ptr [rsp + 0x50]
+	WORD	$0x5024
+	LONG	$0xef35c1c4	// vpxor ymm3, ymm9, ymm11
+	BYTE	$0xdb
+	LONG	$0xf3ef95c5	// vpxor ymm6, ymm13, ymm3
+	QUAD	$0x00009024ac6f7ec5	// vmovdqu ymm13, ymmword ptr [rsp + 0x90]
+	BYTE	$0x00
+	LONG	$0xf6ef95c5	// vpxor ymm6, ymm13, ymm6
+	LONG	$0xef1dc1c4	// vpxor ymm7, ymm12, ymm10
+	BYTE	$0xfa
+	LONG	$0xc7ef0dc5	// vpxor ymm8, ymm14, ymm7
+	LONG	$0xef3d41c4	// vpxor ymm8, ymm8, ymm13
+	BYTE	$0xc5
+	LONG	$0xcedde3c4	// vgf2p8affineqb ymm4, ymm4, ymm0, 0x0
+	WORD	$0x00e0
+	LONG	$0xe6efddc5	// vpxor ymm4, ymm4, ymm6
+	LONG	$0xced5e3c4	// vgf2p8affineqb ymm5, ymm5, ymm0, 0x0
+	WORD	$0x00e8
+	LONG	$0xeeefd5c5	// vpxor ymm5, ymm5, ymm6
+	LONG	$0xceede3c4	// vgf2p8affineqb ymm2, ymm2, ymm0, 0x0
+	WORD	$0x00d0
+	LONG	$0xd2efbdc5	// vpxor ymm2, ymm8, ymm2
+	LONG	$0xcef5e3c4	// vgf2p8affineqb ymm1, ymm1, ymm0, 0x0
+	WORD	$0x00c8
+	LONG	$0xc9efbdc5	// vpxor ymm1, ymm8, ymm1
+	QUAD	$0x0000b024b46ffec5	// vmovdqu ymm6, ymmword ptr [rsp + 0xb0]
+	BYTE	$0x00
+	QUAD	$0x00011024b4efcdc5	// vpxor ymm6, ymm6, ymmword ptr [rsp + 0x110]
+	BYTE	$0x00
+	LONG	$0xf7efcdc5	// vpxor ymm6, ymm6, ymm7
+	QUAD	$0x0000d024bc6ffec5	// vmovdqu ymm7, ymmword ptr [rsp + 0xd0]
+	BYTE	$0x00
+	QUAD	$0x0000f024bcefc5c5	// vpxor ymm7, ymm7, ymmword ptr [rsp + 0xf0]
+	BYTE	$0x00
+	LONG	$0xdbefc5c5	// vpxor ymm3, ymm7, ymm3
+	LONG	$0xcedde3c4	// vgf2p8affineqb ymm4, ymm4, ymm0, 0x0
+	WORD	$0x00e0
+	LONG	$0xe6efddc5	// vpxor ymm4, ymm4, ymm6
+	LONG	$0xceede3c4	// vgf2p8affineqb ymm2, ymm2, ymm0, 0x0
+	WORD	$0x00d0
+	LONG	$0xd3efedc5	// vpxor ymm2, ymm2, ymm3
+	LONG	$0xced5e3c4	// vgf2p8affineqb ymm5, ymm5, ymm0, 0x0
+	WORD	$0x00e8
+	LONG	$0xeeefd5c5	// vpxor ymm5, ymm5, ymm6
+	LONG	$0xcef5e3c4	// vgf2p8affineqb ymm1, ymm1, ymm0, 0x0
+	WORD	$0x00c8
+	LONG	$0xcbeff5c5	// vpxor ymm1, ymm1, ymm3
+	LONG	$0xcedde3c4	// vgf2p8affineqb ymm3, ymm4, ymm0, 0x0
+	WORD	$0x00d8
+	QUAD	$0x00013024a4efadc5	// vpxor ymm4, ymm10, ymmword ptr [rsp + 0x130]
+	BYTE	$0x00
+	LONG	$0xdbefddc5	// vpxor ymm3, ymm4, ymm3
+	LONG	$0xceede3c4	// vgf2p8affineqb ymm2, ymm2, ymm0, 0x0
+	WORD	$0x00d0
+	QUAD	$0x00017024a4efa5c5	// vpxor ymm4, ymm11, ymmword ptr [rsp + 0x170]
+	BYTE	$0x00
+	LONG	$0xd2efddc5	// vpxor ymm2, ymm4, ymm2
+	LONG	$0xced5e3c4	// vgf2p8affineqb ymm4, ymm5, ymm0, 0x0
+	WORD	$0x00e0
+	QUAD	$0x00015024acef9dc5	// vpxor ymm5, ymm12, ymmword ptr [rsp + 0x150]
+	BYTE	$0x00
+	LONG	$0xe4efd5c5	// vpxor ymm4, ymm5, ymm4
+	LONG	$0xcef5e3c4	// vgf2p8affineqb ymm1, ymm1, ymm0, 0x0
+	WORD	$0x00c8
+	QUAD	$0x00019024acefb5c5	// vpxor ymm5, ymm9, ymmword ptr [rsp + 0x190]
+	BYTE	$0x00
+	LONG	$0xc9efd5c5	// vpxor ymm1, ymm5, ymm1
+	WORD	$0x894d	// mov r15, r8
+	BYTE	$0xc7
+	LONG	$0x7f7ec1c4	// vmovdqu ymmword ptr [r8 + rcx - 0x60], ymm3
+	WORD	$0x085c
+	BYTE	$0xa0
+	WORD	$0x8949	// mov r12, rdi
+	BYTE	$0xfc
+	LONG	$0x547ffec5	// vmovdqu ymmword ptr [rdi + rcx - 0x60], ymm2
+	WORD	$0xa00f
+	QUAD	$0x000001c024bc8948	// mov qword ptr [rsp + 0x1c0], rdi
+	LONG	$0x24448b48	// mov rax, qword ptr [rsp + 0x18]
+	BYTE	$0x18
+	LONG	$0x647ffec5	// vmovdqu ymmword ptr [rax + rcx - 0x60], ymm4
+	WORD	$0xa008
+	LONG	$0x246c8b4c	// mov r13, qword ptr [rsp + 0x20]
+	BYTE	$0x20
+	LONG	$0x7f7ec1c4	// vmovdqu ymmword ptr [r13 + rcx - 0x60], ymm1
+	WORD	$0x0d4c
+	BYTE	$0xa0
+	LONG	$0x24448b48	// mov rax, qword ptr [rsp + 0x10]
+	BYTE	$0x10
+	LONG	$0x646ffec5	// vmovdqu ymm4, ymmword ptr [rax + rcx - 0x40]
+	WORD	$0xc008
+	LONG	$0x646f7ec5	// vmovdqu ymm12, ymmword ptr [rbx + rcx - 0x40]
+	WORD	$0xc00b
+	LONG	$0x24548b48	// mov rdx, qword ptr [rsp + 0x8]
+	BYTE	$0x08
+	LONG	$0x5c6ffec5	// vmovdqu ymm3, ymmword ptr [rdx + rcx - 0x40]
+	WORD	$0xc00a
+	LONG	$0xf4ef9dc5	// vpxor ymm6, ymm12, ymm4
+	LONG	$0x747ffec5	// vmovdqu ymmword ptr [rsp + 0x70], ymm6
+	WORD	$0x7024
+	QUAD	$0x00017024a47ffec5	// vmovdqu ymmword ptr [rsp + 0x170], ymm4
+	BYTE	$0x00
+	QUAD	$0x0000b024a47f7ec5	// vmovdqu ymmword ptr [rsp + 0xb0], ymm12
+	BYTE	$0x00
+	LONG	$0x6f7ec1c4	// vmovdqu ymm5, ymmword ptr [r11 + rcx - 0x40]
+	WORD	$0x0b6c
+	BYTE	$0xc0
+	LONG	$0xfbef55c5	// vpxor ymm15, ymm5, ymm3
+	QUAD	$0x00009024ac7ffec5	// vmovdqu ymmword ptr [rsp + 0x90], ymm5
+	BYTE	$0x00
+	QUAD	$0x000190249c7ffec5	// vmovdqu ymmword ptr [rsp + 0x190], ymm3
+	BYTE	$0x00
+	LONG	$0x24448b4c	// mov r8, qword ptr [rsp + 0x38]
+	BYTE	$0x38
+	LONG	$0x6f7ec1c4	// vmovdqu ymm1, ymmword ptr [r8 + rcx - 0x40]
+	WORD	$0x084c
+	BYTE	$0xc0
+	LONG	$0x6f7ec1c4	// vmovdqu ymm2, ymmword ptr [r14 + rcx - 0x40]
+	WORD	$0x0e54
+	BYTE	$0xc0
+	LONG	$0xd1ef6dc5	// vpxor ymm10, ymm2, ymm1
+	LONG	$0xceef05c5	// vpxor ymm9, ymm15, ymm6
+	QUAD	$0x0000d0248c7f7ec5	// vmovdqu ymmword ptr [rsp + 0xd0], ymm9
+	BYTE	$0x00
+	LONG	$0x6f7ec1c4	// vmovdqu ymm7, ymmword ptr [r9 + rcx - 0x40]
+	WORD	$0x097c
+	BYTE	$0xc0
+	WORD	$0x894d	// mov r11, r9
+	BYTE	$0xcb
+	QUAD	$0x000001d0248c894c	// mov qword ptr [rsp + 0x1d0], r9
+	LONG	$0x6f7e41c4	// vmovdqu ymm11, ymmword ptr [r10 + rcx - 0x40]
+	WORD	$0x0a5c
+	BYTE	$0xc0
+	WORD	$0x894d	// mov r14, r10
+	BYTE	$0xd6
+	QUAD	$0x000001c82494894c	// mov qword ptr [rsp + 0x1c8], r10
+	LONG	$0xefef25c5	// vpxor ymm13, ymm11, ymm7
+	LONG	$0xef1541c4	// vpxor ymm8, ymm13, ymm10
+	BYTE	$0xc2
+	LONG	$0xef3d41c4	// vpxor ymm14, ymm8, ymm9
+	BYTE	$0xf1
+	LONG	$0xce8d63c4	// vgf2p8affineqb ymm14, ymm14, ymm0, 0x0
+	WORD	$0x00f0
+	LONG	$0xef3d41c4	// vpxor ymm14, ymm8, ymm14
+	BYTE	$0xf6
+	LONG	$0xccef75c5	// vpxor ymm9, ymm1, ymm4
+	QUAD	$0x0000f0248c7f7ec5	// vmovdqu ymmword ptr [rsp + 0xf0], ymm9
+	BYTE	$0x00
+	LONG	$0xdbefc5c5	// vpxor ymm3, ymm7, ymm3
+	QUAD	$0x000110249c7ffec5	// vmovdqu ymmword ptr [rsp + 0x110], ymm3
+	BYTE	$0x00
+	LONG	$0xc2ef45c5	// vpxor ymm8, ymm7, ymm2
+	LONG	$0xf5efedc5	// vpxor ymm6, ymm2, ymm5
+	QUAD	$0x00013024b47ffec5	// vmovdqu ymmword ptr [rsp + 0x130], ymm6
+	BYTE	$0x00
+	LONG	$0xe1efa5c5	// vpxor ymm4, ymm11, ymm1
+	LONG	$0xef25c1c4	// vpxor ymm1, ymm11, ymm12
+	BYTE	$0xcc
+	QUAD	$0x000150248c7ffec5	// vmovdqu ymmword ptr [rsp + 0x150], ymm1
+	BYTE	$0x00
+	LONG	$0xce8de3c4	// vgf2p8affineqb ymm2, ymm14, ymm0, 0x0
+	WORD	$0x00d0
+	LONG	$0xdbef35c5	// vpxor ymm11, ymm9, ymm3
+	LONG	$0xeaefa5c5	// vpxor ymm5, ymm11, ymm2
+	LONG	$0xdeef75c5	// vpxor ymm11, ymm1, ymm6
+	LONG	$0xfaefa5c5	// vpxor ymm7, ymm11, ymm2
+	LONG	$0x24748b48	// mov rsi, qword ptr [rsp + 0x30]
+	BYTE	$0x30
+	LONG	$0x746f7ec5	// vmovdqu ymm14, ymmword ptr [rsi + rcx - 0x40]
+	WORD	$0xc00e
+	LONG	$0x247c8b48	// mov rdi, qword ptr [rsp + 0x28]
+	BYTE	$0x28
+	LONG	$0x4c6ffec5	// vmovdqu ymm1, ymmword ptr [rdi + rcx - 0x40]
+	WORD	$0xc00f
+	LONG	$0x4c7ffec5	// vmovdqu ymmword ptr [rsp + 0x50], ymm1
+	WORD	$0x5024
+	LONG	$0xd1ef8dc5	// vpxor ymm2, ymm14, ymm1
+	LONG	$0xe2efddc5	// vpxor ymm4, ymm4, ymm2
+	LONG	$0x5c6f7ec5	// vmovdqu ymm11, ymmword ptr [rbp + rcx - 0x40]
+	WORD	$0xc00d
+	QUAD	$0x000001d8248c8b4c	// mov r9, qword ptr [rsp + 0x1d8]
+	LONG	$0x6f7e41c4	// vmovdqu ymm12, ymmword ptr [r9 + rcx - 0x40]
+	WORD	$0x0964
+	BYTE	$0xc0
+	LONG	$0xef1dc1c4	// vpxor ymm1, ymm12, ymm11
+	BYTE	$0xcb
+	LONG	$0xd9ef85c5	// vpxor ymm3, ymm15, ymm1
+	LONG	$0xe3efddc5	// vpxor ymm4, ymm4, ymm3
+	LONG	$0x4c6f7ec5	// vmovdqu ymm9, ymmword ptr [rsp + 0x70]
+	WORD	$0x7024
+	LONG	$0xc9efb5c5	// vpxor ymm1, ymm9, ymm1
+	LONG	$0xc2ef3dc5	// vpxor ymm8, ymm8, ymm2
+	LONG	$0xc1ef3dc5	// vpxor ymm8, ymm8, ymm1
+	LONG	$0xced5e3c4	// vgf2p8affineqb ymm5, ymm5, ymm0, 0x0
+	WORD	$0x00e8
+	LONG	$0xf5efddc5	// vpxor ymm6, ymm4, ymm5
+	LONG	$0xedefbdc5	// vpxor ymm5, ymm8, ymm5
+	LONG	$0xcec5e3c4	// vgf2p8affineqb ymm7, ymm7, ymm0, 0x0
+	WORD	$0x00f8
+	LONG	$0xc7ef3dc5	// vpxor ymm8, ymm8, ymm7
+	LONG	$0xe7efddc5	// vpxor ymm4, ymm4, ymm7
+	LONG	$0xcecde3c4	// vgf2p8affineqb ymm6, ymm6, ymm0, 0x0
+	WORD	$0x00f0
+	LONG	$0xc9ef95c5	// vpxor ymm1, ymm13, ymm1
+	LONG	$0xceeff5c5	// vpxor ymm1, ymm1, ymm6
+	LONG	$0xced5e3c4	// vgf2p8affineqb ymm5, ymm5, ymm0, 0x0
+	WORD	$0x00e8
+	LONG	$0xdbefadc5	// vpxor ymm3, ymm10, ymm3
+	LONG	$0xddefe5c5	// vpxor ymm3, ymm3, ymm5
+	LONG	$0xef05c1c4	// vpxor ymm5, ymm15, ymm13
+	BYTE	$0xed
+	LONG	$0xeaefd5c5	// vpxor ymm5, ymm5, ymm2
+	LONG	$0xef35c1c4	// vpxor ymm6, ymm9, ymm10
+	BYTE	$0xf2
+	LONG	$0xd2efcdc5	// vpxor ymm2, ymm6, ymm2
+	LONG	$0xcebde3c4	// vgf2p8affineqb ymm6, ymm8, ymm0, 0x0
+	WORD	$0x00f0
+	LONG	$0xeeefd5c5	// vpxor ymm5, ymm5, ymm6
+	LONG	$0xcedde3c4	// vgf2p8affineqb ymm4, ymm4, ymm0, 0x0
+	WORD	$0x00e0
+	LONG	$0xd4efedc5	// vpxor ymm2, ymm2, ymm4
+	LONG	$0x4c6f7ec5	// vmovdqu ymm9, ymmword ptr [rsp + 0x50]
+	WORD	$0x5024
+	LONG	$0xef35c1c4	// vpxor ymm4, ymm9, ymm12
+	BYTE	$0xe4
+	LONG	$0xf4efadc5	// vpxor ymm6, ymm10, ymm4
+	QUAD	$0x0000d024946f7ec5	// vmovdqu ymm10, ymmword ptr [rsp + 0xd0]
+	BYTE	$0x00
+	LONG	$0xf6efadc5	// vpxor ymm6, ymm10, ymm6
+	LONG	$0xef0dc1c4	// vpxor ymm7, ymm14, ymm11
+	BYTE	$0xfb
+	LONG	$0xc7ef15c5	// vpxor ymm8, ymm13, ymm7
+	LONG	$0xef3d41c4	// vpxor ymm8, ymm8, ymm10
+	BYTE	$0xc2
+	LONG	$0xcef5e3c4	// vgf2p8affineqb ymm1, ymm1, ymm0, 0x0
+	WORD	$0x00c8
+	LONG	$0xceeff5c5	// vpxor ymm1, ymm1, ymm6
+	LONG	$0xced5e3c4	// vgf2p8affineqb ymm5, ymm5, ymm0, 0x0
+	WORD	$0x00e8
+	LONG	$0xeeefd5c5	// vpxor ymm5, ymm5, ymm6
+	LONG	$0xcee5e3c4	// vgf2p8affineqb ymm3, ymm3, ymm0, 0x0
+	WORD	$0x00d8
+	LONG	$0xdbefbdc5	// vpxor ymm3, ymm8, ymm3
+	LONG	$0xceede3c4	// vgf2p8affineqb ymm2, ymm2, ymm0, 0x0
+	WORD	$0x00d0
+	LONG	$0xd2efbdc5	// vpxor ymm2, ymm8, ymm2
+	QUAD	$0x00009024b46ffec5	// vmovdqu ymm6, ymmword ptr [rsp + 0x90]
+	BYTE	$0x00
+	QUAD	$0x00017024b4efcdc5	// vpxor ymm6, ymm6, ymmword ptr [rsp + 0x170]
+	BYTE	$0x00
+	LONG	$0xf7efcdc5	// vpxor ymm6, ymm6, ymm7
+	QUAD	$0x0000b024bc6ffec5	// vmovdqu ymm7, ymmword ptr [rsp + 0xb0]
+	BYTE	$0x00
+	QUAD	$0x00019024bcefc5c5	// vpxor ymm7, ymm7, ymmword ptr [rsp + 0x190]
+	BYTE	$0x00
+	LONG	$0xe4efc5c5	// vpxor ymm4, ymm7, ymm4
+	LONG	$0xcef5e3c4	// vgf2p8affineqb ymm1, ymm1, ymm0, 0x0
+	WORD	$0x00c8
+	LONG	$0xceeff5c5	// vpxor ymm1, ymm1, ymm6
+	LONG	$0xcee5e3c4	// vgf2p8affineqb ymm3, ymm3, ymm0, 0x0
+	WORD	$0x00d8
+	LONG	$0xdcefe5c5	// vpxor ymm3, ymm3, ymm4
+	LONG	$0xced5e3c4	// vgf2p8affineqb ymm5, ymm5, ymm0, 0x0
+	WORD	$0x00e8
+	LONG	$0xeeefd5c5	// vpxor ymm5, ymm5, ymm6
+	LONG	$0xceede3c4	// vgf2p8affineqb ymm2, ymm2, ymm0, 0x0
+	WORD	$0x00d0
+	LONG	$0xd4efedc5	// vpxor ymm2, ymm2, ymm4
+	QUAD	$0x0000f024a4efa5c5	// vpxor ymm4, ymm11, ymmword ptr [rsp + 0xf0]
+	BYTE	$0x00
+	LONG	$0xcef5e3c4	// vgf2p8affineqb ymm1, ymm1, ymm0, 0x0
+	WORD	$0x00c8
+	LONG	$0xc9efddc5	// vpxor ymm1, ymm4, ymm1
+	LONG	$0xcee5e3c4	// vgf2p8affineqb ymm3, ymm3, ymm0, 0x0
+	WORD	$0x00d8
+	QUAD	$0x00011024a4ef9dc5	// vpxor ymm4, ymm12, ymmword ptr [rsp + 0x110]
+	BYTE	$0x00
+	LONG	$0xced5e3c4	// vgf2p8affineqb ymm5, ymm5, ymm0, 0x0
+	WORD	$0x00e8
+	QUAD	$0x00013024b4ef8dc5	// vpxor ymm6, ymm14, ymmword ptr [rsp + 0x130]
+	BYTE	$0x00
+	LONG	$0xdbefddc5	// vpxor ymm3, ymm4, ymm3
+	LONG	$0xe5efcdc5	// vpxor ymm4, ymm6, ymm5
+	LONG	$0xceede3c4	// vgf2p8affineqb ymm2, ymm2, ymm0, 0x0
+	WORD	$0x00d0
+	QUAD	$0x00015024acefb5c5	// vpxor ymm5, ymm9, ymmword ptr [rsp + 0x150]
+	BYTE	$0x00
+	LONG	$0xd2efd5c5	// vpxor ymm2, ymm5, ymm2
+	LONG	$0x7f7ec1c4	// vmovdqu ymmword ptr [r15 + rcx - 0x40], ymm1
+	WORD	$0x0f4c
+	BYTE	$0xc0
+	WORD	$0x894d	// mov r10, r15
+	BYTE	$0xfa
+	QUAD	$0x000001e024bc894c	// mov qword ptr [rsp + 0x1e0], r15
+	LONG	$0x7f7ec1c4	// vmovdqu ymmword ptr [r12 + rcx - 0x40], ymm3
+	WORD	$0x0c5c
+	BYTE	$0xc0
+	LONG	$0x245c8b48	// mov rbx, qword ptr [rsp + 0x18]
+	BYTE	$0x18
+	LONG	$0x647ffec5	// vmovdqu ymmword ptr [rbx + rcx - 0x40], ymm4
+	WORD	$0xc00b
+	LONG	$0x7f7ec1c4	// vmovdqu ymmword ptr [r13 + rcx - 0x40], ymm2
+	WORD	$0x0d54
+	BYTE	$0xc0
+	LONG	$0x6c6ffec5	// vmovdqu ymm5, ymmword ptr [rax + rcx - 0x20]
+	WORD	$0xe008
+	WORD	$0x8949	// mov r15, rax
+	BYTE	$0xc7
+	LONG	$0x24448b48	// mov rax, qword ptr [rsp + 0x48]
+	BYTE	$0x48
+	LONG	$0x646ffec5	// vmovdqu ymm4, ymmword ptr [rax + rcx - 0x20]
+	WORD	$0xe008
+	LONG	$0xf5efddc5	// vpxor ymm6, ymm4, ymm5
+	LONG	$0x747ffec5	// vmovdqu ymmword ptr [rsp + 0x70], ymm6
+	WORD	$0x7024
+	QUAD	$0x0000f024ac7ffec5	// vmovdqu ymmword ptr [rsp + 0xf0], ymm5
+	BYTE	$0x00
+	QUAD	$0x0000d024a47ffec5	// vmovdqu ymmword ptr [rsp + 0xd0], ymm4
+	BYTE	$0x00
+	LONG	$0x4c6ffec5	// vmovdqu ymm1, ymmword ptr [rdx + rcx - 0x20]
+	WORD	$0xe00a
+	WORD	$0x8949	// mov r12, rdx
+	BYTE	$0xd4
+	LONG	$0x24548b48	// mov rdx, qword ptr [rsp + 0x40]
+	BYTE	$0x40
+	LONG	$0x546f7ec5	// vmovdqu ymm10, ymmword ptr [rdx + rcx - 0x20]
+	WORD	$0xe00a
+	LONG	$0xf9ef2dc5	// vpxor ymm15, ymm10, ymm1
+	QUAD	$0x0000b024947f7ec5	// vmovdqu ymmword ptr [rsp + 0xb0], ymm10
+	BYTE	$0x00
+	QUAD	$0x000110248c7ffec5	// vmovdqu ymmword ptr [rsp + 0x110], ymm1
+	BYTE	$0x00
+	LONG	$0x6f7ec1c4	// vmovdqu ymm2, ymmword ptr [r8 + rcx - 0x20]
+	WORD	$0x0854
+	BYTE	$0xe0
+	WORD	$0x894c	// mov rbx, r8
+	BYTE	$0xc3
+	QUAD	$0x000001e824848b4c	// mov r8, qword ptr [rsp + 0x1e8]
+	LONG	$0x6f7ec1c4	// vmovdqu ymm3, ymmword ptr [r8 + rcx - 0x20]
+	WORD	$0x085c
+	BYTE	$0xe0
+	LONG	$0xeaef65c5	// vpxor ymm13, ymm3, ymm2
+	LONG	$0x6f7e41c4	// vmovdqu ymm9, ymmword ptr [r11 + rcx - 0x20]
+	WORD	$0x0b4c
+	BYTE	$0xe0
+	LONG	$0x6f7e41c4	// vmovdqu ymm12, ymmword ptr [r14 + rcx - 0x20]
+	WORD	$0x0e64
+	BYTE	$0xe0
+	LONG	$0xc6ef05c5	// vpxor ymm8, ymm15, ymm6
+	QUAD	$0x00009024847f7ec5	// vmovdqu ymmword ptr [rsp + 0x90], ymm8
+	BYTE	$0x00
+	LONG	$0xef1d41c4	// vpxor ymm14, ymm12, ymm9
+	BYTE	$0xf1
+	LONG	$0xef0dc1c4	// vpxor ymm7, ymm14, ymm13
+	BYTE	$0xfd
+	LONG	$0xc7ef3dc5	// vpxor ymm8, ymm8, ymm7
+	LONG	$0xcebd63c4	// vgf2p8affineqb ymm8, ymm8, ymm0, 0x0
+	WORD	$0x00c0
+	LONG	$0xc7ef3dc5	// vpxor ymm8, ymm8, ymm7
+	LONG	$0xf5efedc5	// vpxor ymm6, ymm2, ymm5
+	QUAD	$0x00013024b47ffec5	// vmovdqu ymmword ptr [rsp + 0x130], ymm6
+	BYTE	$0x00
+	LONG	$0xe9efb5c5	// vpxor ymm5, ymm9, ymm1
+	QUAD	$0x00017024ac7ffec5	// vmovdqu ymmword ptr [rsp + 0x170], ymm5
+	BYTE	$0x00
+	LONG	$0xcebde3c4	// vgf2p8affineqb ymm1, ymm8, ymm0, 0x0
+	WORD	$0x00c8
+	LONG	$0xc6ef55c5	// vpxor ymm8, ymm5, ymm6
+	LONG	$0xc1ef3dc5	// vpxor ymm8, ymm8, ymm1
+	LONG	$0xf3efadc5	// vpxor ymm6, ymm10, ymm3
+	QUAD	$0x00015024b47ffec5	// vmovdqu ymmword ptr [rsp + 0x150], ymm6
+	BYTE	$0x00
+	LONG	$0xecef9dc5	// vpxor ymm5, ymm12, ymm4
+	QUAD	$0x00019024ac7ffec5	// vmovdqu ymmword ptr [rsp + 0x190], ymm5
+	BYTE	$0x00
+	LONG	$0xfeefd5c5	// vpxor ymm7, ymm5, ymm6
+	LONG	$0xc9efc5c5	// vpxor ymm1, ymm7, ymm1
+	QUAD	$0x0001f0248c7ffec5	// vmovdqu ymmword ptr [rsp + 0x1f0], ymm1
+	BYTE	$0x00
+	LONG	$0xcaef9dc5	// vpxor ymm1, ymm12, ymm2
+	LONG	$0xebefb5c5	// vpxor ymm5, ymm9, ymm3
+	LONG	$0x546ffec5	// vmovdqu ymm2, ymmword ptr [rsi + rcx - 0x20]
+	WORD	$0xe00e
+	LONG	$0x547ffec5	// vmovdqu ymmword ptr [rsp + 0x50], ymm2
+	WORD	$0x5024
+	LONG	$0x546f7ec5	// vmovdqu ymm10, ymmword ptr [rdi + rcx - 0x20]
+	WORD	$0xe00f
+	LONG	$0xd2efadc5	// vpxor ymm2, ymm10, ymm2
+	LONG	$0xe2eff5c5	// vpxor ymm4, ymm1, ymm2
+	WORD	$0x8949	// mov r11, rbp
+	BYTE	$0xeb
+	LONG	$0x5c6f7ec5	// vmovdqu ymm11, ymmword ptr [rbp + rcx - 0x20]
+	WORD	$0xe00d
+	LONG	$0x6f7e41c4	// vmovdqu ymm12, ymmword ptr [r9 + rcx - 0x20]
+	WORD	$0x0964
+	BYTE	$0xe0
+	LONG	$0xef1dc1c4	// vpxor ymm1, ymm12, ymm11
+	BYTE	$0xcb
+	LONG	$0xf1ef85c5	// vpxor ymm6, ymm15, ymm1
+	LONG	$0xe6efddc5	// vpxor ymm4, ymm4, ymm6
+	LONG	$0x7c6ffec5	// vmovdqu ymm7, ymmword ptr [rsp + 0x70]
+	WORD	$0x7024
+	LONG	$0xdfeff5c5	// vpxor ymm3, ymm1, ymm7
+	LONG	$0xeaefd5c5	// vpxor ymm5, ymm5, ymm2
+	LONG	$0xebefd5c5	// vpxor ymm5, ymm5, ymm3
+	LONG	$0xcebde3c4	// vgf2p8affineqb ymm1, ymm8, ymm0, 0x0
+	WORD	$0x00c8
+	LONG	$0xc1ef5dc5	// vpxor ymm8, ymm4, ymm1
+	LONG	$0xc9ef55c5	// vpxor ymm9, ymm5, ymm1
+	QUAD	$0x0001f0248c6ffec5	// vmovdqu ymm1, ymmword ptr [rsp + 0x1f0]
+	BYTE	$0x00
+	LONG	$0xcef5e3c4	// vgf2p8affineqb ymm1, ymm1, ymm0, 0x0
+	WORD	$0x00c8
+	LONG	$0xe9efd5c5	// vpxor ymm5, ymm5, ymm1
+	LONG	$0xc9efddc5	// vpxor ymm1, ymm4, ymm1
+	LONG	$0xdbef8dc5	// vpxor ymm3, ymm14, ymm3
+	LONG	$0xcebde3c4	// vgf2p8affineqb ymm4, ymm8, ymm0, 0x0
+	WORD	$0x00e0
+	LONG	$0xdcefe5c5	// vpxor ymm3, ymm3, ymm4
+	LONG	$0xceb5e3c4	// vgf2p8affineqb ymm4, ymm9, ymm0, 0x0
+	WORD	$0x00e0
+	LONG	$0xf6ef95c5	// vpxor ymm6, ymm13, ymm6
+	LONG	$0xe4efcdc5	// vpxor ymm4, ymm6, ymm4
+	LONG	$0xef05c1c4	// vpxor ymm6, ymm15, ymm14
+	BYTE	$0xf6
+	LONG	$0xced5e3c4	// vgf2p8affineqb ymm5, ymm5, ymm0, 0x0
+	WORD	$0x00e8
+	LONG	$0xf2efcdc5	// vpxor ymm6, ymm6, ymm2
+	LONG	$0xedefcdc5	// vpxor ymm5, ymm6, ymm5
+	LONG	$0xf7ef95c5	// vpxor ymm6, ymm13, ymm7
+	LONG	$0xd2efcdc5	// vpxor ymm2, ymm6, ymm2
+	LONG	$0xcef5e3c4	// vgf2p8affineqb ymm1, ymm1, ymm0, 0x0
+	WORD	$0x00c8
+	LONG	$0xc9efedc5	// vpxor ymm1, ymm2, ymm1
+	LONG	$0xef2dc1c4	// vpxor ymm2, ymm10, ymm12
+	BYTE	$0xd4
+	LONG	$0x6f7d41c4	// vmovdqa ymm9, ymm10
+	BYTE	$0xca
+	LONG	$0xf2ef95c5	// vpxor ymm6, ymm13, ymm2
+	QUAD	$0x00009024ac6f7ec5	// vmovdqu ymm13, ymmword ptr [rsp + 0x90]
+	BYTE	$0x00
+	LONG	$0xf6ef95c5	// vpxor ymm6, ymm13, ymm6
+	LONG	$0x546f7ec5	// vmovdqu ymm10, ymmword ptr [rsp + 0x50]
+	WORD	$0x5024
+	LONG	$0xef2dc1c4	// vpxor ymm7, ymm10, ymm11
+	BYTE	$0xfb
+	LONG	$0xc7ef0dc5	// vpxor ymm8, ymm14, ymm7
+	LONG	$0xef3d41c4	// vpxor ymm8, ymm8, ymm13
+	BYTE	$0xc5
+	LONG	$0xcee5e3c4	// vgf2p8affineqb ymm3, ymm3, ymm0, 0x0
+	WORD	$0x00d8
+	LONG	$0xdeefe5c5	// vpxor ymm3, ymm3, ymm6
+	LONG	$0xced5e3c4	// vgf2p8affineqb ymm5, ymm5, ymm0, 0x0
+	WORD	$0x00e8
+	LONG	$0xeeefd5c5	// vpxor ymm5, ymm5, ymm6
+	LONG	$0xcedde3c4	// vgf2p8affineqb ymm4, ymm4, ymm0, 0x0
+	WORD	$0x00e0
+	LONG	$0xe4efbdc5	// vpxor ymm4, ymm8, ymm4
+	LONG	$0xcef5e3c4	// vgf2p8affineqb ymm1, ymm1, ymm0, 0x0
+	WORD	$0x00c8
+	LONG	$0xc9efbdc5	// vpxor ymm1, ymm8, ymm1
+	QUAD	$0x0000b024b46ffec5	// vmovdqu ymm6, ymmword ptr [rsp + 0xb0]
+	BYTE	$0x00
+	QUAD	$0x0000f024b4efcdc5	// vpxor ymm6, ymm6, ymmword ptr [rsp + 0xf0]
+	BYTE	$0x00
+	LONG	$0xf7efcdc5	// vpxor ymm6, ymm6, ymm7
+	QUAD	$0x0000d024bc6ffec5	// vmovdqu ymm7, ymmword ptr [rsp + 0xd0]
+	BYTE	$0x00
+	QUAD	$0x00011024bcefc5c5	// vpxor ymm7, ymm7, ymmword ptr [rsp + 0x110]
+	BYTE	$0x00
+	LONG	$0xd2efc5c5	// vpxor ymm2, ymm7, ymm2
+	LONG	$0xcee5e3c4	// vgf2p8affineqb ymm3, ymm3, ymm0, 0x0
+	WORD	$0x00d8
+	LONG	$0xdeefe5c5	// vpxor ymm3, ymm3, ymm6
+	LONG	$0xcedde3c4	// vgf2p8affineqb ymm4, ymm4, ymm0, 0x0
+	WORD	$0x00e0
+	LONG	$0xe2efddc5	// vpxor ymm4, ymm4, ymm2
+	LONG	$0xced5e3c4	// vgf2p8affineqb ymm5, ymm5, ymm0, 0x0
+	WORD	$0x00e8
+	LONG	$0xeeefd5c5	// vpxor ymm5, ymm5, ymm6
+	LONG	$0xcef5e3c4	// vgf2p8affineqb ymm1, ymm1, ymm0, 0x0
+	WORD	$0x00c8
+	LONG	$0xcaeff5c5	// vpxor ymm1, ymm1, ymm2
+	LONG	$0xcee5e3c4	// vgf2p8affineqb ymm2, ymm3, ymm0, 0x0
+	WORD	$0x00d0
+	QUAD	$0x000130249cefa5c5	// vpxor ymm3, ymm11, ymmword ptr [rsp + 0x130]
+	BYTE	$0x00
+	LONG	$0xcedde3c4	// vgf2p8affineqb ymm4, ymm4, ymm0, 0x0
+	WORD	$0x00e0
+	LONG	$0xd2efe5c5	// vpxor ymm2, ymm3, ymm2
+	QUAD	$0x000170249cef9dc5	// vpxor ymm3, ymm12, ymmword ptr [rsp + 0x170]
+	BYTE	$0x00
+	LONG	$0xdcefe5c5	// vpxor ymm3, ymm3, ymm4
+	LONG	$0xced5e3c4	// vgf2p8affineqb ymm4, ymm5, ymm0, 0x0
+	WORD	$0x00e0
+	QUAD	$0x00015024acefadc5	// vpxor ymm5, ymm10, ymmword ptr [rsp + 0x150]
+	BYTE	$0x00
+	LONG	$0xcef5e3c4	// vgf2p8affineqb ymm1, ymm1, ymm0, 0x0
+	WORD	$0x00c8
+	LONG	$0xe4efd5c5	// vpxor ymm4, ymm5, ymm4
+	QUAD	$0x00019024acefb5c5	// vpxor ymm5, ymm9, ymmword ptr [rsp + 0x190]
+	BYTE	$0x00
+	LONG	$0xc9efd5c5	// vpxor ymm1, ymm5, ymm1
+	LONG	$0x7f7ec1c4	// vmovdqu ymmword ptr [r10 + rcx - 0x20], ymm2
+	WORD	$0x0a54
+	BYTE	$0xe0
+	QUAD	$0x000001c024ac8b48	// mov rbp, qword ptr [rsp + 0x1c0]
+	LONG	$0x5c7ffec5	// vmovdqu ymmword ptr [rbp + rcx - 0x20], ymm3
+	WORD	$0xe00d
+	LONG	$0x24748b4c	// mov r14, qword ptr [rsp + 0x18]
+	BYTE	$0x18
+	LONG	$0x7f7ec1c4	// vmovdqu ymmword ptr [r14 + rcx - 0x20], ymm4
+	WORD	$0x0e64
+	BYTE	$0xe0
+	LONG	$0x7f7ec1c4	// vmovdqu ymmword ptr [r13 + rcx - 0x20], ymm1
+	WORD	$0x0d4c
+	BYTE	$0xe0
+	LONG	$0x6f7ec1c4	// vmovdqu ymm4, ymmword ptr [r15 + rcx]
+	WORD	$0x0f24
+	LONG	$0x2c6ffec5	// vmovdqu ymm5, ymmword ptr [rax + rcx]
+	BYTE	$0x08
+	LONG	$0xe4ef55c5	// vpxor ymm12, ymm5, ymm4
+	QUAD	$0x0000f024a47ffec5	// vmovdqu ymmword ptr [rsp + 0xf0], ymm4
+	BYTE	$0x00
+	QUAD	$0x0000d024ac7ffec5	// vmovdqu ymmword ptr [rsp + 0xd0], ymm5
+	BYTE	$0x00
+	LONG	$0x6f7ec1c4	// vmovdqu ymm1, ymmword ptr [r12 + rcx]
+	WORD	$0x0c0c
+	LONG	$0x146f7ec5	// vmovdqu ymm10, ymmword ptr [rdx + rcx]
+	BYTE	$0x0a
+	LONG	$0xf9ef2dc5	// vpxor ymm15, ymm10, ymm1
+	QUAD	$0x0000b024947f7ec5	// vmovdqu ymmword ptr [rsp + 0xb0], ymm10
+	BYTE	$0x00
+	QUAD	$0x000110248c7ffec5	// vmovdqu ymmword ptr [rsp + 0x110], ymm1
+	BYTE	$0x00
+	LONG	$0x146ffec5	// vmovdqu ymm2, ymmword ptr [rbx + rcx]
+	BYTE	$0x0b
+	LONG	$0xef05c1c4	// vpxor ymm7, ymm15, ymm12
+	BYTE	$0xfc
+	QUAD	$0x00009024bc7ffec5	// vmovdqu ymmword ptr [rsp + 0x90], ymm7
+	BYTE	$0x00
+	LONG	$0x6f7ec1c4	// vmovdqu ymm3, ymmword ptr [r8 + rcx]
+	WORD	$0x081c
+	WORD	$0x894d	// mov r12, r8
+	BYTE	$0xc4
+	LONG	$0xeaef65c5	// vpxor ymm13, ymm3, ymm2
+	QUAD	$0x000001d024bc8b4c	// mov r15, qword ptr [rsp + 0x1d0]
+	LONG	$0x6f7e41c4	// vmovdqu ymm9, ymmword ptr [r15 + rcx]
+	WORD	$0x0f0c
+	QUAD	$0x000001c824948b4c	// mov r10, qword ptr [rsp + 0x1c8]
+	LONG	$0x6f7e41c4	// vmovdqu ymm11, ymmword ptr [r10 + rcx]
+	WORD	$0x0a1c
+	LONG	$0xef2541c4	// vpxor ymm14, ymm11, ymm9
+	BYTE	$0xf1
+	LONG	$0xef0dc1c4	// vpxor ymm6, ymm14, ymm13
+	BYTE	$0xf5
+	LONG	$0xc7ef4dc5	// vpxor ymm8, ymm6, ymm7
+	LONG	$0xcebd63c4	// vgf2p8affineqb ymm8, ymm8, ymm0, 0x0
+	WORD	$0x00c0
+	LONG	$0xc6ef3dc5	// vpxor ymm8, ymm8, ymm6
+	LONG	$0xf4efedc5	// vpxor ymm6, ymm2, ymm4
+	QUAD	$0x00013024b47ffec5	// vmovdqu ymmword ptr [rsp + 0x130], ymm6
+	BYTE	$0x00
+	LONG	$0xe1efb5c5	// vpxor ymm4, ymm9, ymm1
+	QUAD	$0x00015024a47ffec5	// vmovdqu ymmword ptr [rsp + 0x150], ymm4
+	BYTE	$0x00
+	LONG	$0xcebde3c4	// vgf2p8affineqb ymm1, ymm8, ymm0, 0x0
+	WORD	$0x00c8
+	LONG	$0xc6ef5dc5	// vpxor ymm8, ymm4, ymm6
+	LONG	$0xc1ef3dc5	// vpxor ymm8, ymm8, ymm1
+	LONG	$0xf3efadc5	// vpxor ymm6, ymm10, ymm3
+	QUAD	$0x00017024b47ffec5	// vmovdqu ymmword ptr [rsp + 0x170], ymm6
+	BYTE	$0x00
+	LONG	$0xe5efa5c5	// vpxor ymm4, ymm11, ymm5
+	QUAD	$0x00019024a47ffec5	// vmovdqu ymmword ptr [rsp + 0x190], ymm4
+	BYTE	$0x00
+	LONG	$0xf6efddc5	// vpxor ymm6, ymm4, ymm6
+	LONG	$0xc9efcdc5	// vpxor ymm1, ymm6, ymm1
+	LONG	$0x4c7ffec5	// vmovdqu ymmword ptr [rsp + 0x50], ymm1
+	WORD	$0x5024
+	LONG	$0xcaefa5c5	// vpxor ymm1, ymm11, ymm2
+	LONG	$0xebefb5c5	// vpxor ymm5, ymm9, ymm3
+	LONG	$0x24448b48	// mov rax, qword ptr [rsp + 0x30]
+	BYTE	$0x30
+	LONG	$0x1c6ffec5	// vmovdqu ymm3, ymmword ptr [rax + rcx]
+	BYTE	$0x08
+	LONG	$0x5c7ffec5	// vmovdqu ymmword ptr [rsp + 0x70], ymm3
+	WORD	$0x7024
+	LONG	$0x24548b48	// mov rdx, qword ptr [rsp + 0x28]
+	BYTE	$0x28
+	LONG	$0x0c6f7ec5	// vmovdqu ymm9, ymmword ptr [rdx + rcx]
+	BYTE	$0x0a
+	LONG	$0xdbefb5c5	// vpxor ymm3, ymm9, ymm3
+	LONG	$0xe3eff5c5	// vpxor ymm4, ymm1, ymm3
+	LONG	$0x6f7e41c4	// vmovdqu ymm10, ymmword ptr [r11 + rcx]
+	WORD	$0x0b14
+	LONG	$0x6f7e41c4	// vmovdqu ymm11, ymmword ptr [r9 + rcx]
+	WORD	$0x091c
+	LONG	$0xef25c1c4	// vpxor ymm1, ymm11, ymm10
+	BYTE	$0xca
+	LONG	$0xf9ef85c5	// vpxor ymm7, ymm15, ymm1
+	LONG	$0xf1ef9dc5	// vpxor ymm6, ymm12, ymm1
+	LONG	$0xe7efddc5	// vpxor ymm4, ymm4, ymm7
+	LONG	$0xebefd5c5	// vpxor ymm5, ymm5, ymm3
+	LONG	$0xeeefd5c5	// vpxor ymm5, ymm5, ymm6
+	LONG	$0xcebde3c4	// vgf2p8affineqb ymm2, ymm8, ymm0, 0x0
+	WORD	$0x00d0
+	LONG	$0x4c6ffec5	// vmovdqu ymm1, ymmword ptr [rsp + 0x50]
+	WORD	$0x5024
+	LONG	$0xcef5e3c4	// vgf2p8affineqb ymm1, ymm1, ymm0, 0x0
+	WORD	$0x00c8
+	LONG	$0xc2ef5dc5	// vpxor ymm8, ymm4, ymm2
+	LONG	$0xd2efd5c5	// vpxor ymm2, ymm5, ymm2
+	LONG	$0xe9efd5c5	// vpxor ymm5, ymm5, ymm1
+	LONG	$0xc9efddc5	// vpxor ymm1, ymm4, ymm1
+	LONG	$0xcebde3c4	// vgf2p8affineqb ymm4, ymm8, ymm0, 0x0
+	WORD	$0x00e0
+	LONG	$0xf6ef8dc5	// vpxor ymm6, ymm14, ymm6
+	LONG	$0xe4efcdc5	// vpxor ymm4, ymm6, ymm4
+	LONG	$0xceede3c4	// vgf2p8affineqb ymm2, ymm2, ymm0, 0x0
+	WORD	$0x00d0
+	LONG	$0xf7ef95c5	// vpxor ymm6, ymm13, ymm7
+	LONG	$0xd2efcdc5	// vpxor ymm2, ymm6, ymm2
+	LONG	$0xced5e3c4	// vgf2p8affineqb ymm5, ymm5, ymm0, 0x0
+	WORD	$0x00e8
+	LONG	$0xef05c1c4	// vpxor ymm6, ymm15, ymm14
+	BYTE	$0xf6
+	LONG	$0xf3efcdc5	// vpxor ymm6, ymm6, ymm3
+	LONG	$0xedefcdc5	// vpxor ymm5, ymm6, ymm5
+	LONG	$0xef1dc1c4	// vpxor ymm6, ymm12, ymm13
+	BYTE	$0xf5
+	LONG	$0xdbefcdc5	// vpxor ymm3, ymm6, ymm3
+	LONG	$0xcef5e3c4	// vgf2p8affineqb ymm1, ymm1, ymm0, 0x0
+	WORD	$0x00c8
+	LONG	$0xc9efe5c5	// vpxor ymm1, ymm3, ymm1
+	LONG	$0xef35c1c4	// vpxor ymm3, ymm9, ymm11
+	BYTE	$0xdb
+	LONG	$0xf3ef95c5	// vpxor ymm6, ymm13, ymm3
+	QUAD	$0x00009024a46f7ec5	// vmovdqu ymm12, ymmword ptr [rsp + 0x90]
+	BYTE	$0x00
+	LONG	$0xf6ef9dc5	// vpxor ymm6, ymm12, ymm6
+	LONG	$0x6c6f7ec5	// vmovdqu ymm13, ymmword ptr [rsp + 0x70]
+	WORD	$0x7024
+	LONG	$0xef15c1c4	// vpxor ymm7, ymm13, ymm10
+	BYTE	$0xfa
+	LONG	$0xc7ef0dc5	// vpxor ymm8, ymm14, ymm7
+	LONG	$0xef3d41c4	// vpxor ymm8, ymm8, ymm12
+	BYTE	$0xc4
+	LONG	$0xcedde3c4	// vgf2p8affineqb ymm4, ymm4, ymm0, 0x0
+	WORD	$0x00e0
+	LONG	$0xe6efddc5	// vpxor ymm4, ymm4, ymm6
+	LONG	$0xced5e3c4	// vgf2p8affineqb ymm5, ymm5, ymm0, 0x0
+	WORD	$0x00e8
+	LONG	$0xeeefd5c5	// vpxor ymm5, ymm5, ymm6
+	LONG	$0xceede3c4	// vgf2p8affineqb ymm2, ymm2, ymm0, 0x0
+	WORD	$0x00d0
+	LONG	$0xd2efbdc5	// vpxor ymm2, ymm8, ymm2
+	LONG	$0xcef5e3c4	// vgf2p8affineqb ymm1, ymm1, ymm0, 0x0
+	WORD	$0x00c8
+	LONG	$0xc9efbdc5	// vpxor ymm1, ymm8, ymm1
+	QUAD	$0x0000b024b46ffec5	// vmovdqu ymm6, ymmword ptr [rsp + 0xb0]
+	BYTE	$0x00
+	QUAD	$0x0000f024b4efcdc5	// vpxor ymm6, ymm6, ymmword ptr [rsp + 0xf0]
+	BYTE	$0x00
+	LONG	$0xf7efcdc5	// vpxor ymm6, ymm6, ymm7
+	QUAD	$0x0000d024bc6ffec5	// vmovdqu ymm7, ymmword ptr [rsp + 0xd0]
+	BYTE	$0x00
+	QUAD	$0x00011024bcefc5c5	// vpxor ymm7, ymm7, ymmword ptr [rsp + 0x110]
+	BYTE	$0x00
+	LONG	$0xdbefc5c5	// vpxor ymm3, ymm7, ymm3
+	LONG	$0xcedde3c4	// vgf2p8affineqb ymm4, ymm4, ymm0, 0x0
+	WORD	$0x00e0
+	LONG	$0xe6efddc5	// vpxor ymm4, ymm4, ymm6
+	LONG	$0xced5e3c4	// vgf2p8affineqb ymm5, ymm5, ymm0, 0x0
+	WORD	$0x00e8
+	LONG	$0xeeefd5c5	// vpxor ymm5, ymm5, ymm6
+	LONG	$0xceede3c4	// vgf2p8affineqb ymm2, ymm2, ymm0, 0x0
+	WORD	$0x00d0
+	LONG	$0xd3efedc5	// vpxor ymm2, ymm2, ymm3
+	LONG	$0xcef5e3c4	// vgf2p8affineqb ymm1, ymm1, ymm0, 0x0
+	WORD	$0x00c8
+	LONG	$0xcbeff5c5	// vpxor ymm1, ymm1, ymm3
+	QUAD	$0x000130249cefadc5	// vpxor ymm3, ymm10, ymmword ptr [rsp + 0x130]
+	BYTE	$0x00
+	LONG	$0xcedde3c4	// vgf2p8affineqb ymm4, ymm4, ymm0, 0x0
+	WORD	$0x00e0
+	LONG	$0xdcefe5c5	// vpxor ymm3, ymm3, ymm4
+	QUAD	$0x00015024a4efa5c5	// vpxor ymm4, ymm11, ymmword ptr [rsp + 0x150]
+	BYTE	$0x00
+	LONG	$0xceede3c4	// vgf2p8affineqb ymm2, ymm2, ymm0, 0x0
+	WORD	$0x00d0
+	LONG	$0xd2efddc5	// vpxor ymm2, ymm4, ymm2
+	QUAD	$0x00017024a4ef95c5	// vpxor ymm4, ymm13, ymmword ptr [rsp + 0x170]
+	BYTE	$0x00
+	LONG	$0xced5e3c4	// vgf2p8affineqb ymm5, ymm5, ymm0, 0x0
+	WORD	$0x00e8
+	LONG	$0xe5efddc5	// vpxor ymm4, ymm4, ymm5
+	QUAD	$0x00019024acefb5c5	// vpxor ymm5, ymm9, ymmword ptr [rsp + 0x190]
+	BYTE	$0x00
+	LONG	$0xcef5e3c4	// vgf2p8affineqb ymm1, ymm1, ymm0, 0x0
+	WORD	$0x00c8
+	LONG	$0xc9efd5c5	// vpxor ymm1, ymm5, ymm1
+	QUAD	$0x000001e024848b4c	// mov r8, qword ptr [rsp + 0x1e0]
+	LONG	$0x7f7ec1c4	// vmovdqu ymmword ptr [r8 + rcx], ymm3
+	WORD	$0x081c
+	WORD	$0x8948	// mov rbx, rbp
+	BYTE	$0xeb
+	LONG	$0x547ffec5	// vmovdqu ymmword ptr [rbp + rcx], ymm2
+	WORD	$0x000d
+	LONG	$0x7f7ec1c4	// vmovdqu ymmword ptr [r14 + rcx], ymm4
+	WORD	$0x0e24
+	LONG	$0x7f7ec1c4	// vmovdqu ymmword ptr [r13 + rcx], ymm1
+	WORD	$0x0d4c
+	BYTE	$0x00
+	LONG	$0x80ed8349	// sub r13, -0x80
+	LONG	$0x246c894c	// mov qword ptr [rsp + 0x20], r13
+	BYTE	$0x20
+	LONG	$0x80ea8348	// sub rdx, -0x80
+	LONG	$0x80e88348	// sub rax, -0x80
+	LONG	$0x80ee8349	// sub r14, -0x80
+	LONG	$0x2474894c	// mov qword ptr [rsp + 0x18], r14
+	BYTE	$0x18
+	LONG	$0x80e98349	// sub r9, -0x80
+	WORD	$0x894c	// mov rsi, r9
+	BYTE	$0xce
+	WORD	$0x894c	// mov rbp, r11
+	BYTE	$0xdd
+	LONG	$0x80ed8348	// sub rbp, -0x80
+	WORD	$0x894d	// mov r13, r10
+	BYTE	$0xd5
+	LONG	$0x80ed8349	// sub r13, -0x80
+	LONG	$0x80ef8349	// sub r15, -0x80
+	LONG	$0x80ec8349	// sub r12, -0x80
+	WORD	$0x8948	// mov rdi, rbx
+	BYTE	$0xdf
+	LONG	$0x80ef8348	// sub rdi, -0x80
+	LONG	$0x24748b4c	// mov r14, qword ptr [rsp + 0x38]
+	BYTE	$0x38
+	LONG	$0x80ee8349	// sub r14, -0x80
+	LONG	$0x245c8b4c	// mov r11, qword ptr [rsp + 0x40]
+	BYTE	$0x40
+	LONG	$0x80eb8349	// sub r11, -0x80
+	LONG	$0x24548b4c	// mov r10, qword ptr [rsp + 0x8]
+	BYTE	$0x08
+	LONG	$0x80ea8349	// sub r10, -0x80
+	LONG	$0x245c8b48	// mov rbx, qword ptr [rsp + 0x48]
+	BYTE	$0x48
+	LONG	$0x80eb8348	// sub rbx, -0x80
+	LONG	$0x244c8b4c	// mov r9, qword ptr [rsp + 0x10]
+	BYTE	$0x10
+	LONG	$0x80e98349	// sub r9, -0x80
+	LONG	$0x80e88349	// sub r8, -0x80
+	QUAD	$0x000001b8248cff48	// dec qword ptr [rsp + 0x1b8]
+	LONG	$0xf42c850f	// jne 0xe0 <.text+0xe0>
+	WORD	$0xffff
+	LONG	$0x18c48148	// add rsp, 0x218
+	WORD	$0x0002
+	BYTE	$0x00
+	BYTE	$0x5b	// pop rbx
+	WORD	$0x5c41	// pop r12
+	WORD	$0x5d41	// pop r13
+	WORD	$0x5e41	// pop r14
+	WORD	$0x5f41	// pop r15
+	BYTE	$0x5d	// pop rbp
+	WORD	$0xf8c5	// vzeroupper
+	BYTE	$0x77
+	BYTE	$0xc3	// ret
+
+// The constant pool the kernel reads by loads relative to the instruction pointer.
+	QUAD	$0x4000000000000000
+	LONG	$0x84881020
+	WORD	$0x0182
+	BYTE	$0x80
+
+// func mulGFNI256_12x4_32_cbit_u4(matrix []uint64, in [][]byte, out [][]byte, start int, n int)
+// The frame holds the 584 bytes of stack the kernel reaches, plus 128 more for the
+// return address of the call, the register save of the prologue and the alignment.
+TEXT ·mulGFNI256_12x4_32_cbit_u4(SB), $720-88
+	MOVQ	matrix_base+0(FP), DI
+	MOVQ	in_base+24(FP), SI
+	MOVQ	out_base+48(FP), DX
+	MOVQ	start+72(FP), CX
+	MOVQ	n+80(FP), R8
+	MOVQ	SP, BP
+	ANDQ	$-16, SP
+	CALL	·mulGFNI256_12x4_32_cbit_u4Kernel(SB)
+	MOVQ	BP, SP
+	RET
+
 // The machine code llc wrote for mulAvx2_12x4_cbit_u1 of avx2.mlir: 1243 bytes of code and 5
 // of constant pool, entered with the arguments in the registers of the System V
 // calling convention, and 520 bytes of stack below the pointer it is entered with.
@@ -7526,5 +10731,2812 @@ TEXT ·mulAvx2_12x4_cbit_u4(SB), $832-88
 	MOVQ	SP, BP
 	ANDQ	$-16, SP
 	CALL	·mulAvx2_12x4_cbit_u4Kernel(SB)
+	MOVQ	BP, SP
+	RET
+
+// The machine code llc wrote for mulAvx512BW_12x4_cbit_u1 of avx512bw.mlir: 1252 bytes of code and 4
+// of constant pool, entered with the arguments in the registers of the System V
+// calling convention, and 88 bytes of stack below the pointer it is entered with.
+TEXT ·mulAvx512BW_12x4_cbit_u1Kernel(SB), NOSPLIT|NOFRAME, $0-0
+	BYTE	$0x55	// push rbp
+	WORD	$0x5741	// push r15
+	WORD	$0x5641	// push r14
+	WORD	$0x5541	// push r13
+	WORD	$0x5441	// push r12
+	BYTE	$0x53	// push rbx
+	LONG	$0x28ec8348	// sub rsp, 0x28
+	LONG	$0x06e8c149	// shr r8, 0x6
+	LONG	$0x2444894c	// mov qword ptr [rsp + 0x10], r8
+	BYTE	$0x10
+	LONG	$0x04b5840f	// je 0x4d2 <.text+0x4d2>
+	WORD	$0x0000
+	WORD	$0x8948	// mov rdi, rdx
+	BYTE	$0xd7
+	WORD	$0x8b4c	// mov r9, qword ptr [rsi]
+	BYTE	$0x0e
+	LONG	$0x18568b4c	// mov r10, qword ptr [rsi + 0x18]
+	LONG	$0x305e8b4c	// mov r11, qword ptr [rsi + 0x30]
+	LONG	$0x485e8b48	// mov rbx, qword ptr [rsi + 0x48]
+	LONG	$0x60768b4c	// mov r14, qword ptr [rsi + 0x60]
+	LONG	$0x787e8b4c	// mov r15, qword ptr [rsi + 0x78]
+	LONG	$0x90a68b4c	// mov r12, qword ptr [rsi + 0x90]
+	WORD	$0x0000
+	BYTE	$0x00
+	LONG	$0xa8ae8b4c	// mov r13, qword ptr [rsi + 0xa8]
+	WORD	$0x0000
+	BYTE	$0x00
+	LONG	$0xc0ae8b48	// mov rbp, qword ptr [rsi + 0xc0]
+	WORD	$0x0000
+	BYTE	$0x00
+	LONG	$0xd8868b48	// mov rax, qword ptr [rsi + 0xd8]
+	WORD	$0x0000
+	BYTE	$0x00
+	LONG	$0xf0968b48	// mov rdx, qword ptr [rsi + 0xf0]
+	WORD	$0x0000
+	BYTE	$0x00
+	LONG	$0x08b68b48	// mov rsi, qword ptr [rsi + 0x108]
+	WORD	$0x0001
+	BYTE	$0x00
+	WORD	$0x8949	// mov r8, rdi
+	BYTE	$0xf8
+	WORD	$0x8b48	// mov rdi, qword ptr [rdi]
+	BYTE	$0x3f
+	LONG	$0x247c8948	// mov qword ptr [rsp + 0x8], rdi
+	BYTE	$0x08
+	LONG	$0x18788b49	// mov rdi, qword ptr [r8 + 0x18]
+	LONG	$0x243c8948	// mov qword ptr [rsp], rdi
+	WORD	$0x894c	// mov rdi, r8
+	BYTE	$0xc7
+	LONG	$0x30408b4d	// mov r8, qword ptr [r8 + 0x30]
+	LONG	$0x487f8b48	// mov rdi, qword ptr [rdi + 0x48]
+	QUAD	$0x045b0558487df262	// vpbroadcastd zmm0, dword ptr [rip + 0x45b] # 0x4e4 <GoKernelCodeEnd>
+	WORD	$0x0000
+	LONG	$0x00801f0f	// nop dword ptr [rax]
+	WORD	$0x0000
+	BYTE	$0x00
+	LONG	$0x244c894c	// mov qword ptr [rsp + 0x20], r9
+	BYTE	$0x20
+	LONG	$0x48fe5162	// vmovdqu64 zmm9, zmmword ptr [r9 + rcx]
+	WORD	$0x0c6f
+	BYTE	$0x09
+	LONG	$0x245c8948	// mov qword ptr [rsp + 0x18], rbx
+	BYTE	$0x18
+	LONG	$0x48fe7162	// vmovdqu64 zmm8, zmmword ptr [rbx + rcx]
+	WORD	$0x046f
+	BYTE	$0x0b
+	WORD	$0x894d	// mov r9, r10
+	BYTE	$0xd1
+	LONG	$0x48fe5162	// vmovdqu64 zmm10, zmmword ptr [r10 + rcx]
+	WORD	$0x146f
+	BYTE	$0x0a
+	LONG	$0x48bd5162	// vpxorq zmm15, zmm8, zmm9
+	WORD	$0xf9ef
+	WORD	$0x894d	// mov r10, r11
+	BYTE	$0xda
+	LONG	$0x48fe5162	// vmovdqu64 zmm12, zmmword ptr [r11 + rcx]
+	WORD	$0x246f
+	BYTE	$0x0b
+	WORD	$0x894d	// mov r11, r14
+	BYTE	$0xf3
+	LONG	$0x48fec162	// vmovdqu64 zmm18, zmmword ptr [r14 + rcx]
+	WORD	$0x146f
+	BYTE	$0x0e
+	LONG	$0x489dc162	// vpxorq zmm17, zmm12, zmm10
+	WORD	$0xcaef
+	WORD	$0x894d	// mov r14, r12
+	BYTE	$0xe6
+	LONG	$0x48fec162	// vmovdqu64 zmm19, zmmword ptr [r12 + rcx]
+	WORD	$0x1c6f
+	BYTE	$0x0c
+	LONG	$0x40e53162	// vpxorq zmm14, zmm19, zmm18
+	WORD	$0xf2ef
+	WORD	$0x894c	// mov rbx, r15
+	BYTE	$0xfb
+	LONG	$0x48fec162	// vmovdqu64 zmm20, zmmword ptr [r15 + rcx]
+	WORD	$0x246f
+	BYTE	$0x0f
+	LONG	$0x40f5c162	// vpxorq zmm16, zmm17, zmm15
+	WORD	$0xc7ef
+	WORD	$0x894d	// mov r15, r13
+	BYTE	$0xef
+	QUAD	$0x000d6c6f48fec162	// vmovdqu64 zmm21, zmmword ptr [r13 + rcx]
+	LONG	$0x40d53162	// vpxorq zmm13, zmm21, zmm20
+	WORD	$0xecef
+	LONG	$0x4895d162	// vpxorq zmm1, zmm13, zmm14
+	WORD	$0xceef
+	LONG	$0x48f5b162	// vpxorq zmm2, zmm1, zmm16
+	WORD	$0xd0ef
+	LONG	$0x487ef262	// vpmovb2m k1, zmm2
+	WORD	$0xca29
+	LONG	$0x486df162	// vpaddb zmm2, zmm2, zmm2
+	WORD	$0xd2fc
+	LONG	$0x48edf162	// vpxorq zmm3, zmm2, zmm0
+	WORD	$0xd8ef
+	LONG	$0x497ff162	// vmovdqu8 zmm2 {k1}, zmm3
+	WORD	$0xd36f
+	LONG	$0x40edd162	// vpxorq zmm4, zmm18, zmm9
+	WORD	$0xe1ef
+	LONG	$0x40ddd162	// vpxorq zmm3, zmm20, zmm10
+	WORD	$0xdaef
+	LONG	$0x48edf162	// vpxorq zmm5, zmm2, zmm1
+	WORD	$0xe9ef
+	LONG	$0x40e5d162	// vpxorq zmm2, zmm19, zmm12
+	WORD	$0xd4ef
+	LONG	$0x40d5d162	// vpxorq zmm1, zmm21, zmm8
+	WORD	$0xc8ef
+	LONG	$0x487ef262	// vpmovb2m k1, zmm5
+	WORD	$0xcd29
+	WORD	$0x8949	// mov r12, rbp
+	BYTE	$0xec
+	QUAD	$0x000d5c6f48fe7162	// vmovdqu64 zmm11, zmmword ptr [rbp + rcx]
+	LONG	$0x4855e162	// vpaddb zmm22, zmm5, zmm5
+	WORD	$0xf5fc
+	LONG	$0x40cdf162	// vpxorq zmm5, zmm22, zmm0
+	WORD	$0xe8ef
+	WORD	$0x8949	// mov r13, rax
+	BYTE	$0xc5
+	LONG	$0x48fef162	// vmovdqu64 zmm7, zmmword ptr [rax + rcx]
+	WORD	$0x3c6f
+	BYTE	$0x08
+	LONG	$0x48c5c162	// vpxorq zmm23, zmm7, zmm11
+	WORD	$0xfbef
+	LONG	$0x40c52162	// vpxorq zmm24, zmm23, zmm17
+	WORD	$0xc1ef
+	LONG	$0x497fe162	// vmovdqu8 zmm22 {k1}, zmm5
+	WORD	$0xf56f
+	LONG	$0x48fd2162	// vmovdqa64 zmm25, zmm22
+	WORD	$0xce6f
+	WORD	$0x8948	// mov rax, rdx
+	BYTE	$0xd0
+	LONG	$0x48fef162	// vmovdqu64 zmm6, zmmword ptr [rdx + rcx]
+	WORD	$0x346f
+	BYTE	$0x0a
+	WORD	$0x8948	// mov rdx, rsi
+	BYTE	$0xf2
+	LONG	$0x48fef162	// vmovdqu64 zmm5, zmmword ptr [rsi + rcx]
+	WORD	$0x2c6f
+	BYTE	$0x0e
+	LONG	$0x48d56162	// vpxorq zmm26, zmm5, zmm6
+	WORD	$0xd6ef
+	LONG	$0x48f5e362	// vpternlogq zmm22, zmm1, zmm2, 0x96 # zmm22 = zmm22 ^ zmm1 ^ zmm2
+	WORD	$0xf225
+	BYTE	$0x96
+	LONG	$0x40d5a162	// vpxorq zmm18, zmm21, zmm18
+	WORD	$0xd2ef
+	LONG	$0x40ad8362	// vpternlogq zmm18, zmm26, zmm24, 0x96 # zmm18 = zmm18 ^ zmm26 ^ zmm24
+	WORD	$0xd025
+	BYTE	$0x96
+	LONG	$0x40c5c162	// vpxorq zmm21, zmm23, zmm15
+	WORD	$0xefef
+	LONG	$0x40dda162	// vpxorq zmm19, zmm20, zmm19
+	WORD	$0xdbef
+	LONG	$0x40ada362	// vpternlogq zmm19, zmm26, zmm21, 0x96 # zmm19 = zmm19 ^ zmm26 ^ zmm21
+	WORD	$0xdd25
+	BYTE	$0x96
+	LONG	$0x48e56362	// vpternlogq zmm25, zmm3, zmm4, 0x96 # zmm25 = zmm25 ^ zmm3 ^ zmm4
+	WORD	$0xcc25
+	BYTE	$0x96
+	LONG	$0x487e9262	// vpmovb2m k1, zmm25
+	WORD	$0xc929
+	LONG	$0x40358162	// vpaddb zmm20, zmm25, zmm25
+	WORD	$0xe1fc
+	LONG	$0x40dde162	// vpxorq zmm23, zmm20, zmm0
+	WORD	$0xf8ef
+	LONG	$0x497fa162	// vmovdqu8 zmm20 {k1}, zmm23
+	WORD	$0xe76f
+	LONG	$0x40dda162	// vpxorq zmm23, zmm20, zmm18
+	WORD	$0xfaef
+	LONG	$0x40dda162	// vpxorq zmm20, zmm20, zmm19
+	WORD	$0xe3ef
+	LONG	$0x487eb262	// vpmovb2m k1, zmm22
+	WORD	$0xce29
+	LONG	$0x404da162	// vpaddb zmm22, zmm22, zmm22
+	WORD	$0xf6fc
+	LONG	$0x40cd6162	// vpxorq zmm25, zmm22, zmm0
+	WORD	$0xc8ef
+	LONG	$0x497f8162	// vmovdqu8 zmm22 {k1}, zmm25
+	WORD	$0xf16f
+	LONG	$0x40cda162	// vpxorq zmm19, zmm22, zmm19
+	WORD	$0xdbef
+	LONG	$0x40cda162	// vpxorq zmm18, zmm22, zmm18
+	WORD	$0xd2ef
+	LONG	$0x487eb262	// vpmovb2m k1, zmm23
+	WORD	$0xcf29
+	LONG	$0x4045a162	// vpaddb zmm22, zmm23, zmm23
+	WORD	$0xf7fc
+	LONG	$0x40cde162	// vpxorq zmm23, zmm22, zmm0
+	WORD	$0xf8ef
+	LONG	$0x497fa162	// vmovdqu8 zmm22 {k1}, zmm23
+	WORD	$0xf76f
+	LONG	$0x487eb262	// vpmovb2m k1, zmm20
+	WORD	$0xcc29
+	LONG	$0x40d5c362	// vpternlogq zmm22, zmm21, zmm13, 0x96 # zmm22 = zmm22 ^ zmm21 ^ zmm13
+	WORD	$0xf525
+	BYTE	$0x96
+	LONG	$0x405da162	// vpaddb zmm20, zmm20, zmm20
+	WORD	$0xe4fc
+	LONG	$0x40dde162	// vpxorq zmm21, zmm20, zmm0
+	WORD	$0xe8ef
+	LONG	$0x497fa162	// vmovdqu8 zmm20 {k1}, zmm21
+	WORD	$0xe56f
+	LONG	$0x487eb262	// vpmovb2m k1, zmm19
+	WORD	$0xcb29
+	LONG	$0x4065a162	// vpaddb zmm19, zmm19, zmm19
+	WORD	$0xdbfc
+	LONG	$0x40bdc362	// vpternlogq zmm20, zmm24, zmm14, 0x96 # zmm20 = zmm20 ^ zmm24 ^ zmm14
+	WORD	$0xe625
+	BYTE	$0x96
+	LONG	$0x40e5e162	// vpxorq zmm21, zmm19, zmm0
+	WORD	$0xe8ef
+	LONG	$0x497fa162	// vmovdqu8 zmm19 {k1}, zmm21
+	WORD	$0xdd6f
+	LONG	$0x40e5a162	// vpxorq zmm17, zmm19, zmm17
+	WORD	$0xc9ef
+	LONG	$0x487eb262	// vpmovb2m k1, zmm18
+	WORD	$0xca29
+	LONG	$0x406da162	// vpaddb zmm18, zmm18, zmm18
+	WORD	$0xd2fc
+	LONG	$0x40adc362	// vpternlogq zmm17, zmm26, zmm13, 0x96 # zmm17 = zmm17 ^ zmm26 ^ zmm13
+	WORD	$0xcd25
+	BYTE	$0x96
+	LONG	$0x40ede162	// vpxorq zmm19, zmm18, zmm0
+	WORD	$0xd8ef
+	LONG	$0x497fa162	// vmovdqu8 zmm18 {k1}, zmm19
+	WORD	$0xd36f
+	LONG	$0x40ed5162	// vpxorq zmm15, zmm18, zmm15
+	WORD	$0xffef
+	LONG	$0x40ad5362	// vpternlogq zmm15, zmm26, zmm14, 0x96 # zmm15 = zmm15 ^ zmm26 ^ zmm14
+	WORD	$0xfe25
+	BYTE	$0x96
+	LONG	$0x48d5e162	// vpxorq zmm18, zmm5, zmm7
+	WORD	$0xd7ef
+	LONG	$0x40ed3362	// vpternlogq zmm14, zmm18, zmm16, 0x96 # zmm14 = zmm14 ^ zmm18 ^ zmm16
+	WORD	$0xf025
+	BYTE	$0x96
+	LONG	$0x48cdc162	// vpxorq zmm19, zmm6, zmm11
+	WORD	$0xdbef
+	LONG	$0x40e53362	// vpternlogq zmm13, zmm19, zmm16, 0x96 # zmm13 = zmm13 ^ zmm19 ^ zmm16
+	WORD	$0xe825
+	BYTE	$0x96
+	LONG	$0x487eb262	// vpmovb2m k1, zmm22
+	WORD	$0xce29
+	LONG	$0x404da162	// vpaddb zmm16, zmm22, zmm22
+	WORD	$0xc6fc
+	LONG	$0x40fde162	// vpxorq zmm21, zmm16, zmm0
+	WORD	$0xe8ef
+	LONG	$0x497fa162	// vmovdqu8 zmm16 {k1}, zmm21
+	WORD	$0xc56f
+	LONG	$0x40fdc162	// vpxorq zmm16, zmm16, zmm14
+	WORD	$0xc6ef
+	LONG	$0x487eb262	// vpmovb2m k1, zmm20
+	WORD	$0xcc29
+	LONG	$0x405da162	// vpaddb zmm20, zmm20, zmm20
+	WORD	$0xe4fc
+	LONG	$0x40dde162	// vpxorq zmm21, zmm20, zmm0
+	WORD	$0xe8ef
+	LONG	$0x497fa162	// vmovdqu8 zmm20 {k1}, zmm21
+	WORD	$0xe56f
+	LONG	$0x40ddc162	// vpxorq zmm20, zmm20, zmm13
+	WORD	$0xe5ef
+	LONG	$0x487eb262	// vpmovb2m k1, zmm17
+	WORD	$0xc929
+	LONG	$0x4075a162	// vpaddb zmm17, zmm17, zmm17
+	WORD	$0xc9fc
+	LONG	$0x40f5e162	// vpxorq zmm21, zmm17, zmm0
+	WORD	$0xe8ef
+	LONG	$0x497fa162	// vmovdqu8 zmm17 {k1}, zmm21
+	WORD	$0xcd6f
+	LONG	$0x487ed262	// vpmovb2m k1, zmm15
+	WORD	$0xcf29
+	LONG	$0x40f55162	// vpxorq zmm14, zmm17, zmm14
+	WORD	$0xf6ef
+	LONG	$0x48055162	// vpaddb zmm15, zmm15, zmm15
+	WORD	$0xfffc
+	LONG	$0x4885e162	// vpxorq zmm17, zmm15, zmm0
+	WORD	$0xc8ef
+	LONG	$0x497f3162	// vmovdqu8 zmm15 {k1}, zmm17
+	WORD	$0xf96f
+	LONG	$0x489dc362	// vpternlogq zmm19, zmm12, zmm9, 0x96 # zmm19 = zmm19 ^ zmm12 ^ zmm9
+	WORD	$0xd925
+	BYTE	$0x96
+	LONG	$0x48adc362	// vpternlogq zmm18, zmm10, zmm8, 0x96 # zmm18 = zmm18 ^ zmm10 ^ zmm8
+	WORD	$0xd025
+	BYTE	$0x96
+	LONG	$0x48855162	// vpxorq zmm8, zmm15, zmm13
+	WORD	$0xc5ef
+	LONG	$0x487eb262	// vpmovb2m k1, zmm16
+	WORD	$0xc829
+	LONG	$0x407d3162	// vpaddb zmm9, zmm16, zmm16
+	WORD	$0xc8fc
+	LONG	$0x48b57162	// vpxorq zmm10, zmm9, zmm0
+	WORD	$0xd0ef
+	LONG	$0x497f5162	// vmovdqu8 zmm9 {k1}, zmm10
+	WORD	$0xca6f
+	LONG	$0x487eb262	// vpmovb2m k1, zmm20
+	WORD	$0xcc29
+	LONG	$0x48b53162	// vpxorq zmm9, zmm9, zmm19
+	WORD	$0xcbef
+	LONG	$0x405d3162	// vpaddb zmm10, zmm20, zmm20
+	WORD	$0xd4fc
+	LONG	$0x48ad7162	// vpxorq zmm12, zmm10, zmm0
+	WORD	$0xe0ef
+	LONG	$0x497f5162	// vmovdqu8 zmm10 {k1}, zmm12
+	WORD	$0xd46f
+	LONG	$0x487ed262	// vpmovb2m k1, zmm14
+	WORD	$0xce29
+	LONG	$0x480d5162	// vpaddb zmm12, zmm14, zmm14
+	WORD	$0xe6fc
+	LONG	$0x48ad3162	// vpxorq zmm10, zmm10, zmm18
+	WORD	$0xd2ef
+	LONG	$0x489d7162	// vpxorq zmm13, zmm12, zmm0
+	WORD	$0xe8ef
+	LONG	$0x497f5162	// vmovdqu8 zmm12 {k1}, zmm13
+	WORD	$0xe56f
+	LONG	$0x487ed262	// vpmovb2m k1, zmm8
+	WORD	$0xc829
+	LONG	$0x483d5162	// vpaddb zmm8, zmm8, zmm8
+	WORD	$0xc0fc
+	LONG	$0x48bd7162	// vpxorq zmm13, zmm8, zmm0
+	WORD	$0xe8ef
+	LONG	$0x489d3162	// vpxorq zmm12, zmm12, zmm19
+	WORD	$0xe3ef
+	LONG	$0x497f5162	// vmovdqu8 zmm8 {k1}, zmm13
+	WORD	$0xc56f
+	LONG	$0x48bd3162	// vpxorq zmm8, zmm8, zmm18
+	WORD	$0xc2ef
+	LONG	$0x487ed262	// vpmovb2m k1, zmm9
+	WORD	$0xc929
+	LONG	$0x48355162	// vpaddb zmm9, zmm9, zmm9
+	WORD	$0xc9fc
+	LONG	$0x48b57162	// vpxorq zmm13, zmm9, zmm0
+	WORD	$0xe8ef
+	LONG	$0x497f5162	// vmovdqu8 zmm9 {k1}, zmm13
+	WORD	$0xcd6f
+	LONG	$0x48a57362	// vpternlogq zmm9, zmm11, zmm4, 0x96 # zmm9 = zmm9 ^ zmm11 ^ zmm4
+	WORD	$0xcc25
+	BYTE	$0x96
+	LONG	$0x487ed262	// vpmovb2m k1, zmm10
+	WORD	$0xca29
+	LONG	$0x482dd162	// vpaddb zmm4, zmm10, zmm10
+	WORD	$0xe2fc
+	LONG	$0x48dd7162	// vpxorq zmm10, zmm4, zmm0
+	WORD	$0xd0ef
+	LONG	$0x497fd162	// vmovdqu8 zmm4 {k1}, zmm10
+	WORD	$0xe26f
+	LONG	$0x48c5f362	// vpternlogq zmm4, zmm7, zmm3, 0x96 # zmm4 = zmm4 ^ zmm7 ^ zmm3
+	WORD	$0xe325
+	BYTE	$0x96
+	LONG	$0x487ed262	// vpmovb2m k1, zmm12
+	WORD	$0xcc29
+	LONG	$0x481dd162	// vpaddb zmm3, zmm12, zmm12
+	WORD	$0xdcfc
+	LONG	$0x48e5f162	// vpxorq zmm7, zmm3, zmm0
+	WORD	$0xf8ef
+	LONG	$0x497ff162	// vmovdqu8 zmm3 {k1}, zmm7
+	WORD	$0xdf6f
+	LONG	$0x487ed262	// vpmovb2m k1, zmm8
+	WORD	$0xc829
+	LONG	$0x48cdf362	// vpternlogq zmm3, zmm6, zmm2, 0x96 # zmm3 = zmm3 ^ zmm6 ^ zmm2
+	WORD	$0xda25
+	BYTE	$0x96
+	LONG	$0x483dd162	// vpaddb zmm2, zmm8, zmm8
+	WORD	$0xd0fc
+	LONG	$0x48edf162	// vpxorq zmm6, zmm2, zmm0
+	WORD	$0xf0ef
+	LONG	$0x497ff162	// vmovdqu8 zmm2 {k1}, zmm6
+	WORD	$0xd66f
+	LONG	$0x48d5f362	// vpternlogq zmm2, zmm5, zmm1, 0x96 # zmm2 = zmm2 ^ zmm5 ^ zmm1
+	WORD	$0xd125
+	BYTE	$0x96
+	LONG	$0x24748b48	// mov rsi, qword ptr [rsp + 0x8]
+	BYTE	$0x08
+	LONG	$0x48fe7162	// vmovdqu64 zmmword ptr [rsi + rcx], zmm9
+	WORD	$0x0c7f
+	BYTE	$0x0e
+	LONG	$0x242c8b48	// mov rbp, qword ptr [rsp]
+	QUAD	$0x000d647f48fef162	// vmovdqu64 zmmword ptr [rbp + rcx], zmm4
+	LONG	$0x48fed162	// vmovdqu64 zmmword ptr [r8 + rcx], zmm3
+	WORD	$0x1c7f
+	BYTE	$0x08
+	LONG	$0x48fef162	// vmovdqu64 zmmword ptr [rdi + rcx], zmm2
+	WORD	$0x147f
+	BYTE	$0x0f
+	LONG	$0x40c58348	// add rbp, 0x40
+	LONG	$0x242c8948	// mov qword ptr [rsp], rbp
+	LONG	$0x40c68348	// add rsi, 0x40
+	LONG	$0x24748948	// mov qword ptr [rsp + 0x8], rsi
+	BYTE	$0x08
+	LONG	$0x40c28348	// add rdx, 0x40
+	WORD	$0x8948	// mov rsi, rdx
+	BYTE	$0xd6
+	LONG	$0x40c08348	// add rax, 0x40
+	WORD	$0x8948	// mov rdx, rax
+	BYTE	$0xc2
+	LONG	$0x40c78348	// add rdi, 0x40
+	LONG	$0x40c58349	// add r13, 0x40
+	WORD	$0x894c	// mov rax, r13
+	BYTE	$0xe8
+	LONG	$0x40c48349	// add r12, 0x40
+	WORD	$0x894c	// mov rbp, r12
+	BYTE	$0xe5
+	LONG	$0x40c78349	// add r15, 0x40
+	WORD	$0x894d	// mov r13, r15
+	BYTE	$0xfd
+	LONG	$0x40c38348	// add rbx, 0x40
+	WORD	$0x8949	// mov r15, rbx
+	BYTE	$0xdf
+	LONG	$0x40c68349	// add r14, 0x40
+	WORD	$0x894d	// mov r12, r14
+	BYTE	$0xf4
+	LONG	$0x40c08349	// add r8, 0x40
+	LONG	$0x40c38349	// add r11, 0x40
+	WORD	$0x894d	// mov r14, r11
+	BYTE	$0xde
+	LONG	$0x40c28349	// add r10, 0x40
+	WORD	$0x894d	// mov r11, r10
+	BYTE	$0xd3
+	LONG	$0x40c18349	// add r9, 0x40
+	WORD	$0x894d	// mov r10, r9
+	BYTE	$0xca
+	LONG	$0x245c8b48	// mov rbx, qword ptr [rsp + 0x18]
+	BYTE	$0x18
+	LONG	$0x40c38348	// add rbx, 0x40
+	LONG	$0x244c8b4c	// mov r9, qword ptr [rsp + 0x20]
+	BYTE	$0x20
+	LONG	$0x40c18349	// add r9, 0x40
+	LONG	$0x244cff48	// dec qword ptr [rsp + 0x10]
+	BYTE	$0x10
+	LONG	$0xfbbe850f	// jne 0x90 <.text+0x90>
+	WORD	$0xffff
+	LONG	$0x28c48348	// add rsp, 0x28
+	BYTE	$0x5b	// pop rbx
+	WORD	$0x5c41	// pop r12
+	WORD	$0x5d41	// pop r13
+	WORD	$0x5e41	// pop r14
+	WORD	$0x5f41	// pop r15
+	BYTE	$0x5d	// pop rbp
+	WORD	$0xf8c5	// vzeroupper
+	BYTE	$0x77
+	BYTE	$0xc3	// ret
+
+// The constant pool the kernel reads by loads relative to the instruction pointer.
+	LONG	$0x1d1d1d1d
+
+// func mulAvx512BW_12x4_cbit_u1(matrix []uint64, in [][]byte, out [][]byte, start int, n int)
+// The frame holds the 88 bytes of stack the kernel reaches, plus 128 more for the
+// return address of the call, the register save of the prologue and the alignment.
+TEXT ·mulAvx512BW_12x4_cbit_u1(SB), $224-88
+	MOVQ	matrix_base+0(FP), DI
+	MOVQ	in_base+24(FP), SI
+	MOVQ	out_base+48(FP), DX
+	MOVQ	start+72(FP), CX
+	MOVQ	n+80(FP), R8
+	MOVQ	SP, BP
+	ANDQ	$-16, SP
+	CALL	·mulAvx512BW_12x4_cbit_u1Kernel(SB)
+	MOVQ	BP, SP
+	RET
+
+// The machine code llc wrote for mulAvx512BW_12x4_cbit_u2 of avx512bw.mlir: 2279 bytes of code and 5
+// of constant pool, entered with the arguments in the registers of the System V
+// calling convention, and 96 bytes of stack below the pointer it is entered with.
+TEXT ·mulAvx512BW_12x4_cbit_u2Kernel(SB), NOSPLIT|NOFRAME, $0-0
+	BYTE	$0x55	// push rbp
+	WORD	$0x5741	// push r15
+	WORD	$0x5641	// push r14
+	WORD	$0x5541	// push r13
+	WORD	$0x5441	// push r12
+	BYTE	$0x53	// push rbx
+	LONG	$0x30ec8348	// sub rsp, 0x30
+	LONG	$0x07e8c149	// shr r8, 0x7
+	LONG	$0x2444894c	// mov qword ptr [rsp + 0x28], r8
+	BYTE	$0x28
+	LONG	$0x08b8840f	// je 0x8d5 <.text+0x8d5>
+	WORD	$0x0000
+	WORD	$0x8948	// mov rdi, rdx
+	BYTE	$0xd7
+	WORD	$0x8b48	// mov rax, qword ptr [rsi]
+	BYTE	$0x06
+	LONG	$0x24448948	// mov qword ptr [rsp + 0x8], rax
+	BYTE	$0x08
+	LONG	$0x18468b48	// mov rax, qword ptr [rsi + 0x18]
+	LONG	$0x24048948	// mov qword ptr [rsp], rax
+	LONG	$0x305e8b4c	// mov r11, qword ptr [rsi + 0x30]
+	LONG	$0x485e8b48	// mov rbx, qword ptr [rsi + 0x48]
+	LONG	$0x60768b4c	// mov r14, qword ptr [rsi + 0x60]
+	LONG	$0x787e8b4c	// mov r15, qword ptr [rsi + 0x78]
+	LONG	$0x90a68b4c	// mov r12, qword ptr [rsi + 0x90]
+	WORD	$0x0000
+	BYTE	$0x00
+	LONG	$0xa8ae8b4c	// mov r13, qword ptr [rsi + 0xa8]
+	WORD	$0x0000
+	BYTE	$0x00
+	LONG	$0xc0ae8b48	// mov rbp, qword ptr [rsi + 0xc0]
+	WORD	$0x0000
+	BYTE	$0x00
+	LONG	$0xd8968b4c	// mov r10, qword ptr [rsi + 0xd8]
+	WORD	$0x0000
+	BYTE	$0x00
+	LONG	$0xf08e8b4c	// mov r9, qword ptr [rsi + 0xf0]
+	WORD	$0x0000
+	BYTE	$0x00
+	LONG	$0x08968b48	// mov rdx, qword ptr [rsi + 0x108]
+	WORD	$0x0001
+	BYTE	$0x00
+	WORD	$0x8b48	// mov rsi, qword ptr [rdi]
+	BYTE	$0x37
+	LONG	$0x18478b48	// mov rax, qword ptr [rdi + 0x18]
+	LONG	$0x30478b4c	// mov r8, qword ptr [rdi + 0x30]
+	LONG	$0x487f8b48	// mov rdi, qword ptr [rdi + 0x48]
+	LONG	$0x40c78348	// add rdi, 0x40
+	LONG	$0x40c08349	// add r8, 0x40
+	LONG	$0x40c08348	// add rax, 0x40
+	LONG	$0x24448948	// mov qword ptr [rsp + 0x10], rax
+	BYTE	$0x10
+	LONG	$0x40c68348	// add rsi, 0x40
+	LONG	$0x24748948	// mov qword ptr [rsp + 0x18], rsi
+	BYTE	$0x18
+	LONG	$0x40c28348	// add rdx, 0x40
+	LONG	$0x40c18349	// add r9, 0x40
+	WORD	$0x894c	// mov rax, r9
+	BYTE	$0xc8
+	LONG	$0x40c28349	// add r10, 0x40
+	WORD	$0x894c	// mov rsi, r10
+	BYTE	$0xd6
+	LONG	$0x40c58348	// add rbp, 0x40
+	LONG	$0x40c58349	// add r13, 0x40
+	LONG	$0x40c78349	// add r15, 0x40
+	LONG	$0x40c48349	// add r12, 0x40
+	LONG	$0x40c68349	// add r14, 0x40
+	LONG	$0x40c38349	// add r11, 0x40
+	LONG	$0x24148b4c	// mov r10, qword ptr [rsp]
+	LONG	$0x40c28349	// add r10, 0x40
+	LONG	$0x40c38348	// add rbx, 0x40
+	LONG	$0x244c8b4c	// mov r9, qword ptr [rsp + 0x8]
+	BYTE	$0x08
+	LONG	$0x40c18349	// add r9, 0x40
+	QUAD	$0x080c0558487df262	// vpbroadcastd zmm0, dword ptr [rip + 0x80c] # 0x8e8 <GoKernelCodeEnd+0x1>
+	WORD	$0x0000
+	LONG	$0x00401f0f	// nop dword ptr [rax]
+	LONG	$0x244c894c	// mov qword ptr [rsp + 0x8], r9
+	BYTE	$0x08
+	QUAD	$0xff094c6f48fe5162	// vmovdqu64 zmm9, zmmword ptr [r9 + rcx - 0x40]
+	LONG	$0x245c8948	// mov qword ptr [rsp + 0x20], rbx
+	BYTE	$0x20
+	QUAD	$0xff0b446f48fe7162	// vmovdqu64 zmm8, zmmword ptr [rbx + rcx - 0x40]
+	LONG	$0x2414894c	// mov qword ptr [rsp], r10
+	QUAD	$0xff0a546f48fe5162	// vmovdqu64 zmm10, zmmword ptr [r10 + rcx - 0x40]
+	LONG	$0x48bd5162	// vpxorq zmm15, zmm8, zmm9
+	WORD	$0xf9ef
+	WORD	$0x894d	// mov r10, r11
+	BYTE	$0xda
+	QUAD	$0xff0b646f48fe5162	// vmovdqu64 zmm12, zmmword ptr [r11 + rcx - 0x40]
+	WORD	$0x894d	// mov r11, r14
+	BYTE	$0xf3
+	QUAD	$0xff0e546f48fec162	// vmovdqu64 zmm18, zmmword ptr [r14 + rcx - 0x40]
+	LONG	$0x489dc162	// vpxorq zmm17, zmm12, zmm10
+	WORD	$0xcaef
+	WORD	$0x894d	// mov r14, r12
+	BYTE	$0xe6
+	QUAD	$0xff0c5c6f48fec162	// vmovdqu64 zmm19, zmmword ptr [r12 + rcx - 0x40]
+	LONG	$0x40e53162	// vpxorq zmm14, zmm19, zmm18
+	WORD	$0xf2ef
+	WORD	$0x894c	// mov rbx, r15
+	BYTE	$0xfb
+	QUAD	$0xff0f646f48fec162	// vmovdqu64 zmm20, zmmword ptr [r15 + rcx - 0x40]
+	LONG	$0x40f5c162	// vpxorq zmm16, zmm17, zmm15
+	WORD	$0xc7ef
+	WORD	$0x894d	// mov r15, r13
+	BYTE	$0xef
+	QUAD	$0xff0d6c6f48fec162	// vmovdqu64 zmm21, zmmword ptr [r13 + rcx - 0x40]
+	LONG	$0x40d53162	// vpxorq zmm13, zmm21, zmm20
+	WORD	$0xecef
+	LONG	$0x4895d162	// vpxorq zmm1, zmm13, zmm14
+	WORD	$0xceef
+	LONG	$0x48f5b162	// vpxorq zmm2, zmm1, zmm16
+	WORD	$0xd0ef
+	LONG	$0x487ef262	// vpmovb2m k1, zmm2
+	WORD	$0xca29
+	LONG	$0x486df162	// vpaddb zmm2, zmm2, zmm2
+	WORD	$0xd2fc
+	LONG	$0x48edf162	// vpxorq zmm3, zmm2, zmm0
+	WORD	$0xd8ef
+	LONG	$0x497ff162	// vmovdqu8 zmm2 {k1}, zmm3
+	WORD	$0xd36f
+	LONG	$0x40edd162	// vpxorq zmm5, zmm18, zmm9
+	WORD	$0xe9ef
+	LONG	$0x40ddd162	// vpxorq zmm3, zmm20, zmm10
+	WORD	$0xdaef
+	LONG	$0x48edf162	// vpxorq zmm4, zmm2, zmm1
+	WORD	$0xe1ef
+	LONG	$0x40e5d162	// vpxorq zmm2, zmm19, zmm12
+	WORD	$0xd4ef
+	LONG	$0x40d5d162	// vpxorq zmm1, zmm21, zmm8
+	WORD	$0xc8ef
+	LONG	$0x487ef262	// vpmovb2m k1, zmm4
+	WORD	$0xcc29
+	LONG	$0x485de162	// vpaddb zmm22, zmm4, zmm4
+	WORD	$0xf4fc
+	LONG	$0x40cdf162	// vpxorq zmm4, zmm22, zmm0
+	WORD	$0xe0ef
+	LONG	$0x497fe162	// vmovdqu8 zmm22 {k1}, zmm4
+	WORD	$0xf46f
+	LONG	$0x48fda162	// vmovdqa64 zmm23, zmm22
+	WORD	$0xfe6f
+	WORD	$0x8949	// mov r12, rbp
+	BYTE	$0xec
+	QUAD	$0xff0d5c6f48fe7162	// vmovdqu64 zmm11, zmmword ptr [rbp + rcx - 0x40]
+	WORD	$0x8949	// mov r13, rsi
+	BYTE	$0xf5
+	QUAD	$0xff0e7c6f48fef162	// vmovdqu64 zmm7, zmmword ptr [rsi + rcx - 0x40]
+	LONG	$0x48c54162	// vpxorq zmm24, zmm7, zmm11
+	WORD	$0xc3ef
+	LONG	$0x48f5e362	// vpternlogq zmm22, zmm1, zmm2, 0x96 # zmm22 = zmm22 ^ zmm1 ^ zmm2
+	WORD	$0xf225
+	BYTE	$0x96
+	WORD	$0x8948	// mov rsi, rax
+	BYTE	$0xc6
+	QUAD	$0xff08746f48fef162	// vmovdqu64 zmm6, zmmword ptr [rax + rcx - 0x40]
+	WORD	$0x8948	// mov rax, rdx
+	BYTE	$0xd0
+	QUAD	$0xff0a646f48fef162	// vmovdqu64 zmm4, zmmword ptr [rdx + rcx - 0x40]
+	LONG	$0x48dd6162	// vpxorq zmm25, zmm4, zmm6
+	WORD	$0xceef
+	LONG	$0x40bd2162	// vpxorq zmm26, zmm24, zmm17
+	WORD	$0xd1ef
+	LONG	$0x40d5a162	// vpxorq zmm18, zmm21, zmm18
+	WORD	$0xd2ef
+	LONG	$0x40b58362	// vpternlogq zmm18, zmm25, zmm26, 0x96 # zmm18 = zmm18 ^ zmm25 ^ zmm26
+	WORD	$0xd225
+	BYTE	$0x96
+	LONG	$0x40bdc162	// vpxorq zmm21, zmm24, zmm15
+	WORD	$0xefef
+	LONG	$0x40dda162	// vpxorq zmm19, zmm20, zmm19
+	WORD	$0xdbef
+	LONG	$0x40b5a362	// vpternlogq zmm19, zmm25, zmm21, 0x96 # zmm19 = zmm19 ^ zmm25 ^ zmm21
+	WORD	$0xdd25
+	BYTE	$0x96
+	LONG	$0x48e5e362	// vpternlogq zmm23, zmm3, zmm5, 0x96 # zmm23 = zmm23 ^ zmm3 ^ zmm5
+	WORD	$0xfd25
+	BYTE	$0x96
+	LONG	$0x487eb262	// vpmovb2m k1, zmm23
+	WORD	$0xcf29
+	LONG	$0x4045a162	// vpaddb zmm20, zmm23, zmm23
+	WORD	$0xe7fc
+	LONG	$0x40dde162	// vpxorq zmm23, zmm20, zmm0
+	WORD	$0xf8ef
+	LONG	$0x497fa162	// vmovdqu8 zmm20 {k1}, zmm23
+	WORD	$0xe76f
+	LONG	$0x487eb262	// vpmovb2m k1, zmm22
+	WORD	$0xce29
+	LONG	$0x40dda162	// vpxorq zmm23, zmm20, zmm18
+	WORD	$0xfaef
+	LONG	$0x404da162	// vpaddb zmm22, zmm22, zmm22
+	WORD	$0xf6fc
+	LONG	$0x40cd6162	// vpxorq zmm24, zmm22, zmm0
+	WORD	$0xc0ef
+	LONG	$0x497f8162	// vmovdqu8 zmm22 {k1}, zmm24
+	WORD	$0xf06f
+	LONG	$0x40cd2162	// vpxorq zmm24, zmm22, zmm19
+	WORD	$0xc3ef
+	LONG	$0x40cda162	// vpxorq zmm18, zmm22, zmm18
+	WORD	$0xd2ef
+	LONG	$0x40dda162	// vpxorq zmm19, zmm20, zmm19
+	WORD	$0xdbef
+	LONG	$0x487eb262	// vpmovb2m k1, zmm23
+	WORD	$0xcf29
+	LONG	$0x4045a162	// vpaddb zmm20, zmm23, zmm23
+	WORD	$0xe7fc
+	LONG	$0x40dde162	// vpxorq zmm22, zmm20, zmm0
+	WORD	$0xf0ef
+	LONG	$0x497fa162	// vmovdqu8 zmm20 {k1}, zmm22
+	WORD	$0xe66f
+	LONG	$0x487eb262	// vpmovb2m k1, zmm19
+	WORD	$0xcb29
+	LONG	$0x40d5c362	// vpternlogq zmm20, zmm21, zmm13, 0x96 # zmm20 = zmm20 ^ zmm21 ^ zmm13
+	WORD	$0xe525
+	BYTE	$0x96
+	LONG	$0x4065a162	// vpaddb zmm19, zmm19, zmm19
+	WORD	$0xdbfc
+	LONG	$0x40e5e162	// vpxorq zmm21, zmm19, zmm0
+	WORD	$0xe8ef
+	LONG	$0x497fa162	// vmovdqu8 zmm19 {k1}, zmm21
+	WORD	$0xdd6f
+	LONG	$0x487e9262	// vpmovb2m k1, zmm24
+	WORD	$0xc829
+	LONG	$0x403d8162	// vpaddb zmm21, zmm24, zmm24
+	WORD	$0xe8fc
+	LONG	$0x40adc362	// vpternlogq zmm19, zmm26, zmm14, 0x96 # zmm19 = zmm19 ^ zmm26 ^ zmm14
+	WORD	$0xde25
+	BYTE	$0x96
+	LONG	$0x40d5e162	// vpxorq zmm22, zmm21, zmm0
+	WORD	$0xf0ef
+	LONG	$0x497fa162	// vmovdqu8 zmm21 {k1}, zmm22
+	WORD	$0xee6f
+	LONG	$0x40d5a162	// vpxorq zmm17, zmm21, zmm17
+	WORD	$0xc9ef
+	LONG	$0x487eb262	// vpmovb2m k1, zmm18
+	WORD	$0xca29
+	LONG	$0x406da162	// vpaddb zmm18, zmm18, zmm18
+	WORD	$0xd2fc
+	LONG	$0x40b5c362	// vpternlogq zmm17, zmm25, zmm13, 0x96 # zmm17 = zmm17 ^ zmm25 ^ zmm13
+	WORD	$0xcd25
+	BYTE	$0x96
+	LONG	$0x40ede162	// vpxorq zmm21, zmm18, zmm0
+	WORD	$0xe8ef
+	LONG	$0x497fa162	// vmovdqu8 zmm18 {k1}, zmm21
+	WORD	$0xd56f
+	LONG	$0x40ed5162	// vpxorq zmm15, zmm18, zmm15
+	WORD	$0xffef
+	LONG	$0x40b55362	// vpternlogq zmm15, zmm25, zmm14, 0x96 # zmm15 = zmm15 ^ zmm25 ^ zmm14
+	WORD	$0xfe25
+	BYTE	$0x96
+	LONG	$0x48dde162	// vpxorq zmm18, zmm4, zmm7
+	WORD	$0xd7ef
+	LONG	$0x40ed3362	// vpternlogq zmm14, zmm18, zmm16, 0x96 # zmm14 = zmm14 ^ zmm18 ^ zmm16
+	WORD	$0xf025
+	BYTE	$0x96
+	LONG	$0x48cdc162	// vpxorq zmm21, zmm6, zmm11
+	WORD	$0xebef
+	LONG	$0x40d53362	// vpternlogq zmm13, zmm21, zmm16, 0x96 # zmm13 = zmm13 ^ zmm21 ^ zmm16
+	WORD	$0xe825
+	BYTE	$0x96
+	LONG	$0x487eb262	// vpmovb2m k1, zmm20
+	WORD	$0xcc29
+	LONG	$0x405da162	// vpaddb zmm16, zmm20, zmm20
+	WORD	$0xc4fc
+	LONG	$0x40fde162	// vpxorq zmm20, zmm16, zmm0
+	WORD	$0xe0ef
+	LONG	$0x497fa162	// vmovdqu8 zmm16 {k1}, zmm20
+	WORD	$0xc46f
+	LONG	$0x40fdc162	// vpxorq zmm16, zmm16, zmm14
+	WORD	$0xc6ef
+	LONG	$0x487eb262	// vpmovb2m k1, zmm19
+	WORD	$0xcb29
+	LONG	$0x4065a162	// vpaddb zmm19, zmm19, zmm19
+	WORD	$0xdbfc
+	LONG	$0x40e5e162	// vpxorq zmm20, zmm19, zmm0
+	WORD	$0xe0ef
+	LONG	$0x497fa162	// vmovdqu8 zmm19 {k1}, zmm20
+	WORD	$0xdc6f
+	LONG	$0x40e5c162	// vpxorq zmm19, zmm19, zmm13
+	WORD	$0xddef
+	LONG	$0x487eb262	// vpmovb2m k1, zmm17
+	WORD	$0xc929
+	LONG	$0x4075a162	// vpaddb zmm17, zmm17, zmm17
+	WORD	$0xc9fc
+	LONG	$0x40f5e162	// vpxorq zmm20, zmm17, zmm0
+	WORD	$0xe0ef
+	LONG	$0x497fa162	// vmovdqu8 zmm17 {k1}, zmm20
+	WORD	$0xcc6f
+	LONG	$0x487ed262	// vpmovb2m k1, zmm15
+	WORD	$0xcf29
+	LONG	$0x40f55162	// vpxorq zmm14, zmm17, zmm14
+	WORD	$0xf6ef
+	LONG	$0x48055162	// vpaddb zmm15, zmm15, zmm15
+	WORD	$0xfffc
+	LONG	$0x4885e162	// vpxorq zmm17, zmm15, zmm0
+	WORD	$0xc8ef
+	LONG	$0x497f3162	// vmovdqu8 zmm15 {k1}, zmm17
+	WORD	$0xf96f
+	LONG	$0x48855162	// vpxorq zmm13, zmm15, zmm13
+	WORD	$0xedef
+	LONG	$0x489dc362	// vpternlogq zmm21, zmm12, zmm9, 0x96 # zmm21 = zmm21 ^ zmm12 ^ zmm9
+	WORD	$0xe925
+	BYTE	$0x96
+	LONG	$0x48adc362	// vpternlogq zmm18, zmm10, zmm8, 0x96 # zmm18 = zmm18 ^ zmm10 ^ zmm8
+	WORD	$0xd025
+	BYTE	$0x96
+	LONG	$0x487eb262	// vpmovb2m k1, zmm16
+	WORD	$0xc829
+	LONG	$0x407d3162	// vpaddb zmm8, zmm16, zmm16
+	WORD	$0xc0fc
+	LONG	$0x48bd7162	// vpxorq zmm9, zmm8, zmm0
+	WORD	$0xc8ef
+	LONG	$0x497f5162	// vmovdqu8 zmm8 {k1}, zmm9
+	WORD	$0xc16f
+	LONG	$0x487eb262	// vpmovb2m k1, zmm19
+	WORD	$0xcb29
+	LONG	$0x48bd3162	// vpxorq zmm8, zmm8, zmm21
+	WORD	$0xc5ef
+	LONG	$0x40653162	// vpaddb zmm9, zmm19, zmm19
+	WORD	$0xcbfc
+	LONG	$0x48b57162	// vpxorq zmm10, zmm9, zmm0
+	WORD	$0xd0ef
+	LONG	$0x497f5162	// vmovdqu8 zmm9 {k1}, zmm10
+	WORD	$0xca6f
+	LONG	$0x487ed262	// vpmovb2m k1, zmm14
+	WORD	$0xce29
+	LONG	$0x480d5162	// vpaddb zmm10, zmm14, zmm14
+	WORD	$0xd6fc
+	LONG	$0x48b53162	// vpxorq zmm9, zmm9, zmm18
+	WORD	$0xcaef
+	LONG	$0x48ad7162	// vpxorq zmm12, zmm10, zmm0
+	WORD	$0xe0ef
+	LONG	$0x497f5162	// vmovdqu8 zmm10 {k1}, zmm12
+	WORD	$0xd46f
+	LONG	$0x487ed262	// vpmovb2m k1, zmm13
+	WORD	$0xcd29
+	LONG	$0x48155162	// vpaddb zmm12, zmm13, zmm13
+	WORD	$0xe5fc
+	LONG	$0x489d7162	// vpxorq zmm13, zmm12, zmm0
+	WORD	$0xe8ef
+	LONG	$0x48ad3162	// vpxorq zmm10, zmm10, zmm21
+	WORD	$0xd5ef
+	LONG	$0x497f5162	// vmovdqu8 zmm12 {k1}, zmm13
+	WORD	$0xe56f
+	LONG	$0x489d3162	// vpxorq zmm12, zmm12, zmm18
+	WORD	$0xe2ef
+	LONG	$0x487ed262	// vpmovb2m k1, zmm8
+	WORD	$0xc829
+	LONG	$0x483d5162	// vpaddb zmm8, zmm8, zmm8
+	WORD	$0xc0fc
+	LONG	$0x48bd7162	// vpxorq zmm13, zmm8, zmm0
+	WORD	$0xe8ef
+	LONG	$0x497f5162	// vmovdqu8 zmm8 {k1}, zmm13
+	WORD	$0xc56f
+	LONG	$0x48a57362	// vpternlogq zmm8, zmm11, zmm5, 0x96 # zmm8 = zmm8 ^ zmm11 ^ zmm5
+	WORD	$0xc525
+	BYTE	$0x96
+	LONG	$0x487ed262	// vpmovb2m k1, zmm9
+	WORD	$0xc929
+	LONG	$0x4835d162	// vpaddb zmm5, zmm9, zmm9
+	WORD	$0xe9fc
+	LONG	$0x48d57162	// vpxorq zmm9, zmm5, zmm0
+	WORD	$0xc8ef
+	LONG	$0x497fd162	// vmovdqu8 zmm5 {k1}, zmm9
+	WORD	$0xe96f
+	LONG	$0x48c5f362	// vpternlogq zmm5, zmm7, zmm3, 0x96 # zmm5 = zmm5 ^ zmm7 ^ zmm3
+	WORD	$0xeb25
+	BYTE	$0x96
+	LONG	$0x487ed262	// vpmovb2m k1, zmm10
+	WORD	$0xca29
+	LONG	$0x482dd162	// vpaddb zmm3, zmm10, zmm10
+	WORD	$0xdafc
+	LONG	$0x48e5f162	// vpxorq zmm7, zmm3, zmm0
+	WORD	$0xf8ef
+	LONG	$0x497ff162	// vmovdqu8 zmm3 {k1}, zmm7
+	WORD	$0xdf6f
+	LONG	$0x487ed262	// vpmovb2m k1, zmm12
+	WORD	$0xcc29
+	LONG	$0x48cdf362	// vpternlogq zmm3, zmm6, zmm2, 0x96 # zmm3 = zmm3 ^ zmm6 ^ zmm2
+	WORD	$0xda25
+	BYTE	$0x96
+	LONG	$0x481dd162	// vpaddb zmm2, zmm12, zmm12
+	WORD	$0xd4fc
+	LONG	$0x48edf162	// vpxorq zmm6, zmm2, zmm0
+	WORD	$0xf0ef
+	LONG	$0x497ff162	// vmovdqu8 zmm2 {k1}, zmm6
+	WORD	$0xd66f
+	LONG	$0x48ddf362	// vpternlogq zmm2, zmm4, zmm1, 0x96 # zmm2 = zmm2 ^ zmm4 ^ zmm1
+	WORD	$0xd125
+	BYTE	$0x96
+	LONG	$0x24548b48	// mov rdx, qword ptr [rsp + 0x18]
+	BYTE	$0x18
+	QUAD	$0xff0a447f48fe7162	// vmovdqu64 zmmword ptr [rdx + rcx - 0x40], zmm8
+	LONG	$0x246c8b48	// mov rbp, qword ptr [rsp + 0x10]
+	BYTE	$0x10
+	QUAD	$0xff0d6c7f48fef162	// vmovdqu64 zmmword ptr [rbp + rcx - 0x40], zmm5
+	QUAD	$0xff085c7f48fed162	// vmovdqu64 zmmword ptr [r8 + rcx - 0x40], zmm3
+	QUAD	$0xff0f547f48fef162	// vmovdqu64 zmmword ptr [rdi + rcx - 0x40], zmm2
+	LONG	$0x244c8b4c	// mov r9, qword ptr [rsp + 0x8]
+	BYTE	$0x08
+	LONG	$0x48fe5162	// vmovdqu64 zmm9, zmmword ptr [r9 + rcx]
+	WORD	$0x0c6f
+	BYTE	$0x09
+	LONG	$0x244c8b4c	// mov r9, qword ptr [rsp + 0x20]
+	BYTE	$0x20
+	LONG	$0x48fe5162	// vmovdqu64 zmm8, zmmword ptr [r9 + rcx]
+	WORD	$0x046f
+	BYTE	$0x09
+	LONG	$0x240c8b4c	// mov r9, qword ptr [rsp]
+	LONG	$0x48fe5162	// vmovdqu64 zmm10, zmmword ptr [r9 + rcx]
+	WORD	$0x146f
+	BYTE	$0x09
+	LONG	$0x48bd5162	// vpxorq zmm15, zmm8, zmm9
+	WORD	$0xf9ef
+	LONG	$0x48fe5162	// vmovdqu64 zmm12, zmmword ptr [r10 + rcx]
+	WORD	$0x246f
+	BYTE	$0x0a
+	LONG	$0x48fec162	// vmovdqu64 zmm18, zmmword ptr [r11 + rcx]
+	WORD	$0x146f
+	BYTE	$0x0b
+	LONG	$0x489dc162	// vpxorq zmm17, zmm12, zmm10
+	WORD	$0xcaef
+	LONG	$0x48fec162	// vmovdqu64 zmm19, zmmword ptr [r14 + rcx]
+	WORD	$0x1c6f
+	BYTE	$0x0e
+	LONG	$0x40e53162	// vpxorq zmm14, zmm19, zmm18
+	WORD	$0xf2ef
+	LONG	$0x48fee162	// vmovdqu64 zmm20, zmmword ptr [rbx + rcx]
+	WORD	$0x246f
+	BYTE	$0x0b
+	LONG	$0x40f5c162	// vpxorq zmm16, zmm17, zmm15
+	WORD	$0xc7ef
+	LONG	$0x48fec162	// vmovdqu64 zmm21, zmmword ptr [r15 + rcx]
+	WORD	$0x2c6f
+	BYTE	$0x0f
+	LONG	$0x40d53162	// vpxorq zmm13, zmm21, zmm20
+	WORD	$0xecef
+	LONG	$0x4895d162	// vpxorq zmm1, zmm13, zmm14
+	WORD	$0xceef
+	LONG	$0x48f5b162	// vpxorq zmm2, zmm1, zmm16
+	WORD	$0xd0ef
+	LONG	$0x487ef262	// vpmovb2m k1, zmm2
+	WORD	$0xca29
+	LONG	$0x486df162	// vpaddb zmm2, zmm2, zmm2
+	WORD	$0xd2fc
+	LONG	$0x48edf162	// vpxorq zmm3, zmm2, zmm0
+	WORD	$0xd8ef
+	LONG	$0x497ff162	// vmovdqu8 zmm2 {k1}, zmm3
+	WORD	$0xd36f
+	LONG	$0x40edd162	// vpxorq zmm4, zmm18, zmm9
+	WORD	$0xe1ef
+	LONG	$0x40ddd162	// vpxorq zmm3, zmm20, zmm10
+	WORD	$0xdaef
+	LONG	$0x48edf162	// vpxorq zmm5, zmm2, zmm1
+	WORD	$0xe9ef
+	LONG	$0x40e5d162	// vpxorq zmm2, zmm19, zmm12
+	WORD	$0xd4ef
+	LONG	$0x40d5d162	// vpxorq zmm1, zmm21, zmm8
+	WORD	$0xc8ef
+	LONG	$0x487ef262	// vpmovb2m k1, zmm5
+	WORD	$0xcd29
+	LONG	$0x48fe5162	// vmovdqu64 zmm11, zmmword ptr [r12 + rcx]
+	WORD	$0x1c6f
+	BYTE	$0x0c
+	LONG	$0x4855e162	// vpaddb zmm22, zmm5, zmm5
+	WORD	$0xf5fc
+	LONG	$0x40cdf162	// vpxorq zmm5, zmm22, zmm0
+	WORD	$0xe8ef
+	QUAD	$0x000d7c6f48fed162	// vmovdqu64 zmm7, zmmword ptr [r13 + rcx]
+	LONG	$0x48c5c162	// vpxorq zmm23, zmm7, zmm11
+	WORD	$0xfbef
+	LONG	$0x40c52162	// vpxorq zmm24, zmm23, zmm17
+	WORD	$0xc1ef
+	LONG	$0x497fe162	// vmovdqu8 zmm22 {k1}, zmm5
+	WORD	$0xf56f
+	LONG	$0x48fd2162	// vmovdqa64 zmm25, zmm22
+	WORD	$0xce6f
+	LONG	$0x48fef162	// vmovdqu64 zmm6, zmmword ptr [rsi + rcx]
+	WORD	$0x346f
+	BYTE	$0x0e
+	LONG	$0x48fef162	// vmovdqu64 zmm5, zmmword ptr [rax + rcx]
+	WORD	$0x2c6f
+	BYTE	$0x08
+	LONG	$0x48d56162	// vpxorq zmm26, zmm5, zmm6
+	WORD	$0xd6ef
+	LONG	$0x48f5e362	// vpternlogq zmm22, zmm1, zmm2, 0x96 # zmm22 = zmm22 ^ zmm1 ^ zmm2
+	WORD	$0xf225
+	BYTE	$0x96
+	LONG	$0x40d5a162	// vpxorq zmm18, zmm21, zmm18
+	WORD	$0xd2ef
+	LONG	$0x40ad8362	// vpternlogq zmm18, zmm26, zmm24, 0x96 # zmm18 = zmm18 ^ zmm26 ^ zmm24
+	WORD	$0xd025
+	BYTE	$0x96
+	LONG	$0x40c5c162	// vpxorq zmm21, zmm23, zmm15
+	WORD	$0xefef
+	LONG	$0x40dda162	// vpxorq zmm19, zmm20, zmm19
+	WORD	$0xdbef
+	LONG	$0x40ada362	// vpternlogq zmm19, zmm26, zmm21, 0x96 # zmm19 = zmm19 ^ zmm26 ^ zmm21
+	WORD	$0xdd25
+	BYTE	$0x96
+	LONG	$0x48e56362	// vpternlogq zmm25, zmm3, zmm4, 0x96 # zmm25 = zmm25 ^ zmm3 ^ zmm4
+	WORD	$0xcc25
+	BYTE	$0x96
+	LONG	$0x487e9262	// vpmovb2m k1, zmm25
+	WORD	$0xc929
+	LONG	$0x40358162	// vpaddb zmm20, zmm25, zmm25
+	WORD	$0xe1fc
+	LONG	$0x40dde162	// vpxorq zmm23, zmm20, zmm0
+	WORD	$0xf8ef
+	LONG	$0x497fa162	// vmovdqu8 zmm20 {k1}, zmm23
+	WORD	$0xe76f
+	LONG	$0x40dda162	// vpxorq zmm23, zmm20, zmm18
+	WORD	$0xfaef
+	LONG	$0x40dda162	// vpxorq zmm20, zmm20, zmm19
+	WORD	$0xe3ef
+	LONG	$0x487eb262	// vpmovb2m k1, zmm22
+	WORD	$0xce29
+	LONG	$0x404da162	// vpaddb zmm22, zmm22, zmm22
+	WORD	$0xf6fc
+	LONG	$0x40cd6162	// vpxorq zmm25, zmm22, zmm0
+	WORD	$0xc8ef
+	LONG	$0x497f8162	// vmovdqu8 zmm22 {k1}, zmm25
+	WORD	$0xf16f
+	LONG	$0x40cda162	// vpxorq zmm19, zmm22, zmm19
+	WORD	$0xdbef
+	LONG	$0x40cda162	// vpxorq zmm18, zmm22, zmm18
+	WORD	$0xd2ef
+	LONG	$0x487eb262	// vpmovb2m k1, zmm23
+	WORD	$0xcf29
+	LONG	$0x4045a162	// vpaddb zmm22, zmm23, zmm23
+	WORD	$0xf7fc
+	LONG	$0x40cde162	// vpxorq zmm23, zmm22, zmm0
+	WORD	$0xf8ef
+	LONG	$0x497fa162	// vmovdqu8 zmm22 {k1}, zmm23
+	WORD	$0xf76f
+	LONG	$0x487eb262	// vpmovb2m k1, zmm20
+	WORD	$0xcc29
+	LONG	$0x40d5c362	// vpternlogq zmm22, zmm21, zmm13, 0x96 # zmm22 = zmm22 ^ zmm21 ^ zmm13
+	WORD	$0xf525
+	BYTE	$0x96
+	LONG	$0x405da162	// vpaddb zmm20, zmm20, zmm20
+	WORD	$0xe4fc
+	LONG	$0x40dde162	// vpxorq zmm21, zmm20, zmm0
+	WORD	$0xe8ef
+	LONG	$0x497fa162	// vmovdqu8 zmm20 {k1}, zmm21
+	WORD	$0xe56f
+	LONG	$0x487eb262	// vpmovb2m k1, zmm19
+	WORD	$0xcb29
+	LONG	$0x4065a162	// vpaddb zmm19, zmm19, zmm19
+	WORD	$0xdbfc
+	LONG	$0x40bdc362	// vpternlogq zmm20, zmm24, zmm14, 0x96 # zmm20 = zmm20 ^ zmm24 ^ zmm14
+	WORD	$0xe625
+	BYTE	$0x96
+	LONG	$0x40e5e162	// vpxorq zmm21, zmm19, zmm0
+	WORD	$0xe8ef
+	LONG	$0x497fa162	// vmovdqu8 zmm19 {k1}, zmm21
+	WORD	$0xdd6f
+	LONG	$0x40e5a162	// vpxorq zmm17, zmm19, zmm17
+	WORD	$0xc9ef
+	LONG	$0x487eb262	// vpmovb2m k1, zmm18
+	WORD	$0xca29
+	LONG	$0x406da162	// vpaddb zmm18, zmm18, zmm18
+	WORD	$0xd2fc
+	LONG	$0x40adc362	// vpternlogq zmm17, zmm26, zmm13, 0x96 # zmm17 = zmm17 ^ zmm26 ^ zmm13
+	WORD	$0xcd25
+	BYTE	$0x96
+	LONG	$0x40ede162	// vpxorq zmm19, zmm18, zmm0
+	WORD	$0xd8ef
+	LONG	$0x497fa162	// vmovdqu8 zmm18 {k1}, zmm19
+	WORD	$0xd36f
+	LONG	$0x40ed5162	// vpxorq zmm15, zmm18, zmm15
+	WORD	$0xffef
+	LONG	$0x40ad5362	// vpternlogq zmm15, zmm26, zmm14, 0x96 # zmm15 = zmm15 ^ zmm26 ^ zmm14
+	WORD	$0xfe25
+	BYTE	$0x96
+	LONG	$0x48d5e162	// vpxorq zmm18, zmm5, zmm7
+	WORD	$0xd7ef
+	LONG	$0x40ed3362	// vpternlogq zmm14, zmm18, zmm16, 0x96 # zmm14 = zmm14 ^ zmm18 ^ zmm16
+	WORD	$0xf025
+	BYTE	$0x96
+	LONG	$0x48cdc162	// vpxorq zmm19, zmm6, zmm11
+	WORD	$0xdbef
+	LONG	$0x40e53362	// vpternlogq zmm13, zmm19, zmm16, 0x96 # zmm13 = zmm13 ^ zmm19 ^ zmm16
+	WORD	$0xe825
+	BYTE	$0x96
+	LONG	$0x487eb262	// vpmovb2m k1, zmm22
+	WORD	$0xce29
+	LONG	$0x404da162	// vpaddb zmm16, zmm22, zmm22
+	WORD	$0xc6fc
+	LONG	$0x40fde162	// vpxorq zmm21, zmm16, zmm0
+	WORD	$0xe8ef
+	LONG	$0x497fa162	// vmovdqu8 zmm16 {k1}, zmm21
+	WORD	$0xc56f
+	LONG	$0x40fdc162	// vpxorq zmm16, zmm16, zmm14
+	WORD	$0xc6ef
+	LONG	$0x487eb262	// vpmovb2m k1, zmm20
+	WORD	$0xcc29
+	LONG	$0x405da162	// vpaddb zmm20, zmm20, zmm20
+	WORD	$0xe4fc
+	LONG	$0x40dde162	// vpxorq zmm21, zmm20, zmm0
+	WORD	$0xe8ef
+	LONG	$0x497fa162	// vmovdqu8 zmm20 {k1}, zmm21
+	WORD	$0xe56f
+	LONG	$0x40ddc162	// vpxorq zmm20, zmm20, zmm13
+	WORD	$0xe5ef
+	LONG	$0x487eb262	// vpmovb2m k1, zmm17
+	WORD	$0xc929
+	LONG	$0x4075a162	// vpaddb zmm17, zmm17, zmm17
+	WORD	$0xc9fc
+	LONG	$0x40f5e162	// vpxorq zmm21, zmm17, zmm0
+	WORD	$0xe8ef
+	LONG	$0x497fa162	// vmovdqu8 zmm17 {k1}, zmm21
+	WORD	$0xcd6f
+	LONG	$0x487ed262	// vpmovb2m k1, zmm15
+	WORD	$0xcf29
+	LONG	$0x40f55162	// vpxorq zmm14, zmm17, zmm14
+	WORD	$0xf6ef
+	LONG	$0x48055162	// vpaddb zmm15, zmm15, zmm15
+	WORD	$0xfffc
+	LONG	$0x4885e162	// vpxorq zmm17, zmm15, zmm0
+	WORD	$0xc8ef
+	LONG	$0x497f3162	// vmovdqu8 zmm15 {k1}, zmm17
+	WORD	$0xf96f
+	LONG	$0x489dc362	// vpternlogq zmm19, zmm12, zmm9, 0x96 # zmm19 = zmm19 ^ zmm12 ^ zmm9
+	WORD	$0xd925
+	BYTE	$0x96
+	LONG	$0x48adc362	// vpternlogq zmm18, zmm10, zmm8, 0x96 # zmm18 = zmm18 ^ zmm10 ^ zmm8
+	WORD	$0xd025
+	BYTE	$0x96
+	LONG	$0x48855162	// vpxorq zmm8, zmm15, zmm13
+	WORD	$0xc5ef
+	LONG	$0x487eb262	// vpmovb2m k1, zmm16
+	WORD	$0xc829
+	LONG	$0x407d3162	// vpaddb zmm9, zmm16, zmm16
+	WORD	$0xc8fc
+	LONG	$0x48b57162	// vpxorq zmm10, zmm9, zmm0
+	WORD	$0xd0ef
+	LONG	$0x497f5162	// vmovdqu8 zmm9 {k1}, zmm10
+	WORD	$0xca6f
+	LONG	$0x487eb262	// vpmovb2m k1, zmm20
+	WORD	$0xcc29
+	LONG	$0x48b53162	// vpxorq zmm9, zmm9, zmm19
+	WORD	$0xcbef
+	LONG	$0x405d3162	// vpaddb zmm10, zmm20, zmm20
+	WORD	$0xd4fc
+	LONG	$0x48ad7162	// vpxorq zmm12, zmm10, zmm0
+	WORD	$0xe0ef
+	LONG	$0x497f5162	// vmovdqu8 zmm10 {k1}, zmm12
+	WORD	$0xd46f
+	LONG	$0x487ed262	// vpmovb2m k1, zmm14
+	WORD	$0xce29
+	LONG	$0x480d5162	// vpaddb zmm12, zmm14, zmm14
+	WORD	$0xe6fc
+	LONG	$0x48ad3162	// vpxorq zmm10, zmm10, zmm18
+	WORD	$0xd2ef
+	LONG	$0x489d7162	// vpxorq zmm13, zmm12, zmm0
+	WORD	$0xe8ef
+	LONG	$0x497f5162	// vmovdqu8 zmm12 {k1}, zmm13
+	WORD	$0xe56f
+	LONG	$0x487ed262	// vpmovb2m k1, zmm8
+	WORD	$0xc829
+	LONG	$0x483d5162	// vpaddb zmm8, zmm8, zmm8
+	WORD	$0xc0fc
+	LONG	$0x48bd7162	// vpxorq zmm13, zmm8, zmm0
+	WORD	$0xe8ef
+	LONG	$0x489d3162	// vpxorq zmm12, zmm12, zmm19
+	WORD	$0xe3ef
+	LONG	$0x497f5162	// vmovdqu8 zmm8 {k1}, zmm13
+	WORD	$0xc56f
+	LONG	$0x48bd3162	// vpxorq zmm8, zmm8, zmm18
+	WORD	$0xc2ef
+	LONG	$0x487ed262	// vpmovb2m k1, zmm9
+	WORD	$0xc929
+	LONG	$0x48355162	// vpaddb zmm9, zmm9, zmm9
+	WORD	$0xc9fc
+	LONG	$0x48b57162	// vpxorq zmm13, zmm9, zmm0
+	WORD	$0xe8ef
+	LONG	$0x497f5162	// vmovdqu8 zmm9 {k1}, zmm13
+	WORD	$0xcd6f
+	LONG	$0x48a57362	// vpternlogq zmm9, zmm11, zmm4, 0x96 # zmm9 = zmm9 ^ zmm11 ^ zmm4
+	WORD	$0xcc25
+	BYTE	$0x96
+	LONG	$0x487ed262	// vpmovb2m k1, zmm10
+	WORD	$0xca29
+	LONG	$0x482dd162	// vpaddb zmm4, zmm10, zmm10
+	WORD	$0xe2fc
+	LONG	$0x48dd7162	// vpxorq zmm10, zmm4, zmm0
+	WORD	$0xd0ef
+	LONG	$0x497fd162	// vmovdqu8 zmm4 {k1}, zmm10
+	WORD	$0xe26f
+	LONG	$0x48c5f362	// vpternlogq zmm4, zmm7, zmm3, 0x96 # zmm4 = zmm4 ^ zmm7 ^ zmm3
+	WORD	$0xe325
+	BYTE	$0x96
+	LONG	$0x487ed262	// vpmovb2m k1, zmm12
+	WORD	$0xcc29
+	LONG	$0x481dd162	// vpaddb zmm3, zmm12, zmm12
+	WORD	$0xdcfc
+	LONG	$0x48e5f162	// vpxorq zmm7, zmm3, zmm0
+	WORD	$0xf8ef
+	LONG	$0x497ff162	// vmovdqu8 zmm3 {k1}, zmm7
+	WORD	$0xdf6f
+	LONG	$0x487ed262	// vpmovb2m k1, zmm8
+	WORD	$0xc829
+	LONG	$0x48cdf362	// vpternlogq zmm3, zmm6, zmm2, 0x96 # zmm3 = zmm3 ^ zmm6 ^ zmm2
+	WORD	$0xda25
+	BYTE	$0x96
+	LONG	$0x483dd162	// vpaddb zmm2, zmm8, zmm8
+	WORD	$0xd0fc
+	LONG	$0x48edf162	// vpxorq zmm6, zmm2, zmm0
+	WORD	$0xf0ef
+	LONG	$0x497ff162	// vmovdqu8 zmm2 {k1}, zmm6
+	WORD	$0xd66f
+	LONG	$0x48d5f362	// vpternlogq zmm2, zmm5, zmm1, 0x96 # zmm2 = zmm2 ^ zmm5 ^ zmm1
+	WORD	$0xd125
+	BYTE	$0x96
+	LONG	$0x48fe7162	// vmovdqu64 zmmword ptr [rdx + rcx], zmm9
+	WORD	$0x0c7f
+	BYTE	$0x0a
+	QUAD	$0x000d647f48fef162	// vmovdqu64 zmmword ptr [rbp + rcx], zmm4
+	LONG	$0x48fed162	// vmovdqu64 zmmword ptr [r8 + rcx], zmm3
+	WORD	$0x1c7f
+	BYTE	$0x08
+	LONG	$0x48fef162	// vmovdqu64 zmmword ptr [rdi + rcx], zmm2
+	WORD	$0x147f
+	BYTE	$0x0f
+	LONG	$0x80ed8348	// sub rbp, -0x80
+	LONG	$0x246c8948	// mov qword ptr [rsp + 0x10], rbp
+	BYTE	$0x10
+	LONG	$0x80ea8348	// sub rdx, -0x80
+	LONG	$0x24548948	// mov qword ptr [rsp + 0x18], rdx
+	BYTE	$0x18
+	LONG	$0x80e88348	// sub rax, -0x80
+	WORD	$0x8948	// mov rdx, rax
+	BYTE	$0xc2
+	LONG	$0x80ee8348	// sub rsi, -0x80
+	WORD	$0x8948	// mov rax, rsi
+	BYTE	$0xf0
+	LONG	$0x80ef8348	// sub rdi, -0x80
+	LONG	$0x80ed8349	// sub r13, -0x80
+	WORD	$0x894c	// mov rsi, r13
+	BYTE	$0xee
+	LONG	$0x80ec8349	// sub r12, -0x80
+	WORD	$0x894c	// mov rbp, r12
+	BYTE	$0xe5
+	LONG	$0x80ef8349	// sub r15, -0x80
+	WORD	$0x894d	// mov r13, r15
+	BYTE	$0xfd
+	LONG	$0x80eb8348	// sub rbx, -0x80
+	WORD	$0x8949	// mov r15, rbx
+	BYTE	$0xdf
+	LONG	$0x80ee8349	// sub r14, -0x80
+	WORD	$0x894d	// mov r12, r14
+	BYTE	$0xf4
+	LONG	$0x80e88349	// sub r8, -0x80
+	LONG	$0x80eb8349	// sub r11, -0x80
+	WORD	$0x894d	// mov r14, r11
+	BYTE	$0xde
+	LONG	$0x80ea8349	// sub r10, -0x80
+	WORD	$0x894d	// mov r11, r10
+	BYTE	$0xd3
+	LONG	$0x24148b4c	// mov r10, qword ptr [rsp]
+	LONG	$0x80ea8349	// sub r10, -0x80
+	LONG	$0x245c8b48	// mov rbx, qword ptr [rsp + 0x20]
+	BYTE	$0x20
+	LONG	$0x80eb8348	// sub rbx, -0x80
+	LONG	$0x244c8b4c	// mov r9, qword ptr [rsp + 0x8]
+	BYTE	$0x08
+	LONG	$0x80e98349	// sub r9, -0x80
+	LONG	$0x244cff48	// dec qword ptr [rsp + 0x28]
+	BYTE	$0x28
+	LONG	$0xf80b850f	// jne 0xe0 <.text+0xe0>
+	WORD	$0xffff
+	LONG	$0x30c48348	// add rsp, 0x30
+	BYTE	$0x5b	// pop rbx
+	WORD	$0x5c41	// pop r12
+	WORD	$0x5d41	// pop r13
+	WORD	$0x5e41	// pop r14
+	WORD	$0x5f41	// pop r15
+	BYTE	$0x5d	// pop rbp
+	WORD	$0xf8c5	// vzeroupper
+	BYTE	$0x77
+	BYTE	$0xc3	// ret
+
+// The constant pool the kernel reads by loads relative to the instruction pointer.
+	LONG	$0x1d1d1d00
+	BYTE	$0x1d
+
+// func mulAvx512BW_12x4_cbit_u2(matrix []uint64, in [][]byte, out [][]byte, start int, n int)
+// The frame holds the 96 bytes of stack the kernel reaches, plus 128 more for the
+// return address of the call, the register save of the prologue and the alignment.
+TEXT ·mulAvx512BW_12x4_cbit_u2(SB), $224-88
+	MOVQ	matrix_base+0(FP), DI
+	MOVQ	in_base+24(FP), SI
+	MOVQ	out_base+48(FP), DX
+	MOVQ	start+72(FP), CX
+	MOVQ	n+80(FP), R8
+	MOVQ	SP, BP
+	ANDQ	$-16, SP
+	CALL	·mulAvx512BW_12x4_cbit_u2Kernel(SB)
+	MOVQ	BP, SP
+	RET
+
+// The machine code llc wrote for mulAvx512BW_12x4_cbit_u4 of avx512bw.mlir: 4385 bytes of code and 7
+// of constant pool, entered with the arguments in the registers of the System V
+// calling convention, and 184 bytes of stack below the pointer it is entered with.
+TEXT ·mulAvx512BW_12x4_cbit_u4Kernel(SB), NOSPLIT|NOFRAME, $0-0
+	BYTE	$0x55	// push rbp
+	WORD	$0x5741	// push r15
+	WORD	$0x5641	// push r14
+	WORD	$0x5541	// push r13
+	WORD	$0x5441	// push r12
+	BYTE	$0x53	// push rbx
+	LONG	$0x88ec8148	// sub rsp, 0x88
+	WORD	$0x0000
+	BYTE	$0x00
+	LONG	$0x08e8c149	// shr r8, 0x8
+	LONG	$0x2444894c	// mov qword ptr [rsp + 0x40], r8
+	BYTE	$0x40
+	LONG	$0x10ec840f	// je 0x110c <.text+0x110c>
+	WORD	$0x0000
+	WORD	$0x8949	// mov r9, rdx
+	BYTE	$0xd1
+	WORD	$0x8b48	// mov rax, qword ptr [rsi]
+	BYTE	$0x06
+	LONG	$0x24048948	// mov qword ptr [rsp], rax
+	LONG	$0x18468b48	// mov rax, qword ptr [rsi + 0x18]
+	LONG	$0x24448948	// mov qword ptr [rsp + 0x10], rax
+	BYTE	$0x10
+	LONG	$0x305e8b4c	// mov r11, qword ptr [rsi + 0x30]
+	LONG	$0x485e8b48	// mov rbx, qword ptr [rsi + 0x48]
+	LONG	$0x60768b4c	// mov r14, qword ptr [rsi + 0x60]
+	LONG	$0x787e8b4c	// mov r15, qword ptr [rsi + 0x78]
+	LONG	$0x90a68b4c	// mov r12, qword ptr [rsi + 0x90]
+	WORD	$0x0000
+	BYTE	$0x00
+	LONG	$0xa8ae8b4c	// mov r13, qword ptr [rsi + 0xa8]
+	WORD	$0x0000
+	BYTE	$0x00
+	LONG	$0xc0ae8b48	// mov rbp, qword ptr [rsi + 0xc0]
+	WORD	$0x0000
+	BYTE	$0x00
+	LONG	$0xd8968b4c	// mov r10, qword ptr [rsi + 0xd8]
+	WORD	$0x0000
+	BYTE	$0x00
+	LONG	$0xf0868b48	// mov rax, qword ptr [rsi + 0xf0]
+	WORD	$0x0000
+	BYTE	$0x00
+	LONG	$0x08968b48	// mov rdx, qword ptr [rsi + 0x108]
+	WORD	$0x0001
+	BYTE	$0x00
+	WORD	$0x8b4d	// mov r8, qword ptr [r9]
+	BYTE	$0x01
+	LONG	$0x18718b49	// mov rsi, qword ptr [r9 + 0x18]
+	LONG	$0x30798b49	// mov rdi, qword ptr [r9 + 0x30]
+	LONG	$0x48498b4d	// mov r9, qword ptr [r9 + 0x48]
+	LONG	$0xc0c18149	// add r9, 0xc0
+	WORD	$0x0000
+	BYTE	$0x00
+	LONG	$0x244c894c	// mov qword ptr [rsp + 0x18], r9
+	BYTE	$0x18
+	LONG	$0xc0c78148	// add rdi, 0xc0
+	WORD	$0x0000
+	BYTE	$0x00
+	LONG	$0xc0c68148	// add rsi, 0xc0
+	WORD	$0x0000
+	BYTE	$0x00
+	LONG	$0x24748948	// mov qword ptr [rsp + 0x8], rsi
+	BYTE	$0x08
+	LONG	$0xc0c08149	// add r8, 0xc0
+	WORD	$0x0000
+	BYTE	$0x00
+	LONG	$0xc0c28148	// add rdx, 0xc0
+	WORD	$0x0000
+	BYTE	$0x00
+	LONG	$0x00c00548	// add rax, 0xc0
+	WORD	$0x0000
+	LONG	$0xc0c28149	// add r10, 0xc0
+	WORD	$0x0000
+	BYTE	$0x00
+	WORD	$0x894c	// mov rsi, r10
+	BYTE	$0xd6
+	LONG	$0xc0c58148	// add rbp, 0xc0
+	WORD	$0x0000
+	BYTE	$0x00
+	LONG	$0xc0c58149	// add r13, 0xc0
+	WORD	$0x0000
+	BYTE	$0x00
+	LONG	$0xc0c78149	// add r15, 0xc0
+	WORD	$0x0000
+	BYTE	$0x00
+	LONG	$0xc0c48149	// add r12, 0xc0
+	WORD	$0x0000
+	BYTE	$0x00
+	LONG	$0xc0c68149	// add r14, 0xc0
+	WORD	$0x0000
+	BYTE	$0x00
+	LONG	$0xc0c38149	// add r11, 0xc0
+	WORD	$0x0000
+	BYTE	$0x00
+	LONG	$0x24548b4c	// mov r10, qword ptr [rsp + 0x10]
+	BYTE	$0x10
+	LONG	$0xc0c28149	// add r10, 0xc0
+	WORD	$0x0000
+	BYTE	$0x00
+	LONG	$0xc0c38148	// add rbx, 0xc0
+	WORD	$0x0000
+	BYTE	$0x00
+	LONG	$0x240c8b4c	// mov r9, qword ptr [rsp]
+	LONG	$0xc0c18149	// add r9, 0xc0
+	WORD	$0x0000
+	BYTE	$0x00
+	QUAD	$0x10190558487df262	// vpbroadcastd zmm0, dword ptr [rip + 0x1019] # 0x1124 <GoKernelCodeEnd+0x3>
+	WORD	$0x0000
+	LONG	$0x00441f0f	// nop dword ptr [rax + rax]
+	BYTE	$0x00
+	LONG	$0x240c894c	// mov qword ptr [rsp], r9
+	QUAD	$0xfd094c6f48fe5162	// vmovdqu64 zmm9, zmmword ptr [r9 + rcx - 0xc0]
+	LONG	$0x245c8948	// mov qword ptr [rsp + 0x30], rbx
+	BYTE	$0x30
+	QUAD	$0xfd0b446f48fe7162	// vmovdqu64 zmm8, zmmword ptr [rbx + rcx - 0xc0]
+	QUAD	$0xfd0a546f48fe5162	// vmovdqu64 zmm10, zmmword ptr [r10 + rcx - 0xc0]
+	WORD	$0x894c	// mov rbx, r10
+	BYTE	$0xd3
+	LONG	$0x48bd5162	// vpxorq zmm15, zmm8, zmm9
+	WORD	$0xf9ef
+	WORD	$0x894d	// mov r10, r11
+	BYTE	$0xda
+	QUAD	$0xfd0b646f48fe5162	// vmovdqu64 zmm12, zmmword ptr [r11 + rcx - 0xc0]
+	LONG	$0x2474894c	// mov qword ptr [rsp + 0x60], r14
+	BYTE	$0x60
+	QUAD	$0xfd0e546f48fec162	// vmovdqu64 zmm18, zmmword ptr [r14 + rcx - 0xc0]
+	LONG	$0x489dc162	// vpxorq zmm17, zmm12, zmm10
+	WORD	$0xcaef
+	WORD	$0x894d	// mov r11, r12
+	BYTE	$0xe3
+	QUAD	$0xfd0c5c6f48fec162	// vmovdqu64 zmm19, zmmword ptr [r12 + rcx - 0xc0]
+	LONG	$0x40e53162	// vpxorq zmm14, zmm19, zmm18
+	WORD	$0xf2ef
+	LONG	$0x247c894c	// mov qword ptr [rsp + 0x58], r15
+	BYTE	$0x58
+	QUAD	$0xfd0f646f48fec162	// vmovdqu64 zmm20, zmmword ptr [r15 + rcx - 0xc0]
+	LONG	$0x40f5c162	// vpxorq zmm16, zmm17, zmm15
+	WORD	$0xc7ef
+	QUAD	$0xfd0d6c6f48fec162	// vmovdqu64 zmm21, zmmword ptr [r13 + rcx - 0xc0]
+	WORD	$0x894d	// mov r9, r13
+	BYTE	$0xe9
+	LONG	$0x40d53162	// vpxorq zmm13, zmm21, zmm20
+	WORD	$0xecef
+	LONG	$0x4895d162	// vpxorq zmm1, zmm13, zmm14
+	WORD	$0xceef
+	LONG	$0x48f5b162	// vpxorq zmm2, zmm1, zmm16
+	WORD	$0xd0ef
+	LONG	$0x487ef262	// vpmovb2m k1, zmm2
+	WORD	$0xca29
+	LONG	$0x486df162	// vpaddb zmm2, zmm2, zmm2
+	WORD	$0xd2fc
+	LONG	$0x48edf162	// vpxorq zmm3, zmm2, zmm0
+	WORD	$0xd8ef
+	LONG	$0x497ff162	// vmovdqu8 zmm2 {k1}, zmm3
+	WORD	$0xd36f
+	LONG	$0x40edd162	// vpxorq zmm5, zmm18, zmm9
+	WORD	$0xe9ef
+	LONG	$0x40ddd162	// vpxorq zmm3, zmm20, zmm10
+	WORD	$0xdaef
+	LONG	$0x48edf162	// vpxorq zmm4, zmm2, zmm1
+	WORD	$0xe1ef
+	LONG	$0x40e5d162	// vpxorq zmm2, zmm19, zmm12
+	WORD	$0xd4ef
+	LONG	$0x40d5d162	// vpxorq zmm1, zmm21, zmm8
+	WORD	$0xc8ef
+	LONG	$0x487ef262	// vpmovb2m k1, zmm4
+	WORD	$0xcc29
+	LONG	$0x485de162	// vpaddb zmm22, zmm4, zmm4
+	WORD	$0xf4fc
+	LONG	$0x40cdf162	// vpxorq zmm4, zmm22, zmm0
+	WORD	$0xe0ef
+	LONG	$0x497fe162	// vmovdqu8 zmm22 {k1}, zmm4
+	WORD	$0xf46f
+	LONG	$0x48fda162	// vmovdqa64 zmm23, zmm22
+	WORD	$0xfe6f
+	QUAD	$0xfd0d5c6f48fe7162	// vmovdqu64 zmm11, zmmword ptr [rbp + rcx - 0xc0]
+	LONG	$0x246c8948	// mov qword ptr [rsp + 0x48], rbp
+	BYTE	$0x48
+	LONG	$0x24748948	// mov qword ptr [rsp + 0x38], rsi
+	BYTE	$0x38
+	QUAD	$0xfd0e7c6f48fef162	// vmovdqu64 zmm7, zmmword ptr [rsi + rcx - 0xc0]
+	LONG	$0x48c54162	// vpxorq zmm24, zmm7, zmm11
+	WORD	$0xc3ef
+	LONG	$0x48f5e362	// vpternlogq zmm22, zmm1, zmm2, 0x96 # zmm22 = zmm22 ^ zmm1 ^ zmm2
+	WORD	$0xf225
+	BYTE	$0x96
+	LONG	$0x24448948	// mov qword ptr [rsp + 0x28], rax
+	BYTE	$0x28
+	QUAD	$0xfd08746f48fef162	// vmovdqu64 zmm6, zmmword ptr [rax + rcx - 0xc0]
+	WORD	$0x8949	// mov r14, rdx
+	BYTE	$0xd6
+	QUAD	$0xfd0a646f48fef162	// vmovdqu64 zmm4, zmmword ptr [rdx + rcx - 0xc0]
+	LONG	$0x24548948	// mov qword ptr [rsp + 0x68], rdx
+	BYTE	$0x68
+	LONG	$0x48dd6162	// vpxorq zmm25, zmm4, zmm6
+	WORD	$0xceef
+	LONG	$0x40bd2162	// vpxorq zmm26, zmm24, zmm17
+	WORD	$0xd1ef
+	LONG	$0x40d5a162	// vpxorq zmm18, zmm21, zmm18
+	WORD	$0xd2ef
+	LONG	$0x40b58362	// vpternlogq zmm18, zmm25, zmm26, 0x96 # zmm18 = zmm18 ^ zmm25 ^ zmm26
+	WORD	$0xd225
+	BYTE	$0x96
+	LONG	$0x40bdc162	// vpxorq zmm21, zmm24, zmm15
+	WORD	$0xefef
+	LONG	$0x40dda162	// vpxorq zmm19, zmm20, zmm19
+	WORD	$0xdbef
+	LONG	$0x40b5a362	// vpternlogq zmm19, zmm25, zmm21, 0x96 # zmm19 = zmm19 ^ zmm25 ^ zmm21
+	WORD	$0xdd25
+	BYTE	$0x96
+	LONG	$0x48e5e362	// vpternlogq zmm23, zmm3, zmm5, 0x96 # zmm23 = zmm23 ^ zmm3 ^ zmm5
+	WORD	$0xfd25
+	BYTE	$0x96
+	LONG	$0x487eb262	// vpmovb2m k1, zmm23
+	WORD	$0xcf29
+	LONG	$0x4045a162	// vpaddb zmm20, zmm23, zmm23
+	WORD	$0xe7fc
+	LONG	$0x40dde162	// vpxorq zmm23, zmm20, zmm0
+	WORD	$0xf8ef
+	LONG	$0x497fa162	// vmovdqu8 zmm20 {k1}, zmm23
+	WORD	$0xe76f
+	LONG	$0x487eb262	// vpmovb2m k1, zmm22
+	WORD	$0xce29
+	LONG	$0x40dda162	// vpxorq zmm23, zmm20, zmm18
+	WORD	$0xfaef
+	LONG	$0x404da162	// vpaddb zmm22, zmm22, zmm22
+	WORD	$0xf6fc
+	LONG	$0x40cd6162	// vpxorq zmm24, zmm22, zmm0
+	WORD	$0xc0ef
+	LONG	$0x497f8162	// vmovdqu8 zmm22 {k1}, zmm24
+	WORD	$0xf06f
+	LONG	$0x40cd2162	// vpxorq zmm24, zmm22, zmm19
+	WORD	$0xc3ef
+	LONG	$0x40cda162	// vpxorq zmm18, zmm22, zmm18
+	WORD	$0xd2ef
+	LONG	$0x40dda162	// vpxorq zmm19, zmm20, zmm19
+	WORD	$0xdbef
+	LONG	$0x487eb262	// vpmovb2m k1, zmm23
+	WORD	$0xcf29
+	LONG	$0x4045a162	// vpaddb zmm20, zmm23, zmm23
+	WORD	$0xe7fc
+	LONG	$0x40dde162	// vpxorq zmm22, zmm20, zmm0
+	WORD	$0xf0ef
+	LONG	$0x497fa162	// vmovdqu8 zmm20 {k1}, zmm22
+	WORD	$0xe66f
+	LONG	$0x487eb262	// vpmovb2m k1, zmm19
+	WORD	$0xcb29
+	LONG	$0x40d5c362	// vpternlogq zmm20, zmm21, zmm13, 0x96 # zmm20 = zmm20 ^ zmm21 ^ zmm13
+	WORD	$0xe525
+	BYTE	$0x96
+	LONG	$0x4065a162	// vpaddb zmm19, zmm19, zmm19
+	WORD	$0xdbfc
+	LONG	$0x40e5e162	// vpxorq zmm21, zmm19, zmm0
+	WORD	$0xe8ef
+	LONG	$0x497fa162	// vmovdqu8 zmm19 {k1}, zmm21
+	WORD	$0xdd6f
+	LONG	$0x487e9262	// vpmovb2m k1, zmm24
+	WORD	$0xc829
+	LONG	$0x403d8162	// vpaddb zmm21, zmm24, zmm24
+	WORD	$0xe8fc
+	LONG	$0x40adc362	// vpternlogq zmm19, zmm26, zmm14, 0x96 # zmm19 = zmm19 ^ zmm26 ^ zmm14
+	WORD	$0xde25
+	BYTE	$0x96
+	LONG	$0x40d5e162	// vpxorq zmm22, zmm21, zmm0
+	WORD	$0xf0ef
+	LONG	$0x497fa162	// vmovdqu8 zmm21 {k1}, zmm22
+	WORD	$0xee6f
+	LONG	$0x40d5a162	// vpxorq zmm17, zmm21, zmm17
+	WORD	$0xc9ef
+	LONG	$0x487eb262	// vpmovb2m k1, zmm18
+	WORD	$0xca29
+	LONG	$0x406da162	// vpaddb zmm18, zmm18, zmm18
+	WORD	$0xd2fc
+	LONG	$0x40b5c362	// vpternlogq zmm17, zmm25, zmm13, 0x96 # zmm17 = zmm17 ^ zmm25 ^ zmm13
+	WORD	$0xcd25
+	BYTE	$0x96
+	LONG	$0x40ede162	// vpxorq zmm21, zmm18, zmm0
+	WORD	$0xe8ef
+	LONG	$0x497fa162	// vmovdqu8 zmm18 {k1}, zmm21
+	WORD	$0xd56f
+	LONG	$0x40ed5162	// vpxorq zmm15, zmm18, zmm15
+	WORD	$0xffef
+	LONG	$0x40b55362	// vpternlogq zmm15, zmm25, zmm14, 0x96 # zmm15 = zmm15 ^ zmm25 ^ zmm14
+	WORD	$0xfe25
+	BYTE	$0x96
+	LONG	$0x48dde162	// vpxorq zmm18, zmm4, zmm7
+	WORD	$0xd7ef
+	LONG	$0x40ed3362	// vpternlogq zmm14, zmm18, zmm16, 0x96 # zmm14 = zmm14 ^ zmm18 ^ zmm16
+	WORD	$0xf025
+	BYTE	$0x96
+	LONG	$0x48cdc162	// vpxorq zmm21, zmm6, zmm11
+	WORD	$0xebef
+	LONG	$0x40d53362	// vpternlogq zmm13, zmm21, zmm16, 0x96 # zmm13 = zmm13 ^ zmm21 ^ zmm16
+	WORD	$0xe825
+	BYTE	$0x96
+	LONG	$0x487eb262	// vpmovb2m k1, zmm20
+	WORD	$0xcc29
+	LONG	$0x405da162	// vpaddb zmm16, zmm20, zmm20
+	WORD	$0xc4fc
+	LONG	$0x40fde162	// vpxorq zmm20, zmm16, zmm0
+	WORD	$0xe0ef
+	LONG	$0x497fa162	// vmovdqu8 zmm16 {k1}, zmm20
+	WORD	$0xc46f
+	LONG	$0x40fdc162	// vpxorq zmm16, zmm16, zmm14
+	WORD	$0xc6ef
+	LONG	$0x487eb262	// vpmovb2m k1, zmm19
+	WORD	$0xcb29
+	LONG	$0x4065a162	// vpaddb zmm19, zmm19, zmm19
+	WORD	$0xdbfc
+	LONG	$0x40e5e162	// vpxorq zmm20, zmm19, zmm0
+	WORD	$0xe0ef
+	LONG	$0x497fa162	// vmovdqu8 zmm19 {k1}, zmm20
+	WORD	$0xdc6f
+	LONG	$0x40e5c162	// vpxorq zmm19, zmm19, zmm13
+	WORD	$0xddef
+	LONG	$0x487eb262	// vpmovb2m k1, zmm17
+	WORD	$0xc929
+	LONG	$0x4075a162	// vpaddb zmm17, zmm17, zmm17
+	WORD	$0xc9fc
+	LONG	$0x40f5e162	// vpxorq zmm20, zmm17, zmm0
+	WORD	$0xe0ef
+	LONG	$0x497fa162	// vmovdqu8 zmm17 {k1}, zmm20
+	WORD	$0xcc6f
+	LONG	$0x487ed262	// vpmovb2m k1, zmm15
+	WORD	$0xcf29
+	LONG	$0x40f55162	// vpxorq zmm14, zmm17, zmm14
+	WORD	$0xf6ef
+	LONG	$0x48055162	// vpaddb zmm15, zmm15, zmm15
+	WORD	$0xfffc
+	LONG	$0x4885e162	// vpxorq zmm17, zmm15, zmm0
+	WORD	$0xc8ef
+	LONG	$0x497f3162	// vmovdqu8 zmm15 {k1}, zmm17
+	WORD	$0xf96f
+	LONG	$0x48855162	// vpxorq zmm13, zmm15, zmm13
+	WORD	$0xedef
+	LONG	$0x489dc362	// vpternlogq zmm21, zmm12, zmm9, 0x96 # zmm21 = zmm21 ^ zmm12 ^ zmm9
+	WORD	$0xe925
+	BYTE	$0x96
+	LONG	$0x48adc362	// vpternlogq zmm18, zmm10, zmm8, 0x96 # zmm18 = zmm18 ^ zmm10 ^ zmm8
+	WORD	$0xd025
+	BYTE	$0x96
+	LONG	$0x487eb262	// vpmovb2m k1, zmm16
+	WORD	$0xc829
+	LONG	$0x407d3162	// vpaddb zmm8, zmm16, zmm16
+	WORD	$0xc0fc
+	LONG	$0x48bd7162	// vpxorq zmm9, zmm8, zmm0
+	WORD	$0xc8ef
+	LONG	$0x497f5162	// vmovdqu8 zmm8 {k1}, zmm9
+	WORD	$0xc16f
+	LONG	$0x487eb262	// vpmovb2m k1, zmm19
+	WORD	$0xcb29
+	LONG	$0x48bd3162	// vpxorq zmm8, zmm8, zmm21
+	WORD	$0xc5ef
+	LONG	$0x40653162	// vpaddb zmm9, zmm19, zmm19
+	WORD	$0xcbfc
+	LONG	$0x48b57162	// vpxorq zmm10, zmm9, zmm0
+	WORD	$0xd0ef
+	LONG	$0x497f5162	// vmovdqu8 zmm9 {k1}, zmm10
+	WORD	$0xca6f
+	LONG	$0x487ed262	// vpmovb2m k1, zmm14
+	WORD	$0xce29
+	LONG	$0x480d5162	// vpaddb zmm10, zmm14, zmm14
+	WORD	$0xd6fc
+	LONG	$0x48b53162	// vpxorq zmm9, zmm9, zmm18
+	WORD	$0xcaef
+	LONG	$0x48ad7162	// vpxorq zmm12, zmm10, zmm0
+	WORD	$0xe0ef
+	LONG	$0x497f5162	// vmovdqu8 zmm10 {k1}, zmm12
+	WORD	$0xd46f
+	LONG	$0x487ed262	// vpmovb2m k1, zmm13
+	WORD	$0xcd29
+	LONG	$0x48155162	// vpaddb zmm12, zmm13, zmm13
+	WORD	$0xe5fc
+	LONG	$0x489d7162	// vpxorq zmm13, zmm12, zmm0
+	WORD	$0xe8ef
+	LONG	$0x48ad3162	// vpxorq zmm10, zmm10, zmm21
+	WORD	$0xd5ef
+	LONG	$0x497f5162	// vmovdqu8 zmm12 {k1}, zmm13
+	WORD	$0xe56f
+	LONG	$0x489d3162	// vpxorq zmm12, zmm12, zmm18
+	WORD	$0xe2ef
+	LONG	$0x487ed262	// vpmovb2m k1, zmm8
+	WORD	$0xc829
+	LONG	$0x483d5162	// vpaddb zmm8, zmm8, zmm8
+	WORD	$0xc0fc
+	LONG	$0x48bd7162	// vpxorq zmm13, zmm8, zmm0
+	WORD	$0xe8ef
+	LONG	$0x497f5162	// vmovdqu8 zmm8 {k1}, zmm13
+	WORD	$0xc56f
+	LONG	$0x48a57362	// vpternlogq zmm8, zmm11, zmm5, 0x96 # zmm8 = zmm8 ^ zmm11 ^ zmm5
+	WORD	$0xc525
+	BYTE	$0x96
+	LONG	$0x487ed262	// vpmovb2m k1, zmm9
+	WORD	$0xc929
+	LONG	$0x4835d162	// vpaddb zmm5, zmm9, zmm9
+	WORD	$0xe9fc
+	LONG	$0x48d57162	// vpxorq zmm9, zmm5, zmm0
+	WORD	$0xc8ef
+	LONG	$0x497fd162	// vmovdqu8 zmm5 {k1}, zmm9
+	WORD	$0xe96f
+	LONG	$0x48c5f362	// vpternlogq zmm5, zmm7, zmm3, 0x96 # zmm5 = zmm5 ^ zmm7 ^ zmm3
+	WORD	$0xeb25
+	BYTE	$0x96
+	LONG	$0x487ed262	// vpmovb2m k1, zmm10
+	WORD	$0xca29
+	LONG	$0x482dd162	// vpaddb zmm3, zmm10, zmm10
+	WORD	$0xdafc
+	LONG	$0x48e5f162	// vpxorq zmm7, zmm3, zmm0
+	WORD	$0xf8ef
+	LONG	$0x497ff162	// vmovdqu8 zmm3 {k1}, zmm7
+	WORD	$0xdf6f
+	LONG	$0x487ed262	// vpmovb2m k1, zmm12
+	WORD	$0xcc29
+	LONG	$0x48cdf362	// vpternlogq zmm3, zmm6, zmm2, 0x96 # zmm3 = zmm3 ^ zmm6 ^ zmm2
+	WORD	$0xda25
+	BYTE	$0x96
+	LONG	$0x481dd162	// vpaddb zmm2, zmm12, zmm12
+	WORD	$0xd4fc
+	LONG	$0x48edf162	// vpxorq zmm6, zmm2, zmm0
+	WORD	$0xf0ef
+	LONG	$0x497ff162	// vmovdqu8 zmm2 {k1}, zmm6
+	WORD	$0xd66f
+	LONG	$0x48ddf362	// vpternlogq zmm2, zmm4, zmm1, 0x96 # zmm2 = zmm2 ^ zmm4 ^ zmm1
+	WORD	$0xd125
+	BYTE	$0x96
+	LONG	$0x2444894c	// mov qword ptr [rsp + 0x20], r8
+	BYTE	$0x20
+	QUAD	$0xfd08447f48fe5162	// vmovdqu64 zmmword ptr [r8 + rcx - 0xc0], zmm8
+	LONG	$0x247c8b4c	// mov r15, qword ptr [rsp + 0x8]
+	BYTE	$0x08
+	QUAD	$0xfd0f6c7f48fed162	// vmovdqu64 zmmword ptr [r15 + rcx - 0xc0], zmm5
+	LONG	$0x247c894c	// mov qword ptr [rsp + 0x8], r15
+	BYTE	$0x08
+	LONG	$0x247c8948	// mov qword ptr [rsp + 0x70], rdi
+	BYTE	$0x70
+	QUAD	$0xfd0f5c7f48fef162	// vmovdqu64 zmmword ptr [rdi + rcx - 0xc0], zmm3
+	LONG	$0x24648b4c	// mov r12, qword ptr [rsp + 0x18]
+	BYTE	$0x18
+	QUAD	$0xfd0c547f48fed162	// vmovdqu64 zmmword ptr [r12 + rcx - 0xc0], zmm2
+	LONG	$0x24048b48	// mov rax, qword ptr [rsp]
+	QUAD	$0xfe084c6f48fe7162	// vmovdqu64 zmm9, zmmword ptr [rax + rcx - 0x80]
+	LONG	$0x246c8b4c	// mov r13, qword ptr [rsp + 0x30]
+	BYTE	$0x30
+	QUAD	$0xfe0d446f48fe5162	// vmovdqu64 zmm8, zmmword ptr [r13 + rcx - 0x80]
+	WORD	$0x8948	// mov rdx, rbx
+	BYTE	$0xda
+	QUAD	$0xfe0b546f48fe7162	// vmovdqu64 zmm10, zmmword ptr [rbx + rcx - 0x80]
+	LONG	$0x48bd5162	// vpxorq zmm15, zmm8, zmm9
+	WORD	$0xf9ef
+	QUAD	$0xfe0a646f48fe5162	// vmovdqu64 zmm12, zmmword ptr [r10 + rcx - 0x80]
+	LONG	$0x24748b48	// mov rsi, qword ptr [rsp + 0x60]
+	BYTE	$0x60
+	QUAD	$0xfe0e546f48fee162	// vmovdqu64 zmm18, zmmword ptr [rsi + rcx - 0x80]
+	LONG	$0x489dc162	// vpxorq zmm17, zmm12, zmm10
+	WORD	$0xcaef
+	QUAD	$0xfe0b5c6f48fec162	// vmovdqu64 zmm19, zmmword ptr [r11 + rcx - 0x80]
+	LONG	$0x40e53162	// vpxorq zmm14, zmm19, zmm18
+	WORD	$0xf2ef
+	LONG	$0x247c8b48	// mov rdi, qword ptr [rsp + 0x58]
+	BYTE	$0x58
+	QUAD	$0xfe0f646f48fee162	// vmovdqu64 zmm20, zmmword ptr [rdi + rcx - 0x80]
+	LONG	$0x40f5c162	// vpxorq zmm16, zmm17, zmm15
+	WORD	$0xc7ef
+	QUAD	$0xfe096c6f48fec162	// vmovdqu64 zmm21, zmmword ptr [r9 + rcx - 0x80]
+	WORD	$0x894c	// mov rbx, r9
+	BYTE	$0xcb
+	LONG	$0x244c894c	// mov qword ptr [rsp + 0x50], r9
+	BYTE	$0x50
+	LONG	$0x40d53162	// vpxorq zmm13, zmm21, zmm20
+	WORD	$0xecef
+	LONG	$0x4895d162	// vpxorq zmm1, zmm13, zmm14
+	WORD	$0xceef
+	LONG	$0x48f5b162	// vpxorq zmm2, zmm1, zmm16
+	WORD	$0xd0ef
+	LONG	$0x487ef262	// vpmovb2m k1, zmm2
+	WORD	$0xca29
+	LONG	$0x486df162	// vpaddb zmm2, zmm2, zmm2
+	WORD	$0xd2fc
+	LONG	$0x48edf162	// vpxorq zmm3, zmm2, zmm0
+	WORD	$0xd8ef
+	LONG	$0x497ff162	// vmovdqu8 zmm2 {k1}, zmm3
+	WORD	$0xd36f
+	LONG	$0x40edd162	// vpxorq zmm5, zmm18, zmm9
+	WORD	$0xe9ef
+	LONG	$0x40ddd162	// vpxorq zmm3, zmm20, zmm10
+	WORD	$0xdaef
+	LONG	$0x48edf162	// vpxorq zmm4, zmm2, zmm1
+	WORD	$0xe1ef
+	LONG	$0x40e5d162	// vpxorq zmm2, zmm19, zmm12
+	WORD	$0xd4ef
+	LONG	$0x40d5d162	// vpxorq zmm1, zmm21, zmm8
+	WORD	$0xc8ef
+	LONG	$0x487ef262	// vpmovb2m k1, zmm4
+	WORD	$0xcc29
+	LONG	$0x485de162	// vpaddb zmm22, zmm4, zmm4
+	WORD	$0xf4fc
+	LONG	$0x40cdf162	// vpxorq zmm4, zmm22, zmm0
+	WORD	$0xe0ef
+	LONG	$0x497fe162	// vmovdqu8 zmm22 {k1}, zmm4
+	WORD	$0xf46f
+	LONG	$0x48fda162	// vmovdqa64 zmm23, zmm22
+	WORD	$0xfe6f
+	QUAD	$0xfe0d5c6f48fe7162	// vmovdqu64 zmm11, zmmword ptr [rbp + rcx - 0x80]
+	LONG	$0x24448b4c	// mov r8, qword ptr [rsp + 0x38]
+	BYTE	$0x38
+	QUAD	$0xfe087c6f48fed162	// vmovdqu64 zmm7, zmmword ptr [r8 + rcx - 0x80]
+	LONG	$0x48c54162	// vpxorq zmm24, zmm7, zmm11
+	WORD	$0xc3ef
+	LONG	$0x48f5e362	// vpternlogq zmm22, zmm1, zmm2, 0x96 # zmm22 = zmm22 ^ zmm1 ^ zmm2
+	WORD	$0xf225
+	BYTE	$0x96
+	LONG	$0x24448b4c	// mov r8, qword ptr [rsp + 0x28]
+	BYTE	$0x28
+	QUAD	$0xfe08746f48fed162	// vmovdqu64 zmm6, zmmword ptr [r8 + rcx - 0x80]
+	QUAD	$0xfe0e646f48fed162	// vmovdqu64 zmm4, zmmword ptr [r14 + rcx - 0x80]
+	LONG	$0x48dd6162	// vpxorq zmm25, zmm4, zmm6
+	WORD	$0xceef
+	LONG	$0x40bd2162	// vpxorq zmm26, zmm24, zmm17
+	WORD	$0xd1ef
+	LONG	$0x40d5a162	// vpxorq zmm18, zmm21, zmm18
+	WORD	$0xd2ef
+	LONG	$0x40b58362	// vpternlogq zmm18, zmm25, zmm26, 0x96 # zmm18 = zmm18 ^ zmm25 ^ zmm26
+	WORD	$0xd225
+	BYTE	$0x96
+	LONG	$0x40bdc162	// vpxorq zmm21, zmm24, zmm15
+	WORD	$0xefef
+	LONG	$0x40dda162	// vpxorq zmm19, zmm20, zmm19
+	WORD	$0xdbef
+	LONG	$0x40b5a362	// vpternlogq zmm19, zmm25, zmm21, 0x96 # zmm19 = zmm19 ^ zmm25 ^ zmm21
+	WORD	$0xdd25
+	BYTE	$0x96
+	LONG	$0x48e5e362	// vpternlogq zmm23, zmm3, zmm5, 0x96 # zmm23 = zmm23 ^ zmm3 ^ zmm5
+	WORD	$0xfd25
+	BYTE	$0x96
+	LONG	$0x487eb262	// vpmovb2m k1, zmm23
+	WORD	$0xcf29
+	LONG	$0x4045a162	// vpaddb zmm20, zmm23, zmm23
+	WORD	$0xe7fc
+	LONG	$0x40dde162	// vpxorq zmm23, zmm20, zmm0
+	WORD	$0xf8ef
+	LONG	$0x497fa162	// vmovdqu8 zmm20 {k1}, zmm23
+	WORD	$0xe76f
+	LONG	$0x487eb262	// vpmovb2m k1, zmm22
+	WORD	$0xce29
+	LONG	$0x40dda162	// vpxorq zmm23, zmm20, zmm18
+	WORD	$0xfaef
+	LONG	$0x404da162	// vpaddb zmm22, zmm22, zmm22
+	WORD	$0xf6fc
+	LONG	$0x40cd6162	// vpxorq zmm24, zmm22, zmm0
+	WORD	$0xc0ef
+	LONG	$0x497f8162	// vmovdqu8 zmm22 {k1}, zmm24
+	WORD	$0xf06f
+	LONG	$0x40cd2162	// vpxorq zmm24, zmm22, zmm19
+	WORD	$0xc3ef
+	LONG	$0x40cda162	// vpxorq zmm18, zmm22, zmm18
+	WORD	$0xd2ef
+	LONG	$0x40dda162	// vpxorq zmm19, zmm20, zmm19
+	WORD	$0xdbef
+	LONG	$0x487eb262	// vpmovb2m k1, zmm23
+	WORD	$0xcf29
+	LONG	$0x4045a162	// vpaddb zmm20, zmm23, zmm23
+	WORD	$0xe7fc
+	LONG	$0x40dde162	// vpxorq zmm22, zmm20, zmm0
+	WORD	$0xf0ef
+	LONG	$0x497fa162	// vmovdqu8 zmm20 {k1}, zmm22
+	WORD	$0xe66f
+	LONG	$0x487eb262	// vpmovb2m k1, zmm19
+	WORD	$0xcb29
+	LONG	$0x40d5c362	// vpternlogq zmm20, zmm21, zmm13, 0x96 # zmm20 = zmm20 ^ zmm21 ^ zmm13
+	WORD	$0xe525
+	BYTE	$0x96
+	LONG	$0x4065a162	// vpaddb zmm19, zmm19, zmm19
+	WORD	$0xdbfc
+	LONG	$0x40e5e162	// vpxorq zmm21, zmm19, zmm0
+	WORD	$0xe8ef
+	LONG	$0x497fa162	// vmovdqu8 zmm19 {k1}, zmm21
+	WORD	$0xdd6f
+	LONG	$0x487e9262	// vpmovb2m k1, zmm24
+	WORD	$0xc829
+	LONG	$0x403d8162	// vpaddb zmm21, zmm24, zmm24
+	WORD	$0xe8fc
+	LONG	$0x40adc362	// vpternlogq zmm19, zmm26, zmm14, 0x96 # zmm19 = zmm19 ^ zmm26 ^ zmm14
+	WORD	$0xde25
+	BYTE	$0x96
+	LONG	$0x40d5e162	// vpxorq zmm22, zmm21, zmm0
+	WORD	$0xf0ef
+	LONG	$0x497fa162	// vmovdqu8 zmm21 {k1}, zmm22
+	WORD	$0xee6f
+	LONG	$0x40d5a162	// vpxorq zmm17, zmm21, zmm17
+	WORD	$0xc9ef
+	LONG	$0x487eb262	// vpmovb2m k1, zmm18
+	WORD	$0xca29
+	LONG	$0x406da162	// vpaddb zmm18, zmm18, zmm18
+	WORD	$0xd2fc
+	LONG	$0x40b5c362	// vpternlogq zmm17, zmm25, zmm13, 0x96 # zmm17 = zmm17 ^ zmm25 ^ zmm13
+	WORD	$0xcd25
+	BYTE	$0x96
+	LONG	$0x40ede162	// vpxorq zmm21, zmm18, zmm0
+	WORD	$0xe8ef
+	LONG	$0x497fa162	// vmovdqu8 zmm18 {k1}, zmm21
+	WORD	$0xd56f
+	LONG	$0x40ed5162	// vpxorq zmm15, zmm18, zmm15
+	WORD	$0xffef
+	LONG	$0x40b55362	// vpternlogq zmm15, zmm25, zmm14, 0x96 # zmm15 = zmm15 ^ zmm25 ^ zmm14
+	WORD	$0xfe25
+	BYTE	$0x96
+	LONG	$0x48dde162	// vpxorq zmm18, zmm4, zmm7
+	WORD	$0xd7ef
+	LONG	$0x40ed3362	// vpternlogq zmm14, zmm18, zmm16, 0x96 # zmm14 = zmm14 ^ zmm18 ^ zmm16
+	WORD	$0xf025
+	BYTE	$0x96
+	LONG	$0x48cdc162	// vpxorq zmm21, zmm6, zmm11
+	WORD	$0xebef
+	LONG	$0x40d53362	// vpternlogq zmm13, zmm21, zmm16, 0x96 # zmm13 = zmm13 ^ zmm21 ^ zmm16
+	WORD	$0xe825
+	BYTE	$0x96
+	LONG	$0x487eb262	// vpmovb2m k1, zmm20
+	WORD	$0xcc29
+	LONG	$0x405da162	// vpaddb zmm16, zmm20, zmm20
+	WORD	$0xc4fc
+	LONG	$0x40fde162	// vpxorq zmm20, zmm16, zmm0
+	WORD	$0xe0ef
+	LONG	$0x497fa162	// vmovdqu8 zmm16 {k1}, zmm20
+	WORD	$0xc46f
+	LONG	$0x40fdc162	// vpxorq zmm16, zmm16, zmm14
+	WORD	$0xc6ef
+	LONG	$0x487eb262	// vpmovb2m k1, zmm19
+	WORD	$0xcb29
+	LONG	$0x4065a162	// vpaddb zmm19, zmm19, zmm19
+	WORD	$0xdbfc
+	LONG	$0x40e5e162	// vpxorq zmm20, zmm19, zmm0
+	WORD	$0xe0ef
+	LONG	$0x497fa162	// vmovdqu8 zmm19 {k1}, zmm20
+	WORD	$0xdc6f
+	LONG	$0x40e5c162	// vpxorq zmm19, zmm19, zmm13
+	WORD	$0xddef
+	LONG	$0x487eb262	// vpmovb2m k1, zmm17
+	WORD	$0xc929
+	LONG	$0x4075a162	// vpaddb zmm17, zmm17, zmm17
+	WORD	$0xc9fc
+	LONG	$0x40f5e162	// vpxorq zmm20, zmm17, zmm0
+	WORD	$0xe0ef
+	LONG	$0x497fa162	// vmovdqu8 zmm17 {k1}, zmm20
+	WORD	$0xcc6f
+	LONG	$0x487ed262	// vpmovb2m k1, zmm15
+	WORD	$0xcf29
+	LONG	$0x40f55162	// vpxorq zmm14, zmm17, zmm14
+	WORD	$0xf6ef
+	LONG	$0x48055162	// vpaddb zmm15, zmm15, zmm15
+	WORD	$0xfffc
+	LONG	$0x4885e162	// vpxorq zmm17, zmm15, zmm0
+	WORD	$0xc8ef
+	LONG	$0x497f3162	// vmovdqu8 zmm15 {k1}, zmm17
+	WORD	$0xf96f
+	LONG	$0x48855162	// vpxorq zmm13, zmm15, zmm13
+	WORD	$0xedef
+	LONG	$0x489dc362	// vpternlogq zmm21, zmm12, zmm9, 0x96 # zmm21 = zmm21 ^ zmm12 ^ zmm9
+	WORD	$0xe925
+	BYTE	$0x96
+	LONG	$0x48adc362	// vpternlogq zmm18, zmm10, zmm8, 0x96 # zmm18 = zmm18 ^ zmm10 ^ zmm8
+	WORD	$0xd025
+	BYTE	$0x96
+	LONG	$0x487eb262	// vpmovb2m k1, zmm16
+	WORD	$0xc829
+	LONG	$0x407d3162	// vpaddb zmm8, zmm16, zmm16
+	WORD	$0xc0fc
+	LONG	$0x48bd7162	// vpxorq zmm9, zmm8, zmm0
+	WORD	$0xc8ef
+	LONG	$0x497f5162	// vmovdqu8 zmm8 {k1}, zmm9
+	WORD	$0xc16f
+	LONG	$0x487eb262	// vpmovb2m k1, zmm19
+	WORD	$0xcb29
+	LONG	$0x48bd3162	// vpxorq zmm8, zmm8, zmm21
+	WORD	$0xc5ef
+	LONG	$0x40653162	// vpaddb zmm9, zmm19, zmm19
+	WORD	$0xcbfc
+	LONG	$0x48b57162	// vpxorq zmm10, zmm9, zmm0
+	WORD	$0xd0ef
+	LONG	$0x497f5162	// vmovdqu8 zmm9 {k1}, zmm10
+	WORD	$0xca6f
+	LONG	$0x487ed262	// vpmovb2m k1, zmm14
+	WORD	$0xce29
+	LONG	$0x480d5162	// vpaddb zmm10, zmm14, zmm14
+	WORD	$0xd6fc
+	LONG	$0x48b53162	// vpxorq zmm9, zmm9, zmm18
+	WORD	$0xcaef
+	LONG	$0x48ad7162	// vpxorq zmm12, zmm10, zmm0
+	WORD	$0xe0ef
+	LONG	$0x497f5162	// vmovdqu8 zmm10 {k1}, zmm12
+	WORD	$0xd46f
+	LONG	$0x487ed262	// vpmovb2m k1, zmm13
+	WORD	$0xcd29
+	LONG	$0x48155162	// vpaddb zmm12, zmm13, zmm13
+	WORD	$0xe5fc
+	LONG	$0x489d7162	// vpxorq zmm13, zmm12, zmm0
+	WORD	$0xe8ef
+	LONG	$0x48ad3162	// vpxorq zmm10, zmm10, zmm21
+	WORD	$0xd5ef
+	LONG	$0x497f5162	// vmovdqu8 zmm12 {k1}, zmm13
+	WORD	$0xe56f
+	LONG	$0x489d3162	// vpxorq zmm12, zmm12, zmm18
+	WORD	$0xe2ef
+	LONG	$0x487ed262	// vpmovb2m k1, zmm8
+	WORD	$0xc829
+	LONG	$0x483d5162	// vpaddb zmm8, zmm8, zmm8
+	WORD	$0xc0fc
+	LONG	$0x48bd7162	// vpxorq zmm13, zmm8, zmm0
+	WORD	$0xe8ef
+	LONG	$0x497f5162	// vmovdqu8 zmm8 {k1}, zmm13
+	WORD	$0xc56f
+	LONG	$0x48a57362	// vpternlogq zmm8, zmm11, zmm5, 0x96 # zmm8 = zmm8 ^ zmm11 ^ zmm5
+	WORD	$0xc525
+	BYTE	$0x96
+	LONG	$0x487ed262	// vpmovb2m k1, zmm9
+	WORD	$0xc929
+	LONG	$0x4835d162	// vpaddb zmm5, zmm9, zmm9
+	WORD	$0xe9fc
+	LONG	$0x48d57162	// vpxorq zmm9, zmm5, zmm0
+	WORD	$0xc8ef
+	LONG	$0x497fd162	// vmovdqu8 zmm5 {k1}, zmm9
+	WORD	$0xe96f
+	LONG	$0x48c5f362	// vpternlogq zmm5, zmm7, zmm3, 0x96 # zmm5 = zmm5 ^ zmm7 ^ zmm3
+	WORD	$0xeb25
+	BYTE	$0x96
+	LONG	$0x487ed262	// vpmovb2m k1, zmm10
+	WORD	$0xca29
+	LONG	$0x482dd162	// vpaddb zmm3, zmm10, zmm10
+	WORD	$0xdafc
+	LONG	$0x48e5f162	// vpxorq zmm7, zmm3, zmm0
+	WORD	$0xf8ef
+	LONG	$0x497ff162	// vmovdqu8 zmm3 {k1}, zmm7
+	WORD	$0xdf6f
+	LONG	$0x487ed262	// vpmovb2m k1, zmm12
+	WORD	$0xcc29
+	LONG	$0x48cdf362	// vpternlogq zmm3, zmm6, zmm2, 0x96 # zmm3 = zmm3 ^ zmm6 ^ zmm2
+	WORD	$0xda25
+	BYTE	$0x96
+	LONG	$0x481dd162	// vpaddb zmm2, zmm12, zmm12
+	WORD	$0xd4fc
+	LONG	$0x48edf162	// vpxorq zmm6, zmm2, zmm0
+	WORD	$0xf0ef
+	LONG	$0x497ff162	// vmovdqu8 zmm2 {k1}, zmm6
+	WORD	$0xd66f
+	LONG	$0x48ddf362	// vpternlogq zmm2, zmm4, zmm1, 0x96 # zmm2 = zmm2 ^ zmm4 ^ zmm1
+	WORD	$0xd125
+	BYTE	$0x96
+	LONG	$0x244c8b4c	// mov r9, qword ptr [rsp + 0x20]
+	BYTE	$0x20
+	QUAD	$0xfe09447f48fe5162	// vmovdqu64 zmmword ptr [r9 + rcx - 0x80], zmm8
+	QUAD	$0xfe0f6c7f48fed162	// vmovdqu64 zmmword ptr [r15 + rcx - 0x80], zmm5
+	LONG	$0x246c8b48	// mov rbp, qword ptr [rsp + 0x70]
+	BYTE	$0x70
+	QUAD	$0xfe0d5c7f48fef162	// vmovdqu64 zmmword ptr [rbp + rcx - 0x80], zmm3
+	QUAD	$0xfe0c547f48fed162	// vmovdqu64 zmmword ptr [r12 + rcx - 0x80], zmm2
+	QUAD	$0xff084c6f48fe7162	// vmovdqu64 zmm9, zmmword ptr [rax + rcx - 0x40]
+	WORD	$0x8949	// mov r15, rax
+	BYTE	$0xc7
+	WORD	$0x894c	// mov rax, r13
+	BYTE	$0xe8
+	QUAD	$0xff0d446f48fe5162	// vmovdqu64 zmm8, zmmword ptr [r13 + rcx - 0x40]
+	QUAD	$0xff0a546f48fe7162	// vmovdqu64 zmm10, zmmword ptr [rdx + rcx - 0x40]
+	WORD	$0x8949	// mov r14, rdx
+	BYTE	$0xd6
+	LONG	$0x24548948	// mov qword ptr [rsp + 0x10], rdx
+	BYTE	$0x10
+	LONG	$0x48bd5162	// vpxorq zmm15, zmm8, zmm9
+	WORD	$0xf9ef
+	WORD	$0x894c	// mov rdx, r10
+	BYTE	$0xd2
+	QUAD	$0x000000802494894c	// mov qword ptr [rsp + 0x80], r10
+	QUAD	$0xff0a646f48fe5162	// vmovdqu64 zmm12, zmmword ptr [r10 + rcx - 0x40]
+	QUAD	$0xff0e546f48fee162	// vmovdqu64 zmm18, zmmword ptr [rsi + rcx - 0x40]
+	WORD	$0x8949	// mov r10, rsi
+	BYTE	$0xf2
+	LONG	$0x489dc162	// vpxorq zmm17, zmm12, zmm10
+	WORD	$0xcaef
+	WORD	$0x894c	// mov rsi, r11
+	BYTE	$0xde
+	LONG	$0x245c894c	// mov qword ptr [rsp + 0x78], r11
+	BYTE	$0x78
+	QUAD	$0xff0b5c6f48fec162	// vmovdqu64 zmm19, zmmword ptr [r11 + rcx - 0x40]
+	LONG	$0x40e53162	// vpxorq zmm14, zmm19, zmm18
+	WORD	$0xf2ef
+	QUAD	$0xff0f646f48fee162	// vmovdqu64 zmm20, zmmword ptr [rdi + rcx - 0x40]
+	LONG	$0x40f5c162	// vpxorq zmm16, zmm17, zmm15
+	WORD	$0xc7ef
+	QUAD	$0xff0b6c6f48fee162	// vmovdqu64 zmm21, zmmword ptr [rbx + rcx - 0x40]
+	LONG	$0x40d53162	// vpxorq zmm13, zmm21, zmm20
+	WORD	$0xecef
+	LONG	$0x4895d162	// vpxorq zmm1, zmm13, zmm14
+	WORD	$0xceef
+	LONG	$0x48f5b162	// vpxorq zmm2, zmm1, zmm16
+	WORD	$0xd0ef
+	LONG	$0x487ef262	// vpmovb2m k1, zmm2
+	WORD	$0xca29
+	LONG	$0x486df162	// vpaddb zmm2, zmm2, zmm2
+	WORD	$0xd2fc
+	LONG	$0x48edf162	// vpxorq zmm3, zmm2, zmm0
+	WORD	$0xd8ef
+	LONG	$0x497ff162	// vmovdqu8 zmm2 {k1}, zmm3
+	WORD	$0xd36f
+	LONG	$0x40edd162	// vpxorq zmm5, zmm18, zmm9
+	WORD	$0xe9ef
+	LONG	$0x40ddd162	// vpxorq zmm3, zmm20, zmm10
+	WORD	$0xdaef
+	LONG	$0x48edf162	// vpxorq zmm4, zmm2, zmm1
+	WORD	$0xe1ef
+	LONG	$0x40e5d162	// vpxorq zmm2, zmm19, zmm12
+	WORD	$0xd4ef
+	LONG	$0x40d5d162	// vpxorq zmm1, zmm21, zmm8
+	WORD	$0xc8ef
+	LONG	$0x487ef262	// vpmovb2m k1, zmm4
+	WORD	$0xcc29
+	LONG	$0x485de162	// vpaddb zmm22, zmm4, zmm4
+	WORD	$0xf4fc
+	LONG	$0x40cdf162	// vpxorq zmm4, zmm22, zmm0
+	WORD	$0xe0ef
+	LONG	$0x497fe162	// vmovdqu8 zmm22 {k1}, zmm4
+	WORD	$0xf46f
+	LONG	$0x48fda162	// vmovdqa64 zmm23, zmm22
+	WORD	$0xfe6f
+	LONG	$0x245c8b48	// mov rbx, qword ptr [rsp + 0x48]
+	BYTE	$0x48
+	QUAD	$0xff0b5c6f48fe7162	// vmovdqu64 zmm11, zmmword ptr [rbx + rcx - 0x40]
+	LONG	$0x245c8b4c	// mov r11, qword ptr [rsp + 0x38]
+	BYTE	$0x38
+	QUAD	$0xff0b7c6f48fed162	// vmovdqu64 zmm7, zmmword ptr [r11 + rcx - 0x40]
+	LONG	$0x48c54162	// vpxorq zmm24, zmm7, zmm11
+	WORD	$0xc3ef
+	LONG	$0x48f5e362	// vpternlogq zmm22, zmm1, zmm2, 0x96 # zmm22 = zmm22 ^ zmm1 ^ zmm2
+	WORD	$0xf225
+	BYTE	$0x96
+	QUAD	$0xff08746f48fed162	// vmovdqu64 zmm6, zmmword ptr [r8 + rcx - 0x40]
+	LONG	$0x24448b4c	// mov r8, qword ptr [rsp + 0x68]
+	BYTE	$0x68
+	QUAD	$0xff08646f48fed162	// vmovdqu64 zmm4, zmmword ptr [r8 + rcx - 0x40]
+	LONG	$0x48dd6162	// vpxorq zmm25, zmm4, zmm6
+	WORD	$0xceef
+	LONG	$0x40bd2162	// vpxorq zmm26, zmm24, zmm17
+	WORD	$0xd1ef
+	LONG	$0x40d5a162	// vpxorq zmm18, zmm21, zmm18
+	WORD	$0xd2ef
+	LONG	$0x40b58362	// vpternlogq zmm18, zmm25, zmm26, 0x96 # zmm18 = zmm18 ^ zmm25 ^ zmm26
+	WORD	$0xd225
+	BYTE	$0x96
+	LONG	$0x40bdc162	// vpxorq zmm21, zmm24, zmm15
+	WORD	$0xefef
+	LONG	$0x40dda162	// vpxorq zmm19, zmm20, zmm19
+	WORD	$0xdbef
+	LONG	$0x40b5a362	// vpternlogq zmm19, zmm25, zmm21, 0x96 # zmm19 = zmm19 ^ zmm25 ^ zmm21
+	WORD	$0xdd25
+	BYTE	$0x96
+	LONG	$0x48e5e362	// vpternlogq zmm23, zmm3, zmm5, 0x96 # zmm23 = zmm23 ^ zmm3 ^ zmm5
+	WORD	$0xfd25
+	BYTE	$0x96
+	LONG	$0x487eb262	// vpmovb2m k1, zmm23
+	WORD	$0xcf29
+	LONG	$0x4045a162	// vpaddb zmm20, zmm23, zmm23
+	WORD	$0xe7fc
+	LONG	$0x40dde162	// vpxorq zmm23, zmm20, zmm0
+	WORD	$0xf8ef
+	LONG	$0x497fa162	// vmovdqu8 zmm20 {k1}, zmm23
+	WORD	$0xe76f
+	LONG	$0x487eb262	// vpmovb2m k1, zmm22
+	WORD	$0xce29
+	LONG	$0x40dda162	// vpxorq zmm23, zmm20, zmm18
+	WORD	$0xfaef
+	LONG	$0x404da162	// vpaddb zmm22, zmm22, zmm22
+	WORD	$0xf6fc
+	LONG	$0x40cd6162	// vpxorq zmm24, zmm22, zmm0
+	WORD	$0xc0ef
+	LONG	$0x497f8162	// vmovdqu8 zmm22 {k1}, zmm24
+	WORD	$0xf06f
+	LONG	$0x40cd2162	// vpxorq zmm24, zmm22, zmm19
+	WORD	$0xc3ef
+	LONG	$0x40cda162	// vpxorq zmm18, zmm22, zmm18
+	WORD	$0xd2ef
+	LONG	$0x40dda162	// vpxorq zmm19, zmm20, zmm19
+	WORD	$0xdbef
+	LONG	$0x487eb262	// vpmovb2m k1, zmm23
+	WORD	$0xcf29
+	LONG	$0x4045a162	// vpaddb zmm20, zmm23, zmm23
+	WORD	$0xe7fc
+	LONG	$0x40dde162	// vpxorq zmm22, zmm20, zmm0
+	WORD	$0xf0ef
+	LONG	$0x497fa162	// vmovdqu8 zmm20 {k1}, zmm22
+	WORD	$0xe66f
+	LONG	$0x487eb262	// vpmovb2m k1, zmm19
+	WORD	$0xcb29
+	LONG	$0x40d5c362	// vpternlogq zmm20, zmm21, zmm13, 0x96 # zmm20 = zmm20 ^ zmm21 ^ zmm13
+	WORD	$0xe525
+	BYTE	$0x96
+	LONG	$0x4065a162	// vpaddb zmm19, zmm19, zmm19
+	WORD	$0xdbfc
+	LONG	$0x40e5e162	// vpxorq zmm21, zmm19, zmm0
+	WORD	$0xe8ef
+	LONG	$0x497fa162	// vmovdqu8 zmm19 {k1}, zmm21
+	WORD	$0xdd6f
+	LONG	$0x487e9262	// vpmovb2m k1, zmm24
+	WORD	$0xc829
+	LONG	$0x403d8162	// vpaddb zmm21, zmm24, zmm24
+	WORD	$0xe8fc
+	LONG	$0x40adc362	// vpternlogq zmm19, zmm26, zmm14, 0x96 # zmm19 = zmm19 ^ zmm26 ^ zmm14
+	WORD	$0xde25
+	BYTE	$0x96
+	LONG	$0x40d5e162	// vpxorq zmm22, zmm21, zmm0
+	WORD	$0xf0ef
+	LONG	$0x497fa162	// vmovdqu8 zmm21 {k1}, zmm22
+	WORD	$0xee6f
+	LONG	$0x40d5a162	// vpxorq zmm17, zmm21, zmm17
+	WORD	$0xc9ef
+	LONG	$0x487eb262	// vpmovb2m k1, zmm18
+	WORD	$0xca29
+	LONG	$0x406da162	// vpaddb zmm18, zmm18, zmm18
+	WORD	$0xd2fc
+	LONG	$0x40b5c362	// vpternlogq zmm17, zmm25, zmm13, 0x96 # zmm17 = zmm17 ^ zmm25 ^ zmm13
+	WORD	$0xcd25
+	BYTE	$0x96
+	LONG	$0x40ede162	// vpxorq zmm21, zmm18, zmm0
+	WORD	$0xe8ef
+	LONG	$0x497fa162	// vmovdqu8 zmm18 {k1}, zmm21
+	WORD	$0xd56f
+	LONG	$0x40ed5162	// vpxorq zmm15, zmm18, zmm15
+	WORD	$0xffef
+	LONG	$0x40b55362	// vpternlogq zmm15, zmm25, zmm14, 0x96 # zmm15 = zmm15 ^ zmm25 ^ zmm14
+	WORD	$0xfe25
+	BYTE	$0x96
+	LONG	$0x48dde162	// vpxorq zmm18, zmm4, zmm7
+	WORD	$0xd7ef
+	LONG	$0x40ed3362	// vpternlogq zmm14, zmm18, zmm16, 0x96 # zmm14 = zmm14 ^ zmm18 ^ zmm16
+	WORD	$0xf025
+	BYTE	$0x96
+	LONG	$0x48cdc162	// vpxorq zmm21, zmm6, zmm11
+	WORD	$0xebef
+	LONG	$0x40d53362	// vpternlogq zmm13, zmm21, zmm16, 0x96 # zmm13 = zmm13 ^ zmm21 ^ zmm16
+	WORD	$0xe825
+	BYTE	$0x96
+	LONG	$0x487eb262	// vpmovb2m k1, zmm20
+	WORD	$0xcc29
+	LONG	$0x405da162	// vpaddb zmm16, zmm20, zmm20
+	WORD	$0xc4fc
+	LONG	$0x40fde162	// vpxorq zmm20, zmm16, zmm0
+	WORD	$0xe0ef
+	LONG	$0x497fa162	// vmovdqu8 zmm16 {k1}, zmm20
+	WORD	$0xc46f
+	LONG	$0x40fdc162	// vpxorq zmm16, zmm16, zmm14
+	WORD	$0xc6ef
+	LONG	$0x487eb262	// vpmovb2m k1, zmm19
+	WORD	$0xcb29
+	LONG	$0x4065a162	// vpaddb zmm19, zmm19, zmm19
+	WORD	$0xdbfc
+	LONG	$0x40e5e162	// vpxorq zmm20, zmm19, zmm0
+	WORD	$0xe0ef
+	LONG	$0x497fa162	// vmovdqu8 zmm19 {k1}, zmm20
+	WORD	$0xdc6f
+	LONG	$0x40e5c162	// vpxorq zmm19, zmm19, zmm13
+	WORD	$0xddef
+	LONG	$0x487eb262	// vpmovb2m k1, zmm17
+	WORD	$0xc929
+	LONG	$0x4075a162	// vpaddb zmm17, zmm17, zmm17
+	WORD	$0xc9fc
+	LONG	$0x40f5e162	// vpxorq zmm20, zmm17, zmm0
+	WORD	$0xe0ef
+	LONG	$0x497fa162	// vmovdqu8 zmm17 {k1}, zmm20
+	WORD	$0xcc6f
+	LONG	$0x487ed262	// vpmovb2m k1, zmm15
+	WORD	$0xcf29
+	LONG	$0x40f55162	// vpxorq zmm14, zmm17, zmm14
+	WORD	$0xf6ef
+	LONG	$0x48055162	// vpaddb zmm15, zmm15, zmm15
+	WORD	$0xfffc
+	LONG	$0x4885e162	// vpxorq zmm17, zmm15, zmm0
+	WORD	$0xc8ef
+	LONG	$0x497f3162	// vmovdqu8 zmm15 {k1}, zmm17
+	WORD	$0xf96f
+	LONG	$0x48855162	// vpxorq zmm13, zmm15, zmm13
+	WORD	$0xedef
+	LONG	$0x489dc362	// vpternlogq zmm21, zmm12, zmm9, 0x96 # zmm21 = zmm21 ^ zmm12 ^ zmm9
+	WORD	$0xe925
+	BYTE	$0x96
+	LONG	$0x48adc362	// vpternlogq zmm18, zmm10, zmm8, 0x96 # zmm18 = zmm18 ^ zmm10 ^ zmm8
+	WORD	$0xd025
+	BYTE	$0x96
+	LONG	$0x487eb262	// vpmovb2m k1, zmm16
+	WORD	$0xc829
+	LONG	$0x407d3162	// vpaddb zmm8, zmm16, zmm16
+	WORD	$0xc0fc
+	LONG	$0x48bd7162	// vpxorq zmm9, zmm8, zmm0
+	WORD	$0xc8ef
+	LONG	$0x497f5162	// vmovdqu8 zmm8 {k1}, zmm9
+	WORD	$0xc16f
+	LONG	$0x487eb262	// vpmovb2m k1, zmm19
+	WORD	$0xcb29
+	LONG	$0x48bd3162	// vpxorq zmm8, zmm8, zmm21
+	WORD	$0xc5ef
+	LONG	$0x40653162	// vpaddb zmm9, zmm19, zmm19
+	WORD	$0xcbfc
+	LONG	$0x48b57162	// vpxorq zmm10, zmm9, zmm0
+	WORD	$0xd0ef
+	LONG	$0x497f5162	// vmovdqu8 zmm9 {k1}, zmm10
+	WORD	$0xca6f
+	LONG	$0x487ed262	// vpmovb2m k1, zmm14
+	WORD	$0xce29
+	LONG	$0x480d5162	// vpaddb zmm10, zmm14, zmm14
+	WORD	$0xd6fc
+	LONG	$0x48b53162	// vpxorq zmm9, zmm9, zmm18
+	WORD	$0xcaef
+	LONG	$0x48ad7162	// vpxorq zmm12, zmm10, zmm0
+	WORD	$0xe0ef
+	LONG	$0x497f5162	// vmovdqu8 zmm10 {k1}, zmm12
+	WORD	$0xd46f
+	LONG	$0x487ed262	// vpmovb2m k1, zmm13
+	WORD	$0xcd29
+	LONG	$0x48155162	// vpaddb zmm12, zmm13, zmm13
+	WORD	$0xe5fc
+	LONG	$0x489d7162	// vpxorq zmm13, zmm12, zmm0
+	WORD	$0xe8ef
+	LONG	$0x48ad3162	// vpxorq zmm10, zmm10, zmm21
+	WORD	$0xd5ef
+	LONG	$0x497f5162	// vmovdqu8 zmm12 {k1}, zmm13
+	WORD	$0xe56f
+	LONG	$0x489d3162	// vpxorq zmm12, zmm12, zmm18
+	WORD	$0xe2ef
+	LONG	$0x487ed262	// vpmovb2m k1, zmm8
+	WORD	$0xc829
+	LONG	$0x483d5162	// vpaddb zmm8, zmm8, zmm8
+	WORD	$0xc0fc
+	LONG	$0x48bd7162	// vpxorq zmm13, zmm8, zmm0
+	WORD	$0xe8ef
+	LONG	$0x497f5162	// vmovdqu8 zmm8 {k1}, zmm13
+	WORD	$0xc56f
+	LONG	$0x48a57362	// vpternlogq zmm8, zmm11, zmm5, 0x96 # zmm8 = zmm8 ^ zmm11 ^ zmm5
+	WORD	$0xc525
+	BYTE	$0x96
+	LONG	$0x487ed262	// vpmovb2m k1, zmm9
+	WORD	$0xc929
+	LONG	$0x4835d162	// vpaddb zmm5, zmm9, zmm9
+	WORD	$0xe9fc
+	LONG	$0x48d57162	// vpxorq zmm9, zmm5, zmm0
+	WORD	$0xc8ef
+	LONG	$0x497fd162	// vmovdqu8 zmm5 {k1}, zmm9
+	WORD	$0xe96f
+	LONG	$0x48c5f362	// vpternlogq zmm5, zmm7, zmm3, 0x96 # zmm5 = zmm5 ^ zmm7 ^ zmm3
+	WORD	$0xeb25
+	BYTE	$0x96
+	LONG	$0x487ed262	// vpmovb2m k1, zmm10
+	WORD	$0xca29
+	LONG	$0x482dd162	// vpaddb zmm3, zmm10, zmm10
+	WORD	$0xdafc
+	LONG	$0x48e5f162	// vpxorq zmm7, zmm3, zmm0
+	WORD	$0xf8ef
+	LONG	$0x497ff162	// vmovdqu8 zmm3 {k1}, zmm7
+	WORD	$0xdf6f
+	LONG	$0x487ed262	// vpmovb2m k1, zmm12
+	WORD	$0xcc29
+	LONG	$0x48cdf362	// vpternlogq zmm3, zmm6, zmm2, 0x96 # zmm3 = zmm3 ^ zmm6 ^ zmm2
+	WORD	$0xda25
+	BYTE	$0x96
+	LONG	$0x481dd162	// vpaddb zmm2, zmm12, zmm12
+	WORD	$0xd4fc
+	LONG	$0x48edf162	// vpxorq zmm6, zmm2, zmm0
+	WORD	$0xf0ef
+	LONG	$0x497ff162	// vmovdqu8 zmm2 {k1}, zmm6
+	WORD	$0xd66f
+	LONG	$0x48ddf362	// vpternlogq zmm2, zmm4, zmm1, 0x96 # zmm2 = zmm2 ^ zmm4 ^ zmm1
+	WORD	$0xd125
+	BYTE	$0x96
+	QUAD	$0xff09447f48fe5162	// vmovdqu64 zmmword ptr [r9 + rcx - 0x40], zmm8
+	LONG	$0x246c8b4c	// mov r13, qword ptr [rsp + 0x8]
+	BYTE	$0x08
+	QUAD	$0xff0d6c7f48fed162	// vmovdqu64 zmmword ptr [r13 + rcx - 0x40], zmm5
+	QUAD	$0xff0d5c7f48fef162	// vmovdqu64 zmmword ptr [rbp + rcx - 0x40], zmm3
+	QUAD	$0xff0c547f48fed162	// vmovdqu64 zmmword ptr [r12 + rcx - 0x40], zmm2
+	LONG	$0x48fe5162	// vmovdqu64 zmm9, zmmword ptr [r15 + rcx]
+	WORD	$0x0c6f
+	BYTE	$0x0f
+	LONG	$0x48fe7162	// vmovdqu64 zmm8, zmmword ptr [rax + rcx]
+	WORD	$0x046f
+	BYTE	$0x08
+	LONG	$0x48fe5162	// vmovdqu64 zmm10, zmmword ptr [r14 + rcx]
+	WORD	$0x146f
+	BYTE	$0x0e
+	LONG	$0x48bd5162	// vpxorq zmm15, zmm8, zmm9
+	WORD	$0xf9ef
+	LONG	$0x48fe7162	// vmovdqu64 zmm12, zmmword ptr [rdx + rcx]
+	WORD	$0x246f
+	BYTE	$0x0a
+	LONG	$0x48fec162	// vmovdqu64 zmm18, zmmword ptr [r10 + rcx]
+	WORD	$0x146f
+	BYTE	$0x0a
+	WORD	$0x894d	// mov r14, r10
+	BYTE	$0xd6
+	LONG	$0x489dc162	// vpxorq zmm17, zmm12, zmm10
+	WORD	$0xcaef
+	LONG	$0x48fee162	// vmovdqu64 zmm19, zmmword ptr [rsi + rcx]
+	WORD	$0x1c6f
+	BYTE	$0x0e
+	LONG	$0x40e53162	// vpxorq zmm14, zmm19, zmm18
+	WORD	$0xf2ef
+	LONG	$0x48fee162	// vmovdqu64 zmm20, zmmword ptr [rdi + rcx]
+	WORD	$0x246f
+	BYTE	$0x0f
+	WORD	$0x8949	// mov r15, rdi
+	BYTE	$0xff
+	LONG	$0x40f5c162	// vpxorq zmm16, zmm17, zmm15
+	WORD	$0xc7ef
+	LONG	$0x244c8b4c	// mov r9, qword ptr [rsp + 0x50]
+	BYTE	$0x50
+	LONG	$0x48fec162	// vmovdqu64 zmm21, zmmword ptr [r9 + rcx]
+	WORD	$0x2c6f
+	BYTE	$0x09
+	LONG	$0x40d53162	// vpxorq zmm13, zmm21, zmm20
+	WORD	$0xecef
+	LONG	$0x4895d162	// vpxorq zmm1, zmm13, zmm14
+	WORD	$0xceef
+	LONG	$0x48f5b162	// vpxorq zmm2, zmm1, zmm16
+	WORD	$0xd0ef
+	LONG	$0x487ef262	// vpmovb2m k1, zmm2
+	WORD	$0xca29
+	LONG	$0x486df162	// vpaddb zmm2, zmm2, zmm2
+	WORD	$0xd2fc
+	LONG	$0x48edf162	// vpxorq zmm3, zmm2, zmm0
+	WORD	$0xd8ef
+	LONG	$0x497ff162	// vmovdqu8 zmm2 {k1}, zmm3
+	WORD	$0xd36f
+	LONG	$0x40edd162	// vpxorq zmm4, zmm18, zmm9
+	WORD	$0xe1ef
+	LONG	$0x40ddd162	// vpxorq zmm3, zmm20, zmm10
+	WORD	$0xdaef
+	LONG	$0x48edf162	// vpxorq zmm5, zmm2, zmm1
+	WORD	$0xe9ef
+	LONG	$0x40e5d162	// vpxorq zmm2, zmm19, zmm12
+	WORD	$0xd4ef
+	LONG	$0x40d5d162	// vpxorq zmm1, zmm21, zmm8
+	WORD	$0xc8ef
+	LONG	$0x487ef262	// vpmovb2m k1, zmm5
+	WORD	$0xcd29
+	WORD	$0x8949	// mov r10, rbx
+	BYTE	$0xda
+	LONG	$0x48fe7162	// vmovdqu64 zmm11, zmmword ptr [rbx + rcx]
+	WORD	$0x1c6f
+	BYTE	$0x0b
+	LONG	$0x4855e162	// vpaddb zmm22, zmm5, zmm5
+	WORD	$0xf5fc
+	LONG	$0x40cdf162	// vpxorq zmm5, zmm22, zmm0
+	WORD	$0xe8ef
+	LONG	$0x48fed162	// vmovdqu64 zmm7, zmmword ptr [r11 + rcx]
+	WORD	$0x3c6f
+	BYTE	$0x0b
+	WORD	$0x894c	// mov rsi, r11
+	BYTE	$0xde
+	LONG	$0x48c5c162	// vpxorq zmm23, zmm7, zmm11
+	WORD	$0xfbef
+	LONG	$0x40c52162	// vpxorq zmm24, zmm23, zmm17
+	WORD	$0xc1ef
+	LONG	$0x497fe162	// vmovdqu8 zmm22 {k1}, zmm5
+	WORD	$0xf56f
+	LONG	$0x48fd2162	// vmovdqa64 zmm25, zmm22
+	WORD	$0xce6f
+	LONG	$0x24448b48	// mov rax, qword ptr [rsp + 0x28]
+	BYTE	$0x28
+	LONG	$0x48fef162	// vmovdqu64 zmm6, zmmword ptr [rax + rcx]
+	WORD	$0x346f
+	BYTE	$0x08
+	LONG	$0x48fed162	// vmovdqu64 zmm5, zmmword ptr [r8 + rcx]
+	WORD	$0x2c6f
+	BYTE	$0x08
+	WORD	$0x894c	// mov rdx, r8
+	BYTE	$0xc2
+	LONG	$0x48d56162	// vpxorq zmm26, zmm5, zmm6
+	WORD	$0xd6ef
+	LONG	$0x48f5e362	// vpternlogq zmm22, zmm1, zmm2, 0x96 # zmm22 = zmm22 ^ zmm1 ^ zmm2
+	WORD	$0xf225
+	BYTE	$0x96
+	LONG	$0x40d5a162	// vpxorq zmm18, zmm21, zmm18
+	WORD	$0xd2ef
+	LONG	$0x40ad8362	// vpternlogq zmm18, zmm26, zmm24, 0x96 # zmm18 = zmm18 ^ zmm26 ^ zmm24
+	WORD	$0xd025
+	BYTE	$0x96
+	LONG	$0x40c5c162	// vpxorq zmm21, zmm23, zmm15
+	WORD	$0xefef
+	LONG	$0x40dda162	// vpxorq zmm19, zmm20, zmm19
+	WORD	$0xdbef
+	LONG	$0x40ada362	// vpternlogq zmm19, zmm26, zmm21, 0x96 # zmm19 = zmm19 ^ zmm26 ^ zmm21
+	WORD	$0xdd25
+	BYTE	$0x96
+	LONG	$0x48e56362	// vpternlogq zmm25, zmm3, zmm4, 0x96 # zmm25 = zmm25 ^ zmm3 ^ zmm4
+	WORD	$0xcc25
+	BYTE	$0x96
+	LONG	$0x487e9262	// vpmovb2m k1, zmm25
+	WORD	$0xc929
+	LONG	$0x40358162	// vpaddb zmm20, zmm25, zmm25
+	WORD	$0xe1fc
+	LONG	$0x40dde162	// vpxorq zmm23, zmm20, zmm0
+	WORD	$0xf8ef
+	LONG	$0x497fa162	// vmovdqu8 zmm20 {k1}, zmm23
+	WORD	$0xe76f
+	LONG	$0x40dda162	// vpxorq zmm23, zmm20, zmm18
+	WORD	$0xfaef
+	LONG	$0x40dda162	// vpxorq zmm20, zmm20, zmm19
+	WORD	$0xe3ef
+	LONG	$0x487eb262	// vpmovb2m k1, zmm22
+	WORD	$0xce29
+	LONG	$0x404da162	// vpaddb zmm22, zmm22, zmm22
+	WORD	$0xf6fc
+	LONG	$0x40cd6162	// vpxorq zmm25, zmm22, zmm0
+	WORD	$0xc8ef
+	LONG	$0x497f8162	// vmovdqu8 zmm22 {k1}, zmm25
+	WORD	$0xf16f
+	LONG	$0x40cda162	// vpxorq zmm19, zmm22, zmm19
+	WORD	$0xdbef
+	LONG	$0x40cda162	// vpxorq zmm18, zmm22, zmm18
+	WORD	$0xd2ef
+	LONG	$0x487eb262	// vpmovb2m k1, zmm23
+	WORD	$0xcf29
+	LONG	$0x4045a162	// vpaddb zmm22, zmm23, zmm23
+	WORD	$0xf7fc
+	LONG	$0x40cde162	// vpxorq zmm23, zmm22, zmm0
+	WORD	$0xf8ef
+	LONG	$0x497fa162	// vmovdqu8 zmm22 {k1}, zmm23
+	WORD	$0xf76f
+	LONG	$0x487eb262	// vpmovb2m k1, zmm20
+	WORD	$0xcc29
+	LONG	$0x40d5c362	// vpternlogq zmm22, zmm21, zmm13, 0x96 # zmm22 = zmm22 ^ zmm21 ^ zmm13
+	WORD	$0xf525
+	BYTE	$0x96
+	LONG	$0x405da162	// vpaddb zmm20, zmm20, zmm20
+	WORD	$0xe4fc
+	LONG	$0x40dde162	// vpxorq zmm21, zmm20, zmm0
+	WORD	$0xe8ef
+	LONG	$0x497fa162	// vmovdqu8 zmm20 {k1}, zmm21
+	WORD	$0xe56f
+	LONG	$0x487eb262	// vpmovb2m k1, zmm19
+	WORD	$0xcb29
+	LONG	$0x4065a162	// vpaddb zmm19, zmm19, zmm19
+	WORD	$0xdbfc
+	LONG	$0x40bdc362	// vpternlogq zmm20, zmm24, zmm14, 0x96 # zmm20 = zmm20 ^ zmm24 ^ zmm14
+	WORD	$0xe625
+	BYTE	$0x96
+	LONG	$0x40e5e162	// vpxorq zmm21, zmm19, zmm0
+	WORD	$0xe8ef
+	LONG	$0x497fa162	// vmovdqu8 zmm19 {k1}, zmm21
+	WORD	$0xdd6f
+	LONG	$0x40e5a162	// vpxorq zmm17, zmm19, zmm17
+	WORD	$0xc9ef
+	LONG	$0x487eb262	// vpmovb2m k1, zmm18
+	WORD	$0xca29
+	LONG	$0x406da162	// vpaddb zmm18, zmm18, zmm18
+	WORD	$0xd2fc
+	LONG	$0x40adc362	// vpternlogq zmm17, zmm26, zmm13, 0x96 # zmm17 = zmm17 ^ zmm26 ^ zmm13
+	WORD	$0xcd25
+	BYTE	$0x96
+	LONG	$0x40ede162	// vpxorq zmm19, zmm18, zmm0
+	WORD	$0xd8ef
+	LONG	$0x497fa162	// vmovdqu8 zmm18 {k1}, zmm19
+	WORD	$0xd36f
+	LONG	$0x40ed5162	// vpxorq zmm15, zmm18, zmm15
+	WORD	$0xffef
+	LONG	$0x40ad5362	// vpternlogq zmm15, zmm26, zmm14, 0x96 # zmm15 = zmm15 ^ zmm26 ^ zmm14
+	WORD	$0xfe25
+	BYTE	$0x96
+	LONG	$0x48d5e162	// vpxorq zmm18, zmm5, zmm7
+	WORD	$0xd7ef
+	LONG	$0x40ed3362	// vpternlogq zmm14, zmm18, zmm16, 0x96 # zmm14 = zmm14 ^ zmm18 ^ zmm16
+	WORD	$0xf025
+	BYTE	$0x96
+	LONG	$0x48cdc162	// vpxorq zmm19, zmm6, zmm11
+	WORD	$0xdbef
+	LONG	$0x40e53362	// vpternlogq zmm13, zmm19, zmm16, 0x96 # zmm13 = zmm13 ^ zmm19 ^ zmm16
+	WORD	$0xe825
+	BYTE	$0x96
+	LONG	$0x487eb262	// vpmovb2m k1, zmm22
+	WORD	$0xce29
+	LONG	$0x404da162	// vpaddb zmm16, zmm22, zmm22
+	WORD	$0xc6fc
+	LONG	$0x40fde162	// vpxorq zmm21, zmm16, zmm0
+	WORD	$0xe8ef
+	LONG	$0x497fa162	// vmovdqu8 zmm16 {k1}, zmm21
+	WORD	$0xc56f
+	LONG	$0x40fdc162	// vpxorq zmm16, zmm16, zmm14
+	WORD	$0xc6ef
+	LONG	$0x487eb262	// vpmovb2m k1, zmm20
+	WORD	$0xcc29
+	LONG	$0x405da162	// vpaddb zmm20, zmm20, zmm20
+	WORD	$0xe4fc
+	LONG	$0x40dde162	// vpxorq zmm21, zmm20, zmm0
+	WORD	$0xe8ef
+	LONG	$0x497fa162	// vmovdqu8 zmm20 {k1}, zmm21
+	WORD	$0xe56f
+	LONG	$0x40ddc162	// vpxorq zmm20, zmm20, zmm13
+	WORD	$0xe5ef
+	LONG	$0x487eb262	// vpmovb2m k1, zmm17
+	WORD	$0xc929
+	LONG	$0x4075a162	// vpaddb zmm17, zmm17, zmm17
+	WORD	$0xc9fc
+	LONG	$0x40f5e162	// vpxorq zmm21, zmm17, zmm0
+	WORD	$0xe8ef
+	LONG	$0x497fa162	// vmovdqu8 zmm17 {k1}, zmm21
+	WORD	$0xcd6f
+	LONG	$0x487ed262	// vpmovb2m k1, zmm15
+	WORD	$0xcf29
+	LONG	$0x40f55162	// vpxorq zmm14, zmm17, zmm14
+	WORD	$0xf6ef
+	LONG	$0x48055162	// vpaddb zmm15, zmm15, zmm15
+	WORD	$0xfffc
+	LONG	$0x4885e162	// vpxorq zmm17, zmm15, zmm0
+	WORD	$0xc8ef
+	LONG	$0x497f3162	// vmovdqu8 zmm15 {k1}, zmm17
+	WORD	$0xf96f
+	LONG	$0x489dc362	// vpternlogq zmm19, zmm12, zmm9, 0x96 # zmm19 = zmm19 ^ zmm12 ^ zmm9
+	WORD	$0xd925
+	BYTE	$0x96
+	LONG	$0x48adc362	// vpternlogq zmm18, zmm10, zmm8, 0x96 # zmm18 = zmm18 ^ zmm10 ^ zmm8
+	WORD	$0xd025
+	BYTE	$0x96
+	LONG	$0x48855162	// vpxorq zmm8, zmm15, zmm13
+	WORD	$0xc5ef
+	LONG	$0x487eb262	// vpmovb2m k1, zmm16
+	WORD	$0xc829
+	LONG	$0x407d3162	// vpaddb zmm9, zmm16, zmm16
+	WORD	$0xc8fc
+	LONG	$0x48b57162	// vpxorq zmm10, zmm9, zmm0
+	WORD	$0xd0ef
+	LONG	$0x497f5162	// vmovdqu8 zmm9 {k1}, zmm10
+	WORD	$0xca6f
+	LONG	$0x487eb262	// vpmovb2m k1, zmm20
+	WORD	$0xcc29
+	LONG	$0x48b53162	// vpxorq zmm9, zmm9, zmm19
+	WORD	$0xcbef
+	LONG	$0x405d3162	// vpaddb zmm10, zmm20, zmm20
+	WORD	$0xd4fc
+	LONG	$0x48ad7162	// vpxorq zmm12, zmm10, zmm0
+	WORD	$0xe0ef
+	LONG	$0x497f5162	// vmovdqu8 zmm10 {k1}, zmm12
+	WORD	$0xd46f
+	LONG	$0x487ed262	// vpmovb2m k1, zmm14
+	WORD	$0xce29
+	LONG	$0x480d5162	// vpaddb zmm12, zmm14, zmm14
+	WORD	$0xe6fc
+	LONG	$0x48ad3162	// vpxorq zmm10, zmm10, zmm18
+	WORD	$0xd2ef
+	LONG	$0x489d7162	// vpxorq zmm13, zmm12, zmm0
+	WORD	$0xe8ef
+	LONG	$0x497f5162	// vmovdqu8 zmm12 {k1}, zmm13
+	WORD	$0xe56f
+	LONG	$0x487ed262	// vpmovb2m k1, zmm8
+	WORD	$0xc829
+	LONG	$0x483d5162	// vpaddb zmm8, zmm8, zmm8
+	WORD	$0xc0fc
+	LONG	$0x48bd7162	// vpxorq zmm13, zmm8, zmm0
+	WORD	$0xe8ef
+	LONG	$0x489d3162	// vpxorq zmm12, zmm12, zmm19
+	WORD	$0xe3ef
+	LONG	$0x497f5162	// vmovdqu8 zmm8 {k1}, zmm13
+	WORD	$0xc56f
+	LONG	$0x48bd3162	// vpxorq zmm8, zmm8, zmm18
+	WORD	$0xc2ef
+	LONG	$0x487ed262	// vpmovb2m k1, zmm9
+	WORD	$0xc929
+	LONG	$0x48355162	// vpaddb zmm9, zmm9, zmm9
+	WORD	$0xc9fc
+	LONG	$0x48b57162	// vpxorq zmm13, zmm9, zmm0
+	WORD	$0xe8ef
+	LONG	$0x497f5162	// vmovdqu8 zmm9 {k1}, zmm13
+	WORD	$0xcd6f
+	LONG	$0x48a57362	// vpternlogq zmm9, zmm11, zmm4, 0x96 # zmm9 = zmm9 ^ zmm11 ^ zmm4
+	WORD	$0xcc25
+	BYTE	$0x96
+	LONG	$0x487ed262	// vpmovb2m k1, zmm10
+	WORD	$0xca29
+	LONG	$0x482dd162	// vpaddb zmm4, zmm10, zmm10
+	WORD	$0xe2fc
+	LONG	$0x48dd7162	// vpxorq zmm10, zmm4, zmm0
+	WORD	$0xd0ef
+	LONG	$0x497fd162	// vmovdqu8 zmm4 {k1}, zmm10
+	WORD	$0xe26f
+	LONG	$0x48c5f362	// vpternlogq zmm4, zmm7, zmm3, 0x96 # zmm4 = zmm4 ^ zmm7 ^ zmm3
+	WORD	$0xe325
+	BYTE	$0x96
+	LONG	$0x487ed262	// vpmovb2m k1, zmm12
+	WORD	$0xcc29
+	LONG	$0x481dd162	// vpaddb zmm3, zmm12, zmm12
+	WORD	$0xdcfc
+	LONG	$0x48e5f162	// vpxorq zmm7, zmm3, zmm0
+	WORD	$0xf8ef
+	LONG	$0x497ff162	// vmovdqu8 zmm3 {k1}, zmm7
+	WORD	$0xdf6f
+	LONG	$0x487ed262	// vpmovb2m k1, zmm8
+	WORD	$0xc829
+	LONG	$0x48cdf362	// vpternlogq zmm3, zmm6, zmm2, 0x96 # zmm3 = zmm3 ^ zmm6 ^ zmm2
+	WORD	$0xda25
+	BYTE	$0x96
+	LONG	$0x483dd162	// vpaddb zmm2, zmm8, zmm8
+	WORD	$0xd0fc
+	LONG	$0x48edf162	// vpxorq zmm6, zmm2, zmm0
+	WORD	$0xf0ef
+	LONG	$0x497ff162	// vmovdqu8 zmm2 {k1}, zmm6
+	WORD	$0xd66f
+	LONG	$0x48d5f362	// vpternlogq zmm2, zmm5, zmm1, 0x96 # zmm2 = zmm2 ^ zmm5 ^ zmm1
+	WORD	$0xd125
+	BYTE	$0x96
+	LONG	$0x24448b4c	// mov r8, qword ptr [rsp + 0x20]
+	BYTE	$0x20
+	LONG	$0x48fe5162	// vmovdqu64 zmmword ptr [r8 + rcx], zmm9
+	WORD	$0x0c7f
+	BYTE	$0x08
+	WORD	$0x894c	// mov rbx, r13
+	BYTE	$0xeb
+	QUAD	$0x000d647f48fed162	// vmovdqu64 zmmword ptr [r13 + rcx], zmm4
+	WORD	$0x8948	// mov rdi, rbp
+	BYTE	$0xef
+	QUAD	$0x000d5c7f48fef162	// vmovdqu64 zmmword ptr [rbp + rcx], zmm3
+	LONG	$0x48fed162	// vmovdqu64 zmmword ptr [r12 + rcx], zmm2
+	WORD	$0x147f
+	BYTE	$0x0c
+	LONG	$0x00c38148	// add rbx, 0x100
+	WORD	$0x0001
+	BYTE	$0x00
+	LONG	$0x245c8948	// mov qword ptr [rsp + 0x8], rbx
+	BYTE	$0x08
+	LONG	$0x00c08149	// add r8, 0x100
+	WORD	$0x0001
+	BYTE	$0x00
+	LONG	$0x00c28148	// add rdx, 0x100
+	WORD	$0x0001
+	BYTE	$0x00
+	LONG	$0x01000548	// add rax, 0x100
+	WORD	$0x0000
+	LONG	$0x00c48149	// add r12, 0x100
+	WORD	$0x0001
+	BYTE	$0x00
+	LONG	$0x2464894c	// mov qword ptr [rsp + 0x18], r12
+	BYTE	$0x18
+	LONG	$0x00c68148	// add rsi, 0x100
+	WORD	$0x0001
+	BYTE	$0x00
+	WORD	$0x894c	// mov rbp, r10
+	BYTE	$0xd5
+	LONG	$0x00c58148	// add rbp, 0x100
+	WORD	$0x0001
+	BYTE	$0x00
+	WORD	$0x894d	// mov r13, r9
+	BYTE	$0xcd
+	LONG	$0x00c58149	// add r13, 0x100
+	WORD	$0x0001
+	BYTE	$0x00
+	LONG	$0x00c78149	// add r15, 0x100
+	WORD	$0x0001
+	BYTE	$0x00
+	LONG	$0x24648b4c	// mov r12, qword ptr [rsp + 0x78]
+	BYTE	$0x78
+	LONG	$0x00c48149	// add r12, 0x100
+	WORD	$0x0001
+	BYTE	$0x00
+	LONG	$0x00c78148	// add rdi, 0x100
+	WORD	$0x0001
+	BYTE	$0x00
+	LONG	$0x00c68149	// add r14, 0x100
+	WORD	$0x0001
+	BYTE	$0x00
+	QUAD	$0x00000080249c8b4c	// mov r11, qword ptr [rsp + 0x80]
+	LONG	$0x00c38149	// add r11, 0x100
+	WORD	$0x0001
+	BYTE	$0x00
+	LONG	$0x24548b4c	// mov r10, qword ptr [rsp + 0x10]
+	BYTE	$0x10
+	LONG	$0x00c28149	// add r10, 0x100
+	WORD	$0x0001
+	BYTE	$0x00
+	LONG	$0x245c8b48	// mov rbx, qword ptr [rsp + 0x30]
+	BYTE	$0x30
+	LONG	$0x00c38148	// add rbx, 0x100
+	WORD	$0x0001
+	BYTE	$0x00
+	LONG	$0x240c8b4c	// mov r9, qword ptr [rsp]
+	LONG	$0x00c18149	// add r9, 0x100
+	WORD	$0x0001
+	BYTE	$0x00
+	LONG	$0x244cff48	// dec qword ptr [rsp + 0x40]
+	BYTE	$0x40
+	LONG	$0xf004850f	// jne 0x110 <.text+0x110>
+	WORD	$0xffff
+	LONG	$0x88c48148	// add rsp, 0x88
+	WORD	$0x0000
+	BYTE	$0x00
+	BYTE	$0x5b	// pop rbx
+	WORD	$0x5c41	// pop r12
+	WORD	$0x5d41	// pop r13
+	WORD	$0x5e41	// pop r14
+	WORD	$0x5f41	// pop r15
+	BYTE	$0x5d	// pop rbp
+	WORD	$0xf8c5	// vzeroupper
+	BYTE	$0x77
+	BYTE	$0xc3	// ret
+
+// The constant pool the kernel reads by loads relative to the instruction pointer.
+	LONG	$0x1d000000
+	WORD	$0x1d1d
+	BYTE	$0x1d
+
+// func mulAvx512BW_12x4_cbit_u4(matrix []uint64, in [][]byte, out [][]byte, start int, n int)
+// The frame holds the 184 bytes of stack the kernel reaches, plus 128 more for the
+// return address of the call, the register save of the prologue and the alignment.
+TEXT ·mulAvx512BW_12x4_cbit_u4(SB), $320-88
+	MOVQ	matrix_base+0(FP), DI
+	MOVQ	in_base+24(FP), SI
+	MOVQ	out_base+48(FP), DX
+	MOVQ	start+72(FP), CX
+	MOVQ	n+80(FP), R8
+	MOVQ	SP, BP
+	ANDQ	$-16, SP
+	CALL	·mulAvx512BW_12x4_cbit_u4Kernel(SB)
 	MOVQ	BP, SP
 	RET

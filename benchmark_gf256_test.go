@@ -298,6 +298,15 @@ func gf256Kernels() []gf256Kernel {
 				absent:  "CPU has no AVX-512 GFNI",
 			},
 			{
+				// The gate of the family: defaultOptions.useAVX512 is the CPU has AVX-512 F, BW
+				// and VL, which is what its kernels are built with, and the options of the path
+				// turn both forms of GFNI off.
+				name:    "avx512bw",
+				opts:    []Option{WithGFNI(false), WithAVXGFNI(false)},
+				present: func() bool { return defaultOptions.useAVX512 },
+				absent:  "CPU has no AVX-512F, BW and VL",
+			},
+			{
 				name:    "avxgfni",
 				opts:    []Option{WithGFNI(false), WithAVX512(false)},
 				present: func() bool { return defaultOptions.useAvxGNFI },

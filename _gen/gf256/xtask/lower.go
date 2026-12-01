@@ -90,6 +90,13 @@ type target struct {
 	// coefBytes are the bytes one coefficient holds, which with the bytes of one data vector says
 	// how many vector registers the coefficients of a shape fill.
 	coefBytes int
+	// lanes is the count of 64-bit elements one data vector of the target holds, which is the
+	// count of copies of the 8x8 bit matrix a coefficient the affine transform reads is spread
+	// over. A target whose multiply reads no operand has no such spread and names no lanes.
+	lanes int
+	// vectorRegs is the count of vector registers a kernel of the target may hold values in,
+	// which says how many coefficients the block loop can keep before it starts to spill.
+	vectorRegs int
 }
 
 // gfni512 is the AVX-512 GFNI target: one data vector holds 64 bytes, and one coefficient is one
@@ -115,6 +122,39 @@ var gfni512 = &target{
 	vectors:    []int{1, 2},
 	coefBytes:  64,
 	canTail:    true,
+	lanes:      8,
+	vectorRegs: 32,
+}
+
+// gfni256 is the 256-bit GFNI target: one data vector holds 32 bytes, and one coefficient is one
+// affine transform of those 32 bytes. It is for the x86 CPUs that have GFNI with 256-bit AVX and no
+// AVX-512, which are Alder Lake, Raptor Lake and Sierra Forest. The AVX-512 GFNI target cannot run
+// on them, so today they take the AVX2 coefficient-bit kernel, whose multiply by 2 costs four
+// instructions; here that multiply is one vgf2p8affineqb. The CPU model is Alder Lake, which has
+// GFNI and no AVX-512, so neither opt nor llc can reach a 512-bit register, and the features given
+// to llvm-mc leave 512-bit encodings unassemblable should one appear.
+var gfni256 = &target{
+	name:       "gfni256",
+	file:       "gfni256.mlir",
+	goarch:     "amd64",
+	width:      32,
+	phrase:     "with the GFNI affine transform of a 256-bit register",
+	matrix:     "matrix holds the 8x8 bit matrix of input j by output i at matrix[j*%d+i], as genGFNIMatrix fills it.",
+	matrixType: "[]uint64",
+	prefix:     "mulGFNI256",
+	namedWidth: true,
+	triple:     "x86_64-unknown-linux-gnu",
+	mcpu:       "alderlake",
+	attrs:      []string{"+avx2", "+gfni"},
+	mc:         []string{"+avx2", "+gfni"},
+	intel:      true,
+	regs:       []string{"DI", "SI", "DX", "CX", "R8"},
+	entry:      "entered with the arguments in the registers of the System V\n// calling convention,",
+	coefShape:  "32 x i8",
+	vectors:    []int{1, 2, 4},
+	coefBytes:  32,
+	lanes:      4,
+	vectorRegs: 16,
 }
 
 // avx2 is the AVX2 target: one data vector holds 32 bytes. It holds kernels of the coefficient-bit
@@ -145,6 +185,38 @@ var avx2 = &target{
 	coefShape:  "32 x i8",
 	vectors:    []int{1, 2, 4},
 	coefBytes:  32,
+	vectorRegs: 16,
+}
+
+// avx512bw is the AVX-512 target of the servers that have no GFNI: one data vector holds 64 bytes
+// and the machine has AVX-512F, BW and VL only. It holds kernels of the coefficient-bit family
+// only, for the x86 servers that have AVX-512 and neither form of GFNI, where the package otherwise
+// runs the kernels of the AVX2 target. A multiply by 2 is an add, a mask of the sign bits and a
+// masked XOR there, and a multiply by any other coefficient is a pair of vpshufb lookups, so the
+// target writes no @coef and no @mul and no kernel of the kernel table: a kernel of the table of
+// this target would fail the lowering for the missing hooks. The CPU model is Skylake-AVX512, the
+// widest x86 the target may ask for, and DQ and GFNI are named off beside it, so that neither opt
+// nor llc can reach an instruction the gate of the dispatch does not promise the CPU has.
+var avx512bw = &target{
+	name:       "avx512bw",
+	file:       "avx512bw.mlir",
+	goarch:     "amd64",
+	width:      64,
+	phrase:     "with an add, a mask of the sign bits and a masked XOR",
+	matrix:     "matrix holds nothing this kernel reads.",
+	matrixType: "[]uint64",
+	prefix:     "mulAvx512BW",
+	namedWidth: false,
+	triple:     "x86_64-unknown-linux-gnu",
+	mcpu:       "skylake-avx512",
+	attrs:      []string{"+avx512f", "+avx512bw", "+avx512vl", "-avx512dq", "-gfni"},
+	mc:         []string{"+avx512f", "+avx512bw", "+avx512vl"},
+	intel:      true,
+	regs:       []string{"DI", "SI", "DX", "CX", "R8"},
+	entry:      "entered with the arguments in the registers of the System V\n// calling convention,",
+	coefShape:  "64 x i8",
+	vectors:    []int{1, 2, 4},
+	coefBytes:  64,
 }
 
 // neon is the NEON target: one data vector holds 16 bytes, and one coefficient is the pair of its
@@ -172,9 +244,10 @@ var neon = &target{
 	regs:  []string{"R0", "R1", "R2", "R3", "R4"},
 	entry: "entered with the arguments in R0 to R4 of the Arm procedure call\n// standard,",
 	// coefShape is the pair of the two 16-byte tables of one coefficient.
-	coefShape: "2 x 16 x i8",
-	vectors:   []int{1, 2, 4},
-	coefBytes: 32,
+	coefShape:  "2 x 16 x i8",
+	vectors:    []int{1, 2, 4},
+	coefBytes:  32,
+	vectorRegs: 32,
 }
 
 // kernel is one MLIR kernel: the Go function of its glue, the target, shape and knobs its body is
@@ -390,8 +463,9 @@ func wrap(text string, width int) []string {
 }
 
 // kernelTargets are the targets the table of kernels holds kernels for, in the order the files of
-// their targets are written.
-var kernelTargets = []*target{gfni512, neon}
+// their targets are written. The two amd64 ones are of one architecture, so the lower command
+// writes the kernels of both into the one pair of files that names that architecture.
+var kernelTargets = []*target{gfni512, gfni256, neon}
 
 // kernelShapes are the shapes the kernel table holds for each target: the counts of inputs and
 // outputs of the sets a storage server with 4 parity shards runs, which is 4 to 12 drives, of the
@@ -409,6 +483,12 @@ var kernelShapes = map[*target][]shapeDim{
 		{12, 1}, {12, 2}, {12, 3},
 		{11, 1}, {11, 2}, {13, 2}, {14, 2},
 		{11, 3}, {13, 3},
+	},
+	// The 256-bit GFNI target has the three shapes whose kernel a machine that stops at 256-bit
+	// vectors measurably gains from: the widest encode shape of the storage layout and the two
+	// narrow ones the package otherwise runs with a pair of code generation kernels.
+	gfni256: {
+		{4, 4}, {10, 4}, {12, 4},
 	},
 	neon: {
 		{4, 4}, {5, 4}, {6, 4}, {7, 4}, {8, 4}, {9, 4}, {11, 4}, {12, 4},
@@ -438,6 +518,14 @@ var kernelKnobs = map[*target]map[shapeDim][]searchKnob{
 		{14, 2}: {{vectors: 2, hoist: true}, {vectors: 2}},
 		{11, 3}: {{vectors: 2, hoist: true}, {vectors: 2}},
 		{13, 3}: {{vectors: 2, hoist: true}, {vectors: 2}},
+	},
+	gfni256: {
+		// A coefficient of this target is one 32-byte vector and the machine has 16 of them, so
+		// the reads of the wide shapes go inside the loop, where each of them is used before the
+		// register is needed again.
+		{4, 4}:  {{vectors: 1, hoist: true}, {vectors: 1}, {vectors: 2}},
+		{10, 4}: {{vectors: 2}, {vectors: 4}},
+		{12, 4}: {{vectors: 2}, {vectors: 4}},
 	},
 	neon: {
 		// The rebuild of a server of 4 to 11 data shards with one to three shards lost runs one
@@ -587,6 +675,15 @@ func formKernels(t *target, shapes []shapeDim, pinned map[shapeDim][]searchKnob,
 // declarations of their glue.
 func (t *target) files() []string {
 	return genFiles("galois_gf256", t.goarch)
+}
+
+// tableArch is the pair of generated files of one architecture of the kernel table and the buffers
+// the kernels of every target of that architecture are appended to. The AVX-512 and the 256-bit
+// GFNI targets hold kernels of the same shapes on the same architecture, so their kernels are
+// written into one pair of files beside each other.
+type tableArch struct {
+	files   []string
+	s, decl bytes.Buffer
 }
 
 // genFiles returns the pair of generated files of stem for goarch: the assembly of the kernels and
@@ -830,7 +927,8 @@ func (c *lowerCmd) run(x *xtask, args []string) error {
 }
 
 // lower writes the generated files of every kernel of every target into dir and returns their
-// names. The two files of a target hold the kernels of that target.
+// names. The two files of a target hold the kernels of that target, and of every further target
+// that writes the same pair of them.
 func (c *lowerCmd) lower(x *xtask, dir string) ([]string, error) {
 	if err := os.MkdirAll(dir, 0o755); err != nil {
 		return nil, err
@@ -843,11 +941,18 @@ func (c *lowerCmd) lower(x *xtask, dir string) ([]string, error) {
 
 	d := &lowering{llvm: llvm{dir: c.llvm}, mlir: c.mlir, tmp: tmp}
 	var names []string
+	var order [][]string
+	pairs := map[string]*tableArch{}
 	for _, t := range kernelTargets {
-		var s, decl bytes.Buffer
-		s.WriteString(fileHead(generator, buildLine) + asmHead)
-		decl.WriteString(fileHead(generator, buildLine) + goHead)
-
+		files := t.files()
+		a, ok := pairs[files[0]]
+		if !ok {
+			a = &tableArch{files: files}
+			a.s.WriteString(fileHead(generator, buildLine) + asmHead)
+			a.decl.WriteString(fileHead(generator, buildLine) + goHead)
+			pairs[files[0]] = a
+			order = append(order, files)
+		}
 		for _, k := range kernels {
 			if k.target != t {
 				continue
@@ -858,15 +963,17 @@ func (c *lowerCmd) lower(x *xtask, dir string) ([]string, error) {
 				x.step("%s from %s: %dx%d, U=%s", k.name, k.target.file,
 					k.inputs, k.outputs, k.impl())
 			}
-			if _, err := d.gen(&s, &decl, k); err != nil {
+			if _, err := d.gen(&a.s, &a.decl, k); err != nil {
 				return nil, fmt.Errorf("%s: %w", k.name, err)
 			}
 		}
-		files := t.files()
-		if err := writePair(dir, files, &s, &decl); err != nil {
+	}
+	for _, files := range order {
+		a := pairs[files[0]]
+		if err := writePair(dir, a.files, &a.s, &a.decl); err != nil {
 			return nil, err
 		}
-		names = append(names, files...)
+		names = append(names, a.files...)
 	}
 	// The coefficient-bit kernels follow, into files of their own.
 	cnames, err := lowerCbit(d, x, dir, c.nets, c.check)

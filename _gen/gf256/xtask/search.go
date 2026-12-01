@@ -148,7 +148,7 @@ func searchTargets(goarch string) []*target {
 	return ts
 }
 
-// vectorRegisters is the number of vector registers of both targets of this package.
+// vectorRegisters is the number of vector registers of a target that names none.
 const vectorRegisters = 32
 
 // searchKnob is one setting of the two knobs of the body.
@@ -170,8 +170,12 @@ func (k searchKnob) impl() string {
 // spilling them, so it reads them inside the loop only.
 func searchKnobs(t *target, inputs, outputs int) []searchKnob {
 	hoists := []bool{true, false}
+	regs := t.vectorRegs
+	if regs == 0 {
+		regs = vectorRegisters
+	}
 	coefRegs := (t.coefBytes + t.width - 1) / t.width
-	if inputs*outputs*coefRegs > 2*vectorRegisters {
+	if inputs*outputs*coefRegs > 2*regs {
 		hoists = []bool{false}
 	}
 	var knobs []searchKnob
