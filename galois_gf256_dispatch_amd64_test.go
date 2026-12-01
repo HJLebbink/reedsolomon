@@ -8,6 +8,7 @@ import (
 	"bytes"
 	"fmt"
 	"slices"
+	"strconv"
 	"sync/atomic"
 	"testing"
 )
@@ -23,12 +24,24 @@ var dispatchShapes = []struct{ data, parity int }{
 	{data: 10, parity: 4},
 	{data: 11, parity: 4},
 	{data: 12, parity: 4},
+	{data: 2, parity: 2},
+	{data: 3, parity: 2},
+	{data: 11, parity: 2},
+	{data: 13, parity: 2},
+	{data: 14, parity: 2},
+	{data: 2, parity: 3},
+	{data: 3, parity: 3},
+	{data: 11, parity: 3},
+	{data: 13, parity: 3},
+	{data: 14, parity: 3},
+	{data: 8, parity: 8},
 }
 
 // dispatchSizes are the shard sizes the parity of every shape is checked at: one whole
 // iteration of the widest kernel of the table and one byte around it, the same around the
-// iteration of the narrowest one, and the sizes a storage server runs.
-var dispatchSizes = []int{64, 127, 128, 129, 4096, 4095, 87360, 87361, 1 << 20}
+// iteration of the narrowest one, the size a storage server runs for a 1 MiB block, and the
+// sizes of the brief of the sets with 2 and 3 parity shards.
+var dispatchSizes = []int{64, 127, 128, 129, 1024, 4096, 4095, 87360, 87361, 87382, 1 << 20}
 
 // dispatchCauchySizes are the shard sizes TestGF256DispatchCauchyMatrix encodes: one iteration of
 // the 12x4 kernels, one byte more, and the size a storage server runs.
@@ -161,6 +174,138 @@ func gf256RanKernels(counts map[string]*atomic.Int32) []string {
 	}
 	slices.Sort(ran)
 	return ran
+}
+
+// gf256CountTails wraps the masked kernel of every row of the table that has one with a counter
+// keyed by the name of the row, so that a test sees whether the bytes below the last whole iteration
+// of a call went to the masked kernel of its row or to the byte loop the package otherwise runs.
+func gf256CountTails(t *testing.T) map[string]*atomic.Int32 {
+	t.Helper()
+	counts := make(map[string]*atomic.Int32, len(gf256Table))
+	for i := range gf256Table {
+		if gf256Table[i].tail == nil {
+			continue
+		}
+		var calls atomic.Int32
+		inner := gf256Table[i].tail
+		gf256Table[i].tail = func(matrix []gf256Matrix, in, out [][]byte, start, n int) {
+			calls.Add(1)
+			inner(matrix, in, out, start, n)
+		}
+		counts[gf256Table[i].name] = &calls
+		// The row goes back on the table by index, which the counters do not change.
+		t.Cleanup(func() { gf256Table[i].tail = inner })
+	}
+	return counts
+}
+
+// dispatchTailBase is a shard size that is a whole number of the 128 byte iterations of the widest
+// kernels of the table, 682 of them, and dispatchTails are the bytes a call can leave below its last
+// whole iteration: every one of them, and none.
+const dispatchTailBase = 87296
+
+var dispatchTails = func() []int {
+	tails := make([]int, 128)
+	for i := range tails {
+		tails[i] = i
+	}
+	return tails
+}()
+
+// TestGF256DispatchTails encodes the shapes of the rows that have a masked kernel at every remainder
+// below one whole iteration of them, and compares every parity with gf256Reference over the rows of
+// the call, which is what galMultiply gives. The counters say that the remainder of a call that
+// leaves one reached the masked kernel of its row and that a call leaving none did not.
+func TestGF256DispatchTails(t *testing.T) {
+	skipUnlessDispatch(t)
+	const parity = 4
+	for _, sh := range []struct {
+		data  int
+		row   string
+		bytes int
+	}{
+		{data: 12, row: "mulGFNI_12x4_64_cbit145_u2", bytes: 128},
+		{data: 11, row: "mulGFNI_11x4_64_cbit_u2", bytes: 128},
+		{data: 4, row: "mulGFNI_4x4_64_mlir_u1h", bytes: 64},
+	} {
+		t.Run(fmt.Sprintf("%dx%d", sh.data, parity), func(t *testing.T) {
+			base, err := New(sh.data, parity)
+			if err != nil {
+				t.Fatal(err)
+			}
+			r := base.(*reedSolomon)
+			for _, tail := range dispatchTails {
+				size := dispatchTailBase + tail
+				t.Run(strconv.Itoa(tail), func(t *testing.T) {
+					shards := gf256RandomShards(t, sh.data, parity, size, uint64(size)*31+uint64(sh.data))
+					want := gf256Reference(r.parity, shards[:sh.data], 0, size)
+					counts := gf256CountKernels(t)
+					tails := gf256CountTails(t)
+					e, err := New(sh.data, parity, WithMaxGoroutines(1))
+					if err != nil {
+						t.Fatal(err)
+					}
+					if err := e.Encode(shards); err != nil {
+						t.Fatal(err)
+					}
+					gf256CheckShards(t, "encode", shards[sh.data:], want)
+					if ran := gf256RanKernels(counts); !slices.Equal(ran, []string{sh.row}) {
+						t.Fatalf("encode at %d bytes ran %v, want %v", size, ran, []string{sh.row})
+					}
+					if got := gf256RanKernels(tails); tail%sh.bytes == 0 {
+						if len(got) != 0 {
+							t.Errorf("encode at %d bytes, which leaves nothing below its last whole"+
+								" iteration, ran the masked kernels %v", size, got)
+						}
+					} else if !slices.Equal(got, []string{sh.row}) {
+						t.Errorf("encode at %d bytes left %d below its last whole iteration and ran the"+
+							" masked kernels %v, want the one of %s", size, tail%sh.bytes, got, sh.row)
+					}
+				})
+			}
+		})
+	}
+}
+
+// TestGF256DispatchTailReconstruct rebuilds 12x4 shards at the remainders of the test above. The rows
+// of a rebuild are those of the solve and not the parity rows of the encoder, so the calls reach the
+// generic kernel of the shape and the masked kernel beside it, and the rebuilt shards must still equal
+// those the encoder wrote.
+func TestGF256DispatchTailReconstruct(t *testing.T) {
+	skipUnlessDispatch(t)
+	const data, parity = 12, 4
+	base, err := New(data, parity)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, tail := range []int{0, 1, 63, 64, 65, 127} {
+		size := dispatchTailBase + tail
+		t.Run(strconv.Itoa(tail), func(t *testing.T) {
+			shards := gf256RandomShards(t, data, parity, size, uint64(size)+7)
+			if err := base.Encode(shards); err != nil {
+				t.Fatal(err)
+			}
+			want := make([][]byte, len(shards))
+			for i := range shards {
+				want[i] = bytes.Clone(shards[i])
+			}
+			got := make([][]byte, len(shards))
+			for i := range shards {
+				got[i] = bytes.Clone(shards[i])
+			}
+			for _, l := range []int{0, 3, 11} {
+				got[l] = nil
+			}
+			e, err := New(data, parity, WithMaxGoroutines(1))
+			if err != nil {
+				t.Fatal(err)
+			}
+			if err := e.Reconstruct(got); err != nil {
+				t.Fatal(err)
+			}
+			gf256CheckShards(t, "reconstruct", got, want)
+		})
+	}
 }
 
 // TestGF256DispatchAVX2Chosen shows that an encoder that stops at AVX2 reaches the kernel of the

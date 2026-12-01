@@ -20,10 +20,12 @@ import (
 // iteration of it covers, and prep, which takes the coefficient rows of the shape and returns the
 // function that runs the implementation on a set of input and output slices. prep does the work a
 // kernel call needs but that is not the kernel, such as building its matrix, so that neither test
-// nor benchmark times it.
+// nor benchmark times it. add says that the implementation XORs what it writes into the bytes the
+// outputs already hold instead of overwriting them.
 type call struct {
 	name  string
 	bytes int
+	add   bool
 	prep  func(coef [][]byte) func(in, out [][]byte, start, n int)
 }
 
@@ -130,6 +132,10 @@ func checkShape(t *testing.T, sh shape, coef [][]byte) {
 						}
 						impl.prep(rows)(in, out, start, size)
 						for i := range out {
+							if impl.add {
+								checkXorWritten(t, i, out[i], want[i], start)
+								continue
+							}
 							checkWritten(t, i, out[i], want[i], start)
 						}
 					})
@@ -259,6 +265,23 @@ func checkWritten(t *testing.T, i int, out, want []byte, start int) {
 		}
 		if pattern := byte(k*7 + i + 1); b != pattern {
 			t.Fatalf("output %d: byte %d outside the written range changed: got %02x, want %02x",
+				i, k, b, pattern)
+		}
+	}
+}
+
+// checkXorWritten checks output i of a call that XORed its result into the bytes the output held,
+// which gf256FillPattern wrote before the call: inside the written range out must hold that pattern
+// with want XORed into it, and every other byte must still hold the pattern.
+func checkXorWritten(t *testing.T, i int, out, want []byte, start int) {
+	t.Helper()
+	for k, b := range out {
+		pattern := byte(k*7 + i + 1)
+		if k >= start && k < start+len(want) {
+			pattern ^= want[k-start]
+		}
+		if b != pattern {
+			t.Fatalf("output %d: byte %d of the call that XORs into its outputs: got %02x, want %02x",
 				i, k, b, pattern)
 		}
 	}

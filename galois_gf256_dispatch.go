@@ -28,9 +28,17 @@ type gf256KernelEntry struct {
 	// rows of the call are the parity rows of an encoder of that shape whose parity is
 	// that matrix.
 	cbit bool
+	// add marks the kernels that XOR what they write into the bytes their outputs already
+	// hold instead of overwriting them. Such a kernel serves a call that accumulates into
+	// its outputs and a kernel without it a call that clears them; see gf256Run.
+	add bool
 	// kernel is the generated function. gf256Call of the architecture builds its matrix,
 	// which a cbit kernel does not read. n is a multiple of bytes.
 	kernel func(matrix []gf256Matrix, in, out [][]byte, start, n int)
+	// tail is the masked kernel of the row: the same shape over the bytes the kernel leaves
+	// below its last whole iteration, reading and writing no byte beyond the range it is
+	// given. nil is the common case, where those bytes go the way the package otherwise goes.
+	tail func(matrix []gf256Matrix, in, out [][]byte, start, n int)
 }
 
 // gf256Setup records in the encoder the choice of the table that depends on its matrix
@@ -44,8 +52,10 @@ func gf256Setup(r *reedSolomon) {
 // gf256KernelFor returns the row of table that computes the multiply of a call, or nil
 // when no row does. inputs by outputs is the shape of the call and rows its coefficient rows.
 // fixed tells that the rows are the parity rows of an encoder whose parity is the matrix the
-// cbit kernels hold, which is what lets such a kernel serve the call.
-func gf256KernelFor(table []gf256KernelEntry, inputs, outputs int, rows [][]byte, fixed bool) *gf256KernelEntry {
+// cbit kernels hold, which is what lets such a kernel serve the call. clear tells that the
+// call clears its outputs before the multiply: such a call takes a row whose kernels
+// overwrite them, and a call that keeps what they hold takes one whose kernels XOR into them.
+func gf256KernelFor(table []gf256KernelEntry, inputs, outputs int, rows [][]byte, fixed, clear bool) *gf256KernelEntry {
 	// The package only ever clears the outputs of a shape this wide, and a kernel that
 	// overwrites its outputs needs that of the range it wrote.
 	if inputs+outputs < codeGenMinShards || len(rows) < outputs {
@@ -58,7 +68,7 @@ func gf256KernelFor(table []gf256KernelEntry, inputs, outputs int, rows [][]byte
 	}
 	for i := range table {
 		k := &table[i]
-		if k.inputs != inputs || k.outputs != outputs || (k.cbit && !fixed) {
+		if k.inputs != inputs || k.outputs != outputs || (k.cbit && !fixed) || k.add == clear {
 			continue
 		}
 		return k
@@ -68,23 +78,33 @@ func gf256KernelFor(table []gf256KernelEntry, inputs, outputs int, rows [][]byte
 
 // gf256Run runs the generated kernel of the shape over the bytes [start, stop) of a call and
 // returns the first byte it did not write. ok is false when the call must go the way the
-// package otherwise goes. The kernels have no form that XORs into the outputs: they
-// overwrite them, so only a call that clears its outputs may use one.
+// package otherwise goes. A call that clears its outputs runs a kernel that overwrites them,
+// and a call that accumulates into them runs one that XORs its result into the bytes that
+// stood there.
 func (r *reedSolomon) gf256Run(matrixRows, inputs, outputs [][]byte, start, stop int, clear bool) (next int, ok bool) {
-	if !clear || !r.gf256Usable() {
+	if !r.gf256Usable() {
 		return start, false
 	}
 	// A cbit row computes the default matrix of its own shape, so the call has to span the whole
 	// shape of the encoder as well as pass its parity rows.
 	fixed := r.gf256Fixed && len(inputs) == r.dataShards && len(outputs) == r.parityShards &&
 		gf256AreParity(matrixRows, r.parity)
-	k := gf256KernelFor(r.gf256Rows(), len(inputs), len(outputs), matrixRows, fixed)
+	k := gf256KernelFor(r.gf256Rows(), len(inputs), len(outputs), matrixRows, fixed, clear)
 	if k == nil || stop-start < k.bytes {
 		return start, false
 	}
 	n := (stop - start) & (maxInt - (k.bytes - 1))
+	if k.tail != nil {
+		// The masked kernel takes the bytes the kernel of the row leaves below its last whole
+		// iteration, so the call covers the whole range and the byte loop is skipped.
+		n = stop - start
+	}
 	if raceEnabled {
 		raceReadSlices(inputs, start, n)
+		if k.add {
+			// The kernel reads every byte of the range it writes.
+			raceReadSlices(outputs, start, n)
+		}
 		raceWriteSlices(outputs, start, n)
 	}
 	r.gf256Call(k, matrixRows, inputs, outputs, start, n)

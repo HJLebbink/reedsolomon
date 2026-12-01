@@ -354,12 +354,13 @@ func (c *searchCmd) summary() string {
 }
 
 func (c *searchCmd) detail() string {
-	return "The search has three parts, so that the timing of a machine needs nothing but Go.\n" +
+	return "The search has four parts, so that the timing of a machine needs nothing but Go.\n" +
 		"gen lowers every variant of an architecture, models its block loop with llvm-mca, and\n" +
 		"writes the kept ones under a build tag of their own, beside the test and the benchmark that\n" +
 		"run them. go test of the package then times them on the machine at hand, and pick reads the\n" +
 		"benchmark output and writes the winner per shape into _gen/gf256/tuned.json. clean takes\n" +
-		"the generated files away again."
+		"the generated files away again. net searches for the XOR network of a shape of the\n" +
+		"coefficient-bit family and writes the file of _gen/gf256/nets that holds it."
 }
 
 func (c *searchCmd) flags() []flagSpec { return nil }
@@ -371,7 +372,7 @@ func (c *searchCmd) run(x *xtask, args []string) error {
 }
 
 func (c *searchCmd) parts() []part {
-	return []part{&searchGenCmd{}, &searchPickCmd{}, &searchCleanCmd{}}
+	return []part{&searchGenCmd{}, &searchNetCmd{}, &searchPickCmd{}, &searchCleanCmd{}}
 }
 
 // searchGenCmd is the gen part of the search: lower every variant of an architecture, model its

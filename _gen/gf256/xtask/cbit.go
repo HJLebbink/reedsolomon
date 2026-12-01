@@ -64,6 +64,10 @@ type cbitShape struct {
 	// uGFNI, uNEON and uAVX2 are the settings of the U knob to generate for the target, and a nil
 	// list leaves the shape to the other targets.
 	uGFNI, uNEON, uAVX2 []int
+
+	// tailGFNI asks for the masked kernel of the bytes a call of the shape leaves below its last
+	// whole iteration, which only the target with the masked hooks of them can write.
+	tailGFNI bool
 }
 
 // cbitShapes are the shapes the generator writes kernels for. The beta of an output is the one the
@@ -78,9 +82,9 @@ var cbitShapes = []cbitShape{
 	{inputs: 8, betas: [4]byte{38, 38, 38, 38}, uGFNI: []int{2}},
 	{inputs: 9, betas: [4]byte{154, 33, 242, 172}, uGFNI: []int{2}},
 	{inputs: 10, betas: [4]byte{130, 130, 130, 130}, uGFNI: []int{2}},
-	{inputs: 11, betas: [4]byte{242, 242, 242, 242}, uGFNI: []int{2}},
+	{inputs: 11, betas: [4]byte{242, 242, 242, 242}, uGFNI: []int{2}, tailGFNI: true},
 	{inputs: 12, betas: [4]byte{2, 2, 2, 2}, uGFNI: []int{1, 2}, uNEON: []int{1, 2, 4}, uAVX2: []int{1, 2, 4}},
-	{inputs: 12, betas: [4]byte{145, 145, 145, 145}, tag: "145", uGFNI: []int{2}},
+	{inputs: 12, betas: [4]byte{145, 145, 145, 145}, tag: "145", uGFNI: []int{2}, tailGFNI: true},
 }
 
 // powersOf2 reports whether every output folds its levels with 2, which is the only multiply the
@@ -146,17 +150,48 @@ func (s cbitShape) vectors(f *cbitFamily) []int {
 	return nil
 }
 
+// cbitVariant is one kernel of a shape of the coefficient-bit family: the setting of the U knob of
+// the kernel, or the masked kernel of the bytes a call leaves below its last whole iteration.
+type cbitVariant struct {
+	vectors int
+	tail    bool
+}
+
+// variants returns the kernels of the shape for the target: one per setting of the U knob of the
+// shape, and the masked kernel of the bytes a call leaves where the shape asks for one and the
+// target holds the masked hooks they need.
+func (s cbitShape) variants(f *cbitFamily) []cbitVariant {
+	fs := s.vectors(f)
+	vs := make([]cbitVariant, 0, len(fs)+1)
+	for _, u := range fs {
+		vs = append(vs, cbitVariant{vectors: u})
+	}
+	if s.tailGFNI && f.t.canTail {
+		// A masked kernel writes the vectors of the target, whatever the kernel whose tail it writes
+		// writes.
+		vs = append(vs, cbitVariant{vectors: 1, tail: true})
+	}
+	return vs
+}
+
 // name returns the name of the kernel of the shape on the target with vectors data vectors per
-// iteration.
-func (s cbitShape) name(f *cbitFamily, vectors int) string {
+// iteration, or, with tail set, of the masked kernel of the bytes a call leaves, which stands
+// beside it and writes one data vector at a time.
+func (s cbitShape) name(f *cbitFamily, vectors int, tail bool) string {
 	tag := "cbit"
 	if s.tag != "" {
 		tag = "cbit" + s.tag
 	}
-	if f.t.namedWidth {
-		return fmt.Sprintf("%s_%dx%d_%d_%s_u%d", f.t.prefix, s.inputs, cbitOutputs, f.t.width, tag, vectors)
+	knobs := fmt.Sprintf("_u%d", vectors)
+	if tail {
+		// A masked kernel writes the vectors of the target, so no setting of the U knob is left to
+		// tell its name apart from the name of the kernel whose tail it writes.
+		tag, knobs = tag+"_tail", ""
 	}
-	return fmt.Sprintf("%s_%dx%d_%s_u%d", f.t.prefix, s.inputs, cbitOutputs, tag, vectors)
+	if f.t.namedWidth {
+		return fmt.Sprintf("%s_%dx%d_%d_%s%s", f.t.prefix, s.inputs, cbitOutputs, f.t.width, tag, knobs)
+	}
+	return fmt.Sprintf("%s_%dx%d_%s%s", f.t.prefix, s.inputs, cbitOutputs, tag, knobs)
 }
 
 // cbitStem is the start of the names of the generated files of the coefficient-bit kernels, one
@@ -436,11 +471,16 @@ func cbitCoords(beta byte) [256]byte {
 // or above it number the inputs of the shape and then the operations of the network.
 const zeroSignal = -1
 
-// cbitOp is one operation of the network: the XOR of two signals, or the affine transform of one
-// signal by the bit matrix of the beta of an output.
+// cbitOp is one operation of the network: the XOR of two or three signals, or the affine transform
+// of one signal by the bit matrix of the beta of an output. Three operands is the widest an
+// instruction of the target is, so a network of a committed file never holds a wider gate.
 type cbitOp struct {
-	src [2]int
+	src [3]int
 	mul bool
+
+	// three tells a gate of three operands from a gate of two. The third operand of a gate of two
+	// is meaningless.
+	three bool
 
 	// cst is the field element a multiply by multiplies with, meaningless for an XOR.
 	cst byte
@@ -449,9 +489,10 @@ type cbitOp struct {
 // cbitKey names an operation, so that the work two outputs ask for is built once. The operands of
 // an XOR are in increasing order, and a multiply keeps its operand in both slots and its constant.
 type cbitKey struct {
-	a, b int
-	mul  bool
-	cst  byte
+	a, b, c int
+	mul     bool
+	three   bool
+	cst     byte
 }
 
 // cbitGroup is the Horner step of one level that several outputs share: the multiply by their beta
@@ -491,6 +532,18 @@ type cbitNet struct {
 	// xors the XORs that build the sums, muls the multiplies by 2 and horners the XORs of the
 	// Horner steps.
 	ones, distinct, xors, muls, horners int
+
+	// xor2, xor3 and mulLive count what an output of the shape reaches: the XOR gates of two and
+	// of three operands and the multiplies. countLive writes them, and a network read from a
+	// committed file sets xors and muls from them.
+	xor2, xor3, mulLive int
+
+	// live marks the operations an output reaches, which are the only ones a file of the nets
+	// directory writes down.
+	live []bool
+
+	// path names the file the network was read from, empty for the network of the greedy pass.
+	path string
 }
 
 // cbitOf returns the signal of the operation of a and b, adding the operation to the network when
@@ -521,10 +574,56 @@ func (n *cbitNet) cbitOf(a, b int, mul bool, cst byte) int {
 	if s, ok := n.seen[key]; ok {
 		return s
 	}
-	n.ops = append(n.ops, cbitOp{src: [2]int{a, b}, mul: mul, cst: cst})
+	n.ops = append(n.ops, cbitOp{src: [3]int{a, b, 0}, mul: mul, cst: cst})
 	s := n.inputs + len(n.ops) - 1
 	n.seen[key] = s
 	return s
+}
+
+// xorOfSignals returns the signal of the XOR of a list of signals. The zeros go away and equal
+// operands cancel each other, so that a sum which cancels to nothing or to one signal asks for no
+// instruction. A sum of three signals is one gate of three operands, which is one instruction of
+// the target, and a wider sum is a chain of gates of two.
+func (n *cbitNet) xorOfSignals(sigs []int) int {
+	list := make([]int, 0, len(sigs))
+	for _, s := range sigs {
+		if s != zeroSignal {
+			list = append(list, s)
+		}
+	}
+	sort.Ints(list)
+	cleared := list[:0:0]
+	for i := 0; i < len(list); {
+		if i+1 < len(list) && list[i] == list[i+1] {
+			i += 2
+			continue
+		}
+		cleared = append(cleared, list[i])
+		i++
+	}
+	switch len(cleared) {
+	case 0:
+		return zeroSignal
+	case 1:
+		return cleared[0]
+	case 2:
+		return n.xorOf(cleared[0], cleared[1])
+	case 3:
+		key := cbitKey{a: cleared[0], b: cleared[1], c: cleared[2], three: true}
+		if s, ok := n.seen[key]; ok {
+			return s
+		}
+		n.ops = append(n.ops, cbitOp{src: [3]int{cleared[0], cleared[1], cleared[2]}, three: true})
+		s := n.inputs + len(n.ops) - 1
+		n.seen[key] = s
+		return s
+	}
+	// A sum wider than one instruction is folded from the left, the way the tree of a row is.
+	cur := cleared[0]
+	for _, s := range cleared[1:] {
+		cur = n.xorOf(cur, s)
+	}
+	return cur
 }
 
 // xorOf returns the signal of the XOR of two signals.
@@ -637,6 +736,7 @@ func buildCbitNet(coef [][]byte, beta []byte) *cbitNet {
 			n.horners++
 		}
 	}
+	n.countLive()
 	return n
 }
 
@@ -727,16 +827,22 @@ func cbitHas(set []int, v int) bool {
 }
 
 // cbitKernel returns the kernel of the coefficient-bit family of the target f, the shape and the
-// settings of the U knob, with the network the shape is generated for.
-func cbitKernel(f *cbitFamily, s cbitShape, vectors int, n *cbitNet) *kernel {
+// settings of the U knob, with the network the shape is generated for. With tail set it returns the
+// masked kernel of the bytes a call of the shape leaves below its last whole iteration, which writes
+// one data vector at a time and masks the bytes the call does not reach.
+func cbitKernel(f *cbitFamily, s cbitShape, vectors int, tail bool, n *cbitNet) *kernel {
+	if tail {
+		vectors = 1
+	}
 	k := &kernel{
 		target:  f.t,
 		inputs:  s.inputs,
 		outputs: cbitOutputs,
 		vectors: vectors,
-		name:    s.name(f, vectors),
+		masked:  tail,
+		name:    s.name(f, vectors, tail),
 	}
-	k.body = []byte(cbitBody(n, f, k.name, vectors))
+	k.body = []byte(cbitBody(n, f, k.name, vectors, tail))
 	return k.declare(cbitDocText(k, n, f, s))
 }
 
@@ -744,17 +850,25 @@ func cbitKernel(f *cbitFamily, s cbitShape, vectors int, n *cbitNet) *kernel {
 // ones the network was built for, so the text names the counts of the network in place of the
 // matrix the kernel does not read.
 func cbitDocText(k *kernel, n *cbitNet, f *cbitFamily, s cbitShape) string {
-	return fmt.Sprintf("%s takes %d inputs and produces %d outputs of the default encode matrix of "+
-		"the shape, %d bytes at a time, %s. The coefficients are "+
+	what := fmt.Sprintf("takes %d inputs and produces %d outputs of the default encode matrix of the "+
+		"shape", k.inputs, k.outputs)
+	left := fmt.Sprintf("The bytes of out from start+(n>>%d)<<%d on are left as they were.",
+		k.shift(), k.shift())
+	if k.masked {
+		what = fmt.Sprintf("takes %d inputs and produces %d outputs of the default encode matrix of "+
+			"the bytes a call leaves below one whole iteration of the kernel of the shape",
+			k.inputs, k.outputs)
+		left = "Every data vector is loaded and stored through a mask built from n, so the kernel " +
+			"reads and writes no byte at or above start+n."
+	}
+	return fmt.Sprintf("%s %s, %d bytes at a time, %s. The coefficients are "+
 		"those of cbitMatrix%dx%d, written as the %s of each output: the XOR sum of the inputs of one "+
 		"%s goes through %s, and the levels fold "+
 		"into one another by XOR, which is %d %s and %d XORs per data vector instead "+
 		"of %d %s. No kernel of the family reads matrix, which is there because every "+
-		"kernel of the package takes it. The bytes of out from start+(n>>%d)<<%d on are left as they "+
-		"were.",
-		k.name, k.inputs, k.outputs, k.bytes(), f.phrase, k.inputs, k.outputs, s.levels(), s.unit(),
-		f.stepText(s), n.muls, f.mulNoun, n.xors+n.horners, k.inputs*k.outputs, f.tableNoun,
-		k.shift(), k.shift())
+		"kernel of the package takes it. %s",
+		k.name, what, k.bytes(), f.phrase, k.inputs, k.outputs, s.levels(), s.unit(),
+		f.stepText(s), n.muls, f.mulNoun, n.xors+n.horners, k.inputs*k.outputs, f.tableNoun, left)
 }
 
 // cbitTable returns the Go declaration of the coefficient table the network of the shape was built
@@ -804,8 +918,10 @@ func cbitTables(goarch string) string {
 
 // cbitBody returns the MLIR of the coefficient-bit kernel of the network on the target f: the
 // block loop of the shared body, the loads and stores of that target, and the network of the
-// shape run once per data vector, one level of the rule at a time, from the top down.
-func cbitBody(n *cbitNet, f *cbitFamily, name string, vectors int) string {
+// shape run once per data vector, one level of the rule at a time, from the top down. A masked body
+// reads and writes its data vectors through the masked hooks of the target, which reach no byte at
+// or above the end of the call.
+func cbitBody(n *cbitNet, f *cbitFamily, name string, vectors int, masked bool) string {
 	e := &cbitEmit{
 		f:      f,
 		n:      n,
@@ -817,6 +933,7 @@ func cbitBody(n *cbitNet, f *cbitFamily, name string, vectors int) string {
 		outPtr: make([]string, n.outputs),
 		consts: map[int]string{},
 		mats:   map[byte]string{},
+		masked: masked,
 	}
 	c0 := e.konst(0)
 	c1 := e.konst(1)
@@ -860,7 +977,13 @@ func cbitBody(n *cbitNet, f *cbitFamily, name string, vectors int) string {
 
 	var b strings.Builder
 	blocks := e.newName()
-	fmt.Fprintf(&e.pre, "  %s = arith.divui %%n, %s : index\n", blocks, cB)
+	if masked {
+		// The last data vector of a masked kernel holds only the bytes the call leaves, so its loop
+		// runs over every data vector those bytes reach into.
+		fmt.Fprintf(&e.pre, "  %s = func.call @tailblocks(%%n, %s) : (index, index) -> index\n", blocks, cB)
+	} else {
+		fmt.Fprintf(&e.pre, "  %s = arith.divui %%n, %s : index\n", blocks, cB)
+	}
 	// One iteration covers the bytes of every input the kernel writes, and the tail those bytes do
 	// not fill stays as it was, as in the avo kernels.
 	fmt.Fprintf(&b, "  scf.for %%b = %s to %s step %s {\n", c0, blocks, c1)
@@ -892,8 +1015,7 @@ func cbitBody(n *cbitNet, f *cbitFamily, name string, vectors int) string {
 			if v == "" {
 				v = e.zero()
 			}
-			fmt.Fprintf(&b, "    func.call @storev(%s, %s, %s) : (!p, index, %s) -> ()\n",
-				e.outPtr[i], off, v, e.vec)
+			fmt.Fprint(&b, e.storeCall(e.outPtr[i], off, v))
 		}
 	}
 	fmt.Fprintf(&b, "  }\n")
@@ -926,7 +1048,35 @@ type cbitEmit struct {
 	// mats holds the name of the vector of a target that holds the 8x8 bit matrix of a beta, which
 	// the affine transform of that beta reads. cbitBody defines one per beta of the shape.
 	mats map[byte]string
-	next int
+
+	// masked marks the kernel of the bytes a call leaves, whose data vectors the emitter reads and
+	// writes through the masked hooks of the target.
+	masked bool
+	next   int
+}
+
+// loadCall returns the line that reads the data vector at the offset off of the pointer p into the
+// value named name. A masked kernel reads it through the masked hook of the target, which leaves
+// every byte at or above the end of the call unread.
+func (e *cbitEmit) loadCall(name, p, off string) string {
+	off = strings.TrimSpace(off)
+	if e.masked {
+		return fmt.Sprintf("    %s = func.call @loadvm(%s, %s, %%n) : (!p, index, index) -> %s\n",
+			name, p, off, e.vec)
+	}
+	return fmt.Sprintf("    %s = func.call @loadv(%s, %s) : (!p, index) -> %s\n", name, p, off, e.vec)
+}
+
+// storeCall returns the line that writes the data vector v at the offset off of the pointer p. A
+// masked kernel writes it through the masked hook of the target, which leaves every byte at or above
+// the end of the call as it was.
+func (e *cbitEmit) storeCall(p, off, v string) string {
+	off = strings.TrimSpace(off)
+	if e.masked {
+		return fmt.Sprintf("    func.call @storevm(%s, %s, %s, %%n) : (!p, index, %s, index) -> ()\n",
+			p, off, v, e.vec)
+	}
+	return fmt.Sprintf("    func.call @storev(%s, %s, %s) : (!p, index, %s) -> ()\n", p, off, v, e.vec)
 }
 
 // reset forgets the values of the data vector before the one the emitter writes next.
@@ -978,8 +1128,7 @@ func (e *cbitEmit) signal(s int, b *strings.Builder, off string) string {
 	if s < e.n.inputs {
 		if e.load[s] == "" {
 			name := e.newName()
-			fmt.Fprintf(b, "    %s = func.call @loadv(%s, %s) : (!p, index) -> %s\n",
-				name, e.in[s], strings.TrimSpace(off), e.vec)
+			fmt.Fprint(b, e.loadCall(name, e.in[s], off))
 			e.load[s] = name
 		}
 		return e.load[s]
@@ -992,10 +1141,21 @@ func (e *cbitEmit) signal(s int, b *strings.Builder, off string) string {
 	name := e.newName()
 	if op.mul {
 		fmt.Fprint(b, e.f.mulCall(name, a, e.vec, e.mats[op.cst]))
-	} else {
-		c := e.signal(op.src[1], b, off)
-		fmt.Fprintf(b, "    %s = arith.xori %s, %s : %s\n", name, a, c, e.vec)
+		e.val[s] = name
+		return name
 	}
+	c := e.signal(op.src[1], b, off)
+	if !op.three {
+		fmt.Fprintf(b, "    %s = arith.xori %s, %s : %s\n", name, a, c, e.vec)
+		e.val[s] = name
+		return name
+	}
+	// A gate of three operands is two lines of the body, which the target writes as one affine
+	// three-way XOR when the value of the first line has no other use.
+	d := e.signal(op.src[2], b, off)
+	inner := e.newName()
+	fmt.Fprintf(b, "    %s = arith.xori %s, %s : %s\n", inner, a, c, e.vec)
+	fmt.Fprintf(b, "    %s = arith.xori %s, %s : %s\n", name, inner, d, e.vec)
 	e.val[s] = name
 	return name
 }
@@ -1013,19 +1173,26 @@ type cbitArch struct {
 // names. It runs after the kernels of the table, with the lowering steps of those kernels, and it
 // writes one pair of files per architecture of the family, holding the kernels of every target of
 // it.
-func lowerCbit(d *lowering, x *xtask, dir string, check bool) ([]string, error) {
+func lowerCbit(d *lowering, x *xtask, dir, netsDir string, check bool) ([]string, error) {
 	// The network of a shape follows from its matrix and the beta of its outputs alone, so every
-	// target and every setting of the U knob of a shape shares one.
+	// target and every setting of the U knob of a shape shares one. A shape whose network is
+	// committed in the nets directory takes that one, which a search found.
 	nets := make([]*cbitNet, len(cbitShapes))
 	for i, s := range cbitShapes {
-		betas := make([]byte, cbitOutputs)
-		copy(betas, s.betas[:])
-		nets[i] = buildCbitNet(gfEncodeMatrix(s.inputs, cbitOutputs), betas)
+		n, fromFile, err := cbitNetOfShape(netsDir, s)
+		if err != nil {
+			return nil, err
+		}
+		nets[i] = n
 		if !check {
-			x.step("cbit %dx%d, betas %s: %d ones, %d distinct rows, %d XORs of the rows,"+
-				" %d multiplies, %d Horner XORs",
-				s.inputs, cbitOutputs, s.betasLine(), nets[i].ones, nets[i].distinct, nets[i].xors,
-				nets[i].muls, nets[i].horners)
+			source := "the greedy pass"
+			if fromFile {
+				source = "the committed network"
+			}
+			x.step("cbit %dx%d, betas %s from %s: %d ones, %d distinct rows, %d XOR gates"+
+				" (%d of three operands), %d multiplies",
+				s.inputs, cbitOutputs, s.betasLine(), source, n.ones, n.distinct, n.xor2+n.xor3,
+				n.xor3, n.mulLive)
 		}
 	}
 
@@ -1042,11 +1209,11 @@ func lowerCbit(d *lowering, x *xtask, dir string, check bool) ([]string, error) 
 		}
 		for i, sh := range cbitShapes {
 			n := nets[i]
-			for _, vectors := range sh.vectors(f) {
-				k := cbitKernel(f, sh, vectors, n)
+			for _, v := range sh.variants(f) {
+				k := cbitKernel(f, sh, v.vectors, v.tail, n)
 				if !check {
 					x.step("%s from the network of %dx%d: U=%d, %d %s per data vector",
-						k.name, sh.inputs, cbitOutputs, vectors, n.muls, f.mulNoun)
+						k.name, sh.inputs, cbitOutputs, v.vectors, n.muls, f.mulNoun)
 				}
 				if _, err := d.gen(&a.s, &a.decl, k); err != nil {
 					return nil, fmt.Errorf("%s: %w", k.name, err)

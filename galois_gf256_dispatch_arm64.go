@@ -44,6 +44,57 @@ var gf256Table = []gf256KernelEntry{
 	{name: "mulNeon_8x4_mlir_u1h", inputs: 8, outputs: 4, bytes: 16, kernel: mulNeon_8x4_mlir_u1h},
 	{name: "mulNeon_9x4_mlir_u1l", inputs: 9, outputs: 4, bytes: 16, kernel: mulNeon_9x4_mlir_u1l},
 	{name: "mulNeon_11x4_mlir_u2l", inputs: 11, outputs: 4, bytes: 32, kernel: mulNeon_11x4_mlir_u2l},
+	// The kernels of the code generation these rows replace always read codeGenPadInputs input
+	// headers, so a set with two parity shards and two data shards does the work of twenty
+	// coefficients today where it needs four. The rows of the sets above ten data shards replace
+	// the pair of kernels of ten inputs that the wide shapes run today.
+	{name: "mulNeon_2x2_mlir_u2l", inputs: 2, outputs: 2, bytes: 32, kernel: mulNeon_2x2_mlir_u2l},
+	{name: "mulNeon_3x2_mlir_u2l", inputs: 3, outputs: 2, bytes: 32, kernel: mulNeon_3x2_mlir_u2l},
+	{name: "mulNeon_11x2_mlir_u1h", inputs: 11, outputs: 2, bytes: 16, kernel: mulNeon_11x2_mlir_u1h},
+	{name: "mulNeon_13x2_mlir_u2l", inputs: 13, outputs: 2, bytes: 32, kernel: mulNeon_13x2_mlir_u2l},
+	{name: "mulNeon_14x2_mlir_u2l", inputs: 14, outputs: 2, bytes: 32, kernel: mulNeon_14x2_mlir_u2l},
+	{name: "mulNeon_2x3_mlir_u1h", inputs: 2, outputs: 3, bytes: 16, kernel: mulNeon_2x3_mlir_u1h},
+	{name: "mulNeon_3x3_mlir_u1h", inputs: 3, outputs: 3, bytes: 16, kernel: mulNeon_3x3_mlir_u1h},
+	{name: "mulNeon_11x3_mlir_u1l", inputs: 11, outputs: 3, bytes: 16, kernel: mulNeon_11x3_mlir_u1l},
+	{name: "mulNeon_13x3_mlir_u1l", inputs: 13, outputs: 3, bytes: 16, kernel: mulNeon_13x3_mlir_u1l},
+	{name: "mulNeon_14x3_mlir_u2l", inputs: 14, outputs: 3, bytes: 32, kernel: mulNeon_14x3_mlir_u2l},
+	{name: "mulNeon_8x8_mlir_u1l", inputs: 8, outputs: 8, bytes: 16, kernel: mulNeon_8x8_mlir_u1l},
+	// The rebuild of a server of 4 to 11 data shards that lost one to three shards, timed at the
+	// shard size a 1 MiB block gives the server. The variant of a shape is the one that ran fastest
+	// over a shard of that size on the Cortex X925, the core the kernels of this table are built
+	// for. The 66 coefficient tables of 11x3 do not fit in 32 vector registers, so that shape has
+	// no kernel with the coefficients read before the block loop.
+	{name: "mulNeon_4x1_mlir_u2l", inputs: 4, outputs: 1, bytes: 32, kernel: mulNeon_4x1_mlir_u2l},
+	{name: "mulNeon_4x2_mlir_u2h", inputs: 4, outputs: 2, bytes: 32, kernel: mulNeon_4x2_mlir_u2h},
+	{name: "mulNeon_4x3_mlir_u2h", inputs: 4, outputs: 3, bytes: 32, kernel: mulNeon_4x3_mlir_u2h},
+	{name: "mulNeon_5x1_mlir_u2h", inputs: 5, outputs: 1, bytes: 32, kernel: mulNeon_5x1_mlir_u2h},
+	{name: "mulNeon_5x2_mlir_u2h", inputs: 5, outputs: 2, bytes: 32, kernel: mulNeon_5x2_mlir_u2h},
+	{name: "mulNeon_5x3_mlir_u2h", inputs: 5, outputs: 3, bytes: 32, kernel: mulNeon_5x3_mlir_u2h},
+	{name: "mulNeon_6x1_mlir_u2h", inputs: 6, outputs: 1, bytes: 32, kernel: mulNeon_6x1_mlir_u2h},
+	{name: "mulNeon_6x2_mlir_u2h", inputs: 6, outputs: 2, bytes: 32, kernel: mulNeon_6x2_mlir_u2h},
+	{name: "mulNeon_6x3_mlir_u1h", inputs: 6, outputs: 3, bytes: 16, kernel: mulNeon_6x3_mlir_u1h},
+	{name: "mulNeon_7x1_mlir_u2h", inputs: 7, outputs: 1, bytes: 32, kernel: mulNeon_7x1_mlir_u2h},
+	{name: "mulNeon_7x2_mlir_u2h", inputs: 7, outputs: 2, bytes: 32, kernel: mulNeon_7x2_mlir_u2h},
+	{name: "mulNeon_7x3_mlir_u1h", inputs: 7, outputs: 3, bytes: 16, kernel: mulNeon_7x3_mlir_u1h},
+	{name: "mulNeon_8x1_mlir_u1h", inputs: 8, outputs: 1, bytes: 16, kernel: mulNeon_8x1_mlir_u1h},
+	{name: "mulNeon_8x2_mlir_u1h", inputs: 8, outputs: 2, bytes: 16, kernel: mulNeon_8x2_mlir_u1h},
+	{name: "mulNeon_8x3_mlir_u1h", inputs: 8, outputs: 3, bytes: 16, kernel: mulNeon_8x3_mlir_u1h},
+	{name: "mulNeon_9x1_mlir_u2h", inputs: 9, outputs: 1, bytes: 32, kernel: mulNeon_9x1_mlir_u2h},
+	{name: "mulNeon_9x2_mlir_u2h", inputs: 9, outputs: 2, bytes: 32, kernel: mulNeon_9x2_mlir_u2h},
+	{name: "mulNeon_9x3_mlir_u1h", inputs: 9, outputs: 3, bytes: 16, kernel: mulNeon_9x3_mlir_u1h},
+	{name: "mulNeon_10x1_mlir_u2h", inputs: 10, outputs: 1, bytes: 32, kernel: mulNeon_10x1_mlir_u2h},
+	{name: "mulNeon_10x2_mlir_u2h", inputs: 10, outputs: 2, bytes: 32, kernel: mulNeon_10x2_mlir_u2h},
+	{name: "mulNeon_10x3_mlir_u1h", inputs: 10, outputs: 3, bytes: 16, kernel: mulNeon_10x3_mlir_u1h},
+	{name: "mulNeon_11x1_mlir_u1h", inputs: 11, outputs: 1, bytes: 16, kernel: mulNeon_11x1_mlir_u1h},
+	// The calls that accumulate into their outputs instead of clearing them: EncodeIdx, which adds
+	// the parity of one data shard at a time, and DecodeIdx, which rebuilds one to three shards of
+	// a server of 12 data shards from the twelve that survived. Both reach the kernels of the code
+	// generation, which take ten inputs at the most, so the twelve of a rebuild run two of them and
+	// each of those XORs into every output, where one kernel of the add form reads an output once.
+	{name: "mulNeon_1x4_mlir_u1h_xor", inputs: 1, outputs: 4, bytes: 16, add: true, kernel: mulNeon_1x4_mlir_u1h_xor},
+	{name: "mulNeon_12x1_mlir_u1h_xor", inputs: 12, outputs: 1, bytes: 16, add: true, kernel: mulNeon_12x1_mlir_u1h_xor},
+	{name: "mulNeon_12x2_mlir_u1h_xor", inputs: 12, outputs: 2, bytes: 16, add: true, kernel: mulNeon_12x2_mlir_u1h_xor},
+	{name: "mulNeon_12x3_mlir_u1l_xor", inputs: 12, outputs: 3, bytes: 16, add: true, kernel: mulNeon_12x3_mlir_u1l_xor},
 }
 
 // gf256Usable reports whether the CPU has the features the kernels of the table are built

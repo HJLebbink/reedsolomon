@@ -56,6 +56,11 @@ type target struct {
 	prefix     string
 	namedWidth bool
 
+	// canTail says the target file holds the masked hooks @loadvm and @storevm of the bytes a call
+	// leaves, so that a kernel of this target can have a masked kernel of those bytes. A target
+	// without them has no masked kernel: its body can name no hook its file does not define.
+	canTail bool
+
 	// triple, mcpu and attrs are what opt, llc and llvm-mc are given: the same target for all
 	// three, with the scheduling model of the CPU the kernels are timed on and the features the
 	// kernel uses. The registers Go keeps to itself are reserved from the register allocator, and
@@ -109,6 +114,7 @@ var gfni512 = &target{
 	coefShape:  "64 x i8",
 	vectors:    []int{1, 2},
 	coefBytes:  64,
+	canTail:    true,
 }
 
 // avx2 is the AVX2 target: one data vector holds 32 bytes. It holds kernels of the coefficient-bit
@@ -178,11 +184,20 @@ type kernel struct {
 	target *target
 
 	// inputs, outputs and vectors are the I, O and U of the body. hoist is its H knob: the
-	// coefficients are read before the block loop at true and inside it at false.
+	// coefficients are read before the block loop at true and inside it at false. add is its X
+	// knob: at true the kernel XORs what it writes into the bytes its outputs already hold.
 	inputs  int
 	outputs int
 	vectors int
 	hoist   bool
+	add     bool
+
+	// masked marks the kernel of the bytes a call leaves below one whole iteration of the kernel of
+	// its shape. The body accesses every data vector of such a kernel through the masked hooks of
+	// the target, so the kernel reads and writes no byte at or above start+n, and its last data
+	// vector holds only the bytes the call leaves. It writes one data vector per input whatever the
+	// kernel of its shape writes, which is the knob the name of a masked kernel leaves out.
+	masked bool
 
 	// mcpu names the scheduling model opt and llc are given, empty for the one of the target: the
 	// search command lowers a variant of a target per scheduling model of its architecture.
@@ -221,19 +236,17 @@ func (k *kernel) shift() int {
 }
 
 // impl returns the part of the name of k that names its knobs: u1h for one data vector per input
-// and the coefficients read before the block loop, u2l for two of them and the reads inside it.
+// and the coefficients read before the block loop, u2l for two of them and the reads inside it,
+// and _xor beside them for the kernel that XORs its result into its outputs.
 func (k *kernel) impl() string {
 	h := "l"
 	if k.hoist {
 		h = "h"
 	}
+	if k.add {
+		return fmt.Sprintf("u%d%s_xor", k.vectors, h)
+	}
 	return fmt.Sprintf("u%d%s", k.vectors, h)
-}
-
-// newKernel returns the kernel of the target and the shape with the settings of the two knobs,
-// with its name, its Go declaration and the comment of that declaration.
-func newKernel(t *target, inputs, outputs, vectors int, hoist bool) *kernel {
-	return newModelKernel(t, inputs, outputs, vectors, hoist, "")
 }
 
 // newModelKernel returns the kernel of the target and the shape with the settings of the two knobs
@@ -242,12 +255,20 @@ func newKernel(t *target, inputs, outputs, vectors int, hoist bool) *kernel {
 // lowered with can live in one package. The empty model is the one of the target, whose kernel
 // carries nothing for it.
 func newModelKernel(t *target, inputs, outputs, vectors int, hoist bool, model string) *kernel {
+	return newFormKernel(t, inputs, outputs, vectors, hoist, model, false)
+}
+
+// newFormKernel returns the kernel of the target and the shape with the settings of the two knobs,
+// of the scheduling model model and of the form: at add false the kernel overwrites its outputs,
+// at true it XORs its result into them, which its name tells with _xor beside the knobs.
+func newFormKernel(t *target, inputs, outputs, vectors int, hoist bool, model string, add bool) *kernel {
 	k := &kernel{
 		target:  t,
 		inputs:  inputs,
 		outputs: outputs,
 		vectors: vectors,
 		hoist:   hoist,
+		add:     add,
 	}
 	tail := "mlir_" + k.impl()
 	if model != "" {
@@ -255,6 +276,34 @@ func newModelKernel(t *target, inputs, outputs, vectors int, hoist bool, model s
 	}
 	k.name = t.kernelName(inputs, outputs, tail)
 	return k.declare(docText(k))
+}
+
+// tailKernel returns the masked kernel of the bytes a call leaves below one whole iteration of k:
+// the same body of the same shape, reading the coefficients where k reads them and writing one data
+// vector per input, which the body accesses through the masked hooks of the target. The masked
+// kernel of the shape of a kernel of two data vectors thus runs its one iteration once for the
+// first 64 bytes the call leaves and once for the rest of them, the mask of the last data vector
+// holding off every byte at or above the end of the call.
+func tailKernel(k *kernel) *kernel {
+	t := &kernel{
+		target:  k.target,
+		inputs:  k.inputs,
+		outputs: k.outputs,
+		vectors: 1,
+		hoist:   k.hoist,
+		masked:  true,
+	}
+	t.name = t.target.kernelName(t.inputs, t.outputs, t.tailImpl())
+	return t.declare(tailDocText(t))
+}
+
+// tailImpl returns the part of the name of a masked kernel that names its setting: the H knob, the
+// only knob left to a kernel whose data vectors are the vectors of the target.
+func (k *kernel) tailImpl() string {
+	if k.hoist {
+		return "tail_h"
+	}
+	return "tail_l"
 }
 
 // kernelName returns the name of a kernel of t with the shape: the prefix of the target, the
@@ -286,13 +335,36 @@ func docText(k *kernel) string {
 	if k.hoist {
 		where = "before the block loop"
 	}
+	form := ""
+	if k.add {
+		form = " It reads an output where it writes it and XORs its result into the bytes that stood there."
+	}
 	return fmt.Sprintf("%s takes %d inputs and produces %d outputs of a GF(2^8) matrix multiply, "+
 		"%d bytes at a time, %s. "+
 		fmt.Sprintf(k.target.matrix, k.outputs)+" "+
-		"The %d coefficients of the shape are read %s. "+
+		"The %d coefficients of the shape are read %s."+form+" "+
 		"The bytes of out from start+(n>>%d)<<%d on are left as they were.",
 		k.name, k.inputs, k.outputs, k.bytes(), k.target.phrase,
 		k.inputs*k.outputs, where, k.shift(), k.shift())
+}
+
+// tailDocText returns the comment of the Go declaration of the glue of a masked kernel k. Every
+// byte of the range it is given is written, and no byte outside it is read or written, so the text
+// of a masked kernel says what its masks reach instead of the bytes an iteration leaves.
+func tailDocText(k *kernel) string {
+	where := "inside the block loop"
+	if k.hoist {
+		where = "before the block loop"
+	}
+	return fmt.Sprintf("%s takes %d inputs and produces %d outputs of the GF(2^8) matrix multiply "+
+		"of the bytes a call leaves below one whole iteration of the kernel of the shape, %d bytes at "+
+		"a time, %s. "+
+		fmt.Sprintf(k.target.matrix, k.outputs)+" "+
+		"The %d coefficients of the shape are read %s. "+
+		"Every data vector is loaded and stored through a mask built from n, so the kernel reads and "+
+		"writes no byte at or above start+n.",
+		k.name, k.inputs, k.outputs, k.bytes(), k.target.phrase,
+		k.inputs*k.outputs, where)
 }
 
 // wrap splits the words of text into lines of at most width columns, breaking between words.
@@ -322,26 +394,189 @@ func wrap(text string, width int) []string {
 var kernelTargets = []*target{gfni512, neon}
 
 // kernelShapes are the shapes the kernel table holds for each target: the counts of inputs and
-// outputs of the sets a storage server with 4 parity shards runs, which is 4 to 12 drives, and
-// of the reconstruct of 12 shards with one to three lost.
+// outputs of the sets a storage server with 4 parity shards runs, which is 4 to 12 drives, of the
+// reconstruct of 12 shards with one to three lost, of the reconstruct of a server with 4 to 11 data
+// shards and one to three lost, and of the encode of the sets with 2 or 3 parity shards and of the
+// 8+8 set. A shape serves an encode and a reconstruct of the same width alike. A shape is only here
+// where a kernel of it beats what the package otherwise runs on a machine of its target: the GFNI
+// target has no narrow shapes, whose one kernel per call leaves nothing for a generated kernel to
+// take, and no 14x3 and no 8x8, whose widest iteration is worth less than ten percent on the Xeon.
+// The NEON target has them all, because its kernels of the code generation always read ten input
+// headers, however few the shape has.
 var kernelShapes = map[*target][]shapeDim{
-	gfni512: {{4, 4}, {5, 4}, {6, 4}, {7, 4}, {8, 4}, {9, 4}, {10, 4}, {11, 4}, {12, 4}, {12, 1}, {12, 2}, {12, 3}},
-	neon:    {{4, 4}, {5, 4}, {6, 4}, {7, 4}, {8, 4}, {9, 4}, {11, 4}, {12, 4}, {12, 1}, {12, 2}, {12, 3}},
+	gfni512: {
+		{4, 4}, {5, 4}, {6, 4}, {7, 4}, {8, 4}, {9, 4}, {10, 4}, {11, 4}, {12, 4},
+		{12, 1}, {12, 2}, {12, 3},
+		{11, 1}, {11, 2}, {13, 2}, {14, 2},
+		{11, 3}, {13, 3},
+	},
+	neon: {
+		{4, 4}, {5, 4}, {6, 4}, {7, 4}, {8, 4}, {9, 4}, {11, 4}, {12, 4},
+		{12, 1}, {12, 2}, {12, 3},
+		{4, 1}, {5, 1}, {6, 1}, {7, 1}, {8, 1}, {9, 1}, {10, 1}, {11, 1},
+		{4, 2}, {5, 2}, {6, 2}, {7, 2}, {8, 2}, {9, 2}, {10, 2},
+		{4, 3}, {5, 3}, {6, 3}, {7, 3}, {8, 3}, {9, 3}, {10, 3},
+		{2, 2}, {3, 2}, {11, 2}, {13, 2}, {14, 2},
+		{2, 3}, {3, 3}, {11, 3}, {13, 3}, {14, 3},
+		{8, 8},
+	},
+}
+
+// kernelKnobs pins the settings of the two knobs generated for a shape of a target, which keeps a
+// shape to the variants whose machine code it can pay for: the widest iteration of a shape costs
+// the target's data vectors of registers and about one instruction per coefficient and data vector.
+// The two that are kept are the fastest of the shape on one of the machines of the target and the
+// next of them, which is the one to fall back on when the other measures worse on a later CPU.
+// A shape that kernelShapes holds and this map does not name keeps what searchKnobs returns.
+var kernelKnobs = map[*target]map[shapeDim][]searchKnob{
+	gfni512: {
+		// A shape with two or three outputs spends most of its loop on the loads of the inputs and
+		// on the loop itself, so the widest iteration pays for itself and the narrow one does not.
+		{11, 1}: {{vectors: 2, hoist: true}},
+		{11, 2}: {{vectors: 2, hoist: true}, {vectors: 2}},
+		{13, 2}: {{vectors: 2, hoist: true}, {vectors: 2}},
+		{14, 2}: {{vectors: 2, hoist: true}, {vectors: 2}},
+		{11, 3}: {{vectors: 2, hoist: true}, {vectors: 2}},
+		{13, 3}: {{vectors: 2, hoist: true}, {vectors: 2}},
+	},
+	neon: {
+		// The rebuild of a server of 4 to 11 data shards with one to three shards lost runs one
+		// setting each: the one that ran fastest on the Cortex-X925.
+		{4, 1}:  {{vectors: 2}},
+		{4, 2}:  {{vectors: 2, hoist: true}},
+		{4, 3}:  {{vectors: 2, hoist: true}},
+		{5, 1}:  {{vectors: 2, hoist: true}},
+		{5, 2}:  {{vectors: 2, hoist: true}},
+		{5, 3}:  {{vectors: 2, hoist: true}},
+		{6, 1}:  {{vectors: 2, hoist: true}},
+		{6, 2}:  {{vectors: 2, hoist: true}},
+		{6, 3}:  {{vectors: 1, hoist: true}},
+		{7, 1}:  {{vectors: 2, hoist: true}},
+		{7, 2}:  {{vectors: 2, hoist: true}},
+		{7, 3}:  {{vectors: 1, hoist: true}},
+		{8, 1}:  {{vectors: 1, hoist: true}},
+		{8, 2}:  {{vectors: 1, hoist: true}},
+		{8, 3}:  {{vectors: 1, hoist: true}},
+		{9, 1}:  {{vectors: 2, hoist: true}},
+		{9, 2}:  {{vectors: 2, hoist: true}},
+		{9, 3}:  {{vectors: 1, hoist: true}},
+		{10, 1}: {{vectors: 2, hoist: true}},
+		{10, 2}: {{vectors: 2, hoist: true}},
+		{10, 3}: {{vectors: 1, hoist: true}},
+		{11, 1}: {{vectors: 1, hoist: true}},
+		{2, 2}:  {{vectors: 1, hoist: true}, {vectors: 2}},
+		{3, 2}:  {{vectors: 1, hoist: true}, {vectors: 2}},
+		{11, 2}: {{vectors: 1, hoist: true}, {vectors: 2}},
+		{13, 2}: {{vectors: 1, hoist: true}, {vectors: 2}},
+		{14, 2}: {{vectors: 1, hoist: true}, {vectors: 2}},
+		{2, 3}:  {{vectors: 1, hoist: true}, {vectors: 2}},
+		{3, 3}:  {{vectors: 1, hoist: true}, {vectors: 2}},
+		// The tables of these shapes need more vector registers than the core has, so the reads go
+		// inside the loop, where each of them is used before the register is needed again.
+		{11, 3}: {{vectors: 1}, {vectors: 2}},
+		{13, 3}: {{vectors: 1}, {vectors: 2}},
+		{14, 3}: {{vectors: 1}, {vectors: 2}},
+		{8, 8}:  {{vectors: 1}, {vectors: 2}},
+	},
+}
+
+// addShapes are the shapes the generator writes the add form of, beside the shapes of
+// kernelShapes: the kernel reads each of its outputs where it writes it and XORs its result into
+// the bytes that stood there. Only the shapes of the calls that accumulate into their outputs are
+// here: the one data shard at a time of an encoder of four parity shards, which is what EncodeIdx
+// does, and the rebuild of one to three shards of a server of 12 data shards, which is what
+// DecodeIdx does.
+var addShapes = map[*target][]shapeDim{
+	gfni512: {
+		{1, 4}, {12, 1}, {12, 2}, {12, 3},
+	},
+	neon: {
+		{1, 4}, {12, 1}, {12, 2}, {12, 3},
+	},
+}
+
+// addKernelKnobs pins the knobs of the add form of a shape, the way kernelKnobs pins those of the
+// overwrite form. The 12 input shapes take the setting their overwrite row runs, because the extra
+// read of an output costs a vector register beside theirs.
+var addKernelKnobs = map[*target]map[shapeDim][]searchKnob{
+	gfni512: {
+		{1, 4}:  {{vectors: 1, hoist: true}, {vectors: 1}, {vectors: 2, hoist: true}, {vectors: 2}},
+		{12, 1}: {{vectors: 2, hoist: true}},
+		{12, 2}: {{vectors: 2, hoist: true}},
+		{12, 3}: {{vectors: 2}},
+	},
+	neon: {
+		{1, 4}:  {{vectors: 1, hoist: true}, {vectors: 1}, {vectors: 2, hoist: true}, {vectors: 2}},
+		{12, 1}: {{vectors: 1, hoist: true}},
+		{12, 2}: {{vectors: 1, hoist: true}},
+		{12, 3}: {{vectors: 1}},
+	},
+}
+
+// tailRows are the kernels of the table that have a masked kernel of their own, named by the
+// target, the shape and the knobs of the kernel whose tail that kernel writes: the bytes a call of
+// the shape leaves below its last whole iteration are enough there that the masked pass measures
+// faster than the byte loop the package otherwise runs over them. A kernel that no row names has no
+// masked kernel, and the bytes its call leaves go the way the package otherwise goes.
+var tailRows = []struct {
+	target *target
+	shape  shapeDim
+	knob   searchKnob
+}{
+	{gfni512, shapeDim{inputs: 4, outputs: 4}, searchKnob{vectors: 1, hoist: true}},
+	{gfni512, shapeDim{inputs: 11, outputs: 4}, searchKnob{vectors: 2}},
+	{gfni512, shapeDim{inputs: 12, outputs: 4}, searchKnob{vectors: 2}},
+}
+
+// hasTailRow reports whether the kernel of the target, the shape and the knobs has a masked kernel
+// of its own. A target without the masked hooks of its file has none for any of its kernels.
+func hasTailRow(t *target, sh shapeDim, kn searchKnob) bool {
+	if !t.canTail {
+		return false
+	}
+	for _, r := range tailRows {
+		if r.target == t && r.shape == sh && r.knob == kn {
+			return true
+		}
+	}
+	return false
 }
 
 // kernels are the MLIR kernels of this package: every shape of every target with every setting of
-// the two knobs that searchKnobs allows for it. The 12 input kernels of the NEON target have no
-// hoisted reads, because the 96 tables of the shape do not fit in 32 vector registers.
+// the two knobs that searchKnobs allows for it, or the settings kernelKnobs pins for it, and the
+// add forms of the shapes of addShapes and the masked kernel of every shape of tailRows. The 12 input
+// kernels of the NEON target have no hoisted
+// reads, because the 96 tables of the shape do not fit in 32 vector registers.
 var kernels = tableKernels()
 
 // tableKernels returns the kernels of the table in the order they are written: by target, then by
-// shape, then by the knobs.
+// shape, then by the knobs, the overwrite forms of a target before its add forms, each overwrite kernel
+// followed by the masked kernel of its own shape when the table has one.
 func tableKernels() []*kernel {
 	var ks []*kernel
 	for _, t := range kernelTargets {
-		for _, sh := range kernelShapes[t] {
-			for _, kn := range searchKnobs(t, sh.inputs, sh.outputs) {
-				ks = append(ks, newKernel(t, sh.inputs, sh.outputs, kn.vectors, kn.hoist))
+		ks = append(ks, formKernels(t, kernelShapes[t], kernelKnobs[t], false)...)
+		ks = append(ks, formKernels(t, addShapes[t], addKernelKnobs[t], true)...)
+	}
+	return ks
+}
+
+// formKernels returns the kernels of one form of the shapes of a target: the settings of knobs
+// pinned for a shape, or those searchKnobs allows for it when none are, and add tells whether the
+// kernels XOR their result into their outputs. Each overwrite kernel is followed by its masked
+// kernel when tailRows names it.
+func formKernels(t *target, shapes []shapeDim, pinned map[shapeDim][]searchKnob, add bool) []*kernel {
+	var ks []*kernel
+	for _, sh := range shapes {
+		knobs, hasPinned := pinned[sh]
+		if !hasPinned {
+			knobs = searchKnobs(t, sh.inputs, sh.outputs)
+		}
+		for _, kn := range knobs {
+			k := newFormKernel(t, sh.inputs, sh.outputs, kn.vectors, kn.hoist, "", add)
+			ks = append(ks, k)
+			if !add && hasTailRow(t, sh, kn) {
+				ks = append(ks, tailKernel(k))
 			}
 		}
 	}
@@ -423,6 +658,7 @@ type kernelPaths struct {
 	llvm string
 	mlir string
 	out  string
+	nets string
 }
 
 // flags returns the flags of the three places, with the defaults the help shows.
@@ -439,6 +675,10 @@ func (p *kernelPaths) flags() []flagSpec {
 		{
 			name: "mlir", arg: "dir", value: &p.mlir,
 			usage: "the directory of the MLIR sources (default: _gen/gf256/mlir of the package root)",
+		},
+		{
+			name: "nets", arg: "dir", value: &p.nets,
+			usage: "the directory of the committed XOR networks of the coefficient-bit family (default: _gen/gf256/nets of the package root)",
 		},
 	}
 }
@@ -472,6 +712,15 @@ func (p *kernelPaths) resolve() error {
 	}
 	if !isDir(p.mlir) {
 		return fmt.Errorf("the MLIR directory %s is no directory", p.mlir)
+	}
+	if p.nets == "" {
+		// The networks belong to the tool, like the MLIR sources do. The directory may be
+		// missing altogether, which leaves every shape to the greedy pass.
+		nets, err := cbitNetsDir()
+		if err != nil {
+			return err
+		}
+		p.nets = nets
 	}
 	return nil
 }
@@ -620,7 +869,7 @@ func (c *lowerCmd) lower(x *xtask, dir string) ([]string, error) {
 		names = append(names, files...)
 	}
 	// The coefficient-bit kernels follow, into files of their own.
-	cnames, err := lowerCbit(d, x, dir, c.check)
+	cnames, err := lowerCbit(d, x, dir, c.nets, c.check)
 	if err != nil {
 		return nil, err
 	}
@@ -924,14 +1173,61 @@ func (k *kernel) marked(code, mark string) (string, error) {
 			hoist = 1
 		}
 		return replaceAfter(code, "arith.constant ", hoist)
+	case "cX":
+		into := 0
+		if k.add {
+			into = 1
+		}
+		return replaceAfter(code, "arith.constant ", into)
 	case "forI":
 		return replaceAfter(code, " to ", k.inputs)
 	case "forO":
 		return replaceAfter(code, " to ", k.outputs)
 	case "forU":
 		return replaceAfter(code, " to ", k.vectors)
+	case "blocks":
+		if !k.masked {
+			return code, nil
+		}
+		// The last data vector of a masked kernel holds only the bytes the call leaves, so its
+		// loop runs over every data vector those bytes reach into, not over the whole iterations
+		// of the call.
+		return "%blocks = func.call @tailblocks(%n, %cB) : (index, index) -> index", nil
+	case "loadv":
+		if !k.masked {
+			return code, nil
+		}
+		return maskedCall(code, "@loadv(", "@loadvm(")
+	case "storev":
+		if !k.masked {
+			return code, nil
+		}
+		return maskedCall(code, "@storev(", "@storevm(")
 	}
 	return "", fmt.Errorf("%s: the marker gf256:%q names no knob of the table", k.name, mark)
+}
+
+// maskedCall returns the line that calls the masked hook masked in place of the hook hook, with %n
+// as one more operand: the bytes of the call, which the hook compares with the offset of the line
+// to build the mask of the bytes that are left of it. The line has to be the call of the hook the
+// body writes, so a body whose access changed fails the run instead of lowering a kernel that
+// reads the whole of a shard.
+func maskedCall(line, hook, masked string) (string, error) {
+	operands, types, ok := strings.Cut(line, " : (")
+	if !ok || !strings.HasSuffix(operands, ")") {
+		return "", fmt.Errorf("%q is no call of %s of the body", line, hook)
+	}
+	if !strings.Contains(operands, "func.call "+hook) {
+		return "", fmt.Errorf("%q holds no call of %s", line, hook)
+	}
+	operands = strings.Replace(operands, "func.call "+hook, "func.call "+masked, 1)
+	operands = operands[:len(operands)-1] + ", %n)"
+	at := strings.Index(types, ")")
+	if at < 0 {
+		return "", fmt.Errorf("%q holds no type list of a call of %s", line, hook)
+	}
+	types = types[:at] + ", index" + types[at:]
+	return operands + " : (" + types, nil
 }
 
 // replaceName returns the line that defines a function with the name of that function set to name.

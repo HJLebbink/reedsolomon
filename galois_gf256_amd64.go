@@ -15,6 +15,17 @@ package reedsolomon
 //go:noescape
 func mulGFNI_4x4_64_mlir_u1h(matrix []uint64, in [][]byte, out [][]byte, start int, n int)
 
+// mulGFNI_4x4_64_tail_h takes 4 inputs and produces 4 outputs of the GF(2^8)
+// matrix multiply of the bytes a call leaves below one whole iteration of the
+// kernel of the shape, 64 bytes at a time, with the AVX-512 GFNI affine
+// transform. matrix holds the 8x8 bit matrix of input j by output i at
+// matrix[j*4+i], as genGFNIMatrix fills it. The 16 coefficients of the shape are
+// read before the block loop. Every data vector is loaded and stored through a
+// mask built from n, so the kernel reads and writes no byte at or above start+n.
+//
+//go:noescape
+func mulGFNI_4x4_64_tail_h(matrix []uint64, in [][]byte, out [][]byte, start int, n int)
+
 // mulGFNI_4x4_64_mlir_u1l takes 4 inputs and produces 4 outputs of a GF(2^8)
 // matrix multiply, 64 bytes at a time, with the AVX-512 GFNI affine transform.
 // matrix holds the 8x8 bit matrix of input j by output i at matrix[j*4+i], as
@@ -294,6 +305,17 @@ func mulGFNI_11x4_64_mlir_u2h(matrix []uint64, in [][]byte, out [][]byte, start 
 //go:noescape
 func mulGFNI_11x4_64_mlir_u2l(matrix []uint64, in [][]byte, out [][]byte, start int, n int)
 
+// mulGFNI_11x4_64_tail_l takes 11 inputs and produces 4 outputs of the GF(2^8)
+// matrix multiply of the bytes a call leaves below one whole iteration of the
+// kernel of the shape, 64 bytes at a time, with the AVX-512 GFNI affine
+// transform. matrix holds the 8x8 bit matrix of input j by output i at
+// matrix[j*4+i], as genGFNIMatrix fills it. The 44 coefficients of the shape are
+// read inside the block loop. Every data vector is loaded and stored through a
+// mask built from n, so the kernel reads and writes no byte at or above start+n.
+//
+//go:noescape
+func mulGFNI_11x4_64_tail_l(matrix []uint64, in [][]byte, out [][]byte, start int, n int)
+
 // mulGFNI_12x4_64_mlir_u1h takes 12 inputs and produces 4 outputs of a GF(2^8)
 // matrix multiply, 64 bytes at a time, with the AVX-512 GFNI affine transform.
 // matrix holds the 8x8 bit matrix of input j by output i at matrix[j*4+i], as
@@ -329,6 +351,17 @@ func mulGFNI_12x4_64_mlir_u2h(matrix []uint64, in [][]byte, out [][]byte, start 
 //
 //go:noescape
 func mulGFNI_12x4_64_mlir_u2l(matrix []uint64, in [][]byte, out [][]byte, start int, n int)
+
+// mulGFNI_12x4_64_tail_l takes 12 inputs and produces 4 outputs of the GF(2^8)
+// matrix multiply of the bytes a call leaves below one whole iteration of the
+// kernel of the shape, 64 bytes at a time, with the AVX-512 GFNI affine
+// transform. matrix holds the 8x8 bit matrix of input j by output i at
+// matrix[j*4+i], as genGFNIMatrix fills it. The 48 coefficients of the shape are
+// read inside the block loop. Every data vector is loaded and stored through a
+// mask built from n, so the kernel reads and writes no byte at or above start+n.
+//
+//go:noescape
+func mulGFNI_12x4_64_tail_l(matrix []uint64, in [][]byte, out [][]byte, start int, n int)
 
 // mulGFNI_12x1_64_mlir_u1h takes 12 inputs and produces 1 outputs of a GF(2^8)
 // matrix multiply, 64 bytes at a time, with the AVX-512 GFNI affine transform.
@@ -437,3 +470,179 @@ func mulGFNI_12x3_64_mlir_u2h(matrix []uint64, in [][]byte, out [][]byte, start 
 //
 //go:noescape
 func mulGFNI_12x3_64_mlir_u2l(matrix []uint64, in [][]byte, out [][]byte, start int, n int)
+
+// mulGFNI_11x1_64_mlir_u2h takes 11 inputs and produces 1 outputs of a GF(2^8)
+// matrix multiply, 128 bytes at a time, with the AVX-512 GFNI affine transform.
+// matrix holds the 8x8 bit matrix of input j by output i at matrix[j*1+i], as
+// genGFNIMatrix fills it. The 11 coefficients of the shape are read before the
+// block loop. The bytes of out from start+(n>>7)<<7 on are left as they were.
+//
+//go:noescape
+func mulGFNI_11x1_64_mlir_u2h(matrix []uint64, in [][]byte, out [][]byte, start int, n int)
+
+// mulGFNI_11x2_64_mlir_u2h takes 11 inputs and produces 2 outputs of a GF(2^8)
+// matrix multiply, 128 bytes at a time, with the AVX-512 GFNI affine transform.
+// matrix holds the 8x8 bit matrix of input j by output i at matrix[j*2+i], as
+// genGFNIMatrix fills it. The 22 coefficients of the shape are read before the
+// block loop. The bytes of out from start+(n>>7)<<7 on are left as they were.
+//
+//go:noescape
+func mulGFNI_11x2_64_mlir_u2h(matrix []uint64, in [][]byte, out [][]byte, start int, n int)
+
+// mulGFNI_11x2_64_mlir_u2l takes 11 inputs and produces 2 outputs of a GF(2^8)
+// matrix multiply, 128 bytes at a time, with the AVX-512 GFNI affine transform.
+// matrix holds the 8x8 bit matrix of input j by output i at matrix[j*2+i], as
+// genGFNIMatrix fills it. The 22 coefficients of the shape are read inside the
+// block loop. The bytes of out from start+(n>>7)<<7 on are left as they were.
+//
+//go:noescape
+func mulGFNI_11x2_64_mlir_u2l(matrix []uint64, in [][]byte, out [][]byte, start int, n int)
+
+// mulGFNI_13x2_64_mlir_u2h takes 13 inputs and produces 2 outputs of a GF(2^8)
+// matrix multiply, 128 bytes at a time, with the AVX-512 GFNI affine transform.
+// matrix holds the 8x8 bit matrix of input j by output i at matrix[j*2+i], as
+// genGFNIMatrix fills it. The 26 coefficients of the shape are read before the
+// block loop. The bytes of out from start+(n>>7)<<7 on are left as they were.
+//
+//go:noescape
+func mulGFNI_13x2_64_mlir_u2h(matrix []uint64, in [][]byte, out [][]byte, start int, n int)
+
+// mulGFNI_13x2_64_mlir_u2l takes 13 inputs and produces 2 outputs of a GF(2^8)
+// matrix multiply, 128 bytes at a time, with the AVX-512 GFNI affine transform.
+// matrix holds the 8x8 bit matrix of input j by output i at matrix[j*2+i], as
+// genGFNIMatrix fills it. The 26 coefficients of the shape are read inside the
+// block loop. The bytes of out from start+(n>>7)<<7 on are left as they were.
+//
+//go:noescape
+func mulGFNI_13x2_64_mlir_u2l(matrix []uint64, in [][]byte, out [][]byte, start int, n int)
+
+// mulGFNI_14x2_64_mlir_u2h takes 14 inputs and produces 2 outputs of a GF(2^8)
+// matrix multiply, 128 bytes at a time, with the AVX-512 GFNI affine transform.
+// matrix holds the 8x8 bit matrix of input j by output i at matrix[j*2+i], as
+// genGFNIMatrix fills it. The 28 coefficients of the shape are read before the
+// block loop. The bytes of out from start+(n>>7)<<7 on are left as they were.
+//
+//go:noescape
+func mulGFNI_14x2_64_mlir_u2h(matrix []uint64, in [][]byte, out [][]byte, start int, n int)
+
+// mulGFNI_14x2_64_mlir_u2l takes 14 inputs and produces 2 outputs of a GF(2^8)
+// matrix multiply, 128 bytes at a time, with the AVX-512 GFNI affine transform.
+// matrix holds the 8x8 bit matrix of input j by output i at matrix[j*2+i], as
+// genGFNIMatrix fills it. The 28 coefficients of the shape are read inside the
+// block loop. The bytes of out from start+(n>>7)<<7 on are left as they were.
+//
+//go:noescape
+func mulGFNI_14x2_64_mlir_u2l(matrix []uint64, in [][]byte, out [][]byte, start int, n int)
+
+// mulGFNI_11x3_64_mlir_u2h takes 11 inputs and produces 3 outputs of a GF(2^8)
+// matrix multiply, 128 bytes at a time, with the AVX-512 GFNI affine transform.
+// matrix holds the 8x8 bit matrix of input j by output i at matrix[j*3+i], as
+// genGFNIMatrix fills it. The 33 coefficients of the shape are read before the
+// block loop. The bytes of out from start+(n>>7)<<7 on are left as they were.
+//
+//go:noescape
+func mulGFNI_11x3_64_mlir_u2h(matrix []uint64, in [][]byte, out [][]byte, start int, n int)
+
+// mulGFNI_11x3_64_mlir_u2l takes 11 inputs and produces 3 outputs of a GF(2^8)
+// matrix multiply, 128 bytes at a time, with the AVX-512 GFNI affine transform.
+// matrix holds the 8x8 bit matrix of input j by output i at matrix[j*3+i], as
+// genGFNIMatrix fills it. The 33 coefficients of the shape are read inside the
+// block loop. The bytes of out from start+(n>>7)<<7 on are left as they were.
+//
+//go:noescape
+func mulGFNI_11x3_64_mlir_u2l(matrix []uint64, in [][]byte, out [][]byte, start int, n int)
+
+// mulGFNI_13x3_64_mlir_u2h takes 13 inputs and produces 3 outputs of a GF(2^8)
+// matrix multiply, 128 bytes at a time, with the AVX-512 GFNI affine transform.
+// matrix holds the 8x8 bit matrix of input j by output i at matrix[j*3+i], as
+// genGFNIMatrix fills it. The 39 coefficients of the shape are read before the
+// block loop. The bytes of out from start+(n>>7)<<7 on are left as they were.
+//
+//go:noescape
+func mulGFNI_13x3_64_mlir_u2h(matrix []uint64, in [][]byte, out [][]byte, start int, n int)
+
+// mulGFNI_13x3_64_mlir_u2l takes 13 inputs and produces 3 outputs of a GF(2^8)
+// matrix multiply, 128 bytes at a time, with the AVX-512 GFNI affine transform.
+// matrix holds the 8x8 bit matrix of input j by output i at matrix[j*3+i], as
+// genGFNIMatrix fills it. The 39 coefficients of the shape are read inside the
+// block loop. The bytes of out from start+(n>>7)<<7 on are left as they were.
+//
+//go:noescape
+func mulGFNI_13x3_64_mlir_u2l(matrix []uint64, in [][]byte, out [][]byte, start int, n int)
+
+// mulGFNI_1x4_64_mlir_u1h_xor takes 1 inputs and produces 4 outputs of a GF(2^8)
+// matrix multiply, 64 bytes at a time, with the AVX-512 GFNI affine transform.
+// matrix holds the 8x8 bit matrix of input j by output i at matrix[j*4+i], as
+// genGFNIMatrix fills it. The 4 coefficients of the shape are read before the
+// block loop. It reads an output where it writes it and XORs its result into the
+// bytes that stood there. The bytes of out from start+(n>>6)<<6 on are left as
+// they were.
+//
+//go:noescape
+func mulGFNI_1x4_64_mlir_u1h_xor(matrix []uint64, in [][]byte, out [][]byte, start int, n int)
+
+// mulGFNI_1x4_64_mlir_u1l_xor takes 1 inputs and produces 4 outputs of a GF(2^8)
+// matrix multiply, 64 bytes at a time, with the AVX-512 GFNI affine transform.
+// matrix holds the 8x8 bit matrix of input j by output i at matrix[j*4+i], as
+// genGFNIMatrix fills it. The 4 coefficients of the shape are read inside the
+// block loop. It reads an output where it writes it and XORs its result into the
+// bytes that stood there. The bytes of out from start+(n>>6)<<6 on are left as
+// they were.
+//
+//go:noescape
+func mulGFNI_1x4_64_mlir_u1l_xor(matrix []uint64, in [][]byte, out [][]byte, start int, n int)
+
+// mulGFNI_1x4_64_mlir_u2h_xor takes 1 inputs and produces 4 outputs of a GF(2^8)
+// matrix multiply, 128 bytes at a time, with the AVX-512 GFNI affine transform.
+// matrix holds the 8x8 bit matrix of input j by output i at matrix[j*4+i], as
+// genGFNIMatrix fills it. The 4 coefficients of the shape are read before the
+// block loop. It reads an output where it writes it and XORs its result into the
+// bytes that stood there. The bytes of out from start+(n>>7)<<7 on are left as
+// they were.
+//
+//go:noescape
+func mulGFNI_1x4_64_mlir_u2h_xor(matrix []uint64, in [][]byte, out [][]byte, start int, n int)
+
+// mulGFNI_1x4_64_mlir_u2l_xor takes 1 inputs and produces 4 outputs of a GF(2^8)
+// matrix multiply, 128 bytes at a time, with the AVX-512 GFNI affine transform.
+// matrix holds the 8x8 bit matrix of input j by output i at matrix[j*4+i], as
+// genGFNIMatrix fills it. The 4 coefficients of the shape are read inside the
+// block loop. It reads an output where it writes it and XORs its result into the
+// bytes that stood there. The bytes of out from start+(n>>7)<<7 on are left as
+// they were.
+//
+//go:noescape
+func mulGFNI_1x4_64_mlir_u2l_xor(matrix []uint64, in [][]byte, out [][]byte, start int, n int)
+
+// mulGFNI_12x1_64_mlir_u2h_xor takes 12 inputs and produces 1 outputs of a
+// GF(2^8) matrix multiply, 128 bytes at a time, with the AVX-512 GFNI affine
+// transform. matrix holds the 8x8 bit matrix of input j by output i at
+// matrix[j*1+i], as genGFNIMatrix fills it. The 12 coefficients of the shape are
+// read before the block loop. It reads an output where it writes it and XORs its
+// result into the bytes that stood there. The bytes of out from start+(n>>7)<<7
+// on are left as they were.
+//
+//go:noescape
+func mulGFNI_12x1_64_mlir_u2h_xor(matrix []uint64, in [][]byte, out [][]byte, start int, n int)
+
+// mulGFNI_12x2_64_mlir_u2h_xor takes 12 inputs and produces 2 outputs of a
+// GF(2^8) matrix multiply, 128 bytes at a time, with the AVX-512 GFNI affine
+// transform. matrix holds the 8x8 bit matrix of input j by output i at
+// matrix[j*2+i], as genGFNIMatrix fills it. The 24 coefficients of the shape are
+// read before the block loop. It reads an output where it writes it and XORs its
+// result into the bytes that stood there. The bytes of out from start+(n>>7)<<7
+// on are left as they were.
+//
+//go:noescape
+func mulGFNI_12x2_64_mlir_u2h_xor(matrix []uint64, in [][]byte, out [][]byte, start int, n int)
+
+// mulGFNI_12x3_64_mlir_u2l_xor takes 12 inputs and produces 3 outputs of a
+// GF(2^8) matrix multiply, 128 bytes at a time, with the AVX-512 GFNI affine
+// transform. matrix holds the 8x8 bit matrix of input j by output i at
+// matrix[j*3+i], as genGFNIMatrix fills it. The 36 coefficients of the shape are
+// read inside the block loop. It reads an output where it writes it and XORs its
+// result into the bytes that stood there. The bytes of out from start+(n>>7)<<7
+// on are left as they were.
+//
+//go:noescape
+func mulGFNI_12x3_64_mlir_u2l_xor(matrix []uint64, in [][]byte, out [][]byte, start int, n int)

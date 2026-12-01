@@ -518,21 +518,40 @@ func TestCbitBodyMLIR(t *testing.T) {
 			for _, b := range s.betas {
 				distinct[b] = true
 			}
-			for _, vectors := range s.vectors(f) {
-				name := s.name(f, vectors)
-				text := cbitBody(n, f, name, vectors)
+			for _, v := range s.variants(f) {
+				vectors := v.vectors
+				name := s.name(f, vectors, v.tail)
+				text := cbitBody(n, f, name, vectors, v.tail)
+				// A masked kernel reaches its data vectors through the masked hooks of the target
+				// and counts its iterations with the round up of the bytes of the call.
+				load, store := "func.call @loadv(", "func.call @storev("
+				blocks := "arith.divui"
+				if v.tail {
+					load, store = "func.call @loadvm(", "func.call @storevm("
+					blocks = "func.call @tailblocks("
+				}
 				for _, want := range []struct {
 					op   string
 					want int
 				}{
 					{"arith.xori", (n.xors + n.horners) * vectors},
-					{"func.call @loadv(", n.inputs * vectors},
-					{"func.call @storev(", n.outputs * vectors},
+					{load, n.inputs * vectors},
+					{store, n.outputs * vectors},
 					{"scf.for ", 1},
+					{blocks, 1},
 				} {
 					got := strings.Count(text, want.op)
 					if got != want.want {
 						t.Errorf("%s: %d lines hold %q, want %d", name, got, want.op, want.want)
+					}
+				}
+				if v.tail {
+					// Every masked access is masked by the bytes the call leaves, which the hook
+					// reads beside the offset of the access.
+					got, want := strings.Count(text, ", %n) : (!p"), (n.inputs+n.outputs)*vectors
+					if got != want {
+						t.Errorf("%s: %d masked accesses read the bytes of the call, want %d",
+							name, got, want)
 					}
 				}
 				if !strings.HasPrefix(text, "func.func @"+name+"(%matrix: !p,") {
@@ -623,18 +642,19 @@ func TestCbitKernelName(t *testing.T) {
 		"mulGFNI_5x4_64_cbit_u2": true, "mulGFNI_6x4_64_cbit_u2": true,
 		"mulGFNI_7x4_64_cbit_u2": true, "mulGFNI_8x4_64_cbit_u2": true,
 		"mulGFNI_9x4_64_cbit_u2": true, "mulGFNI_10x4_64_cbit_u2": true,
-		"mulGFNI_11x4_64_cbit_u2": true,
+		"mulGFNI_11x4_64_cbit_u2": true, "mulGFNI_11x4_64_cbit_tail": true,
 		"mulGFNI_12x4_64_cbit_u1": true, "mulGFNI_12x4_64_cbit_u2": true,
-		"mulGFNI_12x4_64_cbit145_u2": true,
-		"mulAvx2_12x4_cbit_u1":       true, "mulAvx2_12x4_cbit_u2": true, "mulAvx2_12x4_cbit_u4": true,
+		"mulGFNI_12x4_64_cbit145_u2": true, "mulGFNI_12x4_64_cbit145_tail": true,
+		"mulAvx2_12x4_cbit_u1": true, "mulAvx2_12x4_cbit_u2": true, "mulAvx2_12x4_cbit_u4": true,
 		"mulNeon_12x4_cbit_u1": true, "mulNeon_12x4_cbit_u2": true, "mulNeon_12x4_cbit_u4": true,
 	}
 	for _, f := range cbitFamilies {
 		for _, s := range cbitShapes {
-			for _, vectors := range s.vectors(f) {
+			for _, v := range s.variants(f) {
+				vectors := v.vectors
 				n := cbitNetOf(s)
-				k := cbitKernel(f, s, vectors, n)
-				want := s.name(f, vectors)
+				k := cbitKernel(f, s, vectors, v.tail, n)
+				want := s.name(f, vectors, v.tail)
 				if k.name != want {
 					t.Errorf("name = %s, want %s", k.name, want)
 				}
@@ -676,6 +696,11 @@ func TestCbitKernelName(t *testing.T) {
 				if step := f.stepText(s); !strings.Contains(strings.Join(k.doc, " "), step) {
 					t.Errorf("the comment of %s says nothing about %q", k.name, step)
 				}
+				// The comment of a masked kernel says what its masks reach, and that of a kernel of
+				// the whole shard says which bytes its iteration leaves.
+				if want := "no byte at or above start+n"; v.tail != strings.Contains(strings.Join(k.doc, " "), want) {
+					t.Errorf("the comment of %s holds %q = %v, want %v", k.name, want, !v.tail, v.tail)
+				}
 			}
 		}
 	}
@@ -690,14 +715,18 @@ func TestCbitShapes(t *testing.T) {
 	names := map[string]bool{}
 	for _, f := range cbitFamilies {
 		for _, s := range cbitShapes {
-			for _, vectors := range s.vectors(f) {
-				name := s.name(f, vectors)
+			for _, v := range s.variants(f) {
+				vectors := v.vectors
+				name := s.name(f, vectors, v.tail)
 				if names[name] {
 					t.Errorf("two kernels are named %s", name)
 				}
 				names[name] = true
 				if vectors <= 0 {
 					t.Errorf("%s: U=%d, want at least 1", name, vectors)
+				}
+				if v.tail && vectors != 1 {
+					t.Errorf("%s: a masked kernel writes %d data vectors per input, want 1", name, vectors)
 				}
 				if f.mulArg == "" && !s.powersOf2() {
 					t.Errorf("%s: the arithmetic hook of %s multiplies by 2 alone, but the betas of the shape are %s",
@@ -744,41 +773,4 @@ func gfDouble(a byte) byte {
 // out of it and comes back as the reduction polynomial, which reaches no other byte of the word.
 func gfDoubleWord(w uint64) uint64 {
 	return (w<<1)&0xfefefefefefefefe ^ ((w&0x8080808080808080)>>7)*0x1d
-}
-
-// evalWord returns the value of every signal of the network on one word of every input, which is
-// one eight byte block of a shard.
-func (n *cbitNet) evalWord(in []uint64) []uint64 {
-	val := make([]uint64, n.inputs+len(n.ops))
-	copy(val, in)
-	for i, op := range n.ops {
-		if op.mul {
-			val[n.inputs+i] = gfMulWord(op.cst, val[op.src[0]])
-			continue
-		}
-		val[n.inputs+i] = val[op.src[0]] ^ val[op.src[1]]
-	}
-	return val
-}
-
-// valueAt returns the word a signal holds in the table of evalWord.
-func (n *cbitNet) valueAt(val []uint64, s int) uint64 {
-	if s == zeroSignal {
-		return 0
-	}
-	return val[s]
-}
-
-// naiveWord returns the word output i must hold on the words of one block: every input word
-// multiplied by its coefficient, XORed together, the way the package multiplies.
-func (n *cbitNet) naiveWord(in []uint64, i int) uint64 {
-	var out uint64
-	for b := range 8 {
-		var v byte
-		for j := range n.inputs {
-			v ^= gfMul(n.coef[i][j], byte(in[j]>>(8*b)))
-		}
-		out |= uint64(v) << (8 * b)
-	}
-	return out
 }

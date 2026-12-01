@@ -50,13 +50,156 @@ func BenchmarkGF256(b *testing.B) {
 	}
 }
 
+// BenchmarkGF256Reconstruct times Reconstruct of the server layouts of 4 to 12 data shards and 4
+// parity shards, with 1, 2 and 3 shards lost, at the shard size a storage server runs and with one
+// goroutine, on the kernel family the CPU gets by default. A rebuild of lost shards of a server of
+// data data shards multiplies the data surviving shards, which the encoder fills up to data from
+// the parity shards, by one row of the decode matrix per lost shard, so it is a multiply of data
+// inputs by lost outputs whatever kind of shard was lost. It is the timing a row of the dispatch
+// table of a shape is decided on.
+func BenchmarkGF256Reconstruct(b *testing.B) {
+	if len(gf256Kernels()) == 0 {
+		b.Skipf("no %s kernel families known", runtime.GOARCH)
+	}
+	for _, data := range []int{4, 5, 6, 7, 8, 9, 10, 11, 12} {
+		for _, lost := range []int{1, 2, 3} {
+			shape := gf256Shape{
+				op:     opReconstruct,
+				name:   fmt.Sprintf("%dx4-lost%d", data, lost),
+				data:   data,
+				parity: 4,
+				size:   serverShardSize,
+				lost:   lost,
+			}
+			b.Run(shape.name, func(b *testing.B) {
+				r, err := New(shape.data, shape.parity, WithMaxGoroutines(1))
+				if err != nil {
+					b.Fatal(err)
+				}
+				benchmarkGF256Reconstruct(b, r, shape)
+			})
+		}
+	}
+}
+
 const (
 	opEncode      = "encode"
 	opReconstruct = "reconstruct"
 
 	// storageShardSize is 1 MiB divided by 12 data shards, rounded up.
 	storageShardSize = 87382
+
+	// serverShardSize is the shard size the dispatch table is timed at: 1365 times the 64 bytes
+	// one iteration of the narrowest kernel of the table covers.
+	serverShardSize = 87360
 )
+
+// gf256AddBenchSizes are the shard sizes the two calls that accumulate into their outputs are timed
+// at: the one a 1 MiB block gives a server of 12 data shards and a shard of 1 MiB itself.
+var gf256AddBenchSizes = []int{storageShardSize, 1 << 20}
+
+// gf256AddLost are the shards a server of 12 data shards and 4 parity shards loses to these calls:
+// the four it gives back, so that the twelve that stay are the twelve the call multiplies by.
+var gf256AddLost = []int{0, 1, 2, 3}
+
+// BenchmarkGF256EncodeIdx times the parity of a server of 12 data shards and 4 parity shards added
+// one data shard at a time with EncodeIdx, at both sizes of gf256AddBenchSizes, with one goroutine
+// and with the count a storage server asks for. One iteration makes the twelve calls that together
+// produce the parity Encode writes, and the bytes counted are those of that multiply. The parity
+// keeps what the calls of the iteration before added to it, which no call reads, so that only the
+// calls run in the loop.
+func BenchmarkGF256EncodeIdx(b *testing.B) {
+	const data, parity = 12, 4
+	for _, size := range gf256AddBenchSizes {
+		for _, workers := range gf256Workers {
+			b.Run(fmt.Sprintf("12x4/%d/%s", size, workers.name), func(b *testing.B) {
+				r, err := New(data, parity, workers.option(size))
+				if err != nil {
+					b.Fatal(err)
+				}
+				shards := r.(Extensions).AllocAligned(size)
+				for s := range data {
+					fillRandom(shards[s])
+				}
+				if err := r.Encode(shards); err != nil {
+					b.Fatal(err)
+				}
+				par := shards[data:]
+
+				b.SetBytes(int64(size * (data + parity)))
+				b.ResetTimer()
+				b.ReportAllocs()
+				for i := 0; i < b.N; i++ {
+					for j := range data {
+						if err := r.EncodeIdx(shards[j], j, par); err != nil {
+							b.Fatal(err)
+						}
+					}
+				}
+			})
+		}
+	}
+}
+
+// BenchmarkGF256DecodeIdx times DecodeIdx of a server of 12 data shards and 4 parity shards that
+// lost the four shards of gf256AddLost and rebuilds rebuild of them from the twelve that survived,
+// at both sizes of gf256AddBenchSizes, with one goroutine and with the count a storage server asks
+// for. The call multiplies the twelve shards it is given by one row of the decode matrix per shard
+// it rebuilds and adds the result into those shards, and the bytes counted are those of that
+// multiply. The shards it rebuilds keep what the call before added to them.
+func BenchmarkGF256DecodeIdx(b *testing.B) {
+	const data, parity = 12, 4
+	for _, size := range gf256AddBenchSizes {
+		for _, rebuild := range []int{1, 2, 3} {
+			for _, workers := range gf256Workers {
+				b.Run(fmt.Sprintf("12x4/lost%d/%d/%s", rebuild, size, workers.name), func(b *testing.B) {
+					r, err := New(data, parity, workers.option(size))
+					if err != nil {
+						b.Fatal(err)
+					}
+					shards := r.(Extensions).AllocAligned(size)
+					for s := range data {
+						fillRandom(shards[s])
+					}
+					if err := r.Encode(shards); err != nil {
+						b.Fatal(err)
+					}
+					expectInput := make([]bool, data+parity)
+					input := make([][]byte, data+parity)
+					for i := range expectInput {
+						// The four lost shards are the first four data shards.
+						if i < len(gf256AddLost) {
+							continue
+						}
+						expectInput[i] = true
+						input[i] = shards[i]
+					}
+					ext := r.(Extensions)
+					dst := make([][]byte, data+parity)
+					// The shards the call rebuilds come from the allocator of the package as
+					// well, because they share the cache sets of the twelve inputs otherwise, and
+					// that alone decides how a run of the 1 MiB case turns out.
+					rebuilds := ext.AllocAligned(size)
+					for i, l := range gf256AddLost[:rebuild] {
+						dst[l] = rebuilds[i]
+					}
+					if err := ext.DecodeIdx(dst, expectInput, input); err != nil {
+						b.Fatal(err)
+					}
+
+					b.SetBytes(int64(size * (data + rebuild)))
+					b.ResetTimer()
+					b.ReportAllocs()
+					for i := 0; i < b.N; i++ {
+						if err := ext.DecodeIdx(dst, expectInput, input); err != nil {
+							b.Fatal(err)
+						}
+					}
+				})
+			}
+		}
+	}
+}
 
 // gf256Shape is one benchmark input: an operation over a shard layout.
 type gf256Shape struct {
@@ -69,13 +212,26 @@ type gf256Shape struct {
 }
 
 // gf256Shapes returns the layouts a storage server runs: a 16 drive layout with 1 MiB blocks for
-// encode and reconstruct, the 8 drive and 4 drive layouts for encode, and the sets of 5 to 11 data
-// shards with 4 parity shards for encode, each at the shard size a 1 MiB block gives it.
+// encode and reconstruct, the 8 drive and 4 drive layouts for encode, the sets of 5 to 11 data
+// shards with 4 parity shards for encode, each at the shard size a 1 MiB block gives it, and the
+// sets of 2 to 14 data shards with 2 or 3 parity shards and the 8+8 set, all at the shard size the
+// 16 drive layout gives a 1 MiB block so that one size serves every encode shape.
 func gf256Shapes() []gf256Shape {
 	shapes := []gf256Shape{
 		{op: opEncode, name: "12x4", data: 12, parity: 4, size: storageShardSize},
 		{op: opEncode, name: "4x4", data: 4, parity: 4, size: 256 << 10},
-		{op: opEncode, name: "2x2", data: 2, parity: 2, size: 512 << 10},
+		{op: opEncode, name: "8x8", data: 8, parity: 8, size: storageShardSize},
+	}
+	for _, parity := range []int{2, 3} {
+		for data := 2; data <= 14; data++ {
+			shapes = append(shapes, gf256Shape{
+				op:     opEncode,
+				name:   fmt.Sprintf("%dx%d", data, parity),
+				data:   data,
+				parity: parity,
+				size:   storageShardSize,
+			})
+		}
 	}
 	for _, data := range []int{5, 6, 7, 8, 9, 10, 11} {
 		shapes = append(shapes, gf256Shape{

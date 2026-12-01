@@ -16,12 +16,24 @@ var dispatchShapes = []struct{ data, parity int }{
 	{data: 9, parity: 4},
 	{data: 11, parity: 4},
 	{data: 12, parity: 4},
+	{data: 2, parity: 2},
+	{data: 3, parity: 2},
+	{data: 11, parity: 2},
+	{data: 13, parity: 2},
+	{data: 14, parity: 2},
+	{data: 2, parity: 3},
+	{data: 3, parity: 3},
+	{data: 11, parity: 3},
+	{data: 13, parity: 3},
+	{data: 14, parity: 3},
+	{data: 8, parity: 8},
 }
 
 // dispatchSizes are the shard sizes the parity of every shape is checked at: one whole
 // iteration of the narrowest kernel of the table and one byte around it, the same around the
-// iteration of the widest one, and the sizes a storage server runs.
-var dispatchSizes = []int{16, 63, 64, 65, 4096, 4095, 87360, 87361, 1 << 20}
+// iteration of the widest one, the size a storage server runs for a 1 MiB block, and the sizes
+// of the brief of the sets with 2 and 3 parity shards.
+var dispatchSizes = []int{16, 63, 64, 65, 1024, 4096, 4095, 87360, 87361, 87382, 1 << 20}
 
 // dispatchCauchySizes are the shard sizes TestGF256DispatchCauchyMatrix encodes: sizes around
 // one iteration of the 4x4 kernel, a size of several iterations of the 12x4 kernels, and the size

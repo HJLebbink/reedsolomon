@@ -24999,3 +24999,12243 @@ TEXT ·mulNeon_12x3_mlir_u4l(SB), $3792-88
 	CALL	·mulNeon_12x3_mlir_u4lKernel(SB)
 	SUB	$1840, RSP
 	RET
+
+// The machine code llc wrote for mulNeon_4x1_mlir_u2l of neon.mlir: 308 bytes of code and 0
+// of constant pool, entered with the arguments in R0 to R4 of the Arm procedure call
+// standard, and 0 bytes of stack below the pointer it is entered with.
+TEXT ·mulNeon_4x1_mlir_u2lKernel(SB), NOSPLIT|NOFRAME, $0-0
+	WORD	$0xd345fc88	// lsr x8, x4, #5
+	WORD	$0xb4000968	// cbz x8, 0x130 <.text+0x130>
+	WORD	$0xf940002d	// ldr x13, [x1]
+	WORD	$0xf9400c2c	// ldr x12, [x1, #0x18]
+	WORD	$0xf940182b	// ldr x11, [x1, #0x30]
+	WORD	$0x9100406e	// add x14, x3, #0x10
+	WORD	$0x4f00e5e0	// movi v0.16b, #0xf
+	WORD	$0x8b0e016b	// add x11, x11, x14
+	WORD	$0xf940242a	// ldr x10, [x1, #0x48]
+	WORD	$0xf9400049	// ldr x9, [x2]
+	WORD	$0x8b0e0129	// add x9, x9, x14
+	WORD	$0x8b0e014a	// add x10, x10, x14
+	WORD	$0x8b0e018c	// add x12, x12, x14
+	WORD	$0x8b0e01ad	// add x13, x13, x14
+	WORD	$0xd503201f	// nop
+	WORD	$0xd503201f	// nop
+	WORD	$0xad7f89a1	// ldp q1, q2, [x13, #-0x10]
+	WORD	$0x3dc00003	// ldr q3, [x0]
+	WORD	$0xf1000508	// subs x8, x8, #0x1
+	WORD	$0x910081ad	// add x13, x13, #0x20
+	WORD	$0x6f0c0446	// ushr v6.16b, v2.16b, #0x4
+	WORD	$0x3dc00804	// ldr q4, [x0, #0x20]
+	WORD	$0x4e201c42	// and v2.16b, v2.16b, v0.16b
+	WORD	$0x3dc01007	// ldr q7, [x0, #0x40]
+	WORD	$0x3dc01810	// ldr q16, [x0, #0x60]
+	WORD	$0x3dc02013	// ldr q19, [x0, #0x80]
+	WORD	$0x3dc02814	// ldr q20, [x0, #0xa0]
+	WORD	$0x3dc03017	// ldr q23, [x0, #0xc0]
+	WORD	$0x3dc03818	// ldr q24, [x0, #0xe0]
+	WORD	$0x6f0c0425	// ushr v5.16b, v1.16b, #0x4
+	WORD	$0x4e201c21	// and v1.16b, v1.16b, v0.16b
+	WORD	$0x4e020062	// tbl v2.16b, { v3.16b }, v2.16b
+	WORD	$0x4e010061	// tbl v1.16b, { v3.16b }, v1.16b
+	WORD	$0x4e050085	// tbl v5.16b, { v4.16b }, v5.16b
+	WORD	$0x4e060083	// tbl v3.16b, { v4.16b }, v6.16b
+	WORD	$0xad7f9984	// ldp q4, q6, [x12, #-0x10]
+	WORD	$0x9100818c	// add x12, x12, #0x20
+	WORD	$0x6e211ca1	// eor v1.16b, v5.16b, v1.16b
+	WORD	$0x6e221c62	// eor v2.16b, v3.16b, v2.16b
+	WORD	$0x6f0c04d2	// ushr v18.16b, v6.16b, #0x4
+	WORD	$0x4e201cc6	// and v6.16b, v6.16b, v0.16b
+	WORD	$0x6f0c0491	// ushr v17.16b, v4.16b, #0x4
+	WORD	$0x4e201c84	// and v4.16b, v4.16b, v0.16b
+	WORD	$0x4e0600e6	// tbl v6.16b, { v7.16b }, v6.16b
+	WORD	$0x4e0400e4	// tbl v4.16b, { v7.16b }, v4.16b
+	WORD	$0x4e110211	// tbl v17.16b, { v16.16b }, v17.16b
+	WORD	$0x4e120207	// tbl v7.16b, { v16.16b }, v18.16b
+	WORD	$0xad7fc970	// ldp q16, q18, [x11, #-0x10]
+	WORD	$0x9100816b	// add x11, x11, #0x20
+	WORD	$0xce044421	// eor3 v1.16b, v1.16b, v4.16b, v17.16b
+	WORD	$0xce061c42	// eor3 v2.16b, v2.16b, v6.16b, v7.16b
+	WORD	$0x6f0c0656	// ushr v22.16b, v18.16b, #0x4
+	WORD	$0x4e201e52	// and v18.16b, v18.16b, v0.16b
+	WORD	$0x6f0c0615	// ushr v21.16b, v16.16b, #0x4
+	WORD	$0x4e201e10	// and v16.16b, v16.16b, v0.16b
+	WORD	$0x4e120272	// tbl v18.16b, { v19.16b }, v18.16b
+	WORD	$0x4e100270	// tbl v16.16b, { v19.16b }, v16.16b
+	WORD	$0x4e150295	// tbl v21.16b, { v20.16b }, v21.16b
+	WORD	$0x4e160293	// tbl v19.16b, { v20.16b }, v22.16b
+	WORD	$0xce105421	// eor3 v1.16b, v1.16b, v16.16b, v21.16b
+	WORD	$0xad7fd954	// ldp q20, q22, [x10, #-0x10]
+	WORD	$0xce124c42	// eor3 v2.16b, v2.16b, v18.16b, v19.16b
+	WORD	$0x9100814a	// add x10, x10, #0x20
+	WORD	$0x6f0c06c4	// ushr v4.16b, v22.16b, #0x4
+	WORD	$0x4e201ec5	// and v5.16b, v22.16b, v0.16b
+	WORD	$0x6f0c0699	// ushr v25.16b, v20.16b, #0x4
+	WORD	$0x4e201e94	// and v20.16b, v20.16b, v0.16b
+	WORD	$0x4e0502e5	// tbl v5.16b, { v23.16b }, v5.16b
+	WORD	$0x4e040304	// tbl v4.16b, { v24.16b }, v4.16b
+	WORD	$0x4e1402f4	// tbl v20.16b, { v23.16b }, v20.16b
+	WORD	$0x4e190319	// tbl v25.16b, { v24.16b }, v25.16b
+	WORD	$0xce051042	// eor3 v2.16b, v2.16b, v5.16b, v4.16b
+	WORD	$0xce146421	// eor3 v1.16b, v1.16b, v20.16b, v25.16b
+	WORD	$0xad3f8921	// stp q1, q2, [x9, #-0x10]
+	WORD	$0x91008129	// add x9, x9, #0x20
+	WORD	$0x54fff8a1	// b.ne 0x40 <.text+0x40>
+	WORD	$0xd65f03c0	// ret
+
+// func mulNeon_4x1_mlir_u2l(matrix []byte, in [][]byte, out [][]byte, start int, n int)
+// The frame holds the 0 bytes of stack the kernel reaches, plus 128 more for the
+// return address of the call, the register save of the prologue and the alignment.
+TEXT ·mulNeon_4x1_mlir_u2l(SB), $128-88
+	MOVD	matrix_base+0(FP), R0
+	MOVD	in_base+24(FP), R1
+	MOVD	out_base+48(FP), R2
+	MOVD	start+72(FP), R3
+	MOVD	n+80(FP), R4
+	CALL	·mulNeon_4x1_mlir_u2lKernel(SB)
+	RET
+
+// The machine code llc wrote for mulNeon_5x1_mlir_u2h of neon.mlir: 396 bytes of code and 0
+// of constant pool, entered with the arguments in R0 to R4 of the Arm procedure call
+// standard, and 48 bytes of stack below the pointer it is entered with.
+TEXT ·mulNeon_5x1_mlir_u2hKernel(SB), NOSPLIT|NOFRAME, $0-0
+	WORD	$0xd345fc88	// lsr x8, x4, #5
+	WORD	$0xb4000c28	// cbz x8, 0x188 <.text+0x188>
+	WORD	$0xfc1e0fea	// str d10, [sp, #-0x20]!
+	WORD	$0x3dc00000	// ldr q0, [x0]
+	WORD	$0x3dc00801	// ldr q1, [x0, #0x20]
+	WORD	$0x3dc01002	// ldr q2, [x0, #0x40]
+	WORD	$0x9100406f	// add x15, x3, #0x10
+	WORD	$0x4f00e5f1	// movi v17.16b, #0xf
+	WORD	$0x6d0123e9	// stp d9, d8, [sp, #0x10]
+	WORD	$0x3dc01803	// ldr q3, [x0, #0x60]
+	WORD	$0x3dc02004	// ldr q4, [x0, #0x80]
+	WORD	$0x3dc02805	// ldr q5, [x0, #0xa0]
+	WORD	$0x3dc03006	// ldr q6, [x0, #0xc0]
+	WORD	$0x3dc03807	// ldr q7, [x0, #0xe0]
+	WORD	$0x3dc04010	// ldr q16, [x0, #0x100]
+	WORD	$0x3dc04812	// ldr q18, [x0, #0x120]
+	WORD	$0xf940002e	// ldr x14, [x1]
+	WORD	$0x8b0f01ce	// add x14, x14, x15
+	WORD	$0xf9400c2d	// ldr x13, [x1, #0x18]
+	WORD	$0xf940182c	// ldr x12, [x1, #0x30]
+	WORD	$0xf940242b	// ldr x11, [x1, #0x48]
+	WORD	$0xf940302a	// ldr x10, [x1, #0x60]
+	WORD	$0x8b0f014a	// add x10, x10, x15
+	WORD	$0x8b0f016b	// add x11, x11, x15
+	WORD	$0x8b0f018c	// add x12, x12, x15
+	WORD	$0x8b0f01ad	// add x13, x13, x15
+	WORD	$0xf9400049	// ldr x9, [x2]
+	WORD	$0x8b0f0129	// add x9, x9, x15
+	WORD	$0xd503201f	// nop
+	WORD	$0xd503201f	// nop
+	WORD	$0xd503201f	// nop
+	WORD	$0xd503201f	// nop
+	WORD	$0xad7fd1d3	// ldp q19, q20, [x14, #-0x10]
+	WORD	$0xad7fd9b5	// ldp q21, q22, [x13, #-0x10]
+	WORD	$0xf1000508	// subs x8, x8, #0x1
+	WORD	$0x910081ad	// add x13, x13, #0x20
+	WORD	$0x910081ce	// add x14, x14, #0x20
+	WORD	$0x6f0c069c	// ushr v28.16b, v20.16b, #0x4
+	WORD	$0xad7fe197	// ldp q23, q24, [x12, #-0x10]
+	WORD	$0xad7fe979	// ldp q25, q26, [x11, #-0x10]
+	WORD	$0x4e311e94	// and v20.16b, v20.16b, v17.16b
+	WORD	$0xad7ff95d	// ldp q29, q30, [x10, #-0x10]
+	WORD	$0x6f0c06c8	// ushr v8.16b, v22.16b, #0x4
+	WORD	$0x4e311ed6	// and v22.16b, v22.16b, v17.16b
+	WORD	$0x6f0c070a	// ushr v10.16b, v24.16b, #0x4
+	WORD	$0x4e311f18	// and v24.16b, v24.16b, v17.16b
+	WORD	$0x9100814a	// add x10, x10, #0x20
+	WORD	$0x9100816b	// add x11, x11, #0x20
+	WORD	$0x9100818c	// add x12, x12, #0x20
+	WORD	$0x6f0c067b	// ushr v27.16b, v19.16b, #0x4
+	WORD	$0x4e311e73	// and v19.16b, v19.16b, v17.16b
+	WORD	$0x6f0c06bf	// ushr v31.16b, v21.16b, #0x4
+	WORD	$0x4e311eb5	// and v21.16b, v21.16b, v17.16b
+	WORD	$0x4e140014	// tbl v20.16b, { v0.16b }, v20.16b
+	WORD	$0x4e1c003c	// tbl v28.16b, { v1.16b }, v28.16b
+	WORD	$0x6f0c06e9	// ushr v9.16b, v23.16b, #0x4
+	WORD	$0x4e311ef7	// and v23.16b, v23.16b, v17.16b
+	WORD	$0x4e160056	// tbl v22.16b, { v2.16b }, v22.16b
+	WORD	$0x4e080068	// tbl v8.16b, { v3.16b }, v8.16b
+	WORD	$0x4e180098	// tbl v24.16b, { v4.16b }, v24.16b
+	WORD	$0x4e0a00aa	// tbl v10.16b, { v5.16b }, v10.16b
+	WORD	$0x4e130013	// tbl v19.16b, { v0.16b }, v19.16b
+	WORD	$0x4e1b003b	// tbl v27.16b, { v1.16b }, v27.16b
+	WORD	$0x4e150055	// tbl v21.16b, { v2.16b }, v21.16b
+	WORD	$0x4e1f007f	// tbl v31.16b, { v3.16b }, v31.16b
+	WORD	$0x6e341f94	// eor v20.16b, v28.16b, v20.16b
+	WORD	$0x6f0c075c	// ushr v28.16b, v26.16b, #0x4
+	WORD	$0x4e311f5a	// and v26.16b, v26.16b, v17.16b
+	WORD	$0x4e170097	// tbl v23.16b, { v4.16b }, v23.16b
+	WORD	$0x4e0900a9	// tbl v9.16b, { v5.16b }, v9.16b
+	WORD	$0x6e331f73	// eor v19.16b, v27.16b, v19.16b
+	WORD	$0x6f0c073b	// ushr v27.16b, v25.16b, #0x4
+	WORD	$0x4e311f39	// and v25.16b, v25.16b, v17.16b
+	WORD	$0xce162294	// eor3 v20.16b, v20.16b, v22.16b, v8.16b
+	WORD	$0x4e311fb6	// and v22.16b, v29.16b, v17.16b
+	WORD	$0x4e1a00da	// tbl v26.16b, { v6.16b }, v26.16b
+	WORD	$0x4e1c00fc	// tbl v28.16b, { v7.16b }, v28.16b
+	WORD	$0xce157e73	// eor3 v19.16b, v19.16b, v21.16b, v31.16b
+	WORD	$0x6f0c07b5	// ushr v21.16b, v29.16b, #0x4
+	WORD	$0x6f0c07dd	// ushr v29.16b, v30.16b, #0x4
+	WORD	$0x4e311fde	// and v30.16b, v30.16b, v17.16b
+	WORD	$0x4e1900d9	// tbl v25.16b, { v6.16b }, v25.16b
+	WORD	$0x4e1b00fb	// tbl v27.16b, { v7.16b }, v27.16b
+	WORD	$0xce182a94	// eor3 v20.16b, v20.16b, v24.16b, v10.16b
+	WORD	$0x4e160216	// tbl v22.16b, { v16.16b }, v22.16b
+	WORD	$0xce172673	// eor3 v19.16b, v19.16b, v23.16b, v9.16b
+	WORD	$0x4e150255	// tbl v21.16b, { v18.16b }, v21.16b
+	WORD	$0x4e1e0217	// tbl v23.16b, { v16.16b }, v30.16b
+	WORD	$0x4e1d0258	// tbl v24.16b, { v18.16b }, v29.16b
+	WORD	$0xce1a7294	// eor3 v20.16b, v20.16b, v26.16b, v28.16b
+	WORD	$0xce196e73	// eor3 v19.16b, v19.16b, v25.16b, v27.16b
+	WORD	$0xce176294	// eor3 v20.16b, v20.16b, v23.16b, v24.16b
+	WORD	$0xce165673	// eor3 v19.16b, v19.16b, v22.16b, v21.16b
+	WORD	$0xad3fd133	// stp q19, q20, [x9, #-0x10]
+	WORD	$0x91008129	// add x9, x9, #0x20
+	WORD	$0x54fff821	// b.ne 0x80 <.text+0x80>
+	WORD	$0x6d4123e9	// ldp d9, d8, [sp, #0x10]
+	WORD	$0xfc4207ea	// ldr d10, [sp], #0x20
+	WORD	$0xd65f03c0	// ret
+
+// func mulNeon_5x1_mlir_u2h(matrix []byte, in [][]byte, out [][]byte, start int, n int)
+// The frame holds the 48 bytes of stack the kernel reaches below the pointer it is
+// entered with. The glue moves the pointer up 64 bytes before the call, so that
+// all of that stack is inside the frame, and 128 more is there for the register
+// save of the prologue and the alignment.
+TEXT ·mulNeon_5x1_mlir_u2h(SB), $240-88
+	MOVD	matrix_base+0(FP), R0
+	MOVD	in_base+24(FP), R1
+	MOVD	out_base+48(FP), R2
+	MOVD	start+72(FP), R3
+	MOVD	n+80(FP), R4
+	ADD	$64, RSP
+	CALL	·mulNeon_5x1_mlir_u2hKernel(SB)
+	SUB	$64, RSP
+	RET
+
+// The machine code llc wrote for mulNeon_6x1_mlir_u2h of neon.mlir: 436 bytes of code and 0
+// of constant pool, entered with the arguments in R0 to R4 of the Arm procedure call
+// standard, and 0 bytes of stack below the pointer it is entered with.
+TEXT ·mulNeon_6x1_mlir_u2hKernel(SB), NOSPLIT|NOFRAME, $0-0
+	WORD	$0xd345fc88	// lsr x8, x4, #5
+	WORD	$0xb4000d68	// cbz x8, 0x1b0 <.text+0x1b0>
+	WORD	$0x3dc00000	// ldr q0, [x0]
+	WORD	$0x3dc00801	// ldr q1, [x0, #0x20]
+	WORD	$0x3dc01002	// ldr q2, [x0, #0x40]
+	WORD	$0x91004070	// add x16, x3, #0x10
+	WORD	$0x4f00e5f3	// movi v19.16b, #0xf
+	WORD	$0x3dc01803	// ldr q3, [x0, #0x60]
+	WORD	$0x3dc02004	// ldr q4, [x0, #0x80]
+	WORD	$0x3dc02805	// ldr q5, [x0, #0xa0]
+	WORD	$0x3dc03006	// ldr q6, [x0, #0xc0]
+	WORD	$0x3dc03807	// ldr q7, [x0, #0xe0]
+	WORD	$0x3dc04010	// ldr q16, [x0, #0x100]
+	WORD	$0x3dc04811	// ldr q17, [x0, #0x120]
+	WORD	$0x3dc05012	// ldr q18, [x0, #0x140]
+	WORD	$0x3dc05814	// ldr q20, [x0, #0x160]
+	WORD	$0xf940002f	// ldr x15, [x1]
+	WORD	$0x8b1001ef	// add x15, x15, x16
+	WORD	$0xf9400c2e	// ldr x14, [x1, #0x18]
+	WORD	$0xf940182d	// ldr x13, [x1, #0x30]
+	WORD	$0x8b1001ad	// add x13, x13, x16
+	WORD	$0x8b1001ce	// add x14, x14, x16
+	WORD	$0xf940242c	// ldr x12, [x1, #0x48]
+	WORD	$0x8b10018c	// add x12, x12, x16
+	WORD	$0xf940302b	// ldr x11, [x1, #0x60]
+	WORD	$0x8b10016b	// add x11, x11, x16
+	WORD	$0xf9403c2a	// ldr x10, [x1, #0x78]
+	WORD	$0x8b10014a	// add x10, x10, x16
+	WORD	$0xf9400049	// ldr x9, [x2]
+	WORD	$0x8b100129	// add x9, x9, x16
+	WORD	$0xd503201f	// nop
+	WORD	$0xd503201f	// nop
+	WORD	$0xad7fd5f6	// ldp q22, q21, [x15, #-0x10]
+	WORD	$0xad7fe1d7	// ldp q23, q24, [x14, #-0x10]
+	WORD	$0xf1000508	// subs x8, x8, #0x1
+	WORD	$0x910081ce	// add x14, x14, #0x20
+	WORD	$0x910081ef	// add x15, x15, #0x20
+	WORD	$0x6f0c06d9	// ushr v25.16b, v22.16b, #0x4
+	WORD	$0x4e331ed6	// and v22.16b, v22.16b, v19.16b
+	WORD	$0x4e160016	// tbl v22.16b, { v0.16b }, v22.16b
+	WORD	$0x4e190039	// tbl v25.16b, { v1.16b }, v25.16b
+	WORD	$0x6e361f36	// eor v22.16b, v25.16b, v22.16b
+	WORD	$0x6f0c06f9	// ushr v25.16b, v23.16b, #0x4
+	WORD	$0x4e331ef7	// and v23.16b, v23.16b, v19.16b
+	WORD	$0x4e170057	// tbl v23.16b, { v2.16b }, v23.16b
+	WORD	$0x4e190079	// tbl v25.16b, { v3.16b }, v25.16b
+	WORD	$0xce1766d6	// eor3 v22.16b, v22.16b, v23.16b, v25.16b
+	WORD	$0x6f0c06b7	// ushr v23.16b, v21.16b, #0x4
+	WORD	$0x4e331eb5	// and v21.16b, v21.16b, v19.16b
+	WORD	$0x6f0c0719	// ushr v25.16b, v24.16b, #0x4
+	WORD	$0x4e331f18	// and v24.16b, v24.16b, v19.16b
+	WORD	$0x4e150015	// tbl v21.16b, { v0.16b }, v21.16b
+	WORD	$0x4e170037	// tbl v23.16b, { v1.16b }, v23.16b
+	WORD	$0x4e180058	// tbl v24.16b, { v2.16b }, v24.16b
+	WORD	$0x4e190079	// tbl v25.16b, { v3.16b }, v25.16b
+	WORD	$0x6e351ef5	// eor v21.16b, v23.16b, v21.16b
+	WORD	$0xce1866b5	// eor3 v21.16b, v21.16b, v24.16b, v25.16b
+	WORD	$0xad7fe1b7	// ldp q23, q24, [x13, #-0x10]
+	WORD	$0x910081ad	// add x13, x13, #0x20
+	WORD	$0x6f0c06f9	// ushr v25.16b, v23.16b, #0x4
+	WORD	$0x4e331ef7	// and v23.16b, v23.16b, v19.16b
+	WORD	$0x4e170097	// tbl v23.16b, { v4.16b }, v23.16b
+	WORD	$0x4e1900b9	// tbl v25.16b, { v5.16b }, v25.16b
+	WORD	$0xce1766d6	// eor3 v22.16b, v22.16b, v23.16b, v25.16b
+	WORD	$0x6f0c0717	// ushr v23.16b, v24.16b, #0x4
+	WORD	$0x4e331f18	// and v24.16b, v24.16b, v19.16b
+	WORD	$0x4e180098	// tbl v24.16b, { v4.16b }, v24.16b
+	WORD	$0x4e1700b7	// tbl v23.16b, { v5.16b }, v23.16b
+	WORD	$0xce185eb5	// eor3 v21.16b, v21.16b, v24.16b, v23.16b
+	WORD	$0xad7fe197	// ldp q23, q24, [x12, #-0x10]
+	WORD	$0x9100818c	// add x12, x12, #0x20
+	WORD	$0x6f0c06f9	// ushr v25.16b, v23.16b, #0x4
+	WORD	$0x4e331ef7	// and v23.16b, v23.16b, v19.16b
+	WORD	$0x4e1700d7	// tbl v23.16b, { v6.16b }, v23.16b
+	WORD	$0x4e1900f9	// tbl v25.16b, { v7.16b }, v25.16b
+	WORD	$0xce1766d6	// eor3 v22.16b, v22.16b, v23.16b, v25.16b
+	WORD	$0x6f0c0717	// ushr v23.16b, v24.16b, #0x4
+	WORD	$0x4e331f18	// and v24.16b, v24.16b, v19.16b
+	WORD	$0x4e1800d8	// tbl v24.16b, { v6.16b }, v24.16b
+	WORD	$0x4e1700f7	// tbl v23.16b, { v7.16b }, v23.16b
+	WORD	$0xce185eb5	// eor3 v21.16b, v21.16b, v24.16b, v23.16b
+	WORD	$0xad7fe177	// ldp q23, q24, [x11, #-0x10]
+	WORD	$0x9100816b	// add x11, x11, #0x20
+	WORD	$0x6f0c06f9	// ushr v25.16b, v23.16b, #0x4
+	WORD	$0x4e331ef7	// and v23.16b, v23.16b, v19.16b
+	WORD	$0x4e170217	// tbl v23.16b, { v16.16b }, v23.16b
+	WORD	$0x4e190239	// tbl v25.16b, { v17.16b }, v25.16b
+	WORD	$0xce1766d6	// eor3 v22.16b, v22.16b, v23.16b, v25.16b
+	WORD	$0x6f0c0717	// ushr v23.16b, v24.16b, #0x4
+	WORD	$0x4e331f18	// and v24.16b, v24.16b, v19.16b
+	WORD	$0x4e180218	// tbl v24.16b, { v16.16b }, v24.16b
+	WORD	$0x4e170237	// tbl v23.16b, { v17.16b }, v23.16b
+	WORD	$0xce185eb5	// eor3 v21.16b, v21.16b, v24.16b, v23.16b
+	WORD	$0xad7fe157	// ldp q23, q24, [x10, #-0x10]
+	WORD	$0x9100814a	// add x10, x10, #0x20
+	WORD	$0x6f0c06f9	// ushr v25.16b, v23.16b, #0x4
+	WORD	$0x4e331ef7	// and v23.16b, v23.16b, v19.16b
+	WORD	$0x4e170257	// tbl v23.16b, { v18.16b }, v23.16b
+	WORD	$0x4e190299	// tbl v25.16b, { v20.16b }, v25.16b
+	WORD	$0xce1766d6	// eor3 v22.16b, v22.16b, v23.16b, v25.16b
+	WORD	$0x6f0c0717	// ushr v23.16b, v24.16b, #0x4
+	WORD	$0x4e331f18	// and v24.16b, v24.16b, v19.16b
+	WORD	$0x4e180258	// tbl v24.16b, { v18.16b }, v24.16b
+	WORD	$0x4e170297	// tbl v23.16b, { v20.16b }, v23.16b
+	WORD	$0xce185eb5	// eor3 v21.16b, v21.16b, v24.16b, v23.16b
+	WORD	$0xad3fd536	// stp q22, q21, [x9, #-0x10]
+	WORD	$0x91008129	// add x9, x9, #0x20
+	WORD	$0x54fff6a1	// b.ne 0x80 <.text+0x80>
+	WORD	$0xd65f03c0	// ret
+
+// func mulNeon_6x1_mlir_u2h(matrix []byte, in [][]byte, out [][]byte, start int, n int)
+// The frame holds the 0 bytes of stack the kernel reaches, plus 128 more for the
+// return address of the call, the register save of the prologue and the alignment.
+TEXT ·mulNeon_6x1_mlir_u2h(SB), $128-88
+	MOVD	matrix_base+0(FP), R0
+	MOVD	in_base+24(FP), R1
+	MOVD	out_base+48(FP), R2
+	MOVD	start+72(FP), R3
+	MOVD	n+80(FP), R4
+	CALL	·mulNeon_6x1_mlir_u2hKernel(SB)
+	RET
+
+// The machine code llc wrote for mulNeon_7x1_mlir_u2h of neon.mlir: 492 bytes of code and 0
+// of constant pool, entered with the arguments in R0 to R4 of the Arm procedure call
+// standard, and 0 bytes of stack below the pointer it is entered with.
+TEXT ·mulNeon_7x1_mlir_u2hKernel(SB), NOSPLIT|NOFRAME, $0-0
+	WORD	$0xd345fc88	// lsr x8, x4, #5
+	WORD	$0xb4000f28	// cbz x8, 0x1e8 <.text+0x1e8>
+	WORD	$0x3dc00000	// ldr q0, [x0]
+	WORD	$0x3dc00801	// ldr q1, [x0, #0x20]
+	WORD	$0x3dc01002	// ldr q2, [x0, #0x40]
+	WORD	$0x4f00e5f6	// movi v22.16b, #0xf
+	WORD	$0x3dc01803	// ldr q3, [x0, #0x60]
+	WORD	$0x3dc02004	// ldr q4, [x0, #0x80]
+	WORD	$0x3dc02805	// ldr q5, [x0, #0xa0]
+	WORD	$0x3dc03006	// ldr q6, [x0, #0xc0]
+	WORD	$0x3dc03807	// ldr q7, [x0, #0xe0]
+	WORD	$0x3dc04010	// ldr q16, [x0, #0x100]
+	WORD	$0x3dc04811	// ldr q17, [x0, #0x120]
+	WORD	$0x3dc05012	// ldr q18, [x0, #0x140]
+	WORD	$0x3dc05813	// ldr q19, [x0, #0x160]
+	WORD	$0x3dc06014	// ldr q20, [x0, #0x180]
+	WORD	$0x3dc06815	// ldr q21, [x0, #0x1a0]
+	WORD	$0xf940004f	// ldr x15, [x2]
+	WORD	$0x910041ef	// add x15, x15, #0x10
+	WORD	$0xf9400029	// ldr x9, [x1]
+	WORD	$0xf9400c2a	// ldr x10, [x1, #0x18]
+	WORD	$0xf940182b	// ldr x11, [x1, #0x30]
+	WORD	$0xf940242c	// ldr x12, [x1, #0x48]
+	WORD	$0xf940302d	// ldr x13, [x1, #0x60]
+	WORD	$0xf9403c2e	// ldr x14, [x1, #0x78]
+	WORD	$0xf9404830	// ldr x16, [x1, #0x90]
+	WORD	$0x8b030131	// add x17, x9, x3
+	WORD	$0xf1000508	// subs x8, x8, #0x1
+	WORD	$0x91008129	// add x9, x9, #0x20
+	WORD	$0xad405e3a	// ldp q26, q23, [x17]
+	WORD	$0x8b030151	// add x17, x10, x3
+	WORD	$0x9100814a	// add x10, x10, #0x20
+	WORD	$0x6f0c075b	// ushr v27.16b, v26.16b, #0x4
+	WORD	$0x4e361f5a	// and v26.16b, v26.16b, v22.16b
+	WORD	$0xad406239	// ldp q25, q24, [x17]
+	WORD	$0x8b030171	// add x17, x11, x3
+	WORD	$0x9100816b	// add x11, x11, #0x20
+	WORD	$0x4e1a001a	// tbl v26.16b, { v0.16b }, v26.16b
+	WORD	$0x4e1b003b	// tbl v27.16b, { v1.16b }, v27.16b
+	WORD	$0x6e3a1f7a	// eor v26.16b, v27.16b, v26.16b
+	WORD	$0x6f0c073b	// ushr v27.16b, v25.16b, #0x4
+	WORD	$0x4e361f39	// and v25.16b, v25.16b, v22.16b
+	WORD	$0x4e190059	// tbl v25.16b, { v2.16b }, v25.16b
+	WORD	$0x4e1b007b	// tbl v27.16b, { v3.16b }, v27.16b
+	WORD	$0xce196f59	// eor3 v25.16b, v26.16b, v25.16b, v27.16b
+	WORD	$0x6f0c06fa	// ushr v26.16b, v23.16b, #0x4
+	WORD	$0x4e361ef7	// and v23.16b, v23.16b, v22.16b
+	WORD	$0x6f0c071b	// ushr v27.16b, v24.16b, #0x4
+	WORD	$0x4e361f18	// and v24.16b, v24.16b, v22.16b
+	WORD	$0x4e170017	// tbl v23.16b, { v0.16b }, v23.16b
+	WORD	$0x4e1a003a	// tbl v26.16b, { v1.16b }, v26.16b
+	WORD	$0x4e180058	// tbl v24.16b, { v2.16b }, v24.16b
+	WORD	$0x4e1b007b	// tbl v27.16b, { v3.16b }, v27.16b
+	WORD	$0x6e371f57	// eor v23.16b, v26.16b, v23.16b
+	WORD	$0xce186ef7	// eor3 v23.16b, v23.16b, v24.16b, v27.16b
+	WORD	$0xad406a38	// ldp q24, q26, [x17]
+	WORD	$0x8b030191	// add x17, x12, x3
+	WORD	$0x9100818c	// add x12, x12, #0x20
+	WORD	$0x6f0c071b	// ushr v27.16b, v24.16b, #0x4
+	WORD	$0x4e361f18	// and v24.16b, v24.16b, v22.16b
+	WORD	$0x4e180098	// tbl v24.16b, { v4.16b }, v24.16b
+	WORD	$0x4e1b00bb	// tbl v27.16b, { v5.16b }, v27.16b
+	WORD	$0xce186f38	// eor3 v24.16b, v25.16b, v24.16b, v27.16b
+	WORD	$0x6f0c0759	// ushr v25.16b, v26.16b, #0x4
+	WORD	$0x4e361f5a	// and v26.16b, v26.16b, v22.16b
+	WORD	$0x4e1a009a	// tbl v26.16b, { v4.16b }, v26.16b
+	WORD	$0x4e1900b9	// tbl v25.16b, { v5.16b }, v25.16b
+	WORD	$0xce1a66f7	// eor3 v23.16b, v23.16b, v26.16b, v25.16b
+	WORD	$0xad406a39	// ldp q25, q26, [x17]
+	WORD	$0x8b0301b1	// add x17, x13, x3
+	WORD	$0x910081ad	// add x13, x13, #0x20
+	WORD	$0x6f0c073b	// ushr v27.16b, v25.16b, #0x4
+	WORD	$0x4e361f39	// and v25.16b, v25.16b, v22.16b
+	WORD	$0x4e1900d9	// tbl v25.16b, { v6.16b }, v25.16b
+	WORD	$0x4e1b00fb	// tbl v27.16b, { v7.16b }, v27.16b
+	WORD	$0xce196f18	// eor3 v24.16b, v24.16b, v25.16b, v27.16b
+	WORD	$0x6f0c0759	// ushr v25.16b, v26.16b, #0x4
+	WORD	$0x4e361f5a	// and v26.16b, v26.16b, v22.16b
+	WORD	$0x4e1a00da	// tbl v26.16b, { v6.16b }, v26.16b
+	WORD	$0x4e1900f9	// tbl v25.16b, { v7.16b }, v25.16b
+	WORD	$0xce1a66f7	// eor3 v23.16b, v23.16b, v26.16b, v25.16b
+	WORD	$0xad406a39	// ldp q25, q26, [x17]
+	WORD	$0x8b0301d1	// add x17, x14, x3
+	WORD	$0x910081ce	// add x14, x14, #0x20
+	WORD	$0x6f0c073b	// ushr v27.16b, v25.16b, #0x4
+	WORD	$0x4e361f39	// and v25.16b, v25.16b, v22.16b
+	WORD	$0x4e190219	// tbl v25.16b, { v16.16b }, v25.16b
+	WORD	$0x4e1b023b	// tbl v27.16b, { v17.16b }, v27.16b
+	WORD	$0xce196f18	// eor3 v24.16b, v24.16b, v25.16b, v27.16b
+	WORD	$0x6f0c0759	// ushr v25.16b, v26.16b, #0x4
+	WORD	$0x4e361f5a	// and v26.16b, v26.16b, v22.16b
+	WORD	$0x4e1a021a	// tbl v26.16b, { v16.16b }, v26.16b
+	WORD	$0x4e190239	// tbl v25.16b, { v17.16b }, v25.16b
+	WORD	$0xce1a66f7	// eor3 v23.16b, v23.16b, v26.16b, v25.16b
+	WORD	$0xad406a39	// ldp q25, q26, [x17]
+	WORD	$0x8b030211	// add x17, x16, x3
+	WORD	$0x91008210	// add x16, x16, #0x20
+	WORD	$0x6f0c073b	// ushr v27.16b, v25.16b, #0x4
+	WORD	$0x4e361f39	// and v25.16b, v25.16b, v22.16b
+	WORD	$0x4e190259	// tbl v25.16b, { v18.16b }, v25.16b
+	WORD	$0x4e1b027b	// tbl v27.16b, { v19.16b }, v27.16b
+	WORD	$0xce196f18	// eor3 v24.16b, v24.16b, v25.16b, v27.16b
+	WORD	$0x6f0c0759	// ushr v25.16b, v26.16b, #0x4
+	WORD	$0x4e361f5a	// and v26.16b, v26.16b, v22.16b
+	WORD	$0x4e1a025a	// tbl v26.16b, { v18.16b }, v26.16b
+	WORD	$0x4e190279	// tbl v25.16b, { v19.16b }, v25.16b
+	WORD	$0xce1a66f7	// eor3 v23.16b, v23.16b, v26.16b, v25.16b
+	WORD	$0xad406a39	// ldp q25, q26, [x17]
+	WORD	$0x8b0301f1	// add x17, x15, x3
+	WORD	$0x910081ef	// add x15, x15, #0x20
+	WORD	$0x6f0c073b	// ushr v27.16b, v25.16b, #0x4
+	WORD	$0x4e361f39	// and v25.16b, v25.16b, v22.16b
+	WORD	$0x4e190299	// tbl v25.16b, { v20.16b }, v25.16b
+	WORD	$0x4e1b02bb	// tbl v27.16b, { v21.16b }, v27.16b
+	WORD	$0xce196f18	// eor3 v24.16b, v24.16b, v25.16b, v27.16b
+	WORD	$0x6f0c0759	// ushr v25.16b, v26.16b, #0x4
+	WORD	$0x4e361f5a	// and v26.16b, v26.16b, v22.16b
+	WORD	$0x4e1a029a	// tbl v26.16b, { v20.16b }, v26.16b
+	WORD	$0x4e1902b9	// tbl v25.16b, { v21.16b }, v25.16b
+	WORD	$0xce1a66f7	// eor3 v23.16b, v23.16b, v26.16b, v25.16b
+	WORD	$0xad3fde38	// stp q24, q23, [x17, #-0x10]
+	WORD	$0x54fff421	// b.ne 0x68 <.text+0x68>
+	WORD	$0xd65f03c0	// ret
+
+// func mulNeon_7x1_mlir_u2h(matrix []byte, in [][]byte, out [][]byte, start int, n int)
+// The frame holds the 0 bytes of stack the kernel reaches, plus 128 more for the
+// return address of the call, the register save of the prologue and the alignment.
+TEXT ·mulNeon_7x1_mlir_u2h(SB), $128-88
+	MOVD	matrix_base+0(FP), R0
+	MOVD	in_base+24(FP), R1
+	MOVD	out_base+48(FP), R2
+	MOVD	start+72(FP), R3
+	MOVD	n+80(FP), R4
+	CALL	·mulNeon_7x1_mlir_u2hKernel(SB)
+	RET
+
+// The machine code llc wrote for mulNeon_8x1_mlir_u1h of neon.mlir: 376 bytes of code and 0
+// of constant pool, entered with the arguments in R0 to R4 of the Arm procedure call
+// standard, and 0 bytes of stack below the pointer it is entered with.
+TEXT ·mulNeon_8x1_mlir_u1hKernel(SB), NOSPLIT|NOFRAME, $0-0
+	WORD	$0xd344fc88	// lsr x8, x4, #4
+	WORD	$0xb4000b88	// cbz x8, 0x174 <.text+0x174>
+	WORD	$0x3dc00000	// ldr q0, [x0]
+	WORD	$0x3dc00801	// ldr q1, [x0, #0x20]
+	WORD	$0x3dc01002	// ldr q2, [x0, #0x40]
+	WORD	$0x4f00e5f8	// movi v24.16b, #0xf
+	WORD	$0xaa1f03e9	// mov x9, xzr
+	WORD	$0x3dc01803	// ldr q3, [x0, #0x60]
+	WORD	$0x3dc02004	// ldr q4, [x0, #0x80]
+	WORD	$0x3dc02805	// ldr q5, [x0, #0xa0]
+	WORD	$0x3dc03006	// ldr q6, [x0, #0xc0]
+	WORD	$0x3dc03807	// ldr q7, [x0, #0xe0]
+	WORD	$0x3dc04010	// ldr q16, [x0, #0x100]
+	WORD	$0x3dc04811	// ldr q17, [x0, #0x120]
+	WORD	$0x3dc05012	// ldr q18, [x0, #0x140]
+	WORD	$0x3dc05813	// ldr q19, [x0, #0x160]
+	WORD	$0x3dc06014	// ldr q20, [x0, #0x180]
+	WORD	$0x3dc06815	// ldr q21, [x0, #0x1a0]
+	WORD	$0x3dc07016	// ldr q22, [x0, #0x1c0]
+	WORD	$0x3dc07817	// ldr q23, [x0, #0x1e0]
+	WORD	$0xf940002a	// ldr x10, [x1]
+	WORD	$0x8b03014a	// add x10, x10, x3
+	WORD	$0xf9400c2b	// ldr x11, [x1, #0x18]
+	WORD	$0x8b03016b	// add x11, x11, x3
+	WORD	$0xf940182c	// ldr x12, [x1, #0x30]
+	WORD	$0x8b03018c	// add x12, x12, x3
+	WORD	$0xf940242d	// ldr x13, [x1, #0x48]
+	WORD	$0x8b0301ad	// add x13, x13, x3
+	WORD	$0xf940302e	// ldr x14, [x1, #0x60]
+	WORD	$0x8b0301ce	// add x14, x14, x3
+	WORD	$0xf9403c2f	// ldr x15, [x1, #0x78]
+	WORD	$0x8b0301ef	// add x15, x15, x3
+	WORD	$0xf9404830	// ldr x16, [x1, #0x90]
+	WORD	$0x8b030210	// add x16, x16, x3
+	WORD	$0xf9405431	// ldr x17, [x1, #0xa8]
+	WORD	$0x8b030231	// add x17, x17, x3
+	WORD	$0xf9400041	// ldr x1, [x2]
+	WORD	$0x8b030021	// add x1, x1, x3
+	WORD	$0xd503201f	// nop
+	WORD	$0xd503201f	// nop
+	WORD	$0xd37ced20	// lsl x0, x9, #4
+	WORD	$0x91000529	// add x9, x9, #0x1
+	WORD	$0x3ce06959	// ldr q25, [x10, x0]
+	WORD	$0x3ce0697b	// ldr q27, [x11, x0]
+	WORD	$0xeb09011f	// cmp x8, x9
+	WORD	$0x6f0c073a	// ushr v26.16b, v25.16b, #0x4
+	WORD	$0x4e381f39	// and v25.16b, v25.16b, v24.16b
+	WORD	$0x4e190019	// tbl v25.16b, { v0.16b }, v25.16b
+	WORD	$0x4e1a003a	// tbl v26.16b, { v1.16b }, v26.16b
+	WORD	$0x6e391f59	// eor v25.16b, v26.16b, v25.16b
+	WORD	$0x6f0c077a	// ushr v26.16b, v27.16b, #0x4
+	WORD	$0x4e381f7b	// and v27.16b, v27.16b, v24.16b
+	WORD	$0x4e1b005b	// tbl v27.16b, { v2.16b }, v27.16b
+	WORD	$0x4e1a007a	// tbl v26.16b, { v3.16b }, v26.16b
+	WORD	$0xce1b6b39	// eor3 v25.16b, v25.16b, v27.16b, v26.16b
+	WORD	$0x3ce0699a	// ldr q26, [x12, x0]
+	WORD	$0x6f0c075b	// ushr v27.16b, v26.16b, #0x4
+	WORD	$0x4e381f5a	// and v26.16b, v26.16b, v24.16b
+	WORD	$0x4e1a009a	// tbl v26.16b, { v4.16b }, v26.16b
+	WORD	$0x4e1b00bb	// tbl v27.16b, { v5.16b }, v27.16b
+	WORD	$0xce1a6f39	// eor3 v25.16b, v25.16b, v26.16b, v27.16b
+	WORD	$0x3ce069ba	// ldr q26, [x13, x0]
+	WORD	$0x6f0c075b	// ushr v27.16b, v26.16b, #0x4
+	WORD	$0x4e381f5a	// and v26.16b, v26.16b, v24.16b
+	WORD	$0x4e1a00da	// tbl v26.16b, { v6.16b }, v26.16b
+	WORD	$0x4e1b00fb	// tbl v27.16b, { v7.16b }, v27.16b
+	WORD	$0xce1a6f39	// eor3 v25.16b, v25.16b, v26.16b, v27.16b
+	WORD	$0x3ce069da	// ldr q26, [x14, x0]
+	WORD	$0x6f0c075b	// ushr v27.16b, v26.16b, #0x4
+	WORD	$0x4e381f5a	// and v26.16b, v26.16b, v24.16b
+	WORD	$0x4e1a021a	// tbl v26.16b, { v16.16b }, v26.16b
+	WORD	$0x4e1b023b	// tbl v27.16b, { v17.16b }, v27.16b
+	WORD	$0xce1a6f39	// eor3 v25.16b, v25.16b, v26.16b, v27.16b
+	WORD	$0x3ce069fa	// ldr q26, [x15, x0]
+	WORD	$0x6f0c075b	// ushr v27.16b, v26.16b, #0x4
+	WORD	$0x4e381f5a	// and v26.16b, v26.16b, v24.16b
+	WORD	$0x4e1a025a	// tbl v26.16b, { v18.16b }, v26.16b
+	WORD	$0x4e1b027b	// tbl v27.16b, { v19.16b }, v27.16b
+	WORD	$0xce1a6f39	// eor3 v25.16b, v25.16b, v26.16b, v27.16b
+	WORD	$0x3ce06a1a	// ldr q26, [x16, x0]
+	WORD	$0x6f0c075b	// ushr v27.16b, v26.16b, #0x4
+	WORD	$0x4e381f5a	// and v26.16b, v26.16b, v24.16b
+	WORD	$0x4e1a029a	// tbl v26.16b, { v20.16b }, v26.16b
+	WORD	$0x4e1b02bb	// tbl v27.16b, { v21.16b }, v27.16b
+	WORD	$0xce1a6f39	// eor3 v25.16b, v25.16b, v26.16b, v27.16b
+	WORD	$0x3ce06a3a	// ldr q26, [x17, x0]
+	WORD	$0x6f0c075b	// ushr v27.16b, v26.16b, #0x4
+	WORD	$0x4e381f5a	// and v26.16b, v26.16b, v24.16b
+	WORD	$0x4e1a02da	// tbl v26.16b, { v22.16b }, v26.16b
+	WORD	$0x4e1b02fb	// tbl v27.16b, { v23.16b }, v27.16b
+	WORD	$0xce1a6f39	// eor3 v25.16b, v25.16b, v26.16b, v27.16b
+	WORD	$0x3ca06839	// str q25, [x1, x0]
+	WORD	$0x54fff981	// b.ne 0xa0 <.text+0xa0>
+	WORD	$0xd65f03c0	// ret
+
+// func mulNeon_8x1_mlir_u1h(matrix []byte, in [][]byte, out [][]byte, start int, n int)
+// The frame holds the 0 bytes of stack the kernel reaches, plus 128 more for the
+// return address of the call, the register save of the prologue and the alignment.
+TEXT ·mulNeon_8x1_mlir_u1h(SB), $128-88
+	MOVD	matrix_base+0(FP), R0
+	MOVD	in_base+24(FP), R1
+	MOVD	out_base+48(FP), R2
+	MOVD	start+72(FP), R3
+	MOVD	n+80(FP), R4
+	CALL	·mulNeon_8x1_mlir_u1hKernel(SB)
+	RET
+
+// The machine code llc wrote for mulNeon_9x1_mlir_u2h of neon.mlir: 620 bytes of code and 0
+// of constant pool, entered with the arguments in R0 to R4 of the Arm procedure call
+// standard, and 0 bytes of stack below the pointer it is entered with.
+TEXT ·mulNeon_9x1_mlir_u2hKernel(SB), NOSPLIT|NOFRAME, $0-0
+	WORD	$0xd345fc88	// lsr x8, x4, #5
+	WORD	$0xb4001328	// cbz x8, 0x268 <.text+0x268>
+	WORD	$0x3dc00000	// ldr q0, [x0]
+	WORD	$0x3dc00801	// ldr q1, [x0, #0x20]
+	WORD	$0x3dc01002	// ldr q2, [x0, #0x40]
+	WORD	$0x4f00e5fa	// movi v26.16b, #0xf
+	WORD	$0x3dc01803	// ldr q3, [x0, #0x60]
+	WORD	$0x3dc02004	// ldr q4, [x0, #0x80]
+	WORD	$0x3dc02805	// ldr q5, [x0, #0xa0]
+	WORD	$0x3dc03006	// ldr q6, [x0, #0xc0]
+	WORD	$0x3dc03807	// ldr q7, [x0, #0xe0]
+	WORD	$0x3dc04010	// ldr q16, [x0, #0x100]
+	WORD	$0x3dc04811	// ldr q17, [x0, #0x120]
+	WORD	$0x3dc05012	// ldr q18, [x0, #0x140]
+	WORD	$0x3dc05813	// ldr q19, [x0, #0x160]
+	WORD	$0x3dc06014	// ldr q20, [x0, #0x180]
+	WORD	$0x3dc06815	// ldr q21, [x0, #0x1a0]
+	WORD	$0x3dc07016	// ldr q22, [x0, #0x1c0]
+	WORD	$0x3dc07817	// ldr q23, [x0, #0x1e0]
+	WORD	$0x3dc08018	// ldr q24, [x0, #0x200]
+	WORD	$0x3dc08819	// ldr q25, [x0, #0x220]
+	WORD	$0xf9400051	// ldr x17, [x2]
+	WORD	$0x91004231	// add x17, x17, #0x10
+	WORD	$0xf9400029	// ldr x9, [x1]
+	WORD	$0xf9400c2a	// ldr x10, [x1, #0x18]
+	WORD	$0xf940182b	// ldr x11, [x1, #0x30]
+	WORD	$0xf940242c	// ldr x12, [x1, #0x48]
+	WORD	$0xf940302d	// ldr x13, [x1, #0x60]
+	WORD	$0xf9403c2e	// ldr x14, [x1, #0x78]
+	WORD	$0xf940482f	// ldr x15, [x1, #0x90]
+	WORD	$0xf9405430	// ldr x16, [x1, #0xa8]
+	WORD	$0xf9406020	// ldr x0, [x1, #0xc0]
+	WORD	$0x8b030121	// add x1, x9, x3
+	WORD	$0xf1000508	// subs x8, x8, #0x1
+	WORD	$0x91008129	// add x9, x9, #0x20
+	WORD	$0xad406c3e	// ldp q30, q27, [x1]
+	WORD	$0x8b030141	// add x1, x10, x3
+	WORD	$0x9100814a	// add x10, x10, #0x20
+	WORD	$0x6f0c07df	// ushr v31.16b, v30.16b, #0x4
+	WORD	$0x4e3a1fde	// and v30.16b, v30.16b, v26.16b
+	WORD	$0xad40703d	// ldp q29, q28, [x1]
+	WORD	$0x8b030161	// add x1, x11, x3
+	WORD	$0x9100816b	// add x11, x11, #0x20
+	WORD	$0x4e1e001e	// tbl v30.16b, { v0.16b }, v30.16b
+	WORD	$0x4e1f003f	// tbl v31.16b, { v1.16b }, v31.16b
+	WORD	$0x6e3e1ffe	// eor v30.16b, v31.16b, v30.16b
+	WORD	$0x6f0c07bf	// ushr v31.16b, v29.16b, #0x4
+	WORD	$0x4e3a1fbd	// and v29.16b, v29.16b, v26.16b
+	WORD	$0x4e1d005d	// tbl v29.16b, { v2.16b }, v29.16b
+	WORD	$0x4e1f007f	// tbl v31.16b, { v3.16b }, v31.16b
+	WORD	$0xce1d7fdd	// eor3 v29.16b, v30.16b, v29.16b, v31.16b
+	WORD	$0x6f0c077e	// ushr v30.16b, v27.16b, #0x4
+	WORD	$0x4e3a1f7b	// and v27.16b, v27.16b, v26.16b
+	WORD	$0x6f0c079f	// ushr v31.16b, v28.16b, #0x4
+	WORD	$0x4e3a1f9c	// and v28.16b, v28.16b, v26.16b
+	WORD	$0x4e1b001b	// tbl v27.16b, { v0.16b }, v27.16b
+	WORD	$0x4e1e003e	// tbl v30.16b, { v1.16b }, v30.16b
+	WORD	$0x4e1c005c	// tbl v28.16b, { v2.16b }, v28.16b
+	WORD	$0x4e1f007f	// tbl v31.16b, { v3.16b }, v31.16b
+	WORD	$0x6e3b1fdb	// eor v27.16b, v30.16b, v27.16b
+	WORD	$0xce1c7f7b	// eor3 v27.16b, v27.16b, v28.16b, v31.16b
+	WORD	$0xad40783c	// ldp q28, q30, [x1]
+	WORD	$0x8b030181	// add x1, x12, x3
+	WORD	$0x9100818c	// add x12, x12, #0x20
+	WORD	$0x6f0c079f	// ushr v31.16b, v28.16b, #0x4
+	WORD	$0x4e3a1f9c	// and v28.16b, v28.16b, v26.16b
+	WORD	$0x4e1c009c	// tbl v28.16b, { v4.16b }, v28.16b
+	WORD	$0x4e1f00bf	// tbl v31.16b, { v5.16b }, v31.16b
+	WORD	$0xce1c7fbc	// eor3 v28.16b, v29.16b, v28.16b, v31.16b
+	WORD	$0x6f0c07dd	// ushr v29.16b, v30.16b, #0x4
+	WORD	$0x4e3a1fde	// and v30.16b, v30.16b, v26.16b
+	WORD	$0x4e1e009e	// tbl v30.16b, { v4.16b }, v30.16b
+	WORD	$0x4e1d00bd	// tbl v29.16b, { v5.16b }, v29.16b
+	WORD	$0xce1e777b	// eor3 v27.16b, v27.16b, v30.16b, v29.16b
+	WORD	$0xad40783d	// ldp q29, q30, [x1]
+	WORD	$0x8b0301a1	// add x1, x13, x3
+	WORD	$0x910081ad	// add x13, x13, #0x20
+	WORD	$0x6f0c07bf	// ushr v31.16b, v29.16b, #0x4
+	WORD	$0x4e3a1fbd	// and v29.16b, v29.16b, v26.16b
+	WORD	$0x4e1d00dd	// tbl v29.16b, { v6.16b }, v29.16b
+	WORD	$0x4e1f00ff	// tbl v31.16b, { v7.16b }, v31.16b
+	WORD	$0xce1d7f9c	// eor3 v28.16b, v28.16b, v29.16b, v31.16b
+	WORD	$0x6f0c07dd	// ushr v29.16b, v30.16b, #0x4
+	WORD	$0x4e3a1fde	// and v30.16b, v30.16b, v26.16b
+	WORD	$0x4e1e00de	// tbl v30.16b, { v6.16b }, v30.16b
+	WORD	$0x4e1d00fd	// tbl v29.16b, { v7.16b }, v29.16b
+	WORD	$0xce1e777b	// eor3 v27.16b, v27.16b, v30.16b, v29.16b
+	WORD	$0xad40783d	// ldp q29, q30, [x1]
+	WORD	$0x8b0301c1	// add x1, x14, x3
+	WORD	$0x910081ce	// add x14, x14, #0x20
+	WORD	$0x6f0c07bf	// ushr v31.16b, v29.16b, #0x4
+	WORD	$0x4e3a1fbd	// and v29.16b, v29.16b, v26.16b
+	WORD	$0x4e1d021d	// tbl v29.16b, { v16.16b }, v29.16b
+	WORD	$0x4e1f023f	// tbl v31.16b, { v17.16b }, v31.16b
+	WORD	$0xce1d7f9c	// eor3 v28.16b, v28.16b, v29.16b, v31.16b
+	WORD	$0x6f0c07dd	// ushr v29.16b, v30.16b, #0x4
+	WORD	$0x4e3a1fde	// and v30.16b, v30.16b, v26.16b
+	WORD	$0x4e1e021e	// tbl v30.16b, { v16.16b }, v30.16b
+	WORD	$0x4e1d023d	// tbl v29.16b, { v17.16b }, v29.16b
+	WORD	$0xce1e777b	// eor3 v27.16b, v27.16b, v30.16b, v29.16b
+	WORD	$0xad40783d	// ldp q29, q30, [x1]
+	WORD	$0x8b0301e1	// add x1, x15, x3
+	WORD	$0x910081ef	// add x15, x15, #0x20
+	WORD	$0x6f0c07bf	// ushr v31.16b, v29.16b, #0x4
+	WORD	$0x4e3a1fbd	// and v29.16b, v29.16b, v26.16b
+	WORD	$0x4e1d025d	// tbl v29.16b, { v18.16b }, v29.16b
+	WORD	$0x4e1f027f	// tbl v31.16b, { v19.16b }, v31.16b
+	WORD	$0xce1d7f9c	// eor3 v28.16b, v28.16b, v29.16b, v31.16b
+	WORD	$0x6f0c07dd	// ushr v29.16b, v30.16b, #0x4
+	WORD	$0x4e3a1fde	// and v30.16b, v30.16b, v26.16b
+	WORD	$0x4e1e025e	// tbl v30.16b, { v18.16b }, v30.16b
+	WORD	$0x4e1d027d	// tbl v29.16b, { v19.16b }, v29.16b
+	WORD	$0xce1e777b	// eor3 v27.16b, v27.16b, v30.16b, v29.16b
+	WORD	$0xad40783d	// ldp q29, q30, [x1]
+	WORD	$0x8b030201	// add x1, x16, x3
+	WORD	$0x91008210	// add x16, x16, #0x20
+	WORD	$0x6f0c07bf	// ushr v31.16b, v29.16b, #0x4
+	WORD	$0x4e3a1fbd	// and v29.16b, v29.16b, v26.16b
+	WORD	$0x4e1d029d	// tbl v29.16b, { v20.16b }, v29.16b
+	WORD	$0x4e1f02bf	// tbl v31.16b, { v21.16b }, v31.16b
+	WORD	$0xce1d7f9c	// eor3 v28.16b, v28.16b, v29.16b, v31.16b
+	WORD	$0x6f0c07dd	// ushr v29.16b, v30.16b, #0x4
+	WORD	$0x4e3a1fde	// and v30.16b, v30.16b, v26.16b
+	WORD	$0x4e1e029e	// tbl v30.16b, { v20.16b }, v30.16b
+	WORD	$0x4e1d02bd	// tbl v29.16b, { v21.16b }, v29.16b
+	WORD	$0xce1e777b	// eor3 v27.16b, v27.16b, v30.16b, v29.16b
+	WORD	$0xad40783d	// ldp q29, q30, [x1]
+	WORD	$0x8b030001	// add x1, x0, x3
+	WORD	$0x91008000	// add x0, x0, #0x20
+	WORD	$0x6f0c07bf	// ushr v31.16b, v29.16b, #0x4
+	WORD	$0x4e3a1fbd	// and v29.16b, v29.16b, v26.16b
+	WORD	$0x4e1d02dd	// tbl v29.16b, { v22.16b }, v29.16b
+	WORD	$0x4e1f02ff	// tbl v31.16b, { v23.16b }, v31.16b
+	WORD	$0xce1d7f9c	// eor3 v28.16b, v28.16b, v29.16b, v31.16b
+	WORD	$0x6f0c07dd	// ushr v29.16b, v30.16b, #0x4
+	WORD	$0x4e3a1fde	// and v30.16b, v30.16b, v26.16b
+	WORD	$0x4e1e02de	// tbl v30.16b, { v22.16b }, v30.16b
+	WORD	$0x4e1d02fd	// tbl v29.16b, { v23.16b }, v29.16b
+	WORD	$0xce1e777b	// eor3 v27.16b, v27.16b, v30.16b, v29.16b
+	WORD	$0xad40783d	// ldp q29, q30, [x1]
+	WORD	$0x8b030221	// add x1, x17, x3
+	WORD	$0x91008231	// add x17, x17, #0x20
+	WORD	$0x6f0c07bf	// ushr v31.16b, v29.16b, #0x4
+	WORD	$0x4e3a1fbd	// and v29.16b, v29.16b, v26.16b
+	WORD	$0x4e1d031d	// tbl v29.16b, { v24.16b }, v29.16b
+	WORD	$0x4e1f033f	// tbl v31.16b, { v25.16b }, v31.16b
+	WORD	$0xce1d7f9c	// eor3 v28.16b, v28.16b, v29.16b, v31.16b
+	WORD	$0x6f0c07dd	// ushr v29.16b, v30.16b, #0x4
+	WORD	$0x4e3a1fde	// and v30.16b, v30.16b, v26.16b
+	WORD	$0x4e1e031e	// tbl v30.16b, { v24.16b }, v30.16b
+	WORD	$0x4e1d033d	// tbl v29.16b, { v25.16b }, v29.16b
+	WORD	$0xce1e777b	// eor3 v27.16b, v27.16b, v30.16b, v29.16b
+	WORD	$0xad3fec3c	// stp q28, q27, [x1, #-0x10]
+	WORD	$0x54fff0e1	// b.ne 0x80 <.text+0x80>
+	WORD	$0xd65f03c0	// ret
+
+// func mulNeon_9x1_mlir_u2h(matrix []byte, in [][]byte, out [][]byte, start int, n int)
+// The frame holds the 0 bytes of stack the kernel reaches, plus 128 more for the
+// return address of the call, the register save of the prologue and the alignment.
+TEXT ·mulNeon_9x1_mlir_u2h(SB), $128-88
+	MOVD	matrix_base+0(FP), R0
+	MOVD	in_base+24(FP), R1
+	MOVD	out_base+48(FP), R2
+	MOVD	start+72(FP), R3
+	MOVD	n+80(FP), R4
+	CALL	·mulNeon_9x1_mlir_u2hKernel(SB)
+	RET
+
+// The machine code llc wrote for mulNeon_10x1_mlir_u2h of neon.mlir: 708 bytes of code and 0
+// of constant pool, entered with the arguments in R0 to R4 of the Arm procedure call
+// standard, and 48 bytes of stack below the pointer it is entered with.
+TEXT ·mulNeon_10x1_mlir_u2hKernel(SB), NOSPLIT|NOFRAME, $0-0
+	WORD	$0xd345fc88	// lsr x8, x4, #5
+	WORD	$0xb40015e8	// cbz x8, 0x2c0 <.text+0x2c0>
+	WORD	$0x6dbf23e9	// stp d9, d8, [sp, #-0x10]!
+	WORD	$0x3dc00000	// ldr q0, [x0]
+	WORD	$0x3dc00801	// ldr q1, [x0, #0x20]
+	WORD	$0x3dc01002	// ldr q2, [x0, #0x40]
+	WORD	$0x4f00e5fc	// movi v28.16b, #0xf
+	WORD	$0x3dc01803	// ldr q3, [x0, #0x60]
+	WORD	$0x3dc02004	// ldr q4, [x0, #0x80]
+	WORD	$0x3dc02805	// ldr q5, [x0, #0xa0]
+	WORD	$0x3dc03006	// ldr q6, [x0, #0xc0]
+	WORD	$0x3dc03807	// ldr q7, [x0, #0xe0]
+	WORD	$0x3dc04010	// ldr q16, [x0, #0x100]
+	WORD	$0x3dc04811	// ldr q17, [x0, #0x120]
+	WORD	$0x3dc05012	// ldr q18, [x0, #0x140]
+	WORD	$0x3dc05813	// ldr q19, [x0, #0x160]
+	WORD	$0x3dc06014	// ldr q20, [x0, #0x180]
+	WORD	$0x3dc06815	// ldr q21, [x0, #0x1a0]
+	WORD	$0x3dc07016	// ldr q22, [x0, #0x1c0]
+	WORD	$0x3dc07817	// ldr q23, [x0, #0x1e0]
+	WORD	$0x3dc08018	// ldr q24, [x0, #0x200]
+	WORD	$0x3dc08819	// ldr q25, [x0, #0x220]
+	WORD	$0x3dc0901a	// ldr q26, [x0, #0x240]
+	WORD	$0x3dc0981b	// ldr q27, [x0, #0x260]
+	WORD	$0xf9400040	// ldr x0, [x2]
+	WORD	$0x91004000	// add x0, x0, #0x10
+	WORD	$0xf9400029	// ldr x9, [x1]
+	WORD	$0xf9400c2a	// ldr x10, [x1, #0x18]
+	WORD	$0xf940182b	// ldr x11, [x1, #0x30]
+	WORD	$0xf940242c	// ldr x12, [x1, #0x48]
+	WORD	$0xf940302d	// ldr x13, [x1, #0x60]
+	WORD	$0xf9403c2e	// ldr x14, [x1, #0x78]
+	WORD	$0xf940482f	// ldr x15, [x1, #0x90]
+	WORD	$0xf9405430	// ldr x16, [x1, #0xa8]
+	WORD	$0xf9406031	// ldr x17, [x1, #0xc0]
+	WORD	$0xf9406c21	// ldr x1, [x1, #0xd8]
+	WORD	$0xd503201f	// nop
+	WORD	$0xd503201f	// nop
+	WORD	$0xd503201f	// nop
+	WORD	$0xd503201f	// nop
+	WORD	$0x8b030122	// add x2, x9, x3
+	WORD	$0xf1000508	// subs x8, x8, #0x1
+	WORD	$0x91008129	// add x9, x9, #0x20
+	WORD	$0xad407448	// ldp q8, q29, [x2]
+	WORD	$0x8b030142	// add x2, x10, x3
+	WORD	$0x9100814a	// add x10, x10, #0x20
+	WORD	$0x6f0c0509	// ushr v9.16b, v8.16b, #0x4
+	WORD	$0x4e3c1d08	// and v8.16b, v8.16b, v28.16b
+	WORD	$0xad40785f	// ldp q31, q30, [x2]
+	WORD	$0x8b030162	// add x2, x11, x3
+	WORD	$0x9100816b	// add x11, x11, #0x20
+	WORD	$0x4e080008	// tbl v8.16b, { v0.16b }, v8.16b
+	WORD	$0x4e090029	// tbl v9.16b, { v1.16b }, v9.16b
+	WORD	$0x6e281d28	// eor v8.16b, v9.16b, v8.16b
+	WORD	$0x6f0c07e9	// ushr v9.16b, v31.16b, #0x4
+	WORD	$0x4e3c1fff	// and v31.16b, v31.16b, v28.16b
+	WORD	$0x4e1f005f	// tbl v31.16b, { v2.16b }, v31.16b
+	WORD	$0x4e090069	// tbl v9.16b, { v3.16b }, v9.16b
+	WORD	$0xce1f251f	// eor3 v31.16b, v8.16b, v31.16b, v9.16b
+	WORD	$0x6f0c07a8	// ushr v8.16b, v29.16b, #0x4
+	WORD	$0x4e3c1fbd	// and v29.16b, v29.16b, v28.16b
+	WORD	$0x6f0c07c9	// ushr v9.16b, v30.16b, #0x4
+	WORD	$0x4e3c1fde	// and v30.16b, v30.16b, v28.16b
+	WORD	$0x4e1d001d	// tbl v29.16b, { v0.16b }, v29.16b
+	WORD	$0x4e080028	// tbl v8.16b, { v1.16b }, v8.16b
+	WORD	$0x4e1e005e	// tbl v30.16b, { v2.16b }, v30.16b
+	WORD	$0x4e090069	// tbl v9.16b, { v3.16b }, v9.16b
+	WORD	$0x6e3d1d1d	// eor v29.16b, v8.16b, v29.16b
+	WORD	$0xce1e27bd	// eor3 v29.16b, v29.16b, v30.16b, v9.16b
+	WORD	$0xad40205e	// ldp q30, q8, [x2]
+	WORD	$0x8b030182	// add x2, x12, x3
+	WORD	$0x9100818c	// add x12, x12, #0x20
+	WORD	$0x6f0c07c9	// ushr v9.16b, v30.16b, #0x4
+	WORD	$0x4e3c1fde	// and v30.16b, v30.16b, v28.16b
+	WORD	$0x4e1e009e	// tbl v30.16b, { v4.16b }, v30.16b
+	WORD	$0x4e0900a9	// tbl v9.16b, { v5.16b }, v9.16b
+	WORD	$0xce1e27fe	// eor3 v30.16b, v31.16b, v30.16b, v9.16b
+	WORD	$0x6f0c051f	// ushr v31.16b, v8.16b, #0x4
+	WORD	$0x4e3c1d08	// and v8.16b, v8.16b, v28.16b
+	WORD	$0x4e080088	// tbl v8.16b, { v4.16b }, v8.16b
+	WORD	$0x4e1f00bf	// tbl v31.16b, { v5.16b }, v31.16b
+	WORD	$0xce087fbd	// eor3 v29.16b, v29.16b, v8.16b, v31.16b
+	WORD	$0xad40205f	// ldp q31, q8, [x2]
+	WORD	$0x8b0301a2	// add x2, x13, x3
+	WORD	$0x910081ad	// add x13, x13, #0x20
+	WORD	$0x6f0c07e9	// ushr v9.16b, v31.16b, #0x4
+	WORD	$0x4e3c1fff	// and v31.16b, v31.16b, v28.16b
+	WORD	$0x4e1f00df	// tbl v31.16b, { v6.16b }, v31.16b
+	WORD	$0x4e0900e9	// tbl v9.16b, { v7.16b }, v9.16b
+	WORD	$0xce1f27de	// eor3 v30.16b, v30.16b, v31.16b, v9.16b
+	WORD	$0x6f0c051f	// ushr v31.16b, v8.16b, #0x4
+	WORD	$0x4e3c1d08	// and v8.16b, v8.16b, v28.16b
+	WORD	$0x4e0800c8	// tbl v8.16b, { v6.16b }, v8.16b
+	WORD	$0x4e1f00ff	// tbl v31.16b, { v7.16b }, v31.16b
+	WORD	$0xce087fbd	// eor3 v29.16b, v29.16b, v8.16b, v31.16b
+	WORD	$0xad40205f	// ldp q31, q8, [x2]
+	WORD	$0x8b0301c2	// add x2, x14, x3
+	WORD	$0x910081ce	// add x14, x14, #0x20
+	WORD	$0x6f0c07e9	// ushr v9.16b, v31.16b, #0x4
+	WORD	$0x4e3c1fff	// and v31.16b, v31.16b, v28.16b
+	WORD	$0x4e1f021f	// tbl v31.16b, { v16.16b }, v31.16b
+	WORD	$0x4e090229	// tbl v9.16b, { v17.16b }, v9.16b
+	WORD	$0xce1f27de	// eor3 v30.16b, v30.16b, v31.16b, v9.16b
+	WORD	$0x6f0c051f	// ushr v31.16b, v8.16b, #0x4
+	WORD	$0x4e3c1d08	// and v8.16b, v8.16b, v28.16b
+	WORD	$0x4e080208	// tbl v8.16b, { v16.16b }, v8.16b
+	WORD	$0x4e1f023f	// tbl v31.16b, { v17.16b }, v31.16b
+	WORD	$0xce087fbd	// eor3 v29.16b, v29.16b, v8.16b, v31.16b
+	WORD	$0xad40205f	// ldp q31, q8, [x2]
+	WORD	$0x8b0301e2	// add x2, x15, x3
+	WORD	$0x910081ef	// add x15, x15, #0x20
+	WORD	$0x6f0c07e9	// ushr v9.16b, v31.16b, #0x4
+	WORD	$0x4e3c1fff	// and v31.16b, v31.16b, v28.16b
+	WORD	$0x4e1f025f	// tbl v31.16b, { v18.16b }, v31.16b
+	WORD	$0x4e090269	// tbl v9.16b, { v19.16b }, v9.16b
+	WORD	$0xce1f27de	// eor3 v30.16b, v30.16b, v31.16b, v9.16b
+	WORD	$0x6f0c051f	// ushr v31.16b, v8.16b, #0x4
+	WORD	$0x4e3c1d08	// and v8.16b, v8.16b, v28.16b
+	WORD	$0x4e080248	// tbl v8.16b, { v18.16b }, v8.16b
+	WORD	$0x4e1f027f	// tbl v31.16b, { v19.16b }, v31.16b
+	WORD	$0xce087fbd	// eor3 v29.16b, v29.16b, v8.16b, v31.16b
+	WORD	$0xad40205f	// ldp q31, q8, [x2]
+	WORD	$0x8b030202	// add x2, x16, x3
+	WORD	$0x91008210	// add x16, x16, #0x20
+	WORD	$0x6f0c07e9	// ushr v9.16b, v31.16b, #0x4
+	WORD	$0x4e3c1fff	// and v31.16b, v31.16b, v28.16b
+	WORD	$0x4e1f029f	// tbl v31.16b, { v20.16b }, v31.16b
+	WORD	$0x4e0902a9	// tbl v9.16b, { v21.16b }, v9.16b
+	WORD	$0xce1f27de	// eor3 v30.16b, v30.16b, v31.16b, v9.16b
+	WORD	$0x6f0c051f	// ushr v31.16b, v8.16b, #0x4
+	WORD	$0x4e3c1d08	// and v8.16b, v8.16b, v28.16b
+	WORD	$0x4e080288	// tbl v8.16b, { v20.16b }, v8.16b
+	WORD	$0x4e1f02bf	// tbl v31.16b, { v21.16b }, v31.16b
+	WORD	$0xce087fbd	// eor3 v29.16b, v29.16b, v8.16b, v31.16b
+	WORD	$0xad40205f	// ldp q31, q8, [x2]
+	WORD	$0x8b030222	// add x2, x17, x3
+	WORD	$0x91008231	// add x17, x17, #0x20
+	WORD	$0x6f0c07e9	// ushr v9.16b, v31.16b, #0x4
+	WORD	$0x4e3c1fff	// and v31.16b, v31.16b, v28.16b
+	WORD	$0x4e1f02df	// tbl v31.16b, { v22.16b }, v31.16b
+	WORD	$0x4e0902e9	// tbl v9.16b, { v23.16b }, v9.16b
+	WORD	$0xce1f27de	// eor3 v30.16b, v30.16b, v31.16b, v9.16b
+	WORD	$0x6f0c051f	// ushr v31.16b, v8.16b, #0x4
+	WORD	$0x4e3c1d08	// and v8.16b, v8.16b, v28.16b
+	WORD	$0x4e0802c8	// tbl v8.16b, { v22.16b }, v8.16b
+	WORD	$0x4e1f02ff	// tbl v31.16b, { v23.16b }, v31.16b
+	WORD	$0xce087fbd	// eor3 v29.16b, v29.16b, v8.16b, v31.16b
+	WORD	$0xad40205f	// ldp q31, q8, [x2]
+	WORD	$0x8b030022	// add x2, x1, x3
+	WORD	$0x91008021	// add x1, x1, #0x20
+	WORD	$0x6f0c07e9	// ushr v9.16b, v31.16b, #0x4
+	WORD	$0x4e3c1fff	// and v31.16b, v31.16b, v28.16b
+	WORD	$0x4e1f031f	// tbl v31.16b, { v24.16b }, v31.16b
+	WORD	$0x4e090329	// tbl v9.16b, { v25.16b }, v9.16b
+	WORD	$0xce1f27de	// eor3 v30.16b, v30.16b, v31.16b, v9.16b
+	WORD	$0x6f0c051f	// ushr v31.16b, v8.16b, #0x4
+	WORD	$0x4e3c1d08	// and v8.16b, v8.16b, v28.16b
+	WORD	$0x4e080308	// tbl v8.16b, { v24.16b }, v8.16b
+	WORD	$0x4e1f033f	// tbl v31.16b, { v25.16b }, v31.16b
+	WORD	$0xce087fbd	// eor3 v29.16b, v29.16b, v8.16b, v31.16b
+	WORD	$0xad40205f	// ldp q31, q8, [x2]
+	WORD	$0x8b030002	// add x2, x0, x3
+	WORD	$0x91008000	// add x0, x0, #0x20
+	WORD	$0x6f0c07e9	// ushr v9.16b, v31.16b, #0x4
+	WORD	$0x4e3c1fff	// and v31.16b, v31.16b, v28.16b
+	WORD	$0x4e1f035f	// tbl v31.16b, { v26.16b }, v31.16b
+	WORD	$0x4e090369	// tbl v9.16b, { v27.16b }, v9.16b
+	WORD	$0xce1f27de	// eor3 v30.16b, v30.16b, v31.16b, v9.16b
+	WORD	$0x6f0c051f	// ushr v31.16b, v8.16b, #0x4
+	WORD	$0x4e3c1d08	// and v8.16b, v8.16b, v28.16b
+	WORD	$0x4e080348	// tbl v8.16b, { v26.16b }, v8.16b
+	WORD	$0x4e1f037f	// tbl v31.16b, { v27.16b }, v31.16b
+	WORD	$0xce087fbd	// eor3 v29.16b, v29.16b, v8.16b, v31.16b
+	WORD	$0xad3ff45e	// stp q30, q29, [x2, #-0x10]
+	WORD	$0x54ffef41	// b.ne 0xa0 <.text+0xa0>
+	WORD	$0x6cc123e9	// ldp d9, d8, [sp], #0x10
+	WORD	$0xd65f03c0	// ret
+
+// func mulNeon_10x1_mlir_u2h(matrix []byte, in [][]byte, out [][]byte, start int, n int)
+// The frame holds the 48 bytes of stack the kernel reaches below the pointer it is
+// entered with. The glue moves the pointer up 64 bytes before the call, so that
+// all of that stack is inside the frame, and 128 more is there for the register
+// save of the prologue and the alignment.
+TEXT ·mulNeon_10x1_mlir_u2h(SB), $240-88
+	MOVD	matrix_base+0(FP), R0
+	MOVD	in_base+24(FP), R1
+	MOVD	out_base+48(FP), R2
+	MOVD	start+72(FP), R3
+	MOVD	n+80(FP), R4
+	ADD	$64, RSP
+	CALL	·mulNeon_10x1_mlir_u2hKernel(SB)
+	SUB	$64, RSP
+	RET
+
+// The machine code llc wrote for mulNeon_11x1_mlir_u1h of neon.mlir: 496 bytes of code and 0
+// of constant pool, entered with the arguments in R0 to R4 of the Arm procedure call
+// standard, and 48 bytes of stack below the pointer it is entered with.
+TEXT ·mulNeon_11x1_mlir_u1hKernel(SB), NOSPLIT|NOFRAME, $0-0
+	WORD	$0xd344fc88	// lsr x8, x4, #4
+	WORD	$0xb4000f48	// cbz x8, 0x1ec <.text+0x1ec>
+	WORD	$0x6dbf23e9	// stp d9, d8, [sp, #-0x10]!
+	WORD	$0x3dc00000	// ldr q0, [x0]
+	WORD	$0x3dc00801	// ldr q1, [x0, #0x20]
+	WORD	$0x3dc01002	// ldr q2, [x0, #0x40]
+	WORD	$0x4f00e5fe	// movi v30.16b, #0xf
+	WORD	$0xaa1f03e9	// mov x9, xzr
+	WORD	$0x3dc01803	// ldr q3, [x0, #0x60]
+	WORD	$0x3dc02004	// ldr q4, [x0, #0x80]
+	WORD	$0x3dc02805	// ldr q5, [x0, #0xa0]
+	WORD	$0x3dc03006	// ldr q6, [x0, #0xc0]
+	WORD	$0x3dc03807	// ldr q7, [x0, #0xe0]
+	WORD	$0x3dc04010	// ldr q16, [x0, #0x100]
+	WORD	$0x3dc04811	// ldr q17, [x0, #0x120]
+	WORD	$0x3dc05012	// ldr q18, [x0, #0x140]
+	WORD	$0x3dc05813	// ldr q19, [x0, #0x160]
+	WORD	$0x3dc06014	// ldr q20, [x0, #0x180]
+	WORD	$0x3dc06815	// ldr q21, [x0, #0x1a0]
+	WORD	$0x3dc07016	// ldr q22, [x0, #0x1c0]
+	WORD	$0x3dc07817	// ldr q23, [x0, #0x1e0]
+	WORD	$0x3dc08018	// ldr q24, [x0, #0x200]
+	WORD	$0x3dc08819	// ldr q25, [x0, #0x220]
+	WORD	$0x3dc0901a	// ldr q26, [x0, #0x240]
+	WORD	$0x3dc0981b	// ldr q27, [x0, #0x260]
+	WORD	$0x3dc0a01c	// ldr q28, [x0, #0x280]
+	WORD	$0x3dc0a81d	// ldr q29, [x0, #0x2a0]
+	WORD	$0xf940002a	// ldr x10, [x1]
+	WORD	$0x8b03014a	// add x10, x10, x3
+	WORD	$0xf9400c2b	// ldr x11, [x1, #0x18]
+	WORD	$0x8b03016b	// add x11, x11, x3
+	WORD	$0xf940182c	// ldr x12, [x1, #0x30]
+	WORD	$0x8b03018c	// add x12, x12, x3
+	WORD	$0xf940242d	// ldr x13, [x1, #0x48]
+	WORD	$0x8b0301ad	// add x13, x13, x3
+	WORD	$0xf940302e	// ldr x14, [x1, #0x60]
+	WORD	$0x8b0301ce	// add x14, x14, x3
+	WORD	$0xf9403c2f	// ldr x15, [x1, #0x78]
+	WORD	$0x8b0301ef	// add x15, x15, x3
+	WORD	$0xf9404830	// ldr x16, [x1, #0x90]
+	WORD	$0x8b030210	// add x16, x16, x3
+	WORD	$0xf9405431	// ldr x17, [x1, #0xa8]
+	WORD	$0x8b030231	// add x17, x17, x3
+	WORD	$0xf9406024	// ldr x4, [x1, #0xc0]
+	WORD	$0xf9406c25	// ldr x5, [x1, #0xd8]
+	WORD	$0xf9407826	// ldr x6, [x1, #0xf0]
+	WORD	$0x8b030081	// add x1, x4, x3
+	WORD	$0x8b0300c4	// add x4, x6, x3
+	WORD	$0xf9400047	// ldr x7, [x2]
+	WORD	$0x8b0300a2	// add x2, x5, x3
+	WORD	$0x8b0300e3	// add x3, x7, x3
+	WORD	$0xd37ced20	// lsl x0, x9, #4
+	WORD	$0x91000529	// add x9, x9, #0x1
+	WORD	$0x3ce0695f	// ldr q31, [x10, x0]
+	WORD	$0x3ce06969	// ldr q9, [x11, x0]
+	WORD	$0xeb09011f	// cmp x8, x9
+	WORD	$0x6f0c07e8	// ushr v8.16b, v31.16b, #0x4
+	WORD	$0x4e3e1fff	// and v31.16b, v31.16b, v30.16b
+	WORD	$0x4e1f001f	// tbl v31.16b, { v0.16b }, v31.16b
+	WORD	$0x4e080028	// tbl v8.16b, { v1.16b }, v8.16b
+	WORD	$0x6e3f1d1f	// eor v31.16b, v8.16b, v31.16b
+	WORD	$0x6f0c0528	// ushr v8.16b, v9.16b, #0x4
+	WORD	$0x4e3e1d29	// and v9.16b, v9.16b, v30.16b
+	WORD	$0x4e090049	// tbl v9.16b, { v2.16b }, v9.16b
+	WORD	$0x4e080068	// tbl v8.16b, { v3.16b }, v8.16b
+	WORD	$0xce0923ff	// eor3 v31.16b, v31.16b, v9.16b, v8.16b
+	WORD	$0x3ce06988	// ldr q8, [x12, x0]
+	WORD	$0x6f0c0509	// ushr v9.16b, v8.16b, #0x4
+	WORD	$0x4e3e1d08	// and v8.16b, v8.16b, v30.16b
+	WORD	$0x4e080088	// tbl v8.16b, { v4.16b }, v8.16b
+	WORD	$0x4e0900a9	// tbl v9.16b, { v5.16b }, v9.16b
+	WORD	$0xce0827ff	// eor3 v31.16b, v31.16b, v8.16b, v9.16b
+	WORD	$0x3ce069a8	// ldr q8, [x13, x0]
+	WORD	$0x6f0c0509	// ushr v9.16b, v8.16b, #0x4
+	WORD	$0x4e3e1d08	// and v8.16b, v8.16b, v30.16b
+	WORD	$0x4e0800c8	// tbl v8.16b, { v6.16b }, v8.16b
+	WORD	$0x4e0900e9	// tbl v9.16b, { v7.16b }, v9.16b
+	WORD	$0xce0827ff	// eor3 v31.16b, v31.16b, v8.16b, v9.16b
+	WORD	$0x3ce069c8	// ldr q8, [x14, x0]
+	WORD	$0x6f0c0509	// ushr v9.16b, v8.16b, #0x4
+	WORD	$0x4e3e1d08	// and v8.16b, v8.16b, v30.16b
+	WORD	$0x4e080208	// tbl v8.16b, { v16.16b }, v8.16b
+	WORD	$0x4e090229	// tbl v9.16b, { v17.16b }, v9.16b
+	WORD	$0xce0827ff	// eor3 v31.16b, v31.16b, v8.16b, v9.16b
+	WORD	$0x3ce069e8	// ldr q8, [x15, x0]
+	WORD	$0x6f0c0509	// ushr v9.16b, v8.16b, #0x4
+	WORD	$0x4e3e1d08	// and v8.16b, v8.16b, v30.16b
+	WORD	$0x4e080248	// tbl v8.16b, { v18.16b }, v8.16b
+	WORD	$0x4e090269	// tbl v9.16b, { v19.16b }, v9.16b
+	WORD	$0xce0827ff	// eor3 v31.16b, v31.16b, v8.16b, v9.16b
+	WORD	$0x3ce06a08	// ldr q8, [x16, x0]
+	WORD	$0x6f0c0509	// ushr v9.16b, v8.16b, #0x4
+	WORD	$0x4e3e1d08	// and v8.16b, v8.16b, v30.16b
+	WORD	$0x4e080288	// tbl v8.16b, { v20.16b }, v8.16b
+	WORD	$0x4e0902a9	// tbl v9.16b, { v21.16b }, v9.16b
+	WORD	$0xce0827ff	// eor3 v31.16b, v31.16b, v8.16b, v9.16b
+	WORD	$0x3ce06a28	// ldr q8, [x17, x0]
+	WORD	$0x6f0c0509	// ushr v9.16b, v8.16b, #0x4
+	WORD	$0x4e3e1d08	// and v8.16b, v8.16b, v30.16b
+	WORD	$0x4e0802c8	// tbl v8.16b, { v22.16b }, v8.16b
+	WORD	$0x4e0902e9	// tbl v9.16b, { v23.16b }, v9.16b
+	WORD	$0xce0827ff	// eor3 v31.16b, v31.16b, v8.16b, v9.16b
+	WORD	$0x3ce06828	// ldr q8, [x1, x0]
+	WORD	$0x6f0c0509	// ushr v9.16b, v8.16b, #0x4
+	WORD	$0x4e3e1d08	// and v8.16b, v8.16b, v30.16b
+	WORD	$0x4e080308	// tbl v8.16b, { v24.16b }, v8.16b
+	WORD	$0x4e090329	// tbl v9.16b, { v25.16b }, v9.16b
+	WORD	$0xce0827ff	// eor3 v31.16b, v31.16b, v8.16b, v9.16b
+	WORD	$0x3ce06848	// ldr q8, [x2, x0]
+	WORD	$0x6f0c0509	// ushr v9.16b, v8.16b, #0x4
+	WORD	$0x4e3e1d08	// and v8.16b, v8.16b, v30.16b
+	WORD	$0x4e080348	// tbl v8.16b, { v26.16b }, v8.16b
+	WORD	$0x4e090369	// tbl v9.16b, { v27.16b }, v9.16b
+	WORD	$0xce0827ff	// eor3 v31.16b, v31.16b, v8.16b, v9.16b
+	WORD	$0x3ce06888	// ldr q8, [x4, x0]
+	WORD	$0x6f0c0509	// ushr v9.16b, v8.16b, #0x4
+	WORD	$0x4e3e1d08	// and v8.16b, v8.16b, v30.16b
+	WORD	$0x4e080388	// tbl v8.16b, { v28.16b }, v8.16b
+	WORD	$0x4e0903a9	// tbl v9.16b, { v29.16b }, v9.16b
+	WORD	$0xce0827ff	// eor3 v31.16b, v31.16b, v8.16b, v9.16b
+	WORD	$0x3ca0687f	// str q31, [x3, x0]
+	WORD	$0x54fff741	// b.ne 0xcc <.text+0xcc>
+	WORD	$0x6cc123e9	// ldp d9, d8, [sp], #0x10
+	WORD	$0xd65f03c0	// ret
+
+// func mulNeon_11x1_mlir_u1h(matrix []byte, in [][]byte, out [][]byte, start int, n int)
+// The frame holds the 48 bytes of stack the kernel reaches below the pointer it is
+// entered with. The glue moves the pointer up 64 bytes before the call, so that
+// all of that stack is inside the frame, and 128 more is there for the register
+// save of the prologue and the alignment.
+TEXT ·mulNeon_11x1_mlir_u1h(SB), $240-88
+	MOVD	matrix_base+0(FP), R0
+	MOVD	in_base+24(FP), R1
+	MOVD	out_base+48(FP), R2
+	MOVD	start+72(FP), R3
+	MOVD	n+80(FP), R4
+	ADD	$64, RSP
+	CALL	·mulNeon_11x1_mlir_u1hKernel(SB)
+	SUB	$64, RSP
+	RET
+
+// The machine code llc wrote for mulNeon_4x2_mlir_u2h of neon.mlir: 468 bytes of code and 0
+// of constant pool, entered with the arguments in R0 to R4 of the Arm procedure call
+// standard, and 64 bytes of stack below the pointer it is entered with.
+TEXT ·mulNeon_4x2_mlir_u2hKernel(SB), NOSPLIT|NOFRAME, $0-0
+	WORD	$0xd345fc88	// lsr x8, x4, #5
+	WORD	$0xb4000e68	// cbz x8, 0x1d0 <.text+0x1d0>
+	WORD	$0xfc1d0fec	// str d12, [sp, #-0x30]!
+	WORD	$0x3dc00000	// ldr q0, [x0]
+	WORD	$0x3dc00801	// ldr q1, [x0, #0x20]
+	WORD	$0x3dc01002	// ldr q2, [x0, #0x40]
+	WORD	$0x9100406f	// add x15, x3, #0x10
+	WORD	$0x4f00e5f7	// movi v23.16b, #0xf
+	WORD	$0x6d012beb	// stp d11, d10, [sp, #0x10]
+	WORD	$0x6d0223e9	// stp d9, d8, [sp, #0x20]
+	WORD	$0x3dc01803	// ldr q3, [x0, #0x60]
+	WORD	$0x3dc02004	// ldr q4, [x0, #0x80]
+	WORD	$0x3dc02805	// ldr q5, [x0, #0xa0]
+	WORD	$0x3dc03006	// ldr q6, [x0, #0xc0]
+	WORD	$0x3dc03807	// ldr q7, [x0, #0xe0]
+	WORD	$0x3dc04010	// ldr q16, [x0, #0x100]
+	WORD	$0x3dc04811	// ldr q17, [x0, #0x120]
+	WORD	$0x3dc05012	// ldr q18, [x0, #0x140]
+	WORD	$0x3dc05813	// ldr q19, [x0, #0x160]
+	WORD	$0x3dc06014	// ldr q20, [x0, #0x180]
+	WORD	$0x3dc06815	// ldr q21, [x0, #0x1a0]
+	WORD	$0x3dc07016	// ldr q22, [x0, #0x1c0]
+	WORD	$0x3dc07818	// ldr q24, [x0, #0x1e0]
+	WORD	$0xf940002e	// ldr x14, [x1]
+	WORD	$0x8b0f01ce	// add x14, x14, x15
+	WORD	$0xf9400c2d	// ldr x13, [x1, #0x18]
+	WORD	$0x8b0f01ad	// add x13, x13, x15
+	WORD	$0xf940182c	// ldr x12, [x1, #0x30]
+	WORD	$0x8b0f018c	// add x12, x12, x15
+	WORD	$0xf940242b	// ldr x11, [x1, #0x48]
+	WORD	$0x8b0f016b	// add x11, x11, x15
+	WORD	$0xf940004a	// ldr x10, [x2]
+	WORD	$0x8b0f014a	// add x10, x10, x15
+	WORD	$0xf9400c49	// ldr x9, [x2, #0x18]
+	WORD	$0x8b0f0129	// add x9, x9, x15
+	WORD	$0xad7fe9d9	// ldp q25, q26, [x14, #-0x10]
+	WORD	$0xad7ff1bb	// ldp q27, q28, [x13, #-0x10]
+	WORD	$0xf1000508	// subs x8, x8, #0x1
+	WORD	$0x910081ad	// add x13, x13, #0x20
+	WORD	$0x910081ce	// add x14, x14, #0x20
+	WORD	$0x6f0c073d	// ushr v29.16b, v25.16b, #0x4
+	WORD	$0x4e371f3e	// and v30.16b, v25.16b, v23.16b
+	WORD	$0x6f0c077f	// ushr v31.16b, v27.16b, #0x4
+	WORD	$0x4e371f68	// and v8.16b, v27.16b, v23.16b
+	WORD	$0x6f0c0759	// ushr v25.16b, v26.16b, #0x4
+	WORD	$0x4e371f5a	// and v26.16b, v26.16b, v23.16b
+	WORD	$0x6f0c079b	// ushr v27.16b, v28.16b, #0x4
+	WORD	$0x4e371f9c	// and v28.16b, v28.16b, v23.16b
+	WORD	$0x4e1e0009	// tbl v9.16b, { v0.16b }, v30.16b
+	WORD	$0x4e1d002a	// tbl v10.16b, { v1.16b }, v29.16b
+	WORD	$0x4e1e005e	// tbl v30.16b, { v2.16b }, v30.16b
+	WORD	$0x4e1d007d	// tbl v29.16b, { v3.16b }, v29.16b
+	WORD	$0x4e08008c	// tbl v12.16b, { v4.16b }, v8.16b
+	WORD	$0x4e0800c8	// tbl v8.16b, { v6.16b }, v8.16b
+	WORD	$0x4e1a000b	// tbl v11.16b, { v0.16b }, v26.16b
+	WORD	$0x4e1a005a	// tbl v26.16b, { v2.16b }, v26.16b
+	WORD	$0x6e291d49	// eor v9.16b, v10.16b, v9.16b
+	WORD	$0x4e1f00aa	// tbl v10.16b, { v5.16b }, v31.16b
+	WORD	$0x4e1f00ff	// tbl v31.16b, { v7.16b }, v31.16b
+	WORD	$0x6e3e1fbd	// eor v29.16b, v29.16b, v30.16b
+	WORD	$0xce087fbd	// eor3 v29.16b, v29.16b, v8.16b, v31.16b
+	WORD	$0xad7ffd9e	// ldp q30, q31, [x12, #-0x10]
+	WORD	$0xce0c2929	// eor3 v9.16b, v9.16b, v12.16b, v10.16b
+	WORD	$0x4e19002a	// tbl v10.16b, { v1.16b }, v25.16b
+	WORD	$0x4e190079	// tbl v25.16b, { v3.16b }, v25.16b
+	WORD	$0x4e1c008c	// tbl v12.16b, { v4.16b }, v28.16b
+	WORD	$0x4e1c00dc	// tbl v28.16b, { v6.16b }, v28.16b
+	WORD	$0x9100818c	// add x12, x12, #0x20
+	WORD	$0x6e2b1d4a	// eor v10.16b, v10.16b, v11.16b
+	WORD	$0x4e1b00ab	// tbl v11.16b, { v5.16b }, v27.16b
+	WORD	$0x6e3a1f39	// eor v25.16b, v25.16b, v26.16b
+	WORD	$0x4e1b00fb	// tbl v27.16b, { v7.16b }, v27.16b
+	WORD	$0x6f0c07fa	// ushr v26.16b, v31.16b, #0x4
+	WORD	$0x4e371fff	// and v31.16b, v31.16b, v23.16b
+	WORD	$0xce1c6f39	// eor3 v25.16b, v25.16b, v28.16b, v27.16b
+	WORD	$0xce0c2d4a	// eor3 v10.16b, v10.16b, v12.16b, v11.16b
+	WORD	$0x6f0c07c8	// ushr v8.16b, v30.16b, #0x4
+	WORD	$0x4e371fde	// and v30.16b, v30.16b, v23.16b
+	WORD	$0x4e1e021b	// tbl v27.16b, { v16.16b }, v30.16b
+	WORD	$0x4e08023c	// tbl v28.16b, { v17.16b }, v8.16b
+	WORD	$0x4e1e025e	// tbl v30.16b, { v18.16b }, v30.16b
+	WORD	$0x4e080268	// tbl v8.16b, { v19.16b }, v8.16b
+	WORD	$0xce1b713b	// eor3 v27.16b, v9.16b, v27.16b, v28.16b
+	WORD	$0x4e1f021c	// tbl v28.16b, { v16.16b }, v31.16b
+	WORD	$0x4e1a0229	// tbl v9.16b, { v17.16b }, v26.16b
+	WORD	$0xce1e23bd	// eor3 v29.16b, v29.16b, v30.16b, v8.16b
+	WORD	$0x4e1f025f	// tbl v31.16b, { v18.16b }, v31.16b
+	WORD	$0x4e1a027a	// tbl v26.16b, { v19.16b }, v26.16b
+	WORD	$0xce1c255c	// eor3 v28.16b, v10.16b, v28.16b, v9.16b
+	WORD	$0xad7fa969	// ldp q9, q10, [x11, #-0x10]
+	WORD	$0xce1f6b39	// eor3 v25.16b, v25.16b, v31.16b, v26.16b
+	WORD	$0x9100816b	// add x11, x11, #0x20
+	WORD	$0x6f0c053e	// ushr v30.16b, v9.16b, #0x4
+	WORD	$0x4e371d28	// and v8.16b, v9.16b, v23.16b
+	WORD	$0x6f0c0549	// ushr v9.16b, v10.16b, #0x4
+	WORD	$0x4e371d4a	// and v10.16b, v10.16b, v23.16b
+	WORD	$0x4e08029a	// tbl v26.16b, { v20.16b }, v8.16b
+	WORD	$0x4e1e02bf	// tbl v31.16b, { v21.16b }, v30.16b
+	WORD	$0x4e1e031e	// tbl v30.16b, { v24.16b }, v30.16b
+	WORD	$0xce1a7f7a	// eor3 v26.16b, v27.16b, v26.16b, v31.16b
+	WORD	$0x4e0a029b	// tbl v27.16b, { v20.16b }, v10.16b
+	WORD	$0x4e0902bf	// tbl v31.16b, { v21.16b }, v9.16b
+	WORD	$0xce1b7f9b	// eor3 v27.16b, v28.16b, v27.16b, v31.16b
+	WORD	$0x4e0802dc	// tbl v28.16b, { v22.16b }, v8.16b
+	WORD	$0xce1c7bbc	// eor3 v28.16b, v29.16b, v28.16b, v30.16b
+	WORD	$0x4e0a02dd	// tbl v29.16b, { v22.16b }, v10.16b
+	WORD	$0x4e09031e	// tbl v30.16b, { v24.16b }, v9.16b
+	WORD	$0xad3fed5a	// stp q26, q27, [x10, #-0x10]
+	WORD	$0x9100814a	// add x10, x10, #0x20
+	WORD	$0xce1d7b39	// eor3 v25.16b, v25.16b, v29.16b, v30.16b
+	WORD	$0xad3fe53c	// stp q28, q25, [x9, #-0x10]
+	WORD	$0x91008129	// add x9, x9, #0x20
+	WORD	$0x54fff661	// b.ne 0x8c <.text+0x8c>
+	WORD	$0x6d4223e9	// ldp d9, d8, [sp, #0x20]
+	WORD	$0x6d412beb	// ldp d11, d10, [sp, #0x10]
+	WORD	$0xfc4307ec	// ldr d12, [sp], #0x30
+	WORD	$0xd65f03c0	// ret
+
+// func mulNeon_4x2_mlir_u2h(matrix []byte, in [][]byte, out [][]byte, start int, n int)
+// The frame holds the 64 bytes of stack the kernel reaches below the pointer it is
+// entered with. The glue moves the pointer up 80 bytes before the call, so that
+// all of that stack is inside the frame, and 128 more is there for the register
+// save of the prologue and the alignment.
+TEXT ·mulNeon_4x2_mlir_u2h(SB), $272-88
+	MOVD	matrix_base+0(FP), R0
+	MOVD	in_base+24(FP), R1
+	MOVD	out_base+48(FP), R2
+	MOVD	start+72(FP), R3
+	MOVD	n+80(FP), R4
+	ADD	$80, RSP
+	CALL	·mulNeon_4x2_mlir_u2hKernel(SB)
+	SUB	$80, RSP
+	RET
+
+// The machine code llc wrote for mulNeon_5x2_mlir_u2h of neon.mlir: 604 bytes of code and 0
+// of constant pool, entered with the arguments in R0 to R4 of the Arm procedure call
+// standard, and 96 bytes of stack below the pointer it is entered with.
+TEXT ·mulNeon_5x2_mlir_u2hKernel(SB), NOSPLIT|NOFRAME, $0-0
+	WORD	$0xd345fc88	// lsr x8, x4, #5
+	WORD	$0xb40012a8	// cbz x8, 0x258 <.text+0x258>
+	WORD	$0xd10143ff	// sub sp, sp, #0x50
+	WORD	$0x3dc00000	// ldr q0, [x0]
+	WORD	$0x3dc00801	// ldr q1, [x0, #0x20]
+	WORD	$0x3dc01002	// ldr q2, [x0, #0x40]
+	WORD	$0x91004070	// add x16, x3, #0x10
+	WORD	$0x4f00e5fb	// movi v27.16b, #0xf
+	WORD	$0x6d013bef	// stp d15, d14, [sp, #0x10]
+	WORD	$0x6d0233ed	// stp d13, d12, [sp, #0x20]
+	WORD	$0x3dc01803	// ldr q3, [x0, #0x60]
+	WORD	$0x3dc02004	// ldr q4, [x0, #0x80]
+	WORD	$0x3dc02805	// ldr q5, [x0, #0xa0]
+	WORD	$0x6d032beb	// stp d11, d10, [sp, #0x30]
+	WORD	$0x3dc03006	// ldr q6, [x0, #0xc0]
+	WORD	$0x3dc03807	// ldr q7, [x0, #0xe0]
+	WORD	$0x3dc04010	// ldr q16, [x0, #0x100]
+	WORD	$0x6d0423e9	// stp d9, d8, [sp, #0x40]
+	WORD	$0x3dc04811	// ldr q17, [x0, #0x120]
+	WORD	$0x3dc05012	// ldr q18, [x0, #0x140]
+	WORD	$0x3dc05813	// ldr q19, [x0, #0x160]
+	WORD	$0x3d8003e0	// str q0, [sp]
+	WORD	$0x3dc06014	// ldr q20, [x0, #0x180]
+	WORD	$0x3dc06815	// ldr q21, [x0, #0x1a0]
+	WORD	$0x3dc07016	// ldr q22, [x0, #0x1c0]
+	WORD	$0x3dc07817	// ldr q23, [x0, #0x1e0]
+	WORD	$0x3dc08018	// ldr q24, [x0, #0x200]
+	WORD	$0x3dc08819	// ldr q25, [x0, #0x220]
+	WORD	$0x3dc0901a	// ldr q26, [x0, #0x240]
+	WORD	$0x3dc0981c	// ldr q28, [x0, #0x260]
+	WORD	$0xf940002f	// ldr x15, [x1]
+	WORD	$0x8b1001ef	// add x15, x15, x16
+	WORD	$0xf9400c2e	// ldr x14, [x1, #0x18]
+	WORD	$0x8b1001ce	// add x14, x14, x16
+	WORD	$0xf940182d	// ldr x13, [x1, #0x30]
+	WORD	$0x8b1001ad	// add x13, x13, x16
+	WORD	$0xf940242c	// ldr x12, [x1, #0x48]
+	WORD	$0x8b10018c	// add x12, x12, x16
+	WORD	$0xf940302b	// ldr x11, [x1, #0x60]
+	WORD	$0x8b10016b	// add x11, x11, x16
+	WORD	$0xf940004a	// ldr x10, [x2]
+	WORD	$0x8b10014a	// add x10, x10, x16
+	WORD	$0xf9400c49	// ldr x9, [x2, #0x18]
+	WORD	$0x8b100129	// add x9, x9, x16
+	WORD	$0xd503201f	// nop
+	WORD	$0xd503201f	// nop
+	WORD	$0xd503201f	// nop
+	WORD	$0xd503201f	// nop
+	WORD	$0xad7ff9fd	// ldp q29, q30, [x15, #-0x10]
+	WORD	$0xad7fa1df	// ldp q31, q8, [x14, #-0x10]
+	WORD	$0xf1000508	// subs x8, x8, #0x1
+	WORD	$0x910081ce	// add x14, x14, #0x20
+	WORD	$0x910081ef	// add x15, x15, #0x20
+	WORD	$0x6f0c07a9	// ushr v9.16b, v29.16b, #0x4
+	WORD	$0x3dc003e0	// ldr q0, [sp]
+	WORD	$0x4e3b1faa	// and v10.16b, v29.16b, v27.16b
+	WORD	$0x6f0c07dd	// ushr v29.16b, v30.16b, #0x4
+	WORD	$0x4e3b1fde	// and v30.16b, v30.16b, v27.16b
+	WORD	$0x6f0c07eb	// ushr v11.16b, v31.16b, #0x4
+	WORD	$0x4e3b1fec	// and v12.16b, v31.16b, v27.16b
+	WORD	$0x6f0c051f	// ushr v31.16b, v8.16b, #0x4
+	WORD	$0x4e3b1d08	// and v8.16b, v8.16b, v27.16b
+	WORD	$0x4e0a000d	// tbl v13.16b, { v0.16b }, v10.16b
+	WORD	$0x4e09002e	// tbl v14.16b, { v1.16b }, v9.16b
+	WORD	$0x4e0a004a	// tbl v10.16b, { v2.16b }, v10.16b
+	WORD	$0x4e090069	// tbl v9.16b, { v3.16b }, v9.16b
+	WORD	$0x4e1e000f	// tbl v15.16b, { v0.16b }, v30.16b
+	WORD	$0x4e0c0080	// tbl v0.16b, { v4.16b }, v12.16b
+	WORD	$0x4e0c00cc	// tbl v12.16b, { v6.16b }, v12.16b
+	WORD	$0x4e1e005e	// tbl v30.16b, { v2.16b }, v30.16b
+	WORD	$0x6e2d1dcd	// eor v13.16b, v14.16b, v13.16b
+	WORD	$0x4e0b00ae	// tbl v14.16b, { v5.16b }, v11.16b
+	WORD	$0x4e0b00eb	// tbl v11.16b, { v7.16b }, v11.16b
+	WORD	$0x6e2a1d29	// eor v9.16b, v9.16b, v10.16b
+	WORD	$0xce0c2d29	// eor3 v9.16b, v9.16b, v12.16b, v11.16b
+	WORD	$0xad7fadaa	// ldp q10, q11, [x13, #-0x10]
+	WORD	$0xce0039a0	// eor3 v0.16b, v13.16b, v0.16b, v14.16b
+	WORD	$0x4e1d002d	// tbl v13.16b, { v1.16b }, v29.16b
+	WORD	$0x4e1d007d	// tbl v29.16b, { v3.16b }, v29.16b
+	WORD	$0x4e08008e	// tbl v14.16b, { v4.16b }, v8.16b
+	WORD	$0x4e0800c8	// tbl v8.16b, { v6.16b }, v8.16b
+	WORD	$0x910081ad	// add x13, x13, #0x20
+	WORD	$0x6e2f1dad	// eor v13.16b, v13.16b, v15.16b
+	WORD	$0x4e1f00af	// tbl v15.16b, { v5.16b }, v31.16b
+	WORD	$0x6e3e1fbd	// eor v29.16b, v29.16b, v30.16b
+	WORD	$0x4e1f00ff	// tbl v31.16b, { v7.16b }, v31.16b
+	WORD	$0x6f0c057e	// ushr v30.16b, v11.16b, #0x4
+	WORD	$0x4e3b1d6b	// and v11.16b, v11.16b, v27.16b
+	WORD	$0xce087fbd	// eor3 v29.16b, v29.16b, v8.16b, v31.16b
+	WORD	$0xce0e3dad	// eor3 v13.16b, v13.16b, v14.16b, v15.16b
+	WORD	$0x6f0c054c	// ushr v12.16b, v10.16b, #0x4
+	WORD	$0x4e3b1d4a	// and v10.16b, v10.16b, v27.16b
+	WORD	$0x4e0a021f	// tbl v31.16b, { v16.16b }, v10.16b
+	WORD	$0x4e0c0228	// tbl v8.16b, { v17.16b }, v12.16b
+	WORD	$0x4e0a024a	// tbl v10.16b, { v18.16b }, v10.16b
+	WORD	$0x4e0c026c	// tbl v12.16b, { v19.16b }, v12.16b
+	WORD	$0xce1f2000	// eor3 v0.16b, v0.16b, v31.16b, v8.16b
+	WORD	$0x4e0b021f	// tbl v31.16b, { v16.16b }, v11.16b
+	WORD	$0x4e1e0228	// tbl v8.16b, { v17.16b }, v30.16b
+	WORD	$0xce0a3129	// eor3 v9.16b, v9.16b, v10.16b, v12.16b
+	WORD	$0x4e0b024b	// tbl v11.16b, { v18.16b }, v11.16b
+	WORD	$0x4e1e027e	// tbl v30.16b, { v19.16b }, v30.16b
+	WORD	$0xce1f21bf	// eor3 v31.16b, v13.16b, v31.16b, v8.16b
+	WORD	$0xad7fb588	// ldp q8, q13, [x12, #-0x10]
+	WORD	$0xce0b7bbd	// eor3 v29.16b, v29.16b, v11.16b, v30.16b
+	WORD	$0x9100818c	// add x12, x12, #0x20
+	WORD	$0x6f0c05ac	// ushr v12.16b, v13.16b, #0x4
+	WORD	$0x4e3b1dad	// and v13.16b, v13.16b, v27.16b
+	WORD	$0x6f0c050a	// ushr v10.16b, v8.16b, #0x4
+	WORD	$0x4e3b1d08	// and v8.16b, v8.16b, v27.16b
+	WORD	$0x4e08029e	// tbl v30.16b, { v20.16b }, v8.16b
+	WORD	$0x4e0a02ab	// tbl v11.16b, { v21.16b }, v10.16b
+	WORD	$0x4e0802c8	// tbl v8.16b, { v22.16b }, v8.16b
+	WORD	$0x4e0a02ea	// tbl v10.16b, { v23.16b }, v10.16b
+	WORD	$0xce1e2c00	// eor3 v0.16b, v0.16b, v30.16b, v11.16b
+	WORD	$0x4e0d029e	// tbl v30.16b, { v20.16b }, v13.16b
+	WORD	$0x4e0c02ab	// tbl v11.16b, { v21.16b }, v12.16b
+	WORD	$0xce082928	// eor3 v8.16b, v9.16b, v8.16b, v10.16b
+	WORD	$0x4e0d02cd	// tbl v13.16b, { v22.16b }, v13.16b
+	WORD	$0x4e0c02ec	// tbl v12.16b, { v23.16b }, v12.16b
+	WORD	$0xce1e2ffe	// eor3 v30.16b, v31.16b, v30.16b, v11.16b
+	WORD	$0xad7fad7f	// ldp q31, q11, [x11, #-0x10]
+	WORD	$0xce0d33bd	// eor3 v29.16b, v29.16b, v13.16b, v12.16b
+	WORD	$0x9100816b	// add x11, x11, #0x20
+	WORD	$0x6f0c056a	// ushr v10.16b, v11.16b, #0x4
+	WORD	$0x4e3b1d6b	// and v11.16b, v11.16b, v27.16b
+	WORD	$0x6f0c07e9	// ushr v9.16b, v31.16b, #0x4
+	WORD	$0x4e3b1fff	// and v31.16b, v31.16b, v27.16b
+	WORD	$0x4e1f030c	// tbl v12.16b, { v24.16b }, v31.16b
+	WORD	$0x4e09032d	// tbl v13.16b, { v25.16b }, v9.16b
+	WORD	$0x4e1f035f	// tbl v31.16b, { v26.16b }, v31.16b
+	WORD	$0x4e090389	// tbl v9.16b, { v28.16b }, v9.16b
+	WORD	$0xce0c3400	// eor3 v0.16b, v0.16b, v12.16b, v13.16b
+	WORD	$0x4e0b030c	// tbl v12.16b, { v24.16b }, v11.16b
+	WORD	$0x4e0a032d	// tbl v13.16b, { v25.16b }, v10.16b
+	WORD	$0xce1f251f	// eor3 v31.16b, v8.16b, v31.16b, v9.16b
+	WORD	$0x4e0b0348	// tbl v8.16b, { v26.16b }, v11.16b
+	WORD	$0x4e0a0389	// tbl v9.16b, { v28.16b }, v10.16b
+	WORD	$0xce0c37de	// eor3 v30.16b, v30.16b, v12.16b, v13.16b
+	WORD	$0xce0827bd	// eor3 v29.16b, v29.16b, v8.16b, v9.16b
+	WORD	$0xad3ff940	// stp q0, q30, [x10, #-0x10]
+	WORD	$0xad3ff53f	// stp q31, q29, [x9, #-0x10]
+	WORD	$0x91008129	// add x9, x9, #0x20
+	WORD	$0x9100814a	// add x10, x10, #0x20
+	WORD	$0x54fff401	// b.ne 0xc0 <.text+0xc0>
+	WORD	$0x6d4423e9	// ldp d9, d8, [sp, #0x40]
+	WORD	$0x6d432beb	// ldp d11, d10, [sp, #0x30]
+	WORD	$0x6d4233ed	// ldp d13, d12, [sp, #0x20]
+	WORD	$0x6d413bef	// ldp d15, d14, [sp, #0x10]
+	WORD	$0x910143ff	// add sp, sp, #0x50
+	WORD	$0xd65f03c0	// ret
+
+// func mulNeon_5x2_mlir_u2h(matrix []byte, in [][]byte, out [][]byte, start int, n int)
+// The frame holds the 96 bytes of stack the kernel reaches below the pointer it is
+// entered with. The glue moves the pointer up 112 bytes before the call, so that
+// all of that stack is inside the frame, and 128 more is there for the register
+// save of the prologue and the alignment.
+TEXT ·mulNeon_5x2_mlir_u2h(SB), $336-88
+	MOVD	matrix_base+0(FP), R0
+	MOVD	in_base+24(FP), R1
+	MOVD	out_base+48(FP), R2
+	MOVD	start+72(FP), R3
+	MOVD	n+80(FP), R4
+	ADD	$112, RSP
+	CALL	·mulNeon_5x2_mlir_u2hKernel(SB)
+	SUB	$112, RSP
+	RET
+
+// The machine code llc wrote for mulNeon_6x2_mlir_u2h of neon.mlir: 724 bytes of code and 0
+// of constant pool, entered with the arguments in R0 to R4 of the Arm procedure call
+// standard, and 224 bytes of stack below the pointer it is entered with.
+TEXT ·mulNeon_6x2_mlir_u2hKernel(SB), NOSPLIT|NOFRAME, $0-0
+	WORD	$0xd345fc88	// lsr x8, x4, #5
+	WORD	$0xb4001668	// cbz x8, 0x2d0 <.text+0x2d0>
+	WORD	$0xd10343ff	// sub sp, sp, #0xd0
+	WORD	$0x3dc00001	// ldr q1, [x0]
+	WORD	$0x3dc00800	// ldr q0, [x0, #0x20]
+	WORD	$0x3dc04811	// ldr q17, [x0, #0x120]
+	WORD	$0x6d0c23e9	// stp d9, d8, [sp, #0xc0]
+	WORD	$0x4f00e5e8	// movi v8.16b, #0xf
+	WORD	$0x6d093bef	// stp d15, d14, [sp, #0x90]
+	WORD	$0x3dc05012	// ldr q18, [x0, #0x140]
+	WORD	$0x3dc05813	// ldr q19, [x0, #0x160]
+	WORD	$0x3dc06014	// ldr q20, [x0, #0x180]
+	WORD	$0x6d0a33ed	// stp d13, d12, [sp, #0xa0]
+	WORD	$0x3dc06815	// ldr q21, [x0, #0x1a0]
+	WORD	$0x3dc07016	// ldr q22, [x0, #0x1c0]
+	WORD	$0x3dc07817	// ldr q23, [x0, #0x1e0]
+	WORD	$0x6d0b2beb	// stp d11, d10, [sp, #0xb0]
+	WORD	$0x3dc08018	// ldr q24, [x0, #0x200]
+	WORD	$0x3dc08819	// ldr q25, [x0, #0x220]
+	WORD	$0x3dc0901a	// ldr q26, [x0, #0x240]
+	WORD	$0xad0387e0	// stp q0, q1, [sp, #0x70]
+	WORD	$0x3dc01001	// ldr q1, [x0, #0x40]
+	WORD	$0x3dc01800	// ldr q0, [x0, #0x60]
+	WORD	$0x3dc0981b	// ldr q27, [x0, #0x260]
+	WORD	$0x3dc0a01c	// ldr q28, [x0, #0x280]
+	WORD	$0x3dc0a81d	// ldr q29, [x0, #0x2a0]
+	WORD	$0x3dc0b01e	// ldr q30, [x0, #0x2c0]
+	WORD	$0x3dc0b81f	// ldr q31, [x0, #0x2e0]
+	WORD	$0xf9400c4f	// ldr x15, [x2, #0x18]
+	WORD	$0xf9400029	// ldr x9, [x1]
+	WORD	$0x910041ef	// add x15, x15, #0x10
+	WORD	$0xad0287e0	// stp q0, q1, [sp, #0x50]
+	WORD	$0x3dc02001	// ldr q1, [x0, #0x80]
+	WORD	$0x3dc02800	// ldr q0, [x0, #0xa0]
+	WORD	$0xf9400c2a	// ldr x10, [x1, #0x18]
+	WORD	$0xf940182b	// ldr x11, [x1, #0x30]
+	WORD	$0xf940242c	// ldr x12, [x1, #0x48]
+	WORD	$0xf940302d	// ldr x13, [x1, #0x60]
+	WORD	$0xf9403c2e	// ldr x14, [x1, #0x78]
+	WORD	$0xf9400050	// ldr x16, [x2]
+	WORD	$0xad0187e0	// stp q0, q1, [sp, #0x30]
+	WORD	$0x3dc03001	// ldr q1, [x0, #0xc0]
+	WORD	$0x3dc03800	// ldr q0, [x0, #0xe0]
+	WORD	$0xad0087e0	// stp q0, q1, [sp, #0x10]
+	WORD	$0x3dc04000	// ldr q0, [x0, #0x100]
+	WORD	$0x3dc007f0	// ldr q16, [sp, #0x10]
+	WORD	$0x3d8003e0	// str q0, [sp]
+	WORD	$0xd503201f	// nop
+	WORD	$0x8b030131	// add x17, x9, x3
+	WORD	$0xad419be7	// ldp q7, q6, [sp, #0x30]
+	WORD	$0xf1000508	// subs x8, x8, #0x1
+	WORD	$0x91008129	// add x9, x9, #0x20
+	WORD	$0xad400620	// ldp q0, q1, [x17]
+	WORD	$0x8b030151	// add x17, x10, x3
+	WORD	$0x9100814a	// add x10, x10, #0x20
+	WORD	$0x6f0c0429	// ushr v9.16b, v1.16b, #0x4
+	WORD	$0x4e281c2a	// and v10.16b, v1.16b, v8.16b
+	WORD	$0x6f0c040b	// ushr v11.16b, v0.16b, #0x4
+	WORD	$0x4e281c0c	// and v12.16b, v0.16b, v8.16b
+	WORD	$0xad400620	// ldp q0, q1, [x17]
+	WORD	$0x8b030171	// add x17, x11, x3
+	WORD	$0x9100816b	// add x11, x11, #0x20
+	WORD	$0x6f0c042d	// ushr v13.16b, v1.16b, #0x4
+	WORD	$0x4e281c2e	// and v14.16b, v1.16b, v8.16b
+	WORD	$0xad4387e5	// ldp q5, q1, [sp, #0x70]
+	WORD	$0x6f0c040f	// ushr v15.16b, v0.16b, #0x4
+	WORD	$0x4e281c00	// and v0.16b, v0.16b, v8.16b
+	WORD	$0x4e0c0022	// tbl v2.16b, { v1.16b }, v12.16b
+	WORD	$0x4e0000c4	// tbl v4.16b, { v6.16b }, v0.16b
+	WORD	$0x4e0a0021	// tbl v1.16b, { v1.16b }, v10.16b
+	WORD	$0x4e0b00a3	// tbl v3.16b, { v5.16b }, v11.16b
+	WORD	$0x6e221c62	// eor v2.16b, v3.16b, v2.16b
+	WORD	$0x4e0f00e3	// tbl v3.16b, { v7.16b }, v15.16b
+	WORD	$0x4e0f020f	// tbl v15.16b, { v16.16b }, v15.16b
+	WORD	$0xce040c42	// eor3 v2.16b, v2.16b, v4.16b, v3.16b
+	WORD	$0x4e0900a3	// tbl v3.16b, { v5.16b }, v9.16b
+	WORD	$0x4e0e00c4	// tbl v4.16b, { v6.16b }, v14.16b
+	WORD	$0xad4297e6	// ldp q6, q5, [sp, #0x50]
+	WORD	$0x6e211c61	// eor v1.16b, v3.16b, v1.16b
+	WORD	$0x4e0d00e3	// tbl v3.16b, { v7.16b }, v13.16b
+	WORD	$0x3dc00be7	// ldr q7, [sp, #0x20]
+	WORD	$0x4e0d020d	// tbl v13.16b, { v16.16b }, v13.16b
+	WORD	$0xce040c21	// eor3 v1.16b, v1.16b, v4.16b, v3.16b
+	WORD	$0xad401223	// ldp q3, q4, [x17]
+	WORD	$0x4e0c00ac	// tbl v12.16b, { v5.16b }, v12.16b
+	WORD	$0x4e0a00aa	// tbl v10.16b, { v5.16b }, v10.16b
+	WORD	$0x3dc003e5	// ldr q5, [sp]
+	WORD	$0x8b030191	// add x17, x12, x3
+	WORD	$0x9100818c	// add x12, x12, #0x20
+	WORD	$0x4e0b00cb	// tbl v11.16b, { v6.16b }, v11.16b
+	WORD	$0x4e0900c9	// tbl v9.16b, { v6.16b }, v9.16b
+	WORD	$0x4e0000e0	// tbl v0.16b, { v7.16b }, v0.16b
+	WORD	$0x6e2c1d6b	// eor v11.16b, v11.16b, v12.16b
+	WORD	$0x6e2a1d29	// eor v9.16b, v9.16b, v10.16b
+	WORD	$0x4e0e00ee	// tbl v14.16b, { v7.16b }, v14.16b
+	WORD	$0x6f0c048a	// ushr v10.16b, v4.16b, #0x4
+	WORD	$0x4e281c84	// and v4.16b, v4.16b, v8.16b
+	WORD	$0xce003d60	// eor3 v0.16b, v11.16b, v0.16b, v15.16b
+	WORD	$0xad40322b	// ldp q11, q12, [x17]
+	WORD	$0x6f0c046f	// ushr v15.16b, v3.16b, #0x4
+	WORD	$0x4e281c63	// and v3.16b, v3.16b, v8.16b
+	WORD	$0xce0e3529	// eor3 v9.16b, v9.16b, v14.16b, v13.16b
+	WORD	$0x8b0301b1	// add x17, x13, x3
+	WORD	$0x910081ad	// add x13, x13, #0x20
+	WORD	$0x4e0300ad	// tbl v13.16b, { v5.16b }, v3.16b
+	WORD	$0x4e0f022e	// tbl v14.16b, { v17.16b }, v15.16b
+	WORD	$0x4e030243	// tbl v3.16b, { v18.16b }, v3.16b
+	WORD	$0x4e0f026f	// tbl v15.16b, { v19.16b }, v15.16b
+	WORD	$0xce0d3842	// eor3 v2.16b, v2.16b, v13.16b, v14.16b
+	WORD	$0x4e0400ad	// tbl v13.16b, { v5.16b }, v4.16b
+	WORD	$0x4e0a022e	// tbl v14.16b, { v17.16b }, v10.16b
+	WORD	$0xce033c00	// eor3 v0.16b, v0.16b, v3.16b, v15.16b
+	WORD	$0x4e040244	// tbl v4.16b, { v18.16b }, v4.16b
+	WORD	$0x4e0a026a	// tbl v10.16b, { v19.16b }, v10.16b
+	WORD	$0x6f0c058f	// ushr v15.16b, v12.16b, #0x4
+	WORD	$0x4e281d8c	// and v12.16b, v12.16b, v8.16b
+	WORD	$0xce0d3821	// eor3 v1.16b, v1.16b, v13.16b, v14.16b
+	WORD	$0xad403a2d	// ldp q13, q14, [x17]
+	WORD	$0x6f0c0563	// ushr v3.16b, v11.16b, #0x4
+	WORD	$0x4e281d6b	// and v11.16b, v11.16b, v8.16b
+	WORD	$0xce042924	// eor3 v4.16b, v9.16b, v4.16b, v10.16b
+	WORD	$0x8b0301d1	// add x17, x14, x3
+	WORD	$0x910081ce	// add x14, x14, #0x20
+	WORD	$0x4e0b0289	// tbl v9.16b, { v20.16b }, v11.16b
+	WORD	$0x4e0302aa	// tbl v10.16b, { v21.16b }, v3.16b
+	WORD	$0x4e0b02cb	// tbl v11.16b, { v22.16b }, v11.16b
+	WORD	$0x4e0302e3	// tbl v3.16b, { v23.16b }, v3.16b
+	WORD	$0xce092842	// eor3 v2.16b, v2.16b, v9.16b, v10.16b
+	WORD	$0x4e0c0289	// tbl v9.16b, { v20.16b }, v12.16b
+	WORD	$0x4e0f02aa	// tbl v10.16b, { v21.16b }, v15.16b
+	WORD	$0xce0b0c00	// eor3 v0.16b, v0.16b, v11.16b, v3.16b
+	WORD	$0x4e0c02cc	// tbl v12.16b, { v22.16b }, v12.16b
+	WORD	$0x4e0f02ef	// tbl v15.16b, { v23.16b }, v15.16b
+	WORD	$0xce092821	// eor3 v1.16b, v1.16b, v9.16b, v10.16b
+	WORD	$0xad402a29	// ldp q9, q10, [x17]
+	WORD	$0x6f0c05a3	// ushr v3.16b, v13.16b, #0x4
+	WORD	$0x4e281dab	// and v11.16b, v13.16b, v8.16b
+	WORD	$0x6f0c05cd	// ushr v13.16b, v14.16b, #0x4
+	WORD	$0x4e281dce	// and v14.16b, v14.16b, v8.16b
+	WORD	$0xce0c3c84	// eor3 v4.16b, v4.16b, v12.16b, v15.16b
+	WORD	$0x8b030211	// add x17, x16, x3
+	WORD	$0x91008210	// add x16, x16, #0x20
+	WORD	$0x4e0b030c	// tbl v12.16b, { v24.16b }, v11.16b
+	WORD	$0x4e03032f	// tbl v15.16b, { v25.16b }, v3.16b
+	WORD	$0x4e0b034b	// tbl v11.16b, { v26.16b }, v11.16b
+	WORD	$0x4e030363	// tbl v3.16b, { v27.16b }, v3.16b
+	WORD	$0xce0c3c42	// eor3 v2.16b, v2.16b, v12.16b, v15.16b
+	WORD	$0x4e0e030c	// tbl v12.16b, { v24.16b }, v14.16b
+	WORD	$0x4e0d032f	// tbl v15.16b, { v25.16b }, v13.16b
+	WORD	$0xce0b0c00	// eor3 v0.16b, v0.16b, v11.16b, v3.16b
+	WORD	$0xce0c3c21	// eor3 v1.16b, v1.16b, v12.16b, v15.16b
+	WORD	$0x6f0c052c	// ushr v12.16b, v9.16b, #0x4
+	WORD	$0x4e281d29	// and v9.16b, v9.16b, v8.16b
+	WORD	$0x6f0c054f	// ushr v15.16b, v10.16b, #0x4
+	WORD	$0x4e281d4a	// and v10.16b, v10.16b, v8.16b
+	WORD	$0x4e090383	// tbl v3.16b, { v28.16b }, v9.16b
+	WORD	$0x4e0c03ab	// tbl v11.16b, { v29.16b }, v12.16b
+	WORD	$0xce032c42	// eor3 v2.16b, v2.16b, v3.16b, v11.16b
+	WORD	$0x4e0a0383	// tbl v3.16b, { v28.16b }, v10.16b
+	WORD	$0x4e0f03ab	// tbl v11.16b, { v29.16b }, v15.16b
+	WORD	$0xce032c21	// eor3 v1.16b, v1.16b, v3.16b, v11.16b
+	WORD	$0x4e0903c3	// tbl v3.16b, { v30.16b }, v9.16b
+	WORD	$0x4e0c03e9	// tbl v9.16b, { v31.16b }, v12.16b
+	WORD	$0xce032400	// eor3 v0.16b, v0.16b, v3.16b, v9.16b
+	WORD	$0x4e0e0343	// tbl v3.16b, { v26.16b }, v14.16b
+	WORD	$0x4e0d0369	// tbl v9.16b, { v27.16b }, v13.16b
+	WORD	$0xad000622	// stp q2, q1, [x17]
+	WORD	$0x8b0301f1	// add x17, x15, x3
+	WORD	$0x910081ef	// add x15, x15, #0x20
+	WORD	$0xce032483	// eor3 v3.16b, v4.16b, v3.16b, v9.16b
+	WORD	$0x4e0a03c4	// tbl v4.16b, { v30.16b }, v10.16b
+	WORD	$0x4e0f03e9	// tbl v9.16b, { v31.16b }, v15.16b
+	WORD	$0xce042463	// eor3 v3.16b, v3.16b, v4.16b, v9.16b
+	WORD	$0xad3f8e20	// stp q0, q3, [x17, #-0x10]
+	WORD	$0x54fff041	// b.ne 0xc0 <.text+0xc0>
+	WORD	$0x6d4c23e9	// ldp d9, d8, [sp, #0xc0]
+	WORD	$0x6d4b2beb	// ldp d11, d10, [sp, #0xb0]
+	WORD	$0x6d4a33ed	// ldp d13, d12, [sp, #0xa0]
+	WORD	$0x6d493bef	// ldp d15, d14, [sp, #0x90]
+	WORD	$0x910343ff	// add sp, sp, #0xd0
+	WORD	$0xd65f03c0	// ret
+
+// func mulNeon_6x2_mlir_u2h(matrix []byte, in [][]byte, out [][]byte, start int, n int)
+// The frame holds the 224 bytes of stack the kernel reaches below the pointer it is
+// entered with. The glue moves the pointer up 240 bytes before the call, so that
+// all of that stack is inside the frame, and 128 more is there for the register
+// save of the prologue and the alignment.
+TEXT ·mulNeon_6x2_mlir_u2h(SB), $592-88
+	MOVD	matrix_base+0(FP), R0
+	MOVD	in_base+24(FP), R1
+	MOVD	out_base+48(FP), R2
+	MOVD	start+72(FP), R3
+	MOVD	n+80(FP), R4
+	ADD	$240, RSP
+	CALL	·mulNeon_6x2_mlir_u2hKernel(SB)
+	SUB	$240, RSP
+	RET
+
+// The machine code llc wrote for mulNeon_7x2_mlir_u2h of neon.mlir: 928 bytes of code and 0
+// of constant pool, entered with the arguments in R0 to R4 of the Arm procedure call
+// standard, and 624 bytes of stack below the pointer it is entered with.
+TEXT ·mulNeon_7x2_mlir_u2hKernel(SB), NOSPLIT|NOFRAME, $0-0
+	WORD	$0xd345fc88	// lsr x8, x4, #5
+	WORD	$0xb4001cc8	// cbz x8, 0x39c <.text+0x39c>
+	WORD	$0x6dbb3bef	// stp d15, d14, [sp, #-0x50]!
+	WORD	$0x6d0133ed	// stp d13, d12, [sp, #0x10]
+	WORD	$0x6d022beb	// stp d11, d10, [sp, #0x20]
+	WORD	$0x6d0323e9	// stp d9, d8, [sp, #0x30]
+	WORD	$0xf90023fd	// str x29, [sp, #0x40]
+	WORD	$0xd10803ff	// sub sp, sp, #0x200
+	WORD	$0x3dc00001	// ldr q1, [x0]
+	WORD	$0x3dc00800	// ldr q0, [x0, #0x20]
+	WORD	$0xf9400c50	// ldr x16, [x2, #0x18]
+	WORD	$0x4f00e5ed	// movi v13.16b, #0xf
+	WORD	$0x91004210	// add x16, x16, #0x10
+	WORD	$0xf9400029	// ldr x9, [x1]
+	WORD	$0xf9400c2a	// ldr x10, [x1, #0x18]
+	WORD	$0xf940182b	// ldr x11, [x1, #0x30]
+	WORD	$0xf940242c	// ldr x12, [x1, #0x48]
+	WORD	$0xf940302d	// ldr x13, [x1, #0x60]
+	WORD	$0xf9403c2e	// ldr x14, [x1, #0x78]
+	WORD	$0xf940482f	// ldr x15, [x1, #0x90]
+	WORD	$0xf9400051	// ldr x17, [x2]
+	WORD	$0xad0d07e0	// stp q0, q1, [sp, #0x1a0]
+	WORD	$0x3dc01001	// ldr q1, [x0, #0x40]
+	WORD	$0x3dc01800	// ldr q0, [x0, #0x60]
+	WORD	$0xad0c07e0	// stp q0, q1, [sp, #0x180]
+	WORD	$0x3dc02001	// ldr q1, [x0, #0x80]
+	WORD	$0x3dc02800	// ldr q0, [x0, #0xa0]
+	WORD	$0x3dc063fc	// ldr q28, [sp, #0x180]
+	WORD	$0xad0b07e0	// stp q0, q1, [sp, #0x160]
+	WORD	$0x3dc03001	// ldr q1, [x0, #0xc0]
+	WORD	$0x3dc03800	// ldr q0, [x0, #0xe0]
+	WORD	$0xad0a07e0	// stp q0, q1, [sp, #0x140]
+	WORD	$0x3dc04001	// ldr q1, [x0, #0x100]
+	WORD	$0x3dc04800	// ldr q0, [x0, #0x120]
+	WORD	$0xad4a77fe	// ldp q30, q29, [sp, #0x140]
+	WORD	$0xad0907e0	// stp q0, q1, [sp, #0x120]
+	WORD	$0x3dc05001	// ldr q1, [x0, #0x140]
+	WORD	$0x3dc05800	// ldr q0, [x0, #0x160]
+	WORD	$0xad0807e0	// stp q0, q1, [sp, #0x100]
+	WORD	$0x3dc06001	// ldr q1, [x0, #0x180]
+	WORD	$0x3dc06800	// ldr q0, [x0, #0x1a0]
+	WORD	$0xad0707e0	// stp q0, q1, [sp, #0xe0]
+	WORD	$0x3dc07001	// ldr q1, [x0, #0x1c0]
+	WORD	$0x3dc07800	// ldr q0, [x0, #0x1e0]
+	WORD	$0xad0607e0	// stp q0, q1, [sp, #0xc0]
+	WORD	$0x3dc08001	// ldr q1, [x0, #0x200]
+	WORD	$0x3dc08800	// ldr q0, [x0, #0x220]
+	WORD	$0xad0507e0	// stp q0, q1, [sp, #0xa0]
+	WORD	$0x3dc09001	// ldr q1, [x0, #0x240]
+	WORD	$0x3dc09800	// ldr q0, [x0, #0x260]
+	WORD	$0xad0407e0	// stp q0, q1, [sp, #0x80]
+	WORD	$0x3dc0a001	// ldr q1, [x0, #0x280]
+	WORD	$0x3dc0a800	// ldr q0, [x0, #0x2a0]
+	WORD	$0xad0307e0	// stp q0, q1, [sp, #0x60]
+	WORD	$0x3dc0b001	// ldr q1, [x0, #0x2c0]
+	WORD	$0x3dc0b800	// ldr q0, [x0, #0x2e0]
+	WORD	$0xad0207e0	// stp q0, q1, [sp, #0x40]
+	WORD	$0x3dc0c001	// ldr q1, [x0, #0x300]
+	WORD	$0x3dc0c800	// ldr q0, [x0, #0x320]
+	WORD	$0x3dc013ee	// ldr q14, [sp, #0x40]
+	WORD	$0xad0107e0	// stp q0, q1, [sp, #0x20]
+	WORD	$0x3dc0d001	// ldr q1, [x0, #0x340]
+	WORD	$0x3dc0d800	// ldr q0, [x0, #0x360]
+	WORD	$0x3dc00bef	// ldr q15, [sp, #0x20]
+	WORD	$0xad0007e0	// stp q0, q1, [sp]
+	WORD	$0x8b030120	// add x0, x9, x3
+	WORD	$0xad4d43f1	// ldp q17, q16, [sp, #0x1a0]
+	WORD	$0xad4b67fa	// ldp q26, q25, [sp, #0x160]
+	WORD	$0xf1000508	// subs x8, x8, #0x1
+	WORD	$0x91008129	// add x9, x9, #0x20
+	WORD	$0xad400c00	// ldp q0, q3, [x0]
+	WORD	$0x8b030140	// add x0, x10, x3
+	WORD	$0x9100814a	// add x10, x10, #0x20
+	WORD	$0x6f0c0477	// ushr v23.16b, v3.16b, #0x4
+	WORD	$0x4e2d1c75	// and v21.16b, v3.16b, v13.16b
+	WORD	$0xad4723e9	// ldp q9, q8, [sp, #0xe0]
+	WORD	$0xad452beb	// ldp q11, q10, [sp, #0xa0]
+	WORD	$0x6f0c0401	// ushr v1.16b, v0.16b, #0x4
+	WORD	$0x4e2d1c02	// and v2.16b, v0.16b, v13.16b
+	WORD	$0xad401400	// ldp q0, q5, [x0]
+	WORD	$0x4e170236	// tbl v22.16b, { v17.16b }, v23.16b
+	WORD	$0x8b030160	// add x0, x11, x3
+	WORD	$0xad0f5ff5	// stp q21, q23, [sp, #0x1e0]
+	WORD	$0x4e150215	// tbl v21.16b, { v16.16b }, v21.16b
+	WORD	$0x9100816b	// add x11, x11, #0x20
+	WORD	$0x4e020213	// tbl v19.16b, { v16.16b }, v2.16b
+	WORD	$0x4e010234	// tbl v20.16b, { v17.16b }, v1.16b
+	WORD	$0x4e010381	// tbl v1.16b, { v28.16b }, v1.16b
+	WORD	$0x6e351ed5	// eor v21.16b, v22.16b, v21.16b
+	WORD	$0x4e2d1cbb	// and v27.16b, v5.16b, v13.16b
+	WORD	$0x6e331e93	// eor v19.16b, v20.16b, v19.16b
+	WORD	$0x6f0c0403	// ushr v3.16b, v0.16b, #0x4
+	WORD	$0x4e2d1c04	// and v4.16b, v0.16b, v13.16b
+	WORD	$0x6f0c04a0	// ushr v0.16b, v5.16b, #0x4
+	WORD	$0xad401412	// ldp q18, q5, [x0]
+	WORD	$0x8b030180	// add x0, x12, x3
+	WORD	$0x9100818c	// add x12, x12, #0x20
+	WORD	$0x4e040337	// tbl v23.16b, { v25.16b }, v4.16b
+	WORD	$0x4e030358	// tbl v24.16b, { v26.16b }, v3.16b
+	WORD	$0xad0e6fe0	// stp q0, q27, [sp, #0x1c0]
+	WORD	$0x4e0403a4	// tbl v4.16b, { v29.16b }, v4.16b
+	WORD	$0x4e0303c3	// tbl v3.16b, { v30.16b }, v3.16b
+	WORD	$0xad401807	// ldp q7, q6, [x0]
+	WORD	$0x8b0301a0	// add x0, x13, x3
+	WORD	$0xad404011	// ldp q17, q16, [x0]
+	WORD	$0x8b0301c0	// add x0, x14, x3
+	WORD	$0x910081ce	// add x14, x14, #0x20
+	WORD	$0x910081ad	// add x13, x13, #0x20
+	WORD	$0xce176277	// eor3 v23.16b, v19.16b, v23.16b, v24.16b
+	WORD	$0x4e1b0338	// tbl v24.16b, { v25.16b }, v27.16b
+	WORD	$0x3dc067fb	// ldr q27, [sp, #0x190]
+	WORD	$0x4e000359	// tbl v25.16b, { v26.16b }, v0.16b
+	WORD	$0xad404c14	// ldp q20, q19, [x0]
+	WORD	$0xad4303ec	// ldp q12, q0, [sp, #0x60]
+	WORD	$0x8b0301e0	// add x0, x15, x3
+	WORD	$0x910081ef	// add x15, x15, #0x20
+	WORD	$0xce1866b8	// eor3 v24.16b, v21.16b, v24.16b, v25.16b
+	WORD	$0x6f0c0659	// ushr v25.16b, v18.16b, #0x4
+	WORD	$0x4e2d1e52	// and v18.16b, v18.16b, v13.16b
+	WORD	$0xad405416	// ldp q22, q21, [x0]
+	WORD	$0x8b030220	// add x0, x17, x3
+	WORD	$0x91008231	// add x17, x17, #0x20
+	WORD	$0x4e020362	// tbl v2.16b, { v27.16b }, v2.16b
+	WORD	$0x6e221c3a	// eor v26.16b, v1.16b, v2.16b
+	WORD	$0x6f0c04a1	// ushr v1.16b, v5.16b, #0x4
+	WORD	$0x4e2d1ca2	// and v2.16b, v5.16b, v13.16b
+	WORD	$0xce040f44	// eor3 v4.16b, v26.16b, v4.16b, v3.16b
+	WORD	$0xad496bff	// ldp q31, q26, [sp, #0x120]
+	WORD	$0x4e120343	// tbl v3.16b, { v26.16b }, v18.16b
+	WORD	$0x4e1903e5	// tbl v5.16b, { v31.16b }, v25.16b
+	WORD	$0xce0316e5	// eor3 v5.16b, v23.16b, v3.16b, v5.16b
+	WORD	$0x4e020343	// tbl v3.16b, { v26.16b }, v2.16b
+	WORD	$0x4e0103f7	// tbl v23.16b, { v31.16b }, v1.16b
+	WORD	$0xce035f17	// eor3 v23.16b, v24.16b, v3.16b, v23.16b
+	WORD	$0xad486bff	// ldp q31, q26, [sp, #0x100]
+	WORD	$0x6f0c04f8	// ushr v24.16b, v7.16b, #0x4
+	WORD	$0x4e2d1ce7	// and v7.16b, v7.16b, v13.16b
+	WORD	$0x6f0c04c3	// ushr v3.16b, v6.16b, #0x4
+	WORD	$0x4e2d1cc6	// and v6.16b, v6.16b, v13.16b
+	WORD	$0x4e120352	// tbl v18.16b, { v26.16b }, v18.16b
+	WORD	$0x4e020342	// tbl v2.16b, { v26.16b }, v2.16b
+	WORD	$0x4e1903f9	// tbl v25.16b, { v31.16b }, v25.16b
+	WORD	$0x4e0103e1	// tbl v1.16b, { v31.16b }, v1.16b
+	WORD	$0xce126484	// eor3 v4.16b, v4.16b, v18.16b, v25.16b
+	WORD	$0x4e070112	// tbl v18.16b, { v8.16b }, v7.16b
+	WORD	$0x4e180139	// tbl v25.16b, { v9.16b }, v24.16b
+	WORD	$0xce1264a5	// eor3 v5.16b, v5.16b, v18.16b, v25.16b
+	WORD	$0x4e060112	// tbl v18.16b, { v8.16b }, v6.16b
+	WORD	$0x4e030139	// tbl v25.16b, { v9.16b }, v3.16b
+	WORD	$0xad4623e9	// ldp q9, q8, [sp, #0xc0]
+	WORD	$0xce1266f2	// eor3 v18.16b, v23.16b, v18.16b, v25.16b
+	WORD	$0x6f0c0637	// ushr v23.16b, v17.16b, #0x4
+	WORD	$0x4e2d1e31	// and v17.16b, v17.16b, v13.16b
+	WORD	$0x6f0c0619	// ushr v25.16b, v16.16b, #0x4
+	WORD	$0x4e2d1e10	// and v16.16b, v16.16b, v13.16b
+	WORD	$0x4e070107	// tbl v7.16b, { v8.16b }, v7.16b
+	WORD	$0x4e180138	// tbl v24.16b, { v9.16b }, v24.16b
+	WORD	$0xce076084	// eor3 v4.16b, v4.16b, v7.16b, v24.16b
+	WORD	$0x4e110147	// tbl v7.16b, { v10.16b }, v17.16b
+	WORD	$0x4e170178	// tbl v24.16b, { v11.16b }, v23.16b
+	WORD	$0xce0760a5	// eor3 v5.16b, v5.16b, v7.16b, v24.16b
+	WORD	$0x4e100147	// tbl v7.16b, { v10.16b }, v16.16b
+	WORD	$0x4e190178	// tbl v24.16b, { v11.16b }, v25.16b
+	WORD	$0xad442beb	// ldp q11, q10, [sp, #0x80]
+	WORD	$0xce076247	// eor3 v7.16b, v18.16b, v7.16b, v24.16b
+	WORD	$0x6f0c0692	// ushr v18.16b, v20.16b, #0x4
+	WORD	$0x4e2d1e94	// and v20.16b, v20.16b, v13.16b
+	WORD	$0x6f0c0678	// ushr v24.16b, v19.16b, #0x4
+	WORD	$0x4e2d1e73	// and v19.16b, v19.16b, v13.16b
+	WORD	$0x4e110151	// tbl v17.16b, { v10.16b }, v17.16b
+	WORD	$0x4e170177	// tbl v23.16b, { v11.16b }, v23.16b
+	WORD	$0xce115c84	// eor3 v4.16b, v4.16b, v17.16b, v23.16b
+	WORD	$0x4e140011	// tbl v17.16b, { v0.16b }, v20.16b
+	WORD	$0x4e120197	// tbl v23.16b, { v12.16b }, v18.16b
+	WORD	$0x4e1201d2	// tbl v18.16b, { v14.16b }, v18.16b
+	WORD	$0xce115ca5	// eor3 v5.16b, v5.16b, v17.16b, v23.16b
+	WORD	$0x4e180197	// tbl v23.16b, { v12.16b }, v24.16b
+	WORD	$0x3dc017ec	// ldr q12, [sp, #0x50]
+	WORD	$0x4e130011	// tbl v17.16b, { v0.16b }, v19.16b
+	WORD	$0x3dc00fe0	// ldr q0, [sp, #0x30]
+	WORD	$0xce115ce7	// eor3 v7.16b, v7.16b, v17.16b, v23.16b
+	WORD	$0x6f0c06d1	// ushr v17.16b, v22.16b, #0x4
+	WORD	$0x4e2d1ed6	// and v22.16b, v22.16b, v13.16b
+	WORD	$0x6f0c06b7	// ushr v23.16b, v21.16b, #0x4
+	WORD	$0x4e2d1eb5	// and v21.16b, v21.16b, v13.16b
+	WORD	$0x4e140194	// tbl v20.16b, { v12.16b }, v20.16b
+	WORD	$0xce144884	// eor3 v4.16b, v4.16b, v20.16b, v18.16b
+	WORD	$0x4e160012	// tbl v18.16b, { v0.16b }, v22.16b
+	WORD	$0x4e1101f4	// tbl v20.16b, { v15.16b }, v17.16b
+	WORD	$0xce1250a5	// eor3 v5.16b, v5.16b, v18.16b, v20.16b
+	WORD	$0x4e150012	// tbl v18.16b, { v0.16b }, v21.16b
+	WORD	$0x4e1701f4	// tbl v20.16b, { v15.16b }, v23.16b
+	WORD	$0x3dc07be0	// ldr q0, [sp, #0x1e0]
+	WORD	$0xce1250e7	// eor3 v7.16b, v7.16b, v18.16b, v20.16b
+	WORD	$0x3dc007f4	// ldr q20, [sp, #0x10]
+	WORD	$0xad001c05	// stp q5, q7, [x0]
+	WORD	$0x8b030200	// add x0, x16, x3
+	WORD	$0x91008210	// add x16, x16, #0x20
+	WORD	$0x4e160292	// tbl v18.16b, { v20.16b }, v22.16b
+	WORD	$0x3dc003f6	// ldr q22, [sp]
+	WORD	$0x4e1102d1	// tbl v17.16b, { v22.16b }, v17.16b
+	WORD	$0xce124484	// eor3 v4.16b, v4.16b, v18.16b, v17.16b
+	WORD	$0x4e000371	// tbl v17.16b, { v27.16b }, v0.16b
+	WORD	$0x3dc07fe0	// ldr q0, [sp, #0x1f0]
+	WORD	$0x4e000392	// tbl v18.16b, { v28.16b }, v0.16b
+	WORD	$0x6e311e51	// eor v17.16b, v18.16b, v17.16b
+	WORD	$0xad4e03f2	// ldp q18, q0, [sp, #0x1c0]
+	WORD	$0x4e0003a0	// tbl v0.16b, { v29.16b }, v0.16b
+	WORD	$0x4e1203d2	// tbl v18.16b, { v30.16b }, v18.16b
+	WORD	$0xce004a20	// eor3 v0.16b, v17.16b, v0.16b, v18.16b
+	WORD	$0xce020400	// eor3 v0.16b, v0.16b, v2.16b, v1.16b
+	WORD	$0x4e060101	// tbl v1.16b, { v8.16b }, v6.16b
+	WORD	$0x4e030122	// tbl v2.16b, { v9.16b }, v3.16b
+	WORD	$0xce010800	// eor3 v0.16b, v0.16b, v1.16b, v2.16b
+	WORD	$0x4e100141	// tbl v1.16b, { v10.16b }, v16.16b
+	WORD	$0x4e190162	// tbl v2.16b, { v11.16b }, v25.16b
+	WORD	$0xce010800	// eor3 v0.16b, v0.16b, v1.16b, v2.16b
+	WORD	$0x4e130181	// tbl v1.16b, { v12.16b }, v19.16b
+	WORD	$0x4e1801c2	// tbl v2.16b, { v14.16b }, v24.16b
+	WORD	$0xce010800	// eor3 v0.16b, v0.16b, v1.16b, v2.16b
+	WORD	$0x4e150281	// tbl v1.16b, { v20.16b }, v21.16b
+	WORD	$0x4e1702c2	// tbl v2.16b, { v22.16b }, v23.16b
+	WORD	$0xce010800	// eor3 v0.16b, v0.16b, v1.16b, v2.16b
+	WORD	$0xad3f8004	// stp q4, q0, [x0, #-0x10]
+	WORD	$0x54ffec21	// b.ne 0x104 <.text+0x104>
+	WORD	$0x910803ff	// add sp, sp, #0x200
+	WORD	$0x6d4323e9	// ldp d9, d8, [sp, #0x30]
+	WORD	$0x6d422beb	// ldp d11, d10, [sp, #0x20]
+	WORD	$0x6d4133ed	// ldp d13, d12, [sp, #0x10]
+	WORD	$0xf94023fd	// ldr x29, [sp, #0x40]
+	WORD	$0x6cc53bef	// ldp d15, d14, [sp], #0x50
+	WORD	$0xd65f03c0	// ret
+
+// func mulNeon_7x2_mlir_u2h(matrix []byte, in [][]byte, out [][]byte, start int, n int)
+// The frame holds the 624 bytes of stack the kernel reaches below the pointer it is
+// entered with. The glue moves the pointer up 640 bytes before the call, so that
+// all of that stack is inside the frame, and 128 more is there for the register
+// save of the prologue and the alignment.
+TEXT ·mulNeon_7x2_mlir_u2h(SB), $1392-88
+	MOVD	matrix_base+0(FP), R0
+	MOVD	in_base+24(FP), R1
+	MOVD	out_base+48(FP), R2
+	MOVD	start+72(FP), R3
+	MOVD	n+80(FP), R4
+	ADD	$640, RSP
+	CALL	·mulNeon_7x2_mlir_u2hKernel(SB)
+	SUB	$640, RSP
+	RET
+
+// The machine code llc wrote for mulNeon_8x2_mlir_u1h of neon.mlir: 676 bytes of code and 0
+// of constant pool, entered with the arguments in R0 to R4 of the Arm procedure call
+// standard, and 432 bytes of stack below the pointer it is entered with.
+TEXT ·mulNeon_8x2_mlir_u1hKernel(SB), NOSPLIT|NOFRAME, $0-0
+	WORD	$0xd344fc88	// lsr x8, x4, #4
+	WORD	$0xb40014e8	// cbz x8, 0x2a0 <.text+0x2a0>
+	WORD	$0xd10643ff	// sub sp, sp, #0x190
+	WORD	$0x3dc00001	// ldr q1, [x0]
+	WORD	$0x3dc00800	// ldr q0, [x0, #0x20]
+	WORD	$0x6d143bef	// stp d15, d14, [sp, #0x140]
+	WORD	$0x6d1533ed	// stp d13, d12, [sp, #0x150]
+	WORD	$0xaa1f03e9	// mov x9, xzr
+	WORD	$0x6d162beb	// stp d11, d10, [sp, #0x160]
+	WORD	$0x3dc0a01c	// ldr q28, [x0, #0x280]
+	WORD	$0x6d1723e9	// stp d9, d8, [sp, #0x170]
+	WORD	$0x3dc0a81d	// ldr q29, [x0, #0x2a0]
+	WORD	$0x3dc0b01e	// ldr q30, [x0, #0x2c0]
+	WORD	$0x3dc0b81f	// ldr q31, [x0, #0x2e0]
+	WORD	$0x3dc0c008	// ldr q8, [x0, #0x300]
+	WORD	$0x3dc0c809	// ldr q9, [x0, #0x320]
+	WORD	$0x3dc0d00a	// ldr q10, [x0, #0x340]
+	WORD	$0x3dc0d80b	// ldr q11, [x0, #0x360]
+	WORD	$0x3dc0e00c	// ldr q12, [x0, #0x380]
+	WORD	$0x3dc0e80d	// ldr q13, [x0, #0x3a0]
+	WORD	$0xf900c3fd	// str x29, [sp, #0x180]
+	WORD	$0x3dc0f00e	// ldr q14, [x0, #0x3c0]
+	WORD	$0x3dc0f80f	// ldr q15, [x0, #0x3e0]
+	WORD	$0xf940002a	// ldr x10, [x1]
+	WORD	$0x8b03014a	// add x10, x10, x3
+	WORD	$0xad0907e0	// stp q0, q1, [sp, #0x120]
+	WORD	$0x3dc01001	// ldr q1, [x0, #0x40]
+	WORD	$0x3dc01800	// ldr q0, [x0, #0x60]
+	WORD	$0xf9400c2b	// ldr x11, [x1, #0x18]
+	WORD	$0xf940182c	// ldr x12, [x1, #0x30]
+	WORD	$0xf940242d	// ldr x13, [x1, #0x48]
+	WORD	$0xf940302e	// ldr x14, [x1, #0x60]
+	WORD	$0x8b03016b	// add x11, x11, x3
+	WORD	$0x8b03018c	// add x12, x12, x3
+	WORD	$0x8b0301ad	// add x13, x13, x3
+	WORD	$0x8b0301ce	// add x14, x14, x3
+	WORD	$0xad0807e0	// stp q0, q1, [sp, #0x100]
+	WORD	$0x3dc02001	// ldr q1, [x0, #0x80]
+	WORD	$0x3dc02800	// ldr q0, [x0, #0xa0]
+	WORD	$0xf9403c2f	// ldr x15, [x1, #0x78]
+	WORD	$0xf9404830	// ldr x16, [x1, #0x90]
+	WORD	$0xf9405431	// ldr x17, [x1, #0xa8]
+	WORD	$0xf9400041	// ldr x1, [x2]
+	WORD	$0xf9400c42	// ldr x2, [x2, #0x18]
+	WORD	$0x8b0301ef	// add x15, x15, x3
+	WORD	$0x8b030210	// add x16, x16, x3
+	WORD	$0x8b030231	// add x17, x17, x3
+	WORD	$0x8b030021	// add x1, x1, x3
+	WORD	$0x8b030042	// add x2, x2, x3
+	WORD	$0xad0707e0	// stp q0, q1, [sp, #0xe0]
+	WORD	$0x3dc03001	// ldr q1, [x0, #0xc0]
+	WORD	$0x3dc03800	// ldr q0, [x0, #0xe0]
+	WORD	$0xad0607e0	// stp q0, q1, [sp, #0xc0]
+	WORD	$0x3dc04001	// ldr q1, [x0, #0x100]
+	WORD	$0x3dc04800	// ldr q0, [x0, #0x120]
+	WORD	$0xad0507e0	// stp q0, q1, [sp, #0xa0]
+	WORD	$0x3dc05001	// ldr q1, [x0, #0x140]
+	WORD	$0x3dc05800	// ldr q0, [x0, #0x160]
+	WORD	$0xad0407e0	// stp q0, q1, [sp, #0x80]
+	WORD	$0x3dc06001	// ldr q1, [x0, #0x180]
+	WORD	$0x3dc06800	// ldr q0, [x0, #0x1a0]
+	WORD	$0xad0307e0	// stp q0, q1, [sp, #0x60]
+	WORD	$0x3dc07001	// ldr q1, [x0, #0x1c0]
+	WORD	$0x3dc07800	// ldr q0, [x0, #0x1e0]
+	WORD	$0xad0207e0	// stp q0, q1, [sp, #0x40]
+	WORD	$0x3dc08001	// ldr q1, [x0, #0x200]
+	WORD	$0x3dc08800	// ldr q0, [x0, #0x220]
+	WORD	$0xad0107e0	// stp q0, q1, [sp, #0x20]
+	WORD	$0x3dc09001	// ldr q1, [x0, #0x240]
+	WORD	$0x3dc09800	// ldr q0, [x0, #0x260]
+	WORD	$0xad0007e0	// stp q0, q1, [sp]
+	WORD	$0x4f00e5e0	// movi v0.16b, #0xf
+	WORD	$0xd37ced20	// lsl x0, x9, #4
+	WORD	$0xad4967fa	// ldp q26, q25, [sp, #0x120]
+	WORD	$0x3dc03ffb	// ldr q27, [sp, #0xf0]
+	WORD	$0x91000529	// add x9, x9, #0x1
+	WORD	$0xeb09011f	// cmp x8, x9
+	WORD	$0x3ce06942	// ldr q2, [x10, x0]
+	WORD	$0x3ce06963	// ldr q3, [x11, x0]
+	WORD	$0x3ce06984	// ldr q4, [x12, x0]
+	WORD	$0x6f0c0441	// ushr v1.16b, v2.16b, #0x4
+	WORD	$0x4e201c42	// and v2.16b, v2.16b, v0.16b
+	WORD	$0x6f0c0472	// ushr v18.16b, v3.16b, #0x4
+	WORD	$0x4e201c63	// and v3.16b, v3.16b, v0.16b
+	WORD	$0x6f0c0493	// ushr v19.16b, v4.16b, #0x4
+	WORD	$0x4e201c84	// and v4.16b, v4.16b, v0.16b
+	WORD	$0x3ce069a5	// ldr q5, [x13, x0]
+	WORD	$0x6f0c04b4	// ushr v20.16b, v5.16b, #0x4
+	WORD	$0x4e201ca5	// and v5.16b, v5.16b, v0.16b
+	WORD	$0x3ce069c6	// ldr q6, [x14, x0]
+	WORD	$0x3ce069e7	// ldr q7, [x15, x0]
+	WORD	$0x3ce06a10	// ldr q16, [x16, x0]
+	WORD	$0x3ce06a31	// ldr q17, [x17, x0]
+	WORD	$0x6f0c04d5	// ushr v21.16b, v6.16b, #0x4
+	WORD	$0x4e201cc6	// and v6.16b, v6.16b, v0.16b
+	WORD	$0x6f0c04f6	// ushr v22.16b, v7.16b, #0x4
+	WORD	$0x4e201ce7	// and v7.16b, v7.16b, v0.16b
+	WORD	$0x6f0c0617	// ushr v23.16b, v16.16b, #0x4
+	WORD	$0x4e201e10	// and v16.16b, v16.16b, v0.16b
+	WORD	$0x6f0c0638	// ushr v24.16b, v17.16b, #0x4
+	WORD	$0x4e201e31	// and v17.16b, v17.16b, v0.16b
+	WORD	$0x4e020339	// tbl v25.16b, { v25.16b }, v2.16b
+	WORD	$0x4e01035a	// tbl v26.16b, { v26.16b }, v1.16b
+	WORD	$0x4e03037b	// tbl v27.16b, { v27.16b }, v3.16b
+	WORD	$0x6e391f59	// eor v25.16b, v26.16b, v25.16b
+	WORD	$0x3dc03bfa	// ldr q26, [sp, #0xe0]
+	WORD	$0x4e12035a	// tbl v26.16b, { v26.16b }, v18.16b
+	WORD	$0xce1b6b39	// eor3 v25.16b, v25.16b, v27.16b, v26.16b
+	WORD	$0xad456bfb	// ldp q27, q26, [sp, #0xa0]
+	WORD	$0x4e04035a	// tbl v26.16b, { v26.16b }, v4.16b
+	WORD	$0x4e13037b	// tbl v27.16b, { v27.16b }, v19.16b
+	WORD	$0xce1a6f39	// eor3 v25.16b, v25.16b, v26.16b, v27.16b
+	WORD	$0xad436bfb	// ldp q27, q26, [sp, #0x60]
+	WORD	$0x4e05035a	// tbl v26.16b, { v26.16b }, v5.16b
+	WORD	$0x4e14037b	// tbl v27.16b, { v27.16b }, v20.16b
+	WORD	$0xce1a6f39	// eor3 v25.16b, v25.16b, v26.16b, v27.16b
+	WORD	$0xad416bfb	// ldp q27, q26, [sp, #0x20]
+	WORD	$0x4e06035a	// tbl v26.16b, { v26.16b }, v6.16b
+	WORD	$0x4e15037b	// tbl v27.16b, { v27.16b }, v21.16b
+	WORD	$0xce1a6f39	// eor3 v25.16b, v25.16b, v26.16b, v27.16b
+	WORD	$0x4e07039a	// tbl v26.16b, { v28.16b }, v7.16b
+	WORD	$0x4e1603bb	// tbl v27.16b, { v29.16b }, v22.16b
+	WORD	$0xce1a6f39	// eor3 v25.16b, v25.16b, v26.16b, v27.16b
+	WORD	$0x4e10011a	// tbl v26.16b, { v8.16b }, v16.16b
+	WORD	$0x4e17013b	// tbl v27.16b, { v9.16b }, v23.16b
+	WORD	$0xce1a6f39	// eor3 v25.16b, v25.16b, v26.16b, v27.16b
+	WORD	$0x4e11019a	// tbl v26.16b, { v12.16b }, v17.16b
+	WORD	$0x4e1801bb	// tbl v27.16b, { v13.16b }, v24.16b
+	WORD	$0xce1a6f39	// eor3 v25.16b, v25.16b, v26.16b, v27.16b
+	WORD	$0xad486ffa	// ldp q26, q27, [sp, #0x100]
+	WORD	$0x3ca06839	// str q25, [x1, x0]
+	WORD	$0x4e020362	// tbl v2.16b, { v27.16b }, v2.16b
+	WORD	$0x4e010341	// tbl v1.16b, { v26.16b }, v1.16b
+	WORD	$0x6e221c21	// eor v1.16b, v1.16b, v2.16b
+	WORD	$0x3dc037e2	// ldr q2, [sp, #0xd0]
+	WORD	$0x4e030042	// tbl v2.16b, { v2.16b }, v3.16b
+	WORD	$0x3dc033e3	// ldr q3, [sp, #0xc0]
+	WORD	$0x4e120063	// tbl v3.16b, { v3.16b }, v18.16b
+	WORD	$0xce020c21	// eor3 v1.16b, v1.16b, v2.16b, v3.16b
+	WORD	$0xad440be3	// ldp q3, q2, [sp, #0x80]
+	WORD	$0x4e040042	// tbl v2.16b, { v2.16b }, v4.16b
+	WORD	$0x4e130063	// tbl v3.16b, { v3.16b }, v19.16b
+	WORD	$0xce020c21	// eor3 v1.16b, v1.16b, v2.16b, v3.16b
+	WORD	$0xad420be3	// ldp q3, q2, [sp, #0x40]
+	WORD	$0x4e050042	// tbl v2.16b, { v2.16b }, v5.16b
+	WORD	$0x4e140063	// tbl v3.16b, { v3.16b }, v20.16b
+	WORD	$0xce020c21	// eor3 v1.16b, v1.16b, v2.16b, v3.16b
+	WORD	$0xad400be3	// ldp q3, q2, [sp]
+	WORD	$0x4e060042	// tbl v2.16b, { v2.16b }, v6.16b
+	WORD	$0x4e150063	// tbl v3.16b, { v3.16b }, v21.16b
+	WORD	$0xce020c21	// eor3 v1.16b, v1.16b, v2.16b, v3.16b
+	WORD	$0x4e0703c2	// tbl v2.16b, { v30.16b }, v7.16b
+	WORD	$0x4e1603e3	// tbl v3.16b, { v31.16b }, v22.16b
+	WORD	$0xce020c21	// eor3 v1.16b, v1.16b, v2.16b, v3.16b
+	WORD	$0x4e100142	// tbl v2.16b, { v10.16b }, v16.16b
+	WORD	$0x4e170163	// tbl v3.16b, { v11.16b }, v23.16b
+	WORD	$0xce020c21	// eor3 v1.16b, v1.16b, v2.16b, v3.16b
+	WORD	$0x4e1101c2	// tbl v2.16b, { v14.16b }, v17.16b
+	WORD	$0x4e1801e3	// tbl v3.16b, { v15.16b }, v24.16b
+	WORD	$0xce020c21	// eor3 v1.16b, v1.16b, v2.16b, v3.16b
+	WORD	$0x3ca06841	// str q1, [x2, x0]
+	WORD	$0x54fff4e1	// b.ne 0x120 <.text+0x120>
+	WORD	$0x6d5723e9	// ldp d9, d8, [sp, #0x170]
+	WORD	$0x6d562beb	// ldp d11, d10, [sp, #0x160]
+	WORD	$0x6d5533ed	// ldp d13, d12, [sp, #0x150]
+	WORD	$0x6d543bef	// ldp d15, d14, [sp, #0x140]
+	WORD	$0xf940c3fd	// ldr x29, [sp, #0x180]
+	WORD	$0x910643ff	// add sp, sp, #0x190
+	WORD	$0xd65f03c0	// ret
+
+// func mulNeon_8x2_mlir_u1h(matrix []byte, in [][]byte, out [][]byte, start int, n int)
+// The frame holds the 432 bytes of stack the kernel reaches below the pointer it is
+// entered with. The glue moves the pointer up 448 bytes before the call, so that
+// all of that stack is inside the frame, and 128 more is there for the register
+// save of the prologue and the alignment.
+TEXT ·mulNeon_8x2_mlir_u1h(SB), $1008-88
+	MOVD	matrix_base+0(FP), R0
+	MOVD	in_base+24(FP), R1
+	MOVD	out_base+48(FP), R2
+	MOVD	start+72(FP), R3
+	MOVD	n+80(FP), R4
+	ADD	$448, RSP
+	CALL	·mulNeon_8x2_mlir_u1hKernel(SB)
+	SUB	$448, RSP
+	RET
+
+// The machine code llc wrote for mulNeon_9x2_mlir_u2h of neon.mlir: 1172 bytes of code and 0
+// of constant pool, entered with the arguments in R0 to R4 of the Arm procedure call
+// standard, and 832 bytes of stack below the pointer it is entered with.
+TEXT ·mulNeon_9x2_mlir_u2hKernel(SB), NOSPLIT|NOFRAME, $0-0
+	WORD	$0xd345fc88	// lsr x8, x4, #5
+	WORD	$0xb4002468	// cbz x8, 0x490 <.text+0x490>
+	WORD	$0x6dbb3bef	// stp d15, d14, [sp, #-0x50]!
+	WORD	$0x6d0133ed	// stp d13, d12, [sp, #0x10]
+	WORD	$0x6d022beb	// stp d11, d10, [sp, #0x20]
+	WORD	$0x6d0323e9	// stp d9, d8, [sp, #0x30]
+	WORD	$0xf90023fd	// str x29, [sp, #0x40]
+	WORD	$0xd10b43ff	// sub sp, sp, #0x2d0
+	WORD	$0x3dc00001	// ldr q1, [x0]
+	WORD	$0x3dc00800	// ldr q0, [x0, #0x20]
+	WORD	$0x3dc01802	// ldr q2, [x0, #0x60]
+	WORD	$0xad1007e0	// stp q0, q1, [sp, #0x200]
+	WORD	$0x3dc01001	// ldr q1, [x0, #0x40]
+	WORD	$0x3dc02000	// ldr q0, [x0, #0x80]
+	WORD	$0xf9400029	// ldr x9, [x1]
+	WORD	$0xf9400c2a	// ldr x10, [x1, #0x18]
+	WORD	$0xf940182b	// ldr x11, [x1, #0x30]
+	WORD	$0xf940242c	// ldr x12, [x1, #0x48]
+	WORD	$0xf940302d	// ldr x13, [x1, #0x60]
+	WORD	$0xf9403c2e	// ldr x14, [x1, #0x78]
+	WORD	$0xf940482f	// ldr x15, [x1, #0x90]
+	WORD	$0xf9405430	// ldr x16, [x1, #0xa8]
+	WORD	$0xf9406031	// ldr x17, [x1, #0xc0]
+	WORD	$0xf9400041	// ldr x1, [x2]
+	WORD	$0xf9400c42	// ldr x2, [x2, #0x18]
+	WORD	$0x91004042	// add x2, x2, #0x10
+	WORD	$0xad0f07e0	// stp q0, q1, [sp, #0x1e0]
+	WORD	$0x3dc02801	// ldr q1, [x0, #0xa0]
+	WORD	$0x3dc03000	// ldr q0, [x0, #0xc0]
+	WORD	$0xad0e07e0	// stp q0, q1, [sp, #0x1c0]
+	WORD	$0x3dc03800	// ldr q0, [x0, #0xe0]
+	WORD	$0x3dc04001	// ldr q1, [x0, #0x100]
+	WORD	$0xad158be0	// stp q0, q2, [sp, #0x2b0]
+	WORD	$0x3dc04800	// ldr q0, [x0, #0x120]
+	WORD	$0xad0d07e0	// stp q0, q1, [sp, #0x1a0]
+	WORD	$0x3dc05001	// ldr q1, [x0, #0x140]
+	WORD	$0x3dc05800	// ldr q0, [x0, #0x160]
+	WORD	$0xad0c07e0	// stp q0, q1, [sp, #0x180]
+	WORD	$0x3dc06001	// ldr q1, [x0, #0x180]
+	WORD	$0x3dc06800	// ldr q0, [x0, #0x1a0]
+	WORD	$0xad0b07e0	// stp q0, q1, [sp, #0x160]
+	WORD	$0x3dc07001	// ldr q1, [x0, #0x1c0]
+	WORD	$0x3dc07800	// ldr q0, [x0, #0x1e0]
+	WORD	$0xad0a07e0	// stp q0, q1, [sp, #0x140]
+	WORD	$0x3dc08001	// ldr q1, [x0, #0x200]
+	WORD	$0x3dc08800	// ldr q0, [x0, #0x220]
+	WORD	$0xad0907e0	// stp q0, q1, [sp, #0x120]
+	WORD	$0x3dc09001	// ldr q1, [x0, #0x240]
+	WORD	$0x3dc09800	// ldr q0, [x0, #0x260]
+	WORD	$0xad0807e0	// stp q0, q1, [sp, #0x100]
+	WORD	$0x3dc0a001	// ldr q1, [x0, #0x280]
+	WORD	$0x3dc0a800	// ldr q0, [x0, #0x2a0]
+	WORD	$0xad0707e0	// stp q0, q1, [sp, #0xe0]
+	WORD	$0x3dc0b001	// ldr q1, [x0, #0x2c0]
+	WORD	$0x3dc0b800	// ldr q0, [x0, #0x2e0]
+	WORD	$0xad0607e0	// stp q0, q1, [sp, #0xc0]
+	WORD	$0x3dc0c001	// ldr q1, [x0, #0x300]
+	WORD	$0x3dc0c800	// ldr q0, [x0, #0x320]
+	WORD	$0xad0507e0	// stp q0, q1, [sp, #0xa0]
+	WORD	$0x3dc0d001	// ldr q1, [x0, #0x340]
+	WORD	$0x3dc0d800	// ldr q0, [x0, #0x360]
+	WORD	$0xad0407e0	// stp q0, q1, [sp, #0x80]
+	WORD	$0x3dc0e001	// ldr q1, [x0, #0x380]
+	WORD	$0x3dc0e800	// ldr q0, [x0, #0x3a0]
+	WORD	$0xad0307e0	// stp q0, q1, [sp, #0x60]
+	WORD	$0x3dc0f001	// ldr q1, [x0, #0x3c0]
+	WORD	$0x3dc0f800	// ldr q0, [x0, #0x3e0]
+	WORD	$0xad0207e0	// stp q0, q1, [sp, #0x40]
+	WORD	$0x3dc10001	// ldr q1, [x0, #0x400]
+	WORD	$0x3dc10800	// ldr q0, [x0, #0x420]
+	WORD	$0xad0107e0	// stp q0, q1, [sp, #0x20]
+	WORD	$0x3dc11001	// ldr q1, [x0, #0x440]
+	WORD	$0x3dc11800	// ldr q0, [x0, #0x460]
+	WORD	$0xad0007e0	// stp q0, q1, [sp]
+	WORD	$0x8b030120	// add x0, x9, x3
+	WORD	$0xad5003fc	// ldp q28, q0, [sp, #0x200]
+	WORD	$0x4f00e5e3	// movi v3.16b, #0xf
+	WORD	$0xf1000508	// subs x8, x8, #0x1
+	WORD	$0x91008129	// add x9, x9, #0x20
+	WORD	$0xad401805	// ldp q5, q6, [x0]
+	WORD	$0x8b030140	// add x0, x10, x3
+	WORD	$0x9100814a	// add x10, x10, #0x20
+	WORD	$0xad404007	// ldp q7, q16, [x0]
+	WORD	$0x8b030160	// add x0, x11, x3
+	WORD	$0x9100816b	// add x11, x11, #0x20
+	WORD	$0xad404811	// ldp q17, q18, [x0]
+	WORD	$0x8b030180	// add x0, x12, x3
+	WORD	$0x9100818c	// add x12, x12, #0x20
+	WORD	$0xad40641e	// ldp q30, q25, [x0]
+	WORD	$0x8b0301a0	// add x0, x13, x3
+	WORD	$0x910081ad	// add x13, x13, #0x20
+	WORD	$0x6f0c04c1	// ushr v1.16b, v6.16b, #0x4
+	WORD	$0x4e231cc6	// and v6.16b, v6.16b, v3.16b
+	WORD	$0x4e231e04	// and v4.16b, v16.16b, v3.16b
+	WORD	$0x6f0c0602	// ushr v2.16b, v16.16b, #0x4
+	WORD	$0xad40681b	// ldp q27, q26, [x0]
+	WORD	$0x8b0301c0	// add x0, x14, x3
+	WORD	$0x910081ce	// add x14, x14, #0x20
+	WORD	$0x4e231cb4	// and v20.16b, v5.16b, v3.16b
+	WORD	$0x4e06000b	// tbl v11.16b, { v0.16b }, v6.16b
+	WORD	$0x4e01038c	// tbl v12.16b, { v28.16b }, v1.16b
+	WORD	$0x6f0c04b3	// ushr v19.16b, v5.16b, #0x4
+	WORD	$0x3dc07fe5	// ldr q5, [sp, #0x1f0]
+	WORD	$0x6f0c0650	// ushr v16.16b, v18.16b, #0x4
+	WORD	$0xad1487e4	// stp q4, q1, [sp, #0x290]
+	WORD	$0x6f0c04f5	// ushr v21.16b, v7.16b, #0x4
+	WORD	$0x4e231cf6	// and v22.16b, v7.16b, v3.16b
+	WORD	$0x3dc073e7	// ldr q7, [sp, #0x1c0]
+	WORD	$0x4e140009	// tbl v9.16b, { v0.16b }, v20.16b
+	WORD	$0x4e13038a	// tbl v10.16b, { v28.16b }, v19.16b
+	WORD	$0xad4e83e1	// ldp q1, q0, [sp, #0x1d0]
+	WORD	$0x6f0c0637	// ushr v23.16b, v17.16b, #0x4
+	WORD	$0x4e231e38	// and v24.16b, v17.16b, v3.16b
+	WORD	$0x4e231e51	// and v17.16b, v18.16b, v3.16b
+	WORD	$0x6e2b1d8b	// eor v11.16b, v12.16b, v11.16b
+	WORD	$0x4e231f32	// and v18.16b, v25.16b, v3.16b
+	WORD	$0x3d809bf0	// str q16, [sp, #0x260]
+	WORD	$0xad40701d	// ldp q29, q28, [x0]
+	WORD	$0x8b0301e0	// add x0, x15, x3
+	WORD	$0x910081ef	// add x15, x15, #0x20
+	WORD	$0xad407c08	// ldp q8, q31, [x0]
+	WORD	$0x8b030200	// add x0, x16, x3
+	WORD	$0x91008210	// add x16, x16, #0x20
+	WORD	$0x6e291d49	// eor v9.16b, v10.16b, v9.16b
+	WORD	$0xad138bf1	// stp q17, q2, [sp, #0x270]
+	WORD	$0x4e16000d	// tbl v13.16b, { v0.16b }, v22.16b
+	WORD	$0x4e04000f	// tbl v15.16b, { v0.16b }, v4.16b
+	WORD	$0x4e1400b4	// tbl v20.16b, { v5.16b }, v20.16b
+	WORD	$0x6f0c0724	// ushr v4.16b, v25.16b, #0x4
+	WORD	$0x4e0600a6	// tbl v6.16b, { v5.16b }, v6.16b
+	WORD	$0x3dc0abe5	// ldr q5, [sp, #0x2a0]
+	WORD	$0x4e1600f6	// tbl v22.16b, { v7.16b }, v22.16b
+	WORD	$0x4e15002e	// tbl v14.16b, { v1.16b }, v21.16b
+	WORD	$0xad124be4	// stp q4, q18, [sp, #0x240]
+	WORD	$0xce0d392d	// eor3 v13.16b, v9.16b, v13.16b, v14.16b
+	WORD	$0x4e02002e	// tbl v14.16b, { v1.16b }, v2.16b
+	WORD	$0xad5583e1	// ldp q1, q0, [sp, #0x2b0]
+	WORD	$0xad40240a	// ldp q10, q9, [x0]
+	WORD	$0x8b030220	// add x0, x17, x3
+	WORD	$0x91008231	// add x17, x17, #0x20
+	WORD	$0xce0f396e	// eor3 v14.16b, v11.16b, v15.16b, v14.16b
+	WORD	$0x6f0c07cf	// ushr v15.16b, v30.16b, #0x4
+	WORD	$0x4e231fde	// and v30.16b, v30.16b, v3.16b
+	WORD	$0x4e130013	// tbl v19.16b, { v0.16b }, v19.16b
+	WORD	$0x6e341e60	// eor v0.16b, v19.16b, v20.16b
+	WORD	$0x4e150035	// tbl v21.16b, { v1.16b }, v21.16b
+	WORD	$0xad4a4ff4	// ldp q20, q19, [sp, #0x140]
+	WORD	$0xad402c0c	// ldp q12, q11, [x0]
+	WORD	$0x8b030020	// add x0, x1, x3
+	WORD	$0x91008021	// add x1, x1, #0x20
+	WORD	$0xce165402	// eor3 v2.16b, v0.16b, v22.16b, v21.16b
+	WORD	$0xad4d03e1	// ldp q1, q0, [sp, #0x1a0]
+	WORD	$0x4e180015	// tbl v21.16b, { v0.16b }, v24.16b
+	WORD	$0x4e170036	// tbl v22.16b, { v1.16b }, v23.16b
+	WORD	$0xce1559b9	// eor3 v25.16b, v13.16b, v21.16b, v22.16b
+	WORD	$0x4e110015	// tbl v21.16b, { v0.16b }, v17.16b
+	WORD	$0x4e100036	// tbl v22.16b, { v1.16b }, v16.16b
+	WORD	$0x6f0c0750	// ushr v16.16b, v26.16b, #0x4
+	WORD	$0x4e231f51	// and v17.16b, v26.16b, v3.16b
+	WORD	$0xce1559cd	// eor3 v13.16b, v14.16b, v21.16b, v22.16b
+	WORD	$0xad4c57f6	// ldp q22, q21, [sp, #0x180]
+	WORD	$0x6f0c076e	// ushr v14.16b, v27.16b, #0x4
+	WORD	$0x4e231f7b	// and v27.16b, v27.16b, v3.16b
+	WORD	$0xad1147f0	// stp q16, q17, [sp, #0x220]
+	WORD	$0x4e1802b8	// tbl v24.16b, { v21.16b }, v24.16b
+	WORD	$0x4e1702d7	// tbl v23.16b, { v22.16b }, v23.16b
+	WORD	$0xce185c40	// eor3 v0.16b, v2.16b, v24.16b, v23.16b
+	WORD	$0xad4b0bfa	// ldp q26, q2, [sp, #0x160]
+	WORD	$0x4e1e0057	// tbl v23.16b, { v2.16b }, v30.16b
+	WORD	$0x4e0f0358	// tbl v24.16b, { v26.16b }, v15.16b
+	WORD	$0xce176339	// eor3 v25.16b, v25.16b, v23.16b, v24.16b
+	WORD	$0x4e120057	// tbl v23.16b, { v2.16b }, v18.16b
+	WORD	$0x4e040358	// tbl v24.16b, { v26.16b }, v4.16b
+	WORD	$0xce1761ba	// eor3 v26.16b, v13.16b, v23.16b, v24.16b
+	WORD	$0x6f0c0797	// ushr v23.16b, v28.16b, #0x4
+	WORD	$0x4e231f98	// and v24.16b, v28.16b, v3.16b
+	WORD	$0x4e1e027c	// tbl v28.16b, { v19.16b }, v30.16b
+	WORD	$0x4e0f029e	// tbl v30.16b, { v20.16b }, v15.16b
+	WORD	$0x6f0c07ad	// ushr v13.16b, v29.16b, #0x4
+	WORD	$0x4e231fbd	// and v29.16b, v29.16b, v3.16b
+	WORD	$0xce1c7801	// eor3 v1.16b, v0.16b, v28.16b, v30.16b
+	WORD	$0xad493fe0	// ldp q0, q15, [sp, #0x120]
+	WORD	$0x4e1b01fc	// tbl v28.16b, { v15.16b }, v27.16b
+	WORD	$0x4e0e001e	// tbl v30.16b, { v0.16b }, v14.16b
+	WORD	$0xce1c7b3c	// eor3 v28.16b, v25.16b, v28.16b, v30.16b
+	WORD	$0x4e1101f9	// tbl v25.16b, { v15.16b }, v17.16b
+	WORD	$0xad4847f2	// ldp q18, q17, [sp, #0x100]
+	WORD	$0x4e10001e	// tbl v30.16b, { v0.16b }, v16.16b
+	WORD	$0xad4643e4	// ldp q4, q16, [sp, #0xc0]
+	WORD	$0x6f0c050f	// ushr v15.16b, v8.16b, #0x4
+	WORD	$0x4e231d08	// and v8.16b, v8.16b, v3.16b
+	WORD	$0xce197b5e	// eor3 v30.16b, v26.16b, v25.16b, v30.16b
+	WORD	$0x6f0c07f9	// ushr v25.16b, v31.16b, #0x4
+	WORD	$0x4e231ffa	// and v26.16b, v31.16b, v3.16b
+	WORD	$0x4e1b023b	// tbl v27.16b, { v17.16b }, v27.16b
+	WORD	$0x4e0e025f	// tbl v31.16b, { v18.16b }, v14.16b
+	WORD	$0xce1b7c20	// eor3 v0.16b, v1.16b, v27.16b, v31.16b
+	WORD	$0xad4707ee	// ldp q14, q1, [sp, #0xe0]
+	WORD	$0x4e1d003b	// tbl v27.16b, { v1.16b }, v29.16b
+	WORD	$0x4e1d021d	// tbl v29.16b, { v16.16b }, v29.16b
+	WORD	$0x4e0d01df	// tbl v31.16b, { v14.16b }, v13.16b
+	WORD	$0x4e0d008d	// tbl v13.16b, { v4.16b }, v13.16b
+	WORD	$0xce1b7f9b	// eor3 v27.16b, v28.16b, v27.16b, v31.16b
+	WORD	$0x4e18003c	// tbl v28.16b, { v1.16b }, v24.16b
+	WORD	$0x4e1701df	// tbl v31.16b, { v14.16b }, v23.16b
+	WORD	$0xce1d3401	// eor3 v1.16b, v0.16b, v29.16b, v13.16b
+	WORD	$0xad453be0	// ldp q0, q14, [sp, #0xa0]
+	WORD	$0xce1c7fdc	// eor3 v28.16b, v30.16b, v28.16b, v31.16b
+	WORD	$0x6f0c055e	// ushr v30.16b, v10.16b, #0x4
+	WORD	$0x4e231d5f	// and v31.16b, v10.16b, v3.16b
+	WORD	$0x6f0c052a	// ushr v10.16b, v9.16b, #0x4
+	WORD	$0x4e231d29	// and v9.16b, v9.16b, v3.16b
+	WORD	$0x4e0801dd	// tbl v29.16b, { v14.16b }, v8.16b
+	WORD	$0x4e0f000d	// tbl v13.16b, { v0.16b }, v15.16b
+	WORD	$0xce1d377b	// eor3 v27.16b, v27.16b, v29.16b, v13.16b
+	WORD	$0x4e1a01dd	// tbl v29.16b, { v14.16b }, v26.16b
+	WORD	$0x4e19000d	// tbl v13.16b, { v0.16b }, v25.16b
+	WORD	$0xce1d379c	// eor3 v28.16b, v28.16b, v29.16b, v13.16b
+	WORD	$0x6f0c059d	// ushr v29.16b, v12.16b, #0x4
+	WORD	$0x4e231d8c	// and v12.16b, v12.16b, v3.16b
+	WORD	$0x6f0c056d	// ushr v13.16b, v11.16b, #0x4
+	WORD	$0x4e231d6b	// and v11.16b, v11.16b, v3.16b
+	WORD	$0xad440be3	// ldp q3, q2, [sp, #0x80]
+	WORD	$0x4e080048	// tbl v8.16b, { v2.16b }, v8.16b
+	WORD	$0x4e0f006e	// tbl v14.16b, { v3.16b }, v15.16b
+	WORD	$0xce083820	// eor3 v0.16b, v1.16b, v8.16b, v14.16b
+	WORD	$0xad4307ef	// ldp q15, q1, [sp, #0x60]
+	WORD	$0x4e1f0028	// tbl v8.16b, { v1.16b }, v31.16b
+	WORD	$0x4e1e01ee	// tbl v14.16b, { v15.16b }, v30.16b
+	WORD	$0xce083b7b	// eor3 v27.16b, v27.16b, v8.16b, v14.16b
+	WORD	$0x4e090028	// tbl v8.16b, { v1.16b }, v9.16b
+	WORD	$0x4e0a01ee	// tbl v14.16b, { v15.16b }, v10.16b
+	WORD	$0xad4107ef	// ldp q15, q1, [sp, #0x20]
+	WORD	$0xce083b9c	// eor3 v28.16b, v28.16b, v8.16b, v14.16b
+	WORD	$0x4e0c0028	// tbl v8.16b, { v1.16b }, v12.16b
+	WORD	$0x4e1d01ee	// tbl v14.16b, { v15.16b }, v29.16b
+	WORD	$0xce083b7b	// eor3 v27.16b, v27.16b, v8.16b, v14.16b
+	WORD	$0x4e0b0028	// tbl v8.16b, { v1.16b }, v11.16b
+	WORD	$0x4e0d01ee	// tbl v14.16b, { v15.16b }, v13.16b
+	WORD	$0xce083b9c	// eor3 v28.16b, v28.16b, v8.16b, v14.16b
+	WORD	$0xad4207e8	// ldp q8, q1, [sp, #0x40]
+	WORD	$0x4e1f003f	// tbl v31.16b, { v1.16b }, v31.16b
+	WORD	$0x4e1e011e	// tbl v30.16b, { v8.16b }, v30.16b
+	WORD	$0xad00701b	// stp q27, q28, [x0]
+	WORD	$0x8b030040	// add x0, x2, x3
+	WORD	$0x91008042	// add x2, x2, #0x20
+	WORD	$0xce1f7800	// eor3 v0.16b, v0.16b, v31.16b, v30.16b
+	WORD	$0x3dc007ff	// ldr q31, [sp, #0x10]
+	WORD	$0x4e0c03fe	// tbl v30.16b, { v31.16b }, v12.16b
+	WORD	$0x3dc003ec	// ldr q12, [sp]
+	WORD	$0x4e1d019d	// tbl v29.16b, { v12.16b }, v29.16b
+	WORD	$0xce1e7400	// eor3 v0.16b, v0.16b, v30.16b, v29.16b
+	WORD	$0xad55fbfd	// ldp q29, q30, [sp, #0x2b0]
+	WORD	$0x4e0503c5	// tbl v5.16b, { v30.16b }, v5.16b
+	WORD	$0x6e261ca5	// eor v5.16b, v5.16b, v6.16b
+	WORD	$0x3dc0a7e6	// ldr q6, [sp, #0x290]
+	WORD	$0x4e0600e6	// tbl v6.16b, { v7.16b }, v6.16b
+	WORD	$0x3dc0a3e7	// ldr q7, [sp, #0x280]
+	WORD	$0x4e0703a7	// tbl v7.16b, { v29.16b }, v7.16b
+	WORD	$0xce061ca5	// eor3 v5.16b, v5.16b, v6.16b, v7.16b
+	WORD	$0xad531be7	// ldp q7, q6, [sp, #0x260]
+	WORD	$0x4e0602a6	// tbl v6.16b, { v21.16b }, v6.16b
+	WORD	$0x4e0702c7	// tbl v7.16b, { v22.16b }, v7.16b
+	WORD	$0xce061ca5	// eor3 v5.16b, v5.16b, v6.16b, v7.16b
+	WORD	$0xad521be7	// ldp q7, q6, [sp, #0x240]
+	WORD	$0x4e060266	// tbl v6.16b, { v19.16b }, v6.16b
+	WORD	$0x4e070287	// tbl v7.16b, { v20.16b }, v7.16b
+	WORD	$0xce061ca5	// eor3 v5.16b, v5.16b, v6.16b, v7.16b
+	WORD	$0xad511be7	// ldp q7, q6, [sp, #0x220]
+	WORD	$0x4e060226	// tbl v6.16b, { v17.16b }, v6.16b
+	WORD	$0x4e070247	// tbl v7.16b, { v18.16b }, v7.16b
+	WORD	$0xce061ca5	// eor3 v5.16b, v5.16b, v6.16b, v7.16b
+	WORD	$0x4e180206	// tbl v6.16b, { v16.16b }, v24.16b
+	WORD	$0x4e170087	// tbl v7.16b, { v4.16b }, v23.16b
+	WORD	$0xce061ca5	// eor3 v5.16b, v5.16b, v6.16b, v7.16b
+	WORD	$0x4e1a0046	// tbl v6.16b, { v2.16b }, v26.16b
+	WORD	$0x4e190067	// tbl v7.16b, { v3.16b }, v25.16b
+	WORD	$0xce061ca5	// eor3 v5.16b, v5.16b, v6.16b, v7.16b
+	WORD	$0x4e090026	// tbl v6.16b, { v1.16b }, v9.16b
+	WORD	$0x4e0a0107	// tbl v7.16b, { v8.16b }, v10.16b
+	WORD	$0xce061ca5	// eor3 v5.16b, v5.16b, v6.16b, v7.16b
+	WORD	$0x4e0b03e6	// tbl v6.16b, { v31.16b }, v11.16b
+	WORD	$0x4e0d0187	// tbl v7.16b, { v12.16b }, v13.16b
+	WORD	$0xce061ca5	// eor3 v5.16b, v5.16b, v6.16b, v7.16b
+	WORD	$0xad3f9400	// stp q0, q5, [x0, #-0x10]
+	WORD	$0x54ffe5a1	// b.ne 0x128 <.text+0x128>
+	WORD	$0x910b43ff	// add sp, sp, #0x2d0
+	WORD	$0x6d4323e9	// ldp d9, d8, [sp, #0x30]
+	WORD	$0x6d422beb	// ldp d11, d10, [sp, #0x20]
+	WORD	$0x6d4133ed	// ldp d13, d12, [sp, #0x10]
+	WORD	$0xf94023fd	// ldr x29, [sp, #0x40]
+	WORD	$0x6cc53bef	// ldp d15, d14, [sp], #0x50
+	WORD	$0xd65f03c0	// ret
+
+// func mulNeon_9x2_mlir_u2h(matrix []byte, in [][]byte, out [][]byte, start int, n int)
+// The frame holds the 832 bytes of stack the kernel reaches below the pointer it is
+// entered with. The glue moves the pointer up 848 bytes before the call, so that
+// all of that stack is inside the frame, and 128 more is there for the register
+// save of the prologue and the alignment.
+TEXT ·mulNeon_9x2_mlir_u2h(SB), $1808-88
+	MOVD	matrix_base+0(FP), R0
+	MOVD	in_base+24(FP), R1
+	MOVD	out_base+48(FP), R2
+	MOVD	start+72(FP), R3
+	MOVD	n+80(FP), R4
+	ADD	$848, RSP
+	CALL	·mulNeon_9x2_mlir_u2hKernel(SB)
+	SUB	$848, RSP
+	RET
+
+// The machine code llc wrote for mulNeon_10x2_mlir_u2h of neon.mlir: 1312 bytes of code and 0
+// of constant pool, entered with the arguments in R0 to R4 of the Arm procedure call
+// standard, and 960 bytes of stack below the pointer it is entered with.
+TEXT ·mulNeon_10x2_mlir_u2hKernel(SB), NOSPLIT|NOFRAME, $0-0
+	WORD	$0xd345fc88	// lsr x8, x4, #5
+	WORD	$0xb40028c8	// cbz x8, 0x51c <.text+0x51c>
+	WORD	$0x6dbb3bef	// stp d15, d14, [sp, #-0x50]!
+	WORD	$0x6d0133ed	// stp d13, d12, [sp, #0x10]
+	WORD	$0x6d022beb	// stp d11, d10, [sp, #0x20]
+	WORD	$0x6d0323e9	// stp d9, d8, [sp, #0x30]
+	WORD	$0xf90023fd	// str x29, [sp, #0x40]
+	WORD	$0xd10d43ff	// sub sp, sp, #0x350
+	WORD	$0x3dc00001	// ldr q1, [x0]
+	WORD	$0x3dc00800	// ldr q0, [x0, #0x20]
+	WORD	$0xf9400044	// ldr x4, [x2]
+	WORD	$0xad1107e0	// stp q0, q1, [sp, #0x220]
+	WORD	$0x3dc01001	// ldr q1, [x0, #0x40]
+	WORD	$0x3dc01800	// ldr q0, [x0, #0x60]
+	WORD	$0xf9400c42	// ldr x2, [x2, #0x18]
+	WORD	$0xf9400029	// ldr x9, [x1]
+	WORD	$0xf9400c2a	// ldr x10, [x1, #0x18]
+	WORD	$0xf940182b	// ldr x11, [x1, #0x30]
+	WORD	$0xf940242c	// ldr x12, [x1, #0x48]
+	WORD	$0xf940302d	// ldr x13, [x1, #0x60]
+	WORD	$0xf9403c2e	// ldr x14, [x1, #0x78]
+	WORD	$0xf940482f	// ldr x15, [x1, #0x90]
+	WORD	$0xf9405430	// ldr x16, [x1, #0xa8]
+	WORD	$0xf9406031	// ldr x17, [x1, #0xc0]
+	WORD	$0xf9406c21	// ldr x1, [x1, #0xd8]
+	WORD	$0x91004042	// add x2, x2, #0x10
+	WORD	$0xad1987e0	// stp q0, q1, [sp, #0x330]
+	WORD	$0x3dc02001	// ldr q1, [x0, #0x80]
+	WORD	$0x3dc02800	// ldr q0, [x0, #0xa0]
+	WORD	$0xad1007e0	// stp q0, q1, [sp, #0x200]
+	WORD	$0x3dc03001	// ldr q1, [x0, #0xc0]
+	WORD	$0x3dc03800	// ldr q0, [x0, #0xe0]
+	WORD	$0xad1887e0	// stp q0, q1, [sp, #0x310]
+	WORD	$0x3dc04001	// ldr q1, [x0, #0x100]
+	WORD	$0x3dc04800	// ldr q0, [x0, #0x120]
+	WORD	$0xad0f07e0	// stp q0, q1, [sp, #0x1e0]
+	WORD	$0x3dc05001	// ldr q1, [x0, #0x140]
+	WORD	$0x3dc05800	// ldr q0, [x0, #0x160]
+	WORD	$0xad0e07e0	// stp q0, q1, [sp, #0x1c0]
+	WORD	$0x3dc06001	// ldr q1, [x0, #0x180]
+	WORD	$0x3dc06800	// ldr q0, [x0, #0x1a0]
+	WORD	$0xad0d07e0	// stp q0, q1, [sp, #0x1a0]
+	WORD	$0x3dc07001	// ldr q1, [x0, #0x1c0]
+	WORD	$0x3dc07800	// ldr q0, [x0, #0x1e0]
+	WORD	$0xad0c07e0	// stp q0, q1, [sp, #0x180]
+	WORD	$0x3dc08001	// ldr q1, [x0, #0x200]
+	WORD	$0x3dc08800	// ldr q0, [x0, #0x220]
+	WORD	$0xad0b07e0	// stp q0, q1, [sp, #0x160]
+	WORD	$0x3dc09001	// ldr q1, [x0, #0x240]
+	WORD	$0x3dc09800	// ldr q0, [x0, #0x260]
+	WORD	$0xad0a07e0	// stp q0, q1, [sp, #0x140]
+	WORD	$0x3dc0a001	// ldr q1, [x0, #0x280]
+	WORD	$0x3dc0a800	// ldr q0, [x0, #0x2a0]
+	WORD	$0xad0907e0	// stp q0, q1, [sp, #0x120]
+	WORD	$0x3dc0b001	// ldr q1, [x0, #0x2c0]
+	WORD	$0x3dc0b800	// ldr q0, [x0, #0x2e0]
+	WORD	$0xad0807e0	// stp q0, q1, [sp, #0x100]
+	WORD	$0x3dc0c001	// ldr q1, [x0, #0x300]
+	WORD	$0x3dc0c800	// ldr q0, [x0, #0x320]
+	WORD	$0xad0707e0	// stp q0, q1, [sp, #0xe0]
+	WORD	$0x3dc0d001	// ldr q1, [x0, #0x340]
+	WORD	$0x3dc0d800	// ldr q0, [x0, #0x360]
+	WORD	$0xad0607e0	// stp q0, q1, [sp, #0xc0]
+	WORD	$0x3dc0e001	// ldr q1, [x0, #0x380]
+	WORD	$0x3dc0e800	// ldr q0, [x0, #0x3a0]
+	WORD	$0xad0507e0	// stp q0, q1, [sp, #0xa0]
+	WORD	$0x3dc0f001	// ldr q1, [x0, #0x3c0]
+	WORD	$0x3dc0f800	// ldr q0, [x0, #0x3e0]
+	WORD	$0xad0407e0	// stp q0, q1, [sp, #0x80]
+	WORD	$0x3dc10001	// ldr q1, [x0, #0x400]
+	WORD	$0x3dc10800	// ldr q0, [x0, #0x420]
+	WORD	$0xad0307e0	// stp q0, q1, [sp, #0x60]
+	WORD	$0x3dc11001	// ldr q1, [x0, #0x440]
+	WORD	$0x3dc11800	// ldr q0, [x0, #0x460]
+	WORD	$0xad0207e0	// stp q0, q1, [sp, #0x40]
+	WORD	$0x3dc12001	// ldr q1, [x0, #0x480]
+	WORD	$0x3dc12800	// ldr q0, [x0, #0x4a0]
+	WORD	$0xad0107e0	// stp q0, q1, [sp, #0x20]
+	WORD	$0x3dc13001	// ldr q1, [x0, #0x4c0]
+	WORD	$0x3dc13800	// ldr q0, [x0, #0x4e0]
+	WORD	$0xad0007e0	// stp q0, q1, [sp]
+	WORD	$0x8b030120	// add x0, x9, x3
+	WORD	$0x4f00e5f3	// movi v19.16b, #0xf
+	WORD	$0xf1000508	// subs x8, x8, #0x1
+	WORD	$0x91008129	// add x9, x9, #0x20
+	WORD	$0xad400400	// ldp q0, q1, [x0]
+	WORD	$0x8b030140	// add x0, x10, x3
+	WORD	$0x9100814a	// add x10, x10, #0x20
+	WORD	$0x6f0c0426	// ushr v6.16b, v1.16b, #0x4
+	WORD	$0x4e331c24	// and v4.16b, v1.16b, v19.16b
+	WORD	$0x6f0c0419	// ushr v25.16b, v0.16b, #0x4
+	WORD	$0x4e331c1a	// and v26.16b, v0.16b, v19.16b
+	WORD	$0xad400400	// ldp q0, q1, [x0]
+	WORD	$0x8b030160	// add x0, x11, x3
+	WORD	$0xad179be4	// stp q4, q6, [sp, #0x2f0]
+	WORD	$0x9100816b	// add x11, x11, #0x20
+	WORD	$0x6f0c0435	// ushr v21.16b, v1.16b, #0x4
+	WORD	$0x4e331c36	// and v22.16b, v1.16b, v19.16b
+	WORD	$0x6f0c041b	// ushr v27.16b, v0.16b, #0x4
+	WORD	$0x4e331c1c	// and v28.16b, v0.16b, v19.16b
+	WORD	$0xad400400	// ldp q0, q1, [x0]
+	WORD	$0x8b030180	// add x0, x12, x3
+	WORD	$0x9100818c	// add x12, x12, #0x20
+	WORD	$0xad16dbf5	// stp q21, q22, [sp, #0x2d0]
+	WORD	$0x6f0c0437	// ushr v23.16b, v1.16b, #0x4
+	WORD	$0x4e331c38	// and v24.16b, v1.16b, v19.16b
+	WORD	$0x6f0c041d	// ushr v29.16b, v0.16b, #0x4
+	WORD	$0x4e331c1e	// and v30.16b, v0.16b, v19.16b
+	WORD	$0xad400800	// ldp q0, q2, [x0]
+	WORD	$0x8b0301a0	// add x0, x13, x3
+	WORD	$0xad1563f7	// stp q23, q24, [sp, #0x2a0]
+	WORD	$0x910081ad	// add x13, x13, #0x20
+	WORD	$0xad404814	// ldp q20, q18, [x0]
+	WORD	$0x8b0301c0	// add x0, x14, x3
+	WORD	$0x910081ce	// add x14, x14, #0x20
+	WORD	$0xad40280e	// ldp q14, q10, [x0]
+	WORD	$0x8b0301e0	// add x0, x15, x3
+	WORD	$0x910081ef	// add x15, x15, #0x20
+	WORD	$0xad40300f	// ldp q15, q12, [x0]
+	WORD	$0x8b030200	// add x0, x16, x3
+	WORD	$0x91008210	// add x16, x16, #0x20
+	WORD	$0x6f0c0449	// ushr v9.16b, v2.16b, #0x4
+	WORD	$0x4e331c4b	// and v11.16b, v2.16b, v19.16b
+	WORD	$0xad403411	// ldp q17, q13, [x0]
+	WORD	$0x8b030220	// add x0, x17, x3
+	WORD	$0x91008231	// add x17, x17, #0x20
+	WORD	$0x6f0c041f	// ushr v31.16b, v0.16b, #0x4
+	WORD	$0x4e331c08	// and v8.16b, v0.16b, v19.16b
+	WORD	$0xad5103e3	// ldp q3, q0, [sp, #0x220]
+	WORD	$0xad142fe9	// stp q9, q11, [sp, #0x280]
+	WORD	$0x4e1a0001	// tbl v1.16b, { v0.16b }, v26.16b
+	WORD	$0x4e040004	// tbl v4.16b, { v0.16b }, v4.16b
+	WORD	$0x4e190062	// tbl v2.16b, { v3.16b }, v25.16b
+	WORD	$0x4e060065	// tbl v5.16b, { v3.16b }, v6.16b
+	WORD	$0xad5003f0	// ldp q16, q0, [sp, #0x200]
+	WORD	$0x4e1c0006	// tbl v6.16b, { v0.16b }, v28.16b
+	WORD	$0x6e211c41	// eor v1.16b, v2.16b, v1.16b
+	WORD	$0xad400803	// ldp q3, q2, [x0]
+	WORD	$0x8b030020	// add x0, x1, x3
+	WORD	$0x6e241ca5	// eor v5.16b, v5.16b, v4.16b
+	WORD	$0x4e160000	// tbl v0.16b, { v0.16b }, v22.16b
+	WORD	$0x6f0c05b6	// ushr v22.16b, v13.16b, #0x4
+	WORD	$0x91008021	// add x1, x1, #0x20
+	WORD	$0x4e1b0207	// tbl v7.16b, { v16.16b }, v27.16b
+	WORD	$0xce061c26	// eor3 v6.16b, v1.16b, v6.16b, v7.16b
+	WORD	$0xad400404	// ldp q4, q1, [x0]
+	WORD	$0x4e150207	// tbl v7.16b, { v16.16b }, v21.16b
+	WORD	$0x4e331e55	// and v21.16b, v18.16b, v19.16b
+	WORD	$0x8b030080	// add x0, x4, x3
+	WORD	$0x91008084	// add x4, x4, #0x20
+	WORD	$0xce001ca0	// eor3 v0.16b, v5.16b, v0.16b, v7.16b
+	WORD	$0x6f0c0685	// ushr v5.16b, v20.16b, #0x4
+	WORD	$0x4e331e87	// and v7.16b, v20.16b, v19.16b
+	WORD	$0x6f0c0654	// ushr v20.16b, v18.16b, #0x4
+	WORD	$0x4e331dd2	// and v18.16b, v14.16b, v19.16b
+	WORD	$0x3d80b3e1	// str q1, [sp, #0x2c0]
+	WORD	$0xad5987f0	// ldp q16, q1, [sp, #0x330]
+	WORD	$0xad1357f4	// stp q20, q21, [sp, #0x260]
+	WORD	$0x4e1a003a	// tbl v26.16b, { v1.16b }, v26.16b
+	WORD	$0x3dc0cbe1	// ldr q1, [sp, #0x320]
+	WORD	$0x4e190219	// tbl v25.16b, { v16.16b }, v25.16b
+	WORD	$0x6f0c05d0	// ushr v16.16b, v14.16b, #0x4
+	WORD	$0x6e3a1f39	// eor v25.16b, v25.16b, v26.16b
+	WORD	$0x4e1c003a	// tbl v26.16b, { v1.16b }, v28.16b
+	WORD	$0x3dc0c7e1	// ldr q1, [sp, #0x310]
+	WORD	$0xad4f73ee	// ldp q14, q28, [sp, #0x1e0]
+	WORD	$0x4e1b003b	// tbl v27.16b, { v1.16b }, v27.16b
+	WORD	$0x4e331d41	// and v1.16b, v10.16b, v19.16b
+	WORD	$0xce1a6f3b	// eor3 v27.16b, v25.16b, v26.16b, v27.16b
+	WORD	$0x4e1e0399	// tbl v25.16b, { v28.16b }, v30.16b
+	WORD	$0x4e1d01da	// tbl v26.16b, { v14.16b }, v29.16b
+	WORD	$0xce1968c6	// eor3 v6.16b, v6.16b, v25.16b, v26.16b
+	WORD	$0x4e180399	// tbl v25.16b, { v28.16b }, v24.16b
+	WORD	$0x4e1701da	// tbl v26.16b, { v14.16b }, v23.16b
+	WORD	$0x4e331dee	// and v14.16b, v15.16b, v19.16b
+	WORD	$0xce196800	// eor3 v0.16b, v0.16b, v25.16b, v26.16b
+	WORD	$0x6f0c055a	// ushr v26.16b, v10.16b, #0x4
+	WORD	$0x6f0c05ea	// ushr v10.16b, v15.16b, #0x4
+	WORD	$0xad4e3ff9	// ldp q25, q15, [sp, #0x1c0]
+	WORD	$0xad1207fa	// stp q26, q1, [sp, #0x240]
+	WORD	$0x4e1e01fc	// tbl v28.16b, { v15.16b }, v30.16b
+	WORD	$0xad4d7bf8	// ldp q24, q30, [sp, #0x1a0]
+	WORD	$0x4e1d033d	// tbl v29.16b, { v25.16b }, v29.16b
+	WORD	$0xce1c777d	// eor3 v29.16b, v27.16b, v28.16b, v29.16b
+	WORD	$0x4e0803db	// tbl v27.16b, { v30.16b }, v8.16b
+	WORD	$0x4e1f031c	// tbl v28.16b, { v24.16b }, v31.16b
+	WORD	$0xce1b70c6	// eor3 v6.16b, v6.16b, v27.16b, v28.16b
+	WORD	$0x4e0b03db	// tbl v27.16b, { v30.16b }, v11.16b
+	WORD	$0x4e09031c	// tbl v28.16b, { v24.16b }, v9.16b
+	WORD	$0xad4c63eb	// ldp q11, q24, [sp, #0x180]
+	WORD	$0x6f0c063e	// ushr v30.16b, v17.16b, #0x4
+	WORD	$0x4e331e31	// and v17.16b, v17.16b, v19.16b
+	WORD	$0xce1b7000	// eor3 v0.16b, v0.16b, v27.16b, v28.16b
+	WORD	$0x6f0c059b	// ushr v27.16b, v12.16b, #0x4
+	WORD	$0x4e331d9c	// and v28.16b, v12.16b, v19.16b
+	WORD	$0xad4b33e9	// ldp q9, q12, [sp, #0x160]
+	WORD	$0x4e080308	// tbl v8.16b, { v24.16b }, v8.16b
+	WORD	$0x4e1f017f	// tbl v31.16b, { v11.16b }, v31.16b
+	WORD	$0xce087fbf	// eor3 v31.16b, v29.16b, v8.16b, v31.16b
+	WORD	$0x4e07019d	// tbl v29.16b, { v12.16b }, v7.16b
+	WORD	$0x4e050128	// tbl v8.16b, { v9.16b }, v5.16b
+	WORD	$0xce1d20c6	// eor3 v6.16b, v6.16b, v29.16b, v8.16b
+	WORD	$0x4e15019d	// tbl v29.16b, { v12.16b }, v21.16b
+	WORD	$0x4e140128	// tbl v8.16b, { v9.16b }, v20.16b
+	WORD	$0xad4a27f5	// ldp q21, q9, [sp, #0x140]
+	WORD	$0x6f0c046c	// ushr v12.16b, v3.16b, #0x4
+	WORD	$0x6f0c0454	// ushr v20.16b, v2.16b, #0x4
+	WORD	$0xce1d2008	// eor3 v8.16b, v0.16b, v29.16b, v8.16b
+	WORD	$0x4e331dbd	// and v29.16b, v13.16b, v19.16b
+	WORD	$0x4e331c6d	// and v13.16b, v3.16b, v19.16b
+	WORD	$0x4e070123	// tbl v3.16b, { v9.16b }, v7.16b
+	WORD	$0x4e0502a5	// tbl v5.16b, { v21.16b }, v5.16b
+	WORD	$0xce0317e5	// eor3 v5.16b, v31.16b, v3.16b, v5.16b
+	WORD	$0xad497ff7	// ldp q23, q31, [sp, #0x120]
+	WORD	$0x4e1203e3	// tbl v3.16b, { v31.16b }, v18.16b
+	WORD	$0x4e1002e7	// tbl v7.16b, { v23.16b }, v16.16b
+	WORD	$0xce031cc6	// eor3 v6.16b, v6.16b, v3.16b, v7.16b
+	WORD	$0x4e0103e3	// tbl v3.16b, { v31.16b }, v1.16b
+	WORD	$0x4e1a02e7	// tbl v7.16b, { v23.16b }, v26.16b
+	WORD	$0x3dc0b3e1	// ldr q1, [sp, #0x2c0]
+	WORD	$0x6f0c049f	// ushr v31.16b, v4.16b, #0x4
+	WORD	$0x4e331c84	// and v4.16b, v4.16b, v19.16b
+	WORD	$0xce031d07	// eor3 v7.16b, v8.16b, v3.16b, v7.16b
+	WORD	$0x4e331c43	// and v3.16b, v2.16b, v19.16b
+	WORD	$0xad485fe2	// ldp q2, q23, [sp, #0x100]
+	WORD	$0xad4723e0	// ldp q0, q8, [sp, #0xe0]
+	WORD	$0x4e1202f2	// tbl v18.16b, { v23.16b }, v18.16b
+	WORD	$0x4e100050	// tbl v16.16b, { v2.16b }, v16.16b
+	WORD	$0xce1240a5	// eor3 v5.16b, v5.16b, v18.16b, v16.16b
+	WORD	$0x4e0e0110	// tbl v16.16b, { v8.16b }, v14.16b
+	WORD	$0x4e0a0012	// tbl v18.16b, { v0.16b }, v10.16b
+	WORD	$0xce1048c6	// eor3 v6.16b, v6.16b, v16.16b, v18.16b
+	WORD	$0x4e1c0110	// tbl v16.16b, { v8.16b }, v28.16b
+	WORD	$0x4e1b0012	// tbl v18.16b, { v0.16b }, v27.16b
+	WORD	$0xad4503e8	// ldp q8, q0, [sp, #0xa0]
+	WORD	$0xce1048e7	// eor3 v7.16b, v7.16b, v16.16b, v18.16b
+	WORD	$0x4e110010	// tbl v16.16b, { v0.16b }, v17.16b
+	WORD	$0x4e1e0112	// tbl v18.16b, { v8.16b }, v30.16b
+	WORD	$0xce1048c6	// eor3 v6.16b, v6.16b, v16.16b, v18.16b
+	WORD	$0x4e1d0010	// tbl v16.16b, { v0.16b }, v29.16b
+	WORD	$0x4e160112	// tbl v18.16b, { v8.16b }, v22.16b
+	WORD	$0xad4303e8	// ldp q8, q0, [sp, #0x60]
+	WORD	$0xce1048e7	// eor3 v7.16b, v7.16b, v16.16b, v18.16b
+	WORD	$0x4e0d0010	// tbl v16.16b, { v0.16b }, v13.16b
+	WORD	$0x4e0c0112	// tbl v18.16b, { v8.16b }, v12.16b
+	WORD	$0xce1048c6	// eor3 v6.16b, v6.16b, v16.16b, v18.16b
+	WORD	$0x4e030010	// tbl v16.16b, { v0.16b }, v3.16b
+	WORD	$0x4e140112	// tbl v18.16b, { v8.16b }, v20.16b
+	WORD	$0xad4103e8	// ldp q8, q0, [sp, #0x20]
+	WORD	$0xce1048e7	// eor3 v7.16b, v7.16b, v16.16b, v18.16b
+	WORD	$0x4e040010	// tbl v16.16b, { v0.16b }, v4.16b
+	WORD	$0x4e1f0112	// tbl v18.16b, { v8.16b }, v31.16b
+	WORD	$0xce1048da	// eor3 v26.16b, v6.16b, v16.16b, v18.16b
+	WORD	$0x6f0c0430	// ushr v16.16b, v1.16b, #0x4
+	WORD	$0x4e331c21	// and v1.16b, v1.16b, v19.16b
+	WORD	$0x4e010012	// tbl v18.16b, { v0.16b }, v1.16b
+	WORD	$0x3dc037e0	// ldr q0, [sp, #0xd0]
+	WORD	$0x4e100108	// tbl v8.16b, { v8.16b }, v16.16b
+	WORD	$0xce1220e7	// eor3 v7.16b, v7.16b, v18.16b, v8.16b
+	WORD	$0xad001c1a	// stp q26, q7, [x0]
+	WORD	$0x8b030040	// add x0, x2, x3
+	WORD	$0x91008042	// add x2, x2, #0x20
+	WORD	$0x4e0e0012	// tbl v18.16b, { v0.16b }, v14.16b
+	WORD	$0x3dc033ee	// ldr q14, [sp, #0xc0]
+	WORD	$0x4e0a01c8	// tbl v8.16b, { v14.16b }, v10.16b
+	WORD	$0xce1220a5	// eor3 v5.16b, v5.16b, v18.16b, v8.16b
+	WORD	$0xad4423ea	// ldp q10, q8, [sp, #0x80]
+	WORD	$0x4e110111	// tbl v17.16b, { v8.16b }, v17.16b
+	WORD	$0x4e1e0152	// tbl v18.16b, { v10.16b }, v30.16b
+	WORD	$0x3dc017fe	// ldr q30, [sp, #0x50]
+	WORD	$0xce1148a5	// eor3 v5.16b, v5.16b, v17.16b, v18.16b
+	WORD	$0x4e0d03d1	// tbl v17.16b, { v30.16b }, v13.16b
+	WORD	$0x3dc013ed	// ldr q13, [sp, #0x40]
+	WORD	$0x4e0c01b2	// tbl v18.16b, { v13.16b }, v12.16b
+	WORD	$0xad4033e6	// ldp q6, q12, [sp]
+	WORD	$0xce1148a5	// eor3 v5.16b, v5.16b, v17.16b, v18.16b
+	WORD	$0x4e040184	// tbl v4.16b, { v12.16b }, v4.16b
+	WORD	$0x4e010181	// tbl v1.16b, { v12.16b }, v1.16b
+	WORD	$0x4e1f00d1	// tbl v17.16b, { v6.16b }, v31.16b
+	WORD	$0xce0444a4	// eor3 v4.16b, v5.16b, v4.16b, v17.16b
+	WORD	$0x3dc0bfe5	// ldr q5, [sp, #0x2f0]
+	WORD	$0xad59c7f2	// ldp q18, q17, [sp, #0x330]
+	WORD	$0x4e050225	// tbl v5.16b, { v17.16b }, v5.16b
+	WORD	$0xad584ff1	// ldp q17, q19, [sp, #0x300]
+	WORD	$0x4e110251	// tbl v17.16b, { v18.16b }, v17.16b
+	WORD	$0x3dc0cbf2	// ldr q18, [sp, #0x320]
+	WORD	$0x6e251e25	// eor v5.16b, v17.16b, v5.16b
+	WORD	$0x3dc0bbf1	// ldr q17, [sp, #0x2e0]
+	WORD	$0x4e110251	// tbl v17.16b, { v18.16b }, v17.16b
+	WORD	$0x3dc0b7f2	// ldr q18, [sp, #0x2d0]
+	WORD	$0x4e120272	// tbl v18.16b, { v19.16b }, v18.16b
+	WORD	$0xce1148a5	// eor3 v5.16b, v5.16b, v17.16b, v18.16b
+	WORD	$0xad5547f2	// ldp q18, q17, [sp, #0x2a0]
+	WORD	$0x4e1101f1	// tbl v17.16b, { v15.16b }, v17.16b
+	WORD	$0x4e120332	// tbl v18.16b, { v25.16b }, v18.16b
+	WORD	$0xce1148a5	// eor3 v5.16b, v5.16b, v17.16b, v18.16b
+	WORD	$0xad5447f2	// ldp q18, q17, [sp, #0x280]
+	WORD	$0x4e110311	// tbl v17.16b, { v24.16b }, v17.16b
+	WORD	$0x4e120172	// tbl v18.16b, { v11.16b }, v18.16b
+	WORD	$0xce1148a5	// eor3 v5.16b, v5.16b, v17.16b, v18.16b
+	WORD	$0xad5347f2	// ldp q18, q17, [sp, #0x260]
+	WORD	$0x4e110131	// tbl v17.16b, { v9.16b }, v17.16b
+	WORD	$0x4e1202b2	// tbl v18.16b, { v21.16b }, v18.16b
+	WORD	$0xce1148a5	// eor3 v5.16b, v5.16b, v17.16b, v18.16b
+	WORD	$0xad5247f2	// ldp q18, q17, [sp, #0x240]
+	WORD	$0x4e1102f1	// tbl v17.16b, { v23.16b }, v17.16b
+	WORD	$0x4e120052	// tbl v18.16b, { v2.16b }, v18.16b
+	WORD	$0x4e0303c2	// tbl v2.16b, { v30.16b }, v3.16b
+	WORD	$0x4e1401a3	// tbl v3.16b, { v13.16b }, v20.16b
+	WORD	$0xce1148a5	// eor3 v5.16b, v5.16b, v17.16b, v18.16b
+	WORD	$0x4e1c0011	// tbl v17.16b, { v0.16b }, v28.16b
+	WORD	$0x4e1b01d2	// tbl v18.16b, { v14.16b }, v27.16b
+	WORD	$0x4e160140	// tbl v0.16b, { v10.16b }, v22.16b
+	WORD	$0xce1148a5	// eor3 v5.16b, v5.16b, v17.16b, v18.16b
+	WORD	$0x4e1d0111	// tbl v17.16b, { v8.16b }, v29.16b
+	WORD	$0xce1100a0	// eor3 v0.16b, v5.16b, v17.16b, v0.16b
+	WORD	$0xce020c00	// eor3 v0.16b, v0.16b, v2.16b, v3.16b
+	WORD	$0x4e1000c2	// tbl v2.16b, { v6.16b }, v16.16b
+	WORD	$0xce010800	// eor3 v0.16b, v0.16b, v1.16b, v2.16b
+	WORD	$0xad3f8004	// stp q4, q0, [x0, #-0x10]
+	WORD	$0x54ffe221	// b.ne 0x144 <.text+0x144>
+	WORD	$0x910d43ff	// add sp, sp, #0x350
+	WORD	$0x6d4323e9	// ldp d9, d8, [sp, #0x30]
+	WORD	$0x6d422beb	// ldp d11, d10, [sp, #0x20]
+	WORD	$0x6d4133ed	// ldp d13, d12, [sp, #0x10]
+	WORD	$0xf94023fd	// ldr x29, [sp, #0x40]
+	WORD	$0x6cc53bef	// ldp d15, d14, [sp], #0x50
+	WORD	$0xd65f03c0	// ret
+
+// func mulNeon_10x2_mlir_u2h(matrix []byte, in [][]byte, out [][]byte, start int, n int)
+// The frame holds the 960 bytes of stack the kernel reaches below the pointer it is
+// entered with. The glue moves the pointer up 976 bytes before the call, so that
+// all of that stack is inside the frame, and 128 more is there for the register
+// save of the prologue and the alignment.
+TEXT ·mulNeon_10x2_mlir_u2h(SB), $2064-88
+	MOVD	matrix_base+0(FP), R0
+	MOVD	in_base+24(FP), R1
+	MOVD	out_base+48(FP), R2
+	MOVD	start+72(FP), R3
+	MOVD	n+80(FP), R4
+	ADD	$976, RSP
+	CALL	·mulNeon_10x2_mlir_u2hKernel(SB)
+	SUB	$976, RSP
+	RET
+
+// The machine code llc wrote for mulNeon_4x3_mlir_u2h of neon.mlir: 716 bytes of code and 0
+// of constant pool, entered with the arguments in R0 to R4 of the Arm procedure call
+// standard, and 400 bytes of stack below the pointer it is entered with.
+TEXT ·mulNeon_4x3_mlir_u2hKernel(SB), NOSPLIT|NOFRAME, $0-0
+	WORD	$0xd345fc88	// lsr x8, x4, #5
+	WORD	$0xb4001628	// cbz x8, 0x2c8 <.text+0x2c8>
+	WORD	$0xd10603ff	// sub sp, sp, #0x180
+	WORD	$0x3dc00001	// ldr q1, [x0]
+	WORD	$0x3dc00800	// ldr q0, [x0, #0x20]
+	WORD	$0x6d1623e9	// stp d9, d8, [sp, #0x160]
+	WORD	$0x3dc0981b	// ldr q27, [x0, #0x260]
+	WORD	$0x91004070	// add x16, x3, #0x10
+	WORD	$0x4f00e5ff	// movi v31.16b, #0xf
+	WORD	$0x6d133bef	// stp d15, d14, [sp, #0x130]
+	WORD	$0x3dc0a01c	// ldr q28, [x0, #0x280]
+	WORD	$0x3dc0a81d	// ldr q29, [x0, #0x2a0]
+	WORD	$0x3dc0b01e	// ldr q30, [x0, #0x2c0]
+	WORD	$0x6d1433ed	// stp d13, d12, [sp, #0x140]
+	WORD	$0x3dc0b808	// ldr q8, [x0, #0x2e0]
+	WORD	$0xf940002f	// ldr x15, [x1]
+	WORD	$0x8b1001ef	// add x15, x15, x16
+	WORD	$0xf9400c2e	// ldr x14, [x1, #0x18]
+	WORD	$0xf940182d	// ldr x13, [x1, #0x30]
+	WORD	$0xf940242c	// ldr x12, [x1, #0x48]
+	WORD	$0xf940004b	// ldr x11, [x2]
+	WORD	$0xf9400c4a	// ldr x10, [x2, #0x18]
+	WORD	$0xf9401849	// ldr x9, [x2, #0x30]
+	WORD	$0x8b100129	// add x9, x9, x16
+	WORD	$0x8b10014a	// add x10, x10, x16
+	WORD	$0x8b10016b	// add x11, x11, x16
+	WORD	$0x8b10018c	// add x12, x12, x16
+	WORD	$0x8b1001ad	// add x13, x13, x16
+	WORD	$0x8b1001ce	// add x14, x14, x16
+	WORD	$0x6d152beb	// stp d11, d10, [sp, #0x150]
+	WORD	$0xf900bbfd	// str x29, [sp, #0x170]
+	WORD	$0xad0887e0	// stp q0, q1, [sp, #0x110]
+	WORD	$0x3dc01001	// ldr q1, [x0, #0x40]
+	WORD	$0x3dc01800	// ldr q0, [x0, #0x60]
+	WORD	$0xad0787e0	// stp q0, q1, [sp, #0xf0]
+	WORD	$0x3dc02001	// ldr q1, [x0, #0x80]
+	WORD	$0x3dc02800	// ldr q0, [x0, #0xa0]
+	WORD	$0xad0687e0	// stp q0, q1, [sp, #0xd0]
+	WORD	$0x3dc03001	// ldr q1, [x0, #0xc0]
+	WORD	$0x3dc03800	// ldr q0, [x0, #0xe0]
+	WORD	$0xad0587e0	// stp q0, q1, [sp, #0xb0]
+	WORD	$0x3dc04001	// ldr q1, [x0, #0x100]
+	WORD	$0x3dc04800	// ldr q0, [x0, #0x120]
+	WORD	$0xad0487e0	// stp q0, q1, [sp, #0x90]
+	WORD	$0x3dc05001	// ldr q1, [x0, #0x140]
+	WORD	$0x3dc05800	// ldr q0, [x0, #0x160]
+	WORD	$0xad0387e0	// stp q0, q1, [sp, #0x70]
+	WORD	$0x3dc06001	// ldr q1, [x0, #0x180]
+	WORD	$0x3dc06800	// ldr q0, [x0, #0x1a0]
+	WORD	$0xad0287e0	// stp q0, q1, [sp, #0x50]
+	WORD	$0x3dc07001	// ldr q1, [x0, #0x1c0]
+	WORD	$0x3dc07800	// ldr q0, [x0, #0x1e0]
+	WORD	$0xad0187e0	// stp q0, q1, [sp, #0x30]
+	WORD	$0x3dc08001	// ldr q1, [x0, #0x200]
+	WORD	$0x3dc08800	// ldr q0, [x0, #0x220]
+	WORD	$0xad0087e0	// stp q0, q1, [sp, #0x10]
+	WORD	$0x3dc09000	// ldr q0, [x0, #0x240]
+	WORD	$0x3d8003e0	// str q0, [sp]
+	WORD	$0xad7f85e0	// ldp q0, q1, [x15, #-0x10]
+	WORD	$0xad48cff4	// ldp q20, q19, [sp, #0x110]
+	WORD	$0xf1000508	// subs x8, x8, #0x1
+	WORD	$0x910081ef	// add x15, x15, #0x20
+	WORD	$0x6f0c0429	// ushr v9.16b, v1.16b, #0x4
+	WORD	$0x4e3f1c2a	// and v10.16b, v1.16b, v31.16b
+	WORD	$0xad45e7fa	// ldp q26, q25, [sp, #0xb0]
+	WORD	$0xad47dff8	// ldp q24, q23, [sp, #0xf0]
+	WORD	$0xad7f91a2	// ldp q2, q4, [x13, #-0x10]
+	WORD	$0x6f0c0483	// ushr v3.16b, v4.16b, #0x4
+	WORD	$0x4e3f1c84	// and v4.16b, v4.16b, v31.16b
+	WORD	$0xad7f9985	// ldp q5, q6, [x12, #-0x10]
+	WORD	$0x9100818c	// add x12, x12, #0x20
+	WORD	$0x910081ad	// add x13, x13, #0x20
+	WORD	$0x6f0c040b	// ushr v11.16b, v0.16b, #0x4
+	WORD	$0x4e3f1c0c	// and v12.16b, v0.16b, v31.16b
+	WORD	$0x6f0c04a7	// ushr v7.16b, v5.16b, #0x4
+	WORD	$0x4e3f1cb0	// and v16.16b, v5.16b, v31.16b
+	WORD	$0xad7f85c0	// ldp q0, q1, [x14, #-0x10]
+	WORD	$0x6f0c04c5	// ushr v5.16b, v6.16b, #0x4
+	WORD	$0x4e3f1cc6	// and v6.16b, v6.16b, v31.16b
+	WORD	$0x910081ce	// add x14, x14, #0x20
+	WORD	$0x4e0c0271	// tbl v17.16b, { v19.16b }, v12.16b
+	WORD	$0x4e0b0292	// tbl v18.16b, { v20.16b }, v11.16b
+	WORD	$0x4e0a0273	// tbl v19.16b, { v19.16b }, v10.16b
+	WORD	$0x4e090294	// tbl v20.16b, { v20.16b }, v9.16b
+	WORD	$0x4e0c02f5	// tbl v21.16b, { v23.16b }, v12.16b
+	WORD	$0x6f0c042d	// ushr v13.16b, v1.16b, #0x4
+	WORD	$0x4e3f1c2e	// and v14.16b, v1.16b, v31.16b
+	WORD	$0x6e311e51	// eor v17.16b, v18.16b, v17.16b
+	WORD	$0x6e331e93	// eor v19.16b, v20.16b, v19.16b
+	WORD	$0x6f0c0441	// ushr v1.16b, v2.16b, #0x4
+	WORD	$0x4e3f1c42	// and v2.16b, v2.16b, v31.16b
+	WORD	$0x6f0c040f	// ushr v15.16b, v0.16b, #0x4
+	WORD	$0x4e3f1c00	// and v0.16b, v0.16b, v31.16b
+	WORD	$0x4e0d0354	// tbl v20.16b, { v26.16b }, v13.16b
+	WORD	$0x4e000336	// tbl v22.16b, { v25.16b }, v0.16b
+	WORD	$0x4e0f0352	// tbl v18.16b, { v26.16b }, v15.16b
+	WORD	$0xce164a31	// eor3 v17.16b, v17.16b, v22.16b, v18.16b
+	WORD	$0x4e0e0336	// tbl v22.16b, { v25.16b }, v14.16b
+	WORD	$0x4e0b0312	// tbl v18.16b, { v24.16b }, v11.16b
+	WORD	$0xce165273	// eor3 v19.16b, v19.16b, v22.16b, v20.16b
+	WORD	$0x4e0a02f4	// tbl v20.16b, { v23.16b }, v10.16b
+	WORD	$0xad44dff9	// ldp q25, q23, [sp, #0x90]
+	WORD	$0x6e351e52	// eor v18.16b, v18.16b, v21.16b
+	WORD	$0x4e0002f6	// tbl v22.16b, { v23.16b }, v0.16b
+	WORD	$0x4e0f0335	// tbl v21.16b, { v25.16b }, v15.16b
+	WORD	$0xce165652	// eor3 v18.16b, v18.16b, v22.16b, v21.16b
+	WORD	$0x4e090315	// tbl v21.16b, { v24.16b }, v9.16b
+	WORD	$0x4e0e02f6	// tbl v22.16b, { v23.16b }, v14.16b
+	WORD	$0xad42dff8	// ldp q24, q23, [sp, #0x50]
+	WORD	$0x6e341eb4	// eor v20.16b, v21.16b, v20.16b
+	WORD	$0x4e0d0335	// tbl v21.16b, { v25.16b }, v13.16b
+	WORD	$0xad43e7fa	// ldp q26, q25, [sp, #0x70]
+	WORD	$0xce165694	// eor3 v20.16b, v20.16b, v22.16b, v21.16b
+	WORD	$0x4e0202f5	// tbl v21.16b, { v23.16b }, v2.16b
+	WORD	$0x4e010316	// tbl v22.16b, { v24.16b }, v1.16b
+	WORD	$0x4e000320	// tbl v0.16b, { v25.16b }, v0.16b
+	WORD	$0xce155a31	// eor3 v17.16b, v17.16b, v21.16b, v22.16b
+	WORD	$0x4e0402f5	// tbl v21.16b, { v23.16b }, v4.16b
+	WORD	$0x4e030316	// tbl v22.16b, { v24.16b }, v3.16b
+	WORD	$0xad41dff8	// ldp q24, q23, [sp, #0x30]
+	WORD	$0xce155a73	// eor3 v19.16b, v19.16b, v21.16b, v22.16b
+	WORD	$0x4e0202f5	// tbl v21.16b, { v23.16b }, v2.16b
+	WORD	$0x4e010316	// tbl v22.16b, { v24.16b }, v1.16b
+	WORD	$0xce155a52	// eor3 v18.16b, v18.16b, v21.16b, v22.16b
+	WORD	$0x4e0402f5	// tbl v21.16b, { v23.16b }, v4.16b
+	WORD	$0x3dc003f7	// ldr q23, [sp]
+	WORD	$0x4e030316	// tbl v22.16b, { v24.16b }, v3.16b
+	WORD	$0xce155a94	// eor3 v20.16b, v20.16b, v21.16b, v22.16b
+	WORD	$0x4e070376	// tbl v22.16b, { v27.16b }, v7.16b
+	WORD	$0x4e1002f5	// tbl v21.16b, { v23.16b }, v16.16b
+	WORD	$0xce155a31	// eor3 v17.16b, v17.16b, v21.16b, v22.16b
+	WORD	$0x4e0602f5	// tbl v21.16b, { v23.16b }, v6.16b
+	WORD	$0x4e050376	// tbl v22.16b, { v27.16b }, v5.16b
+	WORD	$0xad46dff8	// ldp q24, q23, [sp, #0xd0]
+	WORD	$0xce155a73	// eor3 v19.16b, v19.16b, v21.16b, v22.16b
+	WORD	$0x4e100395	// tbl v21.16b, { v28.16b }, v16.16b
+	WORD	$0x4e0703b6	// tbl v22.16b, { v29.16b }, v7.16b
+	WORD	$0xce155a52	// eor3 v18.16b, v18.16b, v21.16b, v22.16b
+	WORD	$0x4e060395	// tbl v21.16b, { v28.16b }, v6.16b
+	WORD	$0x4e0503b6	// tbl v22.16b, { v29.16b }, v5.16b
+	WORD	$0xad3fcd71	// stp q17, q19, [x11, #-0x10]
+	WORD	$0x9100816b	// add x11, x11, #0x20
+	WORD	$0xce155a94	// eor3 v20.16b, v20.16b, v21.16b, v22.16b
+	WORD	$0x4e0c02f5	// tbl v21.16b, { v23.16b }, v12.16b
+	WORD	$0x4e0b0316	// tbl v22.16b, { v24.16b }, v11.16b
+	WORD	$0x6e351ed5	// eor v21.16b, v22.16b, v21.16b
+	WORD	$0x4e0f0356	// tbl v22.16b, { v26.16b }, v15.16b
+	WORD	$0xad3fd152	// stp q18, q20, [x10, #-0x10]
+	WORD	$0x9100814a	// add x10, x10, #0x20
+	WORD	$0xce005aa0	// eor3 v0.16b, v21.16b, v0.16b, v22.16b
+	WORD	$0xad40d7f6	// ldp q22, q21, [sp, #0x10]
+	WORD	$0x4e0202a2	// tbl v2.16b, { v21.16b }, v2.16b
+	WORD	$0x4e0102c1	// tbl v1.16b, { v22.16b }, v1.16b
+	WORD	$0x4e0302c3	// tbl v3.16b, { v22.16b }, v3.16b
+	WORD	$0xce020400	// eor3 v0.16b, v0.16b, v2.16b, v1.16b
+	WORD	$0x4e1003c1	// tbl v1.16b, { v30.16b }, v16.16b
+	WORD	$0x4e070102	// tbl v2.16b, { v8.16b }, v7.16b
+	WORD	$0x4e0d0347	// tbl v7.16b, { v26.16b }, v13.16b
+	WORD	$0xce010800	// eor3 v0.16b, v0.16b, v1.16b, v2.16b
+	WORD	$0x4e0a02e1	// tbl v1.16b, { v23.16b }, v10.16b
+	WORD	$0x4e090302	// tbl v2.16b, { v24.16b }, v9.16b
+	WORD	$0x6e211c41	// eor v1.16b, v2.16b, v1.16b
+	WORD	$0x4e0e0322	// tbl v2.16b, { v25.16b }, v14.16b
+	WORD	$0xce021c21	// eor3 v1.16b, v1.16b, v2.16b, v7.16b
+	WORD	$0x4e0402a2	// tbl v2.16b, { v21.16b }, v4.16b
+	WORD	$0xce020c21	// eor3 v1.16b, v1.16b, v2.16b, v3.16b
+	WORD	$0x4e0603c2	// tbl v2.16b, { v30.16b }, v6.16b
+	WORD	$0x4e050103	// tbl v3.16b, { v8.16b }, v5.16b
+	WORD	$0xce020c21	// eor3 v1.16b, v1.16b, v2.16b, v3.16b
+	WORD	$0xad3f8520	// stp q0, q1, [x9, #-0x10]
+	WORD	$0x91008129	// add x9, x9, #0x20
+	WORD	$0x54fff1e1	// b.ne 0xe8 <.text+0xe8>
+	WORD	$0x6d5623e9	// ldp d9, d8, [sp, #0x160]
+	WORD	$0x6d552beb	// ldp d11, d10, [sp, #0x150]
+	WORD	$0x6d5433ed	// ldp d13, d12, [sp, #0x140]
+	WORD	$0x6d533bef	// ldp d15, d14, [sp, #0x130]
+	WORD	$0xf940bbfd	// ldr x29, [sp, #0x170]
+	WORD	$0x910603ff	// add sp, sp, #0x180
+	WORD	$0xd65f03c0	// ret
+
+// func mulNeon_4x3_mlir_u2h(matrix []byte, in [][]byte, out [][]byte, start int, n int)
+// The frame holds the 400 bytes of stack the kernel reaches below the pointer it is
+// entered with. The glue moves the pointer up 416 bytes before the call, so that
+// all of that stack is inside the frame, and 128 more is there for the register
+// save of the prologue and the alignment.
+TEXT ·mulNeon_4x3_mlir_u2h(SB), $944-88
+	MOVD	matrix_base+0(FP), R0
+	MOVD	in_base+24(FP), R1
+	MOVD	out_base+48(FP), R2
+	MOVD	start+72(FP), R3
+	MOVD	n+80(FP), R4
+	ADD	$416, RSP
+	CALL	·mulNeon_4x3_mlir_u2hKernel(SB)
+	SUB	$416, RSP
+	RET
+
+// The machine code llc wrote for mulNeon_5x3_mlir_u2h of neon.mlir: 896 bytes of code and 0
+// of constant pool, entered with the arguments in R0 to R4 of the Arm procedure call
+// standard, and 560 bytes of stack below the pointer it is entered with.
+TEXT ·mulNeon_5x3_mlir_u2hKernel(SB), NOSPLIT|NOFRAME, $0-0
+	WORD	$0xd345fc88	// lsr x8, x4, #5
+	WORD	$0xb4001bc8	// cbz x8, 0x37c <.text+0x37c>
+	WORD	$0x6dbb3bef	// stp d15, d14, [sp, #-0x50]!
+	WORD	$0x6d0133ed	// stp d13, d12, [sp, #0x10]
+	WORD	$0x6d022beb	// stp d11, d10, [sp, #0x20]
+	WORD	$0x6d0323e9	// stp d9, d8, [sp, #0x30]
+	WORD	$0xf90023fd	// str x29, [sp, #0x40]
+	WORD	$0xd10743ff	// sub sp, sp, #0x1d0
+	WORD	$0x3dc00001	// ldr q1, [x0]
+	WORD	$0x3dc00800	// ldr q0, [x0, #0x20]
+	WORD	$0x3dc0e80d	// ldr q13, [x0, #0x3a0]
+	WORD	$0x4f00e5ee	// movi v14.16b, #0xf
+	WORD	$0xad0d87e0	// stp q0, q1, [sp, #0x1b0]
+	WORD	$0x3dc01001	// ldr q1, [x0, #0x40]
+	WORD	$0x3dc01800	// ldr q0, [x0, #0x60]
+	WORD	$0xf940184f	// ldr x15, [x2, #0x30]
+	WORD	$0xf9400029	// ldr x9, [x1]
+	WORD	$0xf9400c2a	// ldr x10, [x1, #0x18]
+	WORD	$0xf940182b	// ldr x11, [x1, #0x30]
+	WORD	$0xf940242c	// ldr x12, [x1, #0x48]
+	WORD	$0xf940302d	// ldr x13, [x1, #0x60]
+	WORD	$0xf940004e	// ldr x14, [x2]
+	WORD	$0xf9400c50	// ldr x16, [x2, #0x18]
+	WORD	$0x910041ef	// add x15, x15, #0x10
+	WORD	$0xad0c87e0	// stp q0, q1, [sp, #0x190]
+	WORD	$0x3dc02001	// ldr q1, [x0, #0x80]
+	WORD	$0x3dc02800	// ldr q0, [x0, #0xa0]
+	WORD	$0xad0b87e0	// stp q0, q1, [sp, #0x170]
+	WORD	$0x3dc03001	// ldr q1, [x0, #0xc0]
+	WORD	$0x3dc03800	// ldr q0, [x0, #0xe0]
+	WORD	$0xad0a87e0	// stp q0, q1, [sp, #0x150]
+	WORD	$0x3dc04001	// ldr q1, [x0, #0x100]
+	WORD	$0x3dc04800	// ldr q0, [x0, #0x120]
+	WORD	$0x3dc057ec	// ldr q12, [sp, #0x150]
+	WORD	$0xad0987e0	// stp q0, q1, [sp, #0x130]
+	WORD	$0x3dc05001	// ldr q1, [x0, #0x140]
+	WORD	$0x3dc05800	// ldr q0, [x0, #0x160]
+	WORD	$0xad0887e0	// stp q0, q1, [sp, #0x110]
+	WORD	$0x3dc06001	// ldr q1, [x0, #0x180]
+	WORD	$0x3dc06800	// ldr q0, [x0, #0x1a0]
+	WORD	$0xad0787e0	// stp q0, q1, [sp, #0xf0]
+	WORD	$0x3dc07001	// ldr q1, [x0, #0x1c0]
+	WORD	$0x3dc07800	// ldr q0, [x0, #0x1e0]
+	WORD	$0xad0687e0	// stp q0, q1, [sp, #0xd0]
+	WORD	$0x3dc08001	// ldr q1, [x0, #0x200]
+	WORD	$0x3dc08800	// ldr q0, [x0, #0x220]
+	WORD	$0xad0587e0	// stp q0, q1, [sp, #0xb0]
+	WORD	$0x3dc09001	// ldr q1, [x0, #0x240]
+	WORD	$0x3dc09800	// ldr q0, [x0, #0x260]
+	WORD	$0xad0487e0	// stp q0, q1, [sp, #0x90]
+	WORD	$0x3dc0a001	// ldr q1, [x0, #0x280]
+	WORD	$0x3dc0a800	// ldr q0, [x0, #0x2a0]
+	WORD	$0xad0387e0	// stp q0, q1, [sp, #0x70]
+	WORD	$0x3dc0b001	// ldr q1, [x0, #0x2c0]
+	WORD	$0x3dc0b800	// ldr q0, [x0, #0x2e0]
+	WORD	$0xad0287e0	// stp q0, q1, [sp, #0x50]
+	WORD	$0x3dc0c001	// ldr q1, [x0, #0x300]
+	WORD	$0x3dc0c800	// ldr q0, [x0, #0x320]
+	WORD	$0xad0187e0	// stp q0, q1, [sp, #0x30]
+	WORD	$0x3dc0d001	// ldr q1, [x0, #0x340]
+	WORD	$0x3dc0d800	// ldr q0, [x0, #0x360]
+	WORD	$0xad0087e0	// stp q0, q1, [sp, #0x10]
+	WORD	$0x3dc0e000	// ldr q0, [x0, #0x380]
+	WORD	$0x3d8003e0	// str q0, [sp]
+	WORD	$0x8b030131	// add x17, x9, x3
+	WORD	$0xad4df7fe	// ldp q30, q29, [sp, #0x1b0]
+	WORD	$0x3dc05beb	// ldr q11, [sp, #0x160]
+	WORD	$0xf1000508	// subs x8, x8, #0x1
+	WORD	$0x91008129	// add x9, x9, #0x20
+	WORD	$0xad4ca7ea	// ldp q10, q9, [sp, #0x190]
+	WORD	$0xad400a20	// ldp q0, q2, [x17]
+	WORD	$0x8b030151	// add x17, x10, x3
+	WORD	$0x9100814a	// add x10, x10, #0x20
+	WORD	$0x6f0c040f	// ushr v15.16b, v0.16b, #0x4
+	WORD	$0xad401624	// ldp q4, q5, [x17]
+	WORD	$0x4e2e1c01	// and v1.16b, v0.16b, v14.16b
+	WORD	$0x6f0c0440	// ushr v0.16b, v2.16b, #0x4
+	WORD	$0x4e2e1c42	// and v2.16b, v2.16b, v14.16b
+	WORD	$0x8b030171	// add x17, x11, x3
+	WORD	$0xad404a30	// ldp q16, q18, [x17]
+	WORD	$0x6f0c0651	// ushr v17.16b, v18.16b, #0x4
+	WORD	$0x4e2e1e52	// and v18.16b, v18.16b, v14.16b
+	WORD	$0x8b030191	// add x17, x12, x3
+	WORD	$0x9100818c	// add x12, x12, #0x20
+	WORD	$0xad405233	// ldp q19, q20, [x17]
+	WORD	$0x8b0301b1	// add x17, x13, x3
+	WORD	$0xad405a35	// ldp q21, q22, [x17]
+	WORD	$0x8b0301d1	// add x17, x14, x3
+	WORD	$0x910081ce	// add x14, x14, #0x20
+	WORD	$0x910081ad	// add x13, x13, #0x20
+	WORD	$0x9100816b	// add x11, x11, #0x20
+	WORD	$0x6f0c0483	// ushr v3.16b, v4.16b, #0x4
+	WORD	$0x4e2e1c86	// and v6.16b, v4.16b, v14.16b
+	WORD	$0x6f0c04a4	// ushr v4.16b, v5.16b, #0x4
+	WORD	$0x4e2e1ca5	// and v5.16b, v5.16b, v14.16b
+	WORD	$0x4e0103bb	// tbl v27.16b, { v29.16b }, v1.16b
+	WORD	$0x4e0f03dc	// tbl v28.16b, { v30.16b }, v15.16b
+	WORD	$0x4e0203bd	// tbl v29.16b, { v29.16b }, v2.16b
+	WORD	$0x4e0003de	// tbl v30.16b, { v30.16b }, v0.16b
+	WORD	$0x4e01013f	// tbl v31.16b, { v9.16b }, v1.16b
+	WORD	$0x6f0c0607	// ushr v7.16b, v16.16b, #0x4
+	WORD	$0x4e2e1e10	// and v16.16b, v16.16b, v14.16b
+	WORD	$0x4e060168	// tbl v8.16b, { v11.16b }, v6.16b
+	WORD	$0x6f0c0677	// ushr v23.16b, v19.16b, #0x4
+	WORD	$0x4e2e1e79	// and v25.16b, v19.16b, v14.16b
+	WORD	$0x6f0c0693	// ushr v19.16b, v20.16b, #0x4
+	WORD	$0x4e2e1e94	// and v20.16b, v20.16b, v14.16b
+	WORD	$0x6e3b1f9b	// eor v27.16b, v28.16b, v27.16b
+	WORD	$0x4e03019c	// tbl v28.16b, { v12.16b }, v3.16b
+	WORD	$0x6e3d1fdd	// eor v29.16b, v30.16b, v29.16b
+	WORD	$0x4e04019e	// tbl v30.16b, { v12.16b }, v4.16b
+	WORD	$0x6f0c06b8	// ushr v24.16b, v21.16b, #0x4
+	WORD	$0x4e2e1eba	// and v26.16b, v21.16b, v14.16b
+	WORD	$0x6f0c06d5	// ushr v21.16b, v22.16b, #0x4
+	WORD	$0x4e2e1ed6	// and v22.16b, v22.16b, v14.16b
+	WORD	$0xce08737b	// eor3 v27.16b, v27.16b, v8.16b, v28.16b
+	WORD	$0x4e050168	// tbl v8.16b, { v11.16b }, v5.16b
+	WORD	$0x4e0f015c	// tbl v28.16b, { v10.16b }, v15.16b
+	WORD	$0xce087bbd	// eor3 v29.16b, v29.16b, v8.16b, v30.16b
+	WORD	$0x4e02013e	// tbl v30.16b, { v9.16b }, v2.16b
+	WORD	$0xad49a7eb	// ldp q11, q9, [sp, #0x130]
+	WORD	$0x6e3f1f9c	// eor v28.16b, v28.16b, v31.16b
+	WORD	$0x4e060128	// tbl v8.16b, { v9.16b }, v6.16b
+	WORD	$0x4e03017f	// tbl v31.16b, { v11.16b }, v3.16b
+	WORD	$0xce087f9c	// eor3 v28.16b, v28.16b, v8.16b, v31.16b
+	WORD	$0x4e00015f	// tbl v31.16b, { v10.16b }, v0.16b
+	WORD	$0x4e050128	// tbl v8.16b, { v9.16b }, v5.16b
+	WORD	$0x6e3e1ffe	// eor v30.16b, v31.16b, v30.16b
+	WORD	$0xad47a7ea	// ldp q10, q9, [sp, #0xf0]
+	WORD	$0x4e04017f	// tbl v31.16b, { v11.16b }, v4.16b
+	WORD	$0x3dc033eb	// ldr q11, [sp, #0xc0]
+	WORD	$0xce087fde	// eor3 v30.16b, v30.16b, v8.16b, v31.16b
+	WORD	$0x4e10013f	// tbl v31.16b, { v9.16b }, v16.16b
+	WORD	$0x4e070148	// tbl v8.16b, { v10.16b }, v7.16b
+	WORD	$0xce1f237b	// eor3 v27.16b, v27.16b, v31.16b, v8.16b
+	WORD	$0x4e12013f	// tbl v31.16b, { v9.16b }, v18.16b
+	WORD	$0x4e110148	// tbl v8.16b, { v10.16b }, v17.16b
+	WORD	$0xad46a7ea	// ldp q10, q9, [sp, #0xd0]
+	WORD	$0xce1f23bd	// eor3 v29.16b, v29.16b, v31.16b, v8.16b
+	WORD	$0x4e10013f	// tbl v31.16b, { v9.16b }, v16.16b
+	WORD	$0x4e070148	// tbl v8.16b, { v10.16b }, v7.16b
+	WORD	$0xce1f239c	// eor3 v28.16b, v28.16b, v31.16b, v8.16b
+	WORD	$0x4e12013f	// tbl v31.16b, { v9.16b }, v18.16b
+	WORD	$0x4e110148	// tbl v8.16b, { v10.16b }, v17.16b
+	WORD	$0xad44a7ea	// ldp q10, q9, [sp, #0x90]
+	WORD	$0xce1f23de	// eor3 v30.16b, v30.16b, v31.16b, v8.16b
+	WORD	$0x4e19013f	// tbl v31.16b, { v9.16b }, v25.16b
+	WORD	$0x4e170148	// tbl v8.16b, { v10.16b }, v23.16b
+	WORD	$0xce1f237b	// eor3 v27.16b, v27.16b, v31.16b, v8.16b
+	WORD	$0x4e14013f	// tbl v31.16b, { v9.16b }, v20.16b
+	WORD	$0x4e130148	// tbl v8.16b, { v10.16b }, v19.16b
+	WORD	$0xce1f23bd	// eor3 v29.16b, v29.16b, v31.16b, v8.16b
+	WORD	$0xad43a7ea	// ldp q10, q9, [sp, #0x70]
+	WORD	$0x4e19013f	// tbl v31.16b, { v9.16b }, v25.16b
+	WORD	$0x4e170148	// tbl v8.16b, { v10.16b }, v23.16b
+	WORD	$0xce1f239c	// eor3 v28.16b, v28.16b, v31.16b, v8.16b
+	WORD	$0x4e14013f	// tbl v31.16b, { v9.16b }, v20.16b
+	WORD	$0x4e130148	// tbl v8.16b, { v10.16b }, v19.16b
+	WORD	$0xce1f23de	// eor3 v30.16b, v30.16b, v31.16b, v8.16b
+	WORD	$0xad41a7ea	// ldp q10, q9, [sp, #0x30]
+	WORD	$0x4e1a013f	// tbl v31.16b, { v9.16b }, v26.16b
+	WORD	$0x4e180148	// tbl v8.16b, { v10.16b }, v24.16b
+	WORD	$0xce1f237b	// eor3 v27.16b, v27.16b, v31.16b, v8.16b
+	WORD	$0x4e16013f	// tbl v31.16b, { v9.16b }, v22.16b
+	WORD	$0x4e150148	// tbl v8.16b, { v10.16b }, v21.16b
+	WORD	$0xce1f23bd	// eor3 v29.16b, v29.16b, v31.16b, v8.16b
+	WORD	$0xad40a7ea	// ldp q10, q9, [sp, #0x10]
+	WORD	$0x4e1a013f	// tbl v31.16b, { v9.16b }, v26.16b
+	WORD	$0xad00763b	// stp q27, q29, [x17]
+	WORD	$0x8b030211	// add x17, x16, x3
+	WORD	$0x91008210	// add x16, x16, #0x20
+	WORD	$0x4e180148	// tbl v8.16b, { v10.16b }, v24.16b
+	WORD	$0xce1f239c	// eor3 v28.16b, v28.16b, v31.16b, v8.16b
+	WORD	$0x4e16013f	// tbl v31.16b, { v9.16b }, v22.16b
+	WORD	$0x4e150148	// tbl v8.16b, { v10.16b }, v21.16b
+	WORD	$0xce1f23de	// eor3 v30.16b, v30.16b, v31.16b, v8.16b
+	WORD	$0xad4ba3e9	// ldp q9, q8, [sp, #0x170]
+	WORD	$0xad007a3c	// stp q28, q30, [x17]
+	WORD	$0x8b0301f1	// add x17, x15, x3
+	WORD	$0x910081ef	// add x15, x15, #0x20
+	WORD	$0x4e010101	// tbl v1.16b, { v8.16b }, v1.16b
+	WORD	$0x4e020102	// tbl v2.16b, { v8.16b }, v2.16b
+	WORD	$0x4e0f013f	// tbl v31.16b, { v9.16b }, v15.16b
+	WORD	$0x4e000120	// tbl v0.16b, { v9.16b }, v0.16b
+	WORD	$0x6e211fe1	// eor v1.16b, v31.16b, v1.16b
+	WORD	$0xad48ffea	// ldp q10, q31, [sp, #0x110]
+	WORD	$0x6e221c00	// eor v0.16b, v0.16b, v2.16b
+	WORD	$0x4e0603e6	// tbl v6.16b, { v31.16b }, v6.16b
+	WORD	$0x4e0503e2	// tbl v2.16b, { v31.16b }, v5.16b
+	WORD	$0x4e030143	// tbl v3.16b, { v10.16b }, v3.16b
+	WORD	$0xce060c21	// eor3 v1.16b, v1.16b, v6.16b, v3.16b
+	WORD	$0x4e100163	// tbl v3.16b, { v11.16b }, v16.16b
+	WORD	$0x3dc02ff0	// ldr q16, [sp, #0xb0]
+	WORD	$0x4e070206	// tbl v6.16b, { v16.16b }, v7.16b
+	WORD	$0x3dc01be7	// ldr q7, [sp, #0x60]
+	WORD	$0xce031821	// eor3 v1.16b, v1.16b, v3.16b, v6.16b
+	WORD	$0x4e1900e3	// tbl v3.16b, { v7.16b }, v25.16b
+	WORD	$0x3dc017f9	// ldr q25, [sp, #0x50]
+	WORD	$0x4e170326	// tbl v6.16b, { v25.16b }, v23.16b
+	WORD	$0x3dc003f7	// ldr q23, [sp]
+	WORD	$0xce031821	// eor3 v1.16b, v1.16b, v3.16b, v6.16b
+	WORD	$0x4e1801a6	// tbl v6.16b, { v13.16b }, v24.16b
+	WORD	$0x4e1a02e3	// tbl v3.16b, { v23.16b }, v26.16b
+	WORD	$0xce031821	// eor3 v1.16b, v1.16b, v3.16b, v6.16b
+	WORD	$0x4e040143	// tbl v3.16b, { v10.16b }, v4.16b
+	WORD	$0xce020c00	// eor3 v0.16b, v0.16b, v2.16b, v3.16b
+	WORD	$0x4e120162	// tbl v2.16b, { v11.16b }, v18.16b
+	WORD	$0x4e110203	// tbl v3.16b, { v16.16b }, v17.16b
+	WORD	$0xce020c00	// eor3 v0.16b, v0.16b, v2.16b, v3.16b
+	WORD	$0x4e1400e2	// tbl v2.16b, { v7.16b }, v20.16b
+	WORD	$0x4e130323	// tbl v3.16b, { v25.16b }, v19.16b
+	WORD	$0xce020c00	// eor3 v0.16b, v0.16b, v2.16b, v3.16b
+	WORD	$0x4e1602e2	// tbl v2.16b, { v23.16b }, v22.16b
+	WORD	$0x4e1501a3	// tbl v3.16b, { v13.16b }, v21.16b
+	WORD	$0xce020c00	// eor3 v0.16b, v0.16b, v2.16b, v3.16b
+	WORD	$0xad3f8221	// stp q1, q0, [x17, #-0x10]
+	WORD	$0x54ffed01	// b.ne 0x100 <.text+0x100>
+	WORD	$0x910743ff	// add sp, sp, #0x1d0
+	WORD	$0x6d4323e9	// ldp d9, d8, [sp, #0x30]
+	WORD	$0x6d422beb	// ldp d11, d10, [sp, #0x20]
+	WORD	$0x6d4133ed	// ldp d13, d12, [sp, #0x10]
+	WORD	$0xf94023fd	// ldr x29, [sp, #0x40]
+	WORD	$0x6cc53bef	// ldp d15, d14, [sp], #0x50
+	WORD	$0xd65f03c0	// ret
+
+// func mulNeon_5x3_mlir_u2h(matrix []byte, in [][]byte, out [][]byte, start int, n int)
+// The frame holds the 560 bytes of stack the kernel reaches below the pointer it is
+// entered with. The glue moves the pointer up 576 bytes before the call, so that
+// all of that stack is inside the frame, and 128 more is there for the register
+// save of the prologue and the alignment.
+TEXT ·mulNeon_5x3_mlir_u2h(SB), $1264-88
+	MOVD	matrix_base+0(FP), R0
+	MOVD	in_base+24(FP), R1
+	MOVD	out_base+48(FP), R2
+	MOVD	start+72(FP), R3
+	MOVD	n+80(FP), R4
+	ADD	$576, RSP
+	CALL	·mulNeon_5x3_mlir_u2hKernel(SB)
+	SUB	$576, RSP
+	RET
+
+// The machine code llc wrote for mulNeon_6x3_mlir_u1h of neon.mlir: 700 bytes of code and 0
+// of constant pool, entered with the arguments in R0 to R4 of the Arm procedure call
+// standard, and 432 bytes of stack below the pointer it is entered with.
+TEXT ·mulNeon_6x3_mlir_u1hKernel(SB), NOSPLIT|NOFRAME, $0-0
+	WORD	$0xd344fc88	// lsr x8, x4, #4
+	WORD	$0xb40015a8	// cbz x8, 0x2b8 <.text+0x2b8>
+	WORD	$0xd10683ff	// sub sp, sp, #0x1a0
+	WORD	$0x3dc00001	// ldr q1, [x0]
+	WORD	$0x3dc00800	// ldr q0, [x0, #0x20]
+	WORD	$0x6d153bef	// stp d15, d14, [sp, #0x150]
+	WORD	$0x6d1633ed	// stp d13, d12, [sp, #0x160]
+	WORD	$0x4f00e5e4	// movi v4.16b, #0xf
+	WORD	$0xaa1f03e9	// mov x9, xzr
+	WORD	$0x6d172beb	// stp d11, d10, [sp, #0x170]
+	WORD	$0x6d1823e9	// stp d9, d8, [sp, #0x180]
+	WORD	$0x3dc0a81d	// ldr q29, [x0, #0x2a0]
+	WORD	$0x3dc0b01e	// ldr q30, [x0, #0x2c0]
+	WORD	$0x3dc0b81f	// ldr q31, [x0, #0x2e0]
+	WORD	$0x3dc0c008	// ldr q8, [x0, #0x300]
+	WORD	$0x3dc0c809	// ldr q9, [x0, #0x320]
+	WORD	$0x3dc0d00a	// ldr q10, [x0, #0x340]
+	WORD	$0x3dc0d80b	// ldr q11, [x0, #0x360]
+	WORD	$0x3dc0e00c	// ldr q12, [x0, #0x380]
+	WORD	$0x3dc0e80d	// ldr q13, [x0, #0x3a0]
+	WORD	$0x3dc0f00e	// ldr q14, [x0, #0x3c0]
+	WORD	$0xf900cbfd	// str x29, [sp, #0x190]
+	WORD	$0x3dc0f80f	// ldr q15, [x0, #0x3e0]
+	WORD	$0x3dc11002	// ldr q2, [x0, #0x440]
+	WORD	$0x3dc11803	// ldr q3, [x0, #0x460]
+	WORD	$0xad0987e0	// stp q0, q1, [sp, #0x130]
+	WORD	$0x3dc01001	// ldr q1, [x0, #0x40]
+	WORD	$0x3dc01800	// ldr q0, [x0, #0x60]
+	WORD	$0xf940002a	// ldr x10, [x1]
+	WORD	$0xf9400c2b	// ldr x11, [x1, #0x18]
+	WORD	$0xf940182c	// ldr x12, [x1, #0x30]
+	WORD	$0xf940242d	// ldr x13, [x1, #0x48]
+	WORD	$0x8b03014a	// add x10, x10, x3
+	WORD	$0x8b03016b	// add x11, x11, x3
+	WORD	$0x8b03018c	// add x12, x12, x3
+	WORD	$0x8b0301ad	// add x13, x13, x3
+	WORD	$0xad0887e0	// stp q0, q1, [sp, #0x110]
+	WORD	$0x3dc02001	// ldr q1, [x0, #0x80]
+	WORD	$0x3dc02800	// ldr q0, [x0, #0xa0]
+	WORD	$0xf940302e	// ldr x14, [x1, #0x60]
+	WORD	$0xf9403c2f	// ldr x15, [x1, #0x78]
+	WORD	$0xf9400050	// ldr x16, [x2]
+	WORD	$0xf9400c51	// ldr x17, [x2, #0x18]
+	WORD	$0xf9401841	// ldr x1, [x2, #0x30]
+	WORD	$0x8b0301ce	// add x14, x14, x3
+	WORD	$0x8b0301ef	// add x15, x15, x3
+	WORD	$0x8b030210	// add x16, x16, x3
+	WORD	$0x8b030231	// add x17, x17, x3
+	WORD	$0x8b030021	// add x1, x1, x3
+	WORD	$0xad0787e0	// stp q0, q1, [sp, #0xf0]
+	WORD	$0x3dc03001	// ldr q1, [x0, #0xc0]
+	WORD	$0x3dc03800	// ldr q0, [x0, #0xe0]
+	WORD	$0xad0687e0	// stp q0, q1, [sp, #0xd0]
+	WORD	$0x3dc04001	// ldr q1, [x0, #0x100]
+	WORD	$0x3dc04800	// ldr q0, [x0, #0x120]
+	WORD	$0xad0587e0	// stp q0, q1, [sp, #0xb0]
+	WORD	$0x3dc05001	// ldr q1, [x0, #0x140]
+	WORD	$0x3dc05800	// ldr q0, [x0, #0x160]
+	WORD	$0xad0487e0	// stp q0, q1, [sp, #0x90]
+	WORD	$0x3dc06001	// ldr q1, [x0, #0x180]
+	WORD	$0x3dc06800	// ldr q0, [x0, #0x1a0]
+	WORD	$0xad0387e0	// stp q0, q1, [sp, #0x70]
+	WORD	$0x3dc07001	// ldr q1, [x0, #0x1c0]
+	WORD	$0x3dc07800	// ldr q0, [x0, #0x1e0]
+	WORD	$0xad0287e0	// stp q0, q1, [sp, #0x50]
+	WORD	$0x3dc08001	// ldr q1, [x0, #0x200]
+	WORD	$0x3dc08800	// ldr q0, [x0, #0x220]
+	WORD	$0xad0187e0	// stp q0, q1, [sp, #0x30]
+	WORD	$0x3dc09001	// ldr q1, [x0, #0x240]
+	WORD	$0x3dc09800	// ldr q0, [x0, #0x260]
+	WORD	$0xad0087e0	// stp q0, q1, [sp, #0x10]
+	WORD	$0x3dc0a000	// ldr q0, [x0, #0x280]
+	WORD	$0x3dc10801	// ldr q1, [x0, #0x420]
+	WORD	$0x3d8003e0	// str q0, [sp]
+	WORD	$0x3dc10000	// ldr q0, [x0, #0x400]
+	WORD	$0xd37ced20	// lsl x0, x9, #4
+	WORD	$0xad49e7fa	// ldp q26, q25, [sp, #0x130]
+	WORD	$0x3dc03bfc	// ldr q28, [sp, #0xe0]
+	WORD	$0x91000529	// add x9, x9, #0x1
+	WORD	$0xeb09011f	// cmp x8, x9
+	WORD	$0x3ce06946	// ldr q6, [x10, x0]
+	WORD	$0x3ce06970	// ldr q16, [x11, x0]
+	WORD	$0x3dc04bfb	// ldr q27, [sp, #0x120]
+	WORD	$0x6f0c04c5	// ushr v5.16b, v6.16b, #0x4
+	WORD	$0x4e241cd1	// and v17.16b, v6.16b, v4.16b
+	WORD	$0x6f0c0607	// ushr v7.16b, v16.16b, #0x4
+	WORD	$0x4e241e10	// and v16.16b, v16.16b, v4.16b
+	WORD	$0x3ce06992	// ldr q18, [x12, x0]
+	WORD	$0x6f0c0646	// ushr v6.16b, v18.16b, #0x4
+	WORD	$0x4e241e52	// and v18.16b, v18.16b, v4.16b
+	WORD	$0x3ce069b4	// ldr q20, [x13, x0]
+	WORD	$0x6f0c0693	// ushr v19.16b, v20.16b, #0x4
+	WORD	$0x4e241e94	// and v20.16b, v20.16b, v4.16b
+	WORD	$0x3ce069d5	// ldr q21, [x14, x0]
+	WORD	$0x3ce069f6	// ldr q22, [x15, x0]
+	WORD	$0x6f0c06b7	// ushr v23.16b, v21.16b, #0x4
+	WORD	$0x4e241eb5	// and v21.16b, v21.16b, v4.16b
+	WORD	$0x6f0c06d8	// ushr v24.16b, v22.16b, #0x4
+	WORD	$0x4e241ed6	// and v22.16b, v22.16b, v4.16b
+	WORD	$0x4e110339	// tbl v25.16b, { v25.16b }, v17.16b
+	WORD	$0x4e05035a	// tbl v26.16b, { v26.16b }, v5.16b
+	WORD	$0x4e10039c	// tbl v28.16b, { v28.16b }, v16.16b
+	WORD	$0x4e11037b	// tbl v27.16b, { v27.16b }, v17.16b
+	WORD	$0x6e391f59	// eor v25.16b, v26.16b, v25.16b
+	WORD	$0x3dc037fa	// ldr q26, [sp, #0xd0]
+	WORD	$0x4e07035a	// tbl v26.16b, { v26.16b }, v7.16b
+	WORD	$0xce1c6b39	// eor3 v25.16b, v25.16b, v28.16b, v26.16b
+	WORD	$0x3dc047fa	// ldr q26, [sp, #0x110]
+	WORD	$0x3dc033fc	// ldr q28, [sp, #0xc0]
+	WORD	$0x4e05035a	// tbl v26.16b, { v26.16b }, v5.16b
+	WORD	$0x4e10039c	// tbl v28.16b, { v28.16b }, v16.16b
+	WORD	$0x6e3b1f5a	// eor v26.16b, v26.16b, v27.16b
+	WORD	$0x3dc02ffb	// ldr q27, [sp, #0xb0]
+	WORD	$0x4e07037b	// tbl v27.16b, { v27.16b }, v7.16b
+	WORD	$0xce1c6f5a	// eor3 v26.16b, v26.16b, v28.16b, v27.16b
+	WORD	$0xad43effc	// ldp q28, q27, [sp, #0x70]
+	WORD	$0x4e12037b	// tbl v27.16b, { v27.16b }, v18.16b
+	WORD	$0x4e06039c	// tbl v28.16b, { v28.16b }, v6.16b
+	WORD	$0xce1b7339	// eor3 v25.16b, v25.16b, v27.16b, v28.16b
+	WORD	$0xad42effc	// ldp q28, q27, [sp, #0x50]
+	WORD	$0x4e12037b	// tbl v27.16b, { v27.16b }, v18.16b
+	WORD	$0x4e06039c	// tbl v28.16b, { v28.16b }, v6.16b
+	WORD	$0xce1b735a	// eor3 v26.16b, v26.16b, v27.16b, v28.16b
+	WORD	$0xad40effc	// ldp q28, q27, [sp, #0x10]
+	WORD	$0x4e14037b	// tbl v27.16b, { v27.16b }, v20.16b
+	WORD	$0x4e13039c	// tbl v28.16b, { v28.16b }, v19.16b
+	WORD	$0xce1b7339	// eor3 v25.16b, v25.16b, v27.16b, v28.16b
+	WORD	$0x3dc003fb	// ldr q27, [sp]
+	WORD	$0x4e1303bc	// tbl v28.16b, { v29.16b }, v19.16b
+	WORD	$0x4e14037b	// tbl v27.16b, { v27.16b }, v20.16b
+	WORD	$0xce1b735a	// eor3 v26.16b, v26.16b, v27.16b, v28.16b
+	WORD	$0x4e15011b	// tbl v27.16b, { v8.16b }, v21.16b
+	WORD	$0x4e17013c	// tbl v28.16b, { v9.16b }, v23.16b
+	WORD	$0xce1b7339	// eor3 v25.16b, v25.16b, v27.16b, v28.16b
+	WORD	$0x4e1601db	// tbl v27.16b, { v14.16b }, v22.16b
+	WORD	$0x4e1801fc	// tbl v28.16b, { v15.16b }, v24.16b
+	WORD	$0xce1b7339	// eor3 v25.16b, v25.16b, v27.16b, v28.16b
+	WORD	$0x4e15015b	// tbl v27.16b, { v10.16b }, v21.16b
+	WORD	$0x4e17017c	// tbl v28.16b, { v11.16b }, v23.16b
+	WORD	$0xce1b735a	// eor3 v26.16b, v26.16b, v27.16b, v28.16b
+	WORD	$0x4e16001b	// tbl v27.16b, { v0.16b }, v22.16b
+	WORD	$0x4e18003c	// tbl v28.16b, { v1.16b }, v24.16b
+	WORD	$0x3ca06a19	// str q25, [x16, x0]
+	WORD	$0xce1b735a	// eor3 v26.16b, v26.16b, v27.16b, v28.16b
+	WORD	$0xad47f3fb	// ldp q27, q28, [sp, #0xf0]
+	WORD	$0x3ca06a3a	// str q26, [x17, x0]
+	WORD	$0x4e110391	// tbl v17.16b, { v28.16b }, v17.16b
+	WORD	$0x4e050365	// tbl v5.16b, { v27.16b }, v5.16b
+	WORD	$0x6e311ca5	// eor v5.16b, v5.16b, v17.16b
+	WORD	$0xad44eff1	// ldp q17, q27, [sp, #0x90]
+	WORD	$0x4e100370	// tbl v16.16b, { v27.16b }, v16.16b
+	WORD	$0x4e070227	// tbl v7.16b, { v17.16b }, v7.16b
+	WORD	$0xce101ca5	// eor3 v5.16b, v5.16b, v16.16b, v7.16b
+	WORD	$0xad419ff0	// ldp q16, q7, [sp, #0x30]
+	WORD	$0x4e1200e7	// tbl v7.16b, { v7.16b }, v18.16b
+	WORD	$0x4e060206	// tbl v6.16b, { v16.16b }, v6.16b
+	WORD	$0xce0718a5	// eor3 v5.16b, v5.16b, v7.16b, v6.16b
+	WORD	$0x4e1403c6	// tbl v6.16b, { v30.16b }, v20.16b
+	WORD	$0x4e1303e7	// tbl v7.16b, { v31.16b }, v19.16b
+	WORD	$0xce061ca5	// eor3 v5.16b, v5.16b, v6.16b, v7.16b
+	WORD	$0x4e150186	// tbl v6.16b, { v12.16b }, v21.16b
+	WORD	$0x4e1701a7	// tbl v7.16b, { v13.16b }, v23.16b
+	WORD	$0xce061ca5	// eor3 v5.16b, v5.16b, v6.16b, v7.16b
+	WORD	$0x4e160046	// tbl v6.16b, { v2.16b }, v22.16b
+	WORD	$0x4e180067	// tbl v7.16b, { v3.16b }, v24.16b
+	WORD	$0xce061ca5	// eor3 v5.16b, v5.16b, v6.16b, v7.16b
+	WORD	$0x3ca06825	// str q5, [x1, x0]
+	WORD	$0x54fff481	// b.ne 0x12c <.text+0x12c>
+	WORD	$0x6d5823e9	// ldp d9, d8, [sp, #0x180]
+	WORD	$0x6d572beb	// ldp d11, d10, [sp, #0x170]
+	WORD	$0x6d5633ed	// ldp d13, d12, [sp, #0x160]
+	WORD	$0x6d553bef	// ldp d15, d14, [sp, #0x150]
+	WORD	$0xf940cbfd	// ldr x29, [sp, #0x190]
+	WORD	$0x910683ff	// add sp, sp, #0x1a0
+	WORD	$0xd65f03c0	// ret
+
+// func mulNeon_6x3_mlir_u1h(matrix []byte, in [][]byte, out [][]byte, start int, n int)
+// The frame holds the 432 bytes of stack the kernel reaches below the pointer it is
+// entered with. The glue moves the pointer up 448 bytes before the call, so that
+// all of that stack is inside the frame, and 128 more is there for the register
+// save of the prologue and the alignment.
+TEXT ·mulNeon_6x3_mlir_u1h(SB), $1008-88
+	MOVD	matrix_base+0(FP), R0
+	MOVD	in_base+24(FP), R1
+	MOVD	out_base+48(FP), R2
+	MOVD	start+72(FP), R3
+	MOVD	n+80(FP), R4
+	ADD	$448, RSP
+	CALL	·mulNeon_6x3_mlir_u1hKernel(SB)
+	SUB	$448, RSP
+	RET
+
+// The machine code llc wrote for mulNeon_7x3_mlir_u1h of neon.mlir: 824 bytes of code and 0
+// of constant pool, entered with the arguments in R0 to R4 of the Arm procedure call
+// standard, and 560 bytes of stack below the pointer it is entered with.
+TEXT ·mulNeon_7x3_mlir_u1hKernel(SB), NOSPLIT|NOFRAME, $0-0
+	WORD	$0xd344fc88	// lsr x8, x4, #4
+	WORD	$0xb4001988	// cbz x8, 0x334 <.text+0x334>
+	WORD	$0x6dbb3bef	// stp d15, d14, [sp, #-0x50]!
+	WORD	$0x6d0133ed	// stp d13, d12, [sp, #0x10]
+	WORD	$0x6d022beb	// stp d11, d10, [sp, #0x20]
+	WORD	$0x6d0323e9	// stp d9, d8, [sp, #0x30]
+	WORD	$0xf90023fd	// str x29, [sp, #0x40]
+	WORD	$0xd10743ff	// sub sp, sp, #0x1d0
+	WORD	$0x3dc00001	// ldr q1, [x0]
+	WORD	$0x3dc00800	// ldr q0, [x0, #0x20]
+	WORD	$0x3dc0e80d	// ldr q13, [x0, #0x3a0]
+	WORD	$0x4f00e5f2	// movi v18.16b, #0xf
+	WORD	$0xaa1f03e9	// mov x9, xzr
+	WORD	$0xad0d87e0	// stp q0, q1, [sp, #0x1b0]
+	WORD	$0x3dc01001	// ldr q1, [x0, #0x40]
+	WORD	$0x3dc01800	// ldr q0, [x0, #0x60]
+	WORD	$0x3dc0f00e	// ldr q14, [x0, #0x3c0]
+	WORD	$0x3dc0f80f	// ldr q15, [x0, #0x3e0]
+	WORD	$0x3dc11002	// ldr q2, [x0, #0x440]
+	WORD	$0x3dc11803	// ldr q3, [x0, #0x460]
+	WORD	$0x3dc12004	// ldr q4, [x0, #0x480]
+	WORD	$0x3dc12805	// ldr q5, [x0, #0x4a0]
+	WORD	$0x3dc13006	// ldr q6, [x0, #0x4c0]
+	WORD	$0x3dc13807	// ldr q7, [x0, #0x4e0]
+	WORD	$0x3dc14010	// ldr q16, [x0, #0x500]
+	WORD	$0x3dc14811	// ldr q17, [x0, #0x520]
+	WORD	$0xf940002a	// ldr x10, [x1]
+	WORD	$0xf9400c2b	// ldr x11, [x1, #0x18]
+	WORD	$0xf940182c	// ldr x12, [x1, #0x30]
+	WORD	$0xf940242d	// ldr x13, [x1, #0x48]
+	WORD	$0xf940302e	// ldr x14, [x1, #0x60]
+	WORD	$0xf9403c2f	// ldr x15, [x1, #0x78]
+	WORD	$0x8b03014a	// add x10, x10, x3
+	WORD	$0x8b03016b	// add x11, x11, x3
+	WORD	$0x8b03018c	// add x12, x12, x3
+	WORD	$0x8b0301ad	// add x13, x13, x3
+	WORD	$0x8b0301ce	// add x14, x14, x3
+	WORD	$0x8b0301ef	// add x15, x15, x3
+	WORD	$0xad0c87e0	// stp q0, q1, [sp, #0x190]
+	WORD	$0x3dc02001	// ldr q1, [x0, #0x80]
+	WORD	$0x3dc02800	// ldr q0, [x0, #0xa0]
+	WORD	$0xf9404830	// ldr x16, [x1, #0x90]
+	WORD	$0xf9400051	// ldr x17, [x2]
+	WORD	$0xf9400c41	// ldr x1, [x2, #0x18]
+	WORD	$0xf9401842	// ldr x2, [x2, #0x30]
+	WORD	$0x8b030210	// add x16, x16, x3
+	WORD	$0x8b030231	// add x17, x17, x3
+	WORD	$0x8b030021	// add x1, x1, x3
+	WORD	$0x8b030042	// add x2, x2, x3
+	WORD	$0xad0b87e0	// stp q0, q1, [sp, #0x170]
+	WORD	$0x3dc03001	// ldr q1, [x0, #0xc0]
+	WORD	$0x3dc03800	// ldr q0, [x0, #0xe0]
+	WORD	$0xad0a87e0	// stp q0, q1, [sp, #0x150]
+	WORD	$0x3dc04001	// ldr q1, [x0, #0x100]
+	WORD	$0x3dc04800	// ldr q0, [x0, #0x120]
+	WORD	$0xad0987e0	// stp q0, q1, [sp, #0x130]
+	WORD	$0x3dc05001	// ldr q1, [x0, #0x140]
+	WORD	$0x3dc05800	// ldr q0, [x0, #0x160]
+	WORD	$0xad0887e0	// stp q0, q1, [sp, #0x110]
+	WORD	$0x3dc06001	// ldr q1, [x0, #0x180]
+	WORD	$0x3dc06800	// ldr q0, [x0, #0x1a0]
+	WORD	$0xad0787e0	// stp q0, q1, [sp, #0xf0]
+	WORD	$0x3dc07001	// ldr q1, [x0, #0x1c0]
+	WORD	$0x3dc07800	// ldr q0, [x0, #0x1e0]
+	WORD	$0xad0687e0	// stp q0, q1, [sp, #0xd0]
+	WORD	$0x3dc08001	// ldr q1, [x0, #0x200]
+	WORD	$0x3dc08800	// ldr q0, [x0, #0x220]
+	WORD	$0xad0587e0	// stp q0, q1, [sp, #0xb0]
+	WORD	$0x3dc09001	// ldr q1, [x0, #0x240]
+	WORD	$0x3dc09800	// ldr q0, [x0, #0x260]
+	WORD	$0xad0487e0	// stp q0, q1, [sp, #0x90]
+	WORD	$0x3dc0a001	// ldr q1, [x0, #0x280]
+	WORD	$0x3dc0a800	// ldr q0, [x0, #0x2a0]
+	WORD	$0xad0387e0	// stp q0, q1, [sp, #0x70]
+	WORD	$0x3dc0b001	// ldr q1, [x0, #0x2c0]
+	WORD	$0x3dc0b800	// ldr q0, [x0, #0x2e0]
+	WORD	$0xad0287e0	// stp q0, q1, [sp, #0x50]
+	WORD	$0x3dc0c001	// ldr q1, [x0, #0x300]
+	WORD	$0x3dc0c800	// ldr q0, [x0, #0x320]
+	WORD	$0xad0187e0	// stp q0, q1, [sp, #0x30]
+	WORD	$0x3dc0d001	// ldr q1, [x0, #0x340]
+	WORD	$0x3dc0d800	// ldr q0, [x0, #0x360]
+	WORD	$0xad0087e0	// stp q0, q1, [sp, #0x10]
+	WORD	$0x3dc0e000	// ldr q0, [x0, #0x380]
+	WORD	$0x3dc10801	// ldr q1, [x0, #0x420]
+	WORD	$0x3d8003e0	// str q0, [sp]
+	WORD	$0x3dc10000	// ldr q0, [x0, #0x400]
+	WORD	$0xd503201f	// nop
+	WORD	$0xd37ced20	// lsl x0, x9, #4
+	WORD	$0x3dc05bec	// ldr q12, [sp, #0x160]
+	WORD	$0x3dc06beb	// ldr q11, [sp, #0x1a0]
+	WORD	$0x91000529	// add x9, x9, #0x1
+	WORD	$0x3ce069dc	// ldr q28, [x14, x0]
+	WORD	$0x3ce069fe	// ldr q30, [x15, x0]
+	WORD	$0x3ce06a09	// ldr q9, [x16, x0]
+	WORD	$0x3ce06953	// ldr q19, [x10, x0]
+	WORD	$0xeb09011f	// cmp x8, x9
+	WORD	$0x6f0c079b	// ushr v27.16b, v28.16b, #0x4
+	WORD	$0x4e321f88	// and v8.16b, v28.16b, v18.16b
+	WORD	$0x6f0c07dd	// ushr v29.16b, v30.16b, #0x4
+	WORD	$0x4e321fdf	// and v31.16b, v30.16b, v18.16b
+	WORD	$0x6f0c053c	// ushr v28.16b, v9.16b, #0x4
+	WORD	$0x4e321d3e	// and v30.16b, v9.16b, v18.16b
+	WORD	$0xad4da7ea	// ldp q10, q9, [sp, #0x1b0]
+	WORD	$0x6f0c0675	// ushr v21.16b, v19.16b, #0x4
+	WORD	$0x4e321e76	// and v22.16b, v19.16b, v18.16b
+	WORD	$0x3ce06974	// ldr q20, [x11, x0]
+	WORD	$0x6f0c0693	// ushr v19.16b, v20.16b, #0x4
+	WORD	$0x4e321e94	// and v20.16b, v20.16b, v18.16b
+	WORD	$0x3ce06998	// ldr q24, [x12, x0]
+	WORD	$0x6f0c0717	// ushr v23.16b, v24.16b, #0x4
+	WORD	$0x4e321f18	// and v24.16b, v24.16b, v18.16b
+	WORD	$0x3ce069ba	// ldr q26, [x13, x0]
+	WORD	$0x6f0c0759	// ushr v25.16b, v26.16b, #0x4
+	WORD	$0x4e321f5a	// and v26.16b, v26.16b, v18.16b
+	WORD	$0x4e14018c	// tbl v12.16b, { v12.16b }, v20.16b
+	WORD	$0x4e16016b	// tbl v11.16b, { v11.16b }, v22.16b
+	WORD	$0x4e160129	// tbl v9.16b, { v9.16b }, v22.16b
+	WORD	$0x4e15014a	// tbl v10.16b, { v10.16b }, v21.16b
+	WORD	$0x6e291d49	// eor v9.16b, v10.16b, v9.16b
+	WORD	$0x3dc057ea	// ldr q10, [sp, #0x150]
+	WORD	$0x4e13014a	// tbl v10.16b, { v10.16b }, v19.16b
+	WORD	$0xce0c2929	// eor3 v9.16b, v9.16b, v12.16b, v10.16b
+	WORD	$0x3dc067ea	// ldr q10, [sp, #0x190]
+	WORD	$0x3dc053ec	// ldr q12, [sp, #0x140]
+	WORD	$0x4e15014a	// tbl v10.16b, { v10.16b }, v21.16b
+	WORD	$0x4e14018c	// tbl v12.16b, { v12.16b }, v20.16b
+	WORD	$0x6e2b1d4a	// eor v10.16b, v10.16b, v11.16b
+	WORD	$0x3dc04feb	// ldr q11, [sp, #0x130]
+	WORD	$0x4e13016b	// tbl v11.16b, { v11.16b }, v19.16b
+	WORD	$0xce0c2d4a	// eor3 v10.16b, v10.16b, v12.16b, v11.16b
+	WORD	$0xad47afec	// ldp q12, q11, [sp, #0xf0]
+	WORD	$0x4e18016b	// tbl v11.16b, { v11.16b }, v24.16b
+	WORD	$0x4e17018c	// tbl v12.16b, { v12.16b }, v23.16b
+	WORD	$0xce0b3129	// eor3 v9.16b, v9.16b, v11.16b, v12.16b
+	WORD	$0xad46afec	// ldp q12, q11, [sp, #0xd0]
+	WORD	$0x4e18016b	// tbl v11.16b, { v11.16b }, v24.16b
+	WORD	$0x4e17018c	// tbl v12.16b, { v12.16b }, v23.16b
+	WORD	$0xce0b314a	// eor3 v10.16b, v10.16b, v11.16b, v12.16b
+	WORD	$0xad44afec	// ldp q12, q11, [sp, #0x90]
+	WORD	$0x4e1a016b	// tbl v11.16b, { v11.16b }, v26.16b
+	WORD	$0x4e19018c	// tbl v12.16b, { v12.16b }, v25.16b
+	WORD	$0xce0b3129	// eor3 v9.16b, v9.16b, v11.16b, v12.16b
+	WORD	$0xad43afec	// ldp q12, q11, [sp, #0x70]
+	WORD	$0x4e1a016b	// tbl v11.16b, { v11.16b }, v26.16b
+	WORD	$0x4e19018c	// tbl v12.16b, { v12.16b }, v25.16b
+	WORD	$0xce0b314a	// eor3 v10.16b, v10.16b, v11.16b, v12.16b
+	WORD	$0xad41afec	// ldp q12, q11, [sp, #0x30]
+	WORD	$0x4e08016b	// tbl v11.16b, { v11.16b }, v8.16b
+	WORD	$0x4e1b018c	// tbl v12.16b, { v12.16b }, v27.16b
+	WORD	$0xce0b3129	// eor3 v9.16b, v9.16b, v11.16b, v12.16b
+	WORD	$0xad40afec	// ldp q12, q11, [sp, #0x10]
+	WORD	$0x4e08016b	// tbl v11.16b, { v11.16b }, v8.16b
+	WORD	$0x4e1b018c	// tbl v12.16b, { v12.16b }, v27.16b
+	WORD	$0xce0b314a	// eor3 v10.16b, v10.16b, v11.16b, v12.16b
+	WORD	$0x4e1f01cb	// tbl v11.16b, { v14.16b }, v31.16b
+	WORD	$0x4e1d01ec	// tbl v12.16b, { v15.16b }, v29.16b
+	WORD	$0xce0b3129	// eor3 v9.16b, v9.16b, v11.16b, v12.16b
+	WORD	$0x4e1f000b	// tbl v11.16b, { v0.16b }, v31.16b
+	WORD	$0x4e1d002c	// tbl v12.16b, { v1.16b }, v29.16b
+	WORD	$0xce0b314a	// eor3 v10.16b, v10.16b, v11.16b, v12.16b
+	WORD	$0x4e1e008b	// tbl v11.16b, { v4.16b }, v30.16b
+	WORD	$0x4e1c00ac	// tbl v12.16b, { v5.16b }, v28.16b
+	WORD	$0xce0b3129	// eor3 v9.16b, v9.16b, v11.16b, v12.16b
+	WORD	$0x4e1e00cb	// tbl v11.16b, { v6.16b }, v30.16b
+	WORD	$0x4e1c00ec	// tbl v12.16b, { v7.16b }, v28.16b
+	WORD	$0xce0b314a	// eor3 v10.16b, v10.16b, v11.16b, v12.16b
+	WORD	$0x3dc063eb	// ldr q11, [sp, #0x180]
+	WORD	$0x3ca06a29	// str q9, [x17, x0]
+	WORD	$0x3ca0682a	// str q10, [x1, x0]
+	WORD	$0x4e160176	// tbl v22.16b, { v11.16b }, v22.16b
+	WORD	$0x3dc05feb	// ldr q11, [sp, #0x170]
+	WORD	$0x4e150175	// tbl v21.16b, { v11.16b }, v21.16b
+	WORD	$0x6e361eb5	// eor v21.16b, v21.16b, v22.16b
+	WORD	$0x3dc04bf6	// ldr q22, [sp, #0x120]
+	WORD	$0x4e1402d4	// tbl v20.16b, { v22.16b }, v20.16b
+	WORD	$0x3dc047f6	// ldr q22, [sp, #0x110]
+	WORD	$0x4e1302d3	// tbl v19.16b, { v22.16b }, v19.16b
+	WORD	$0xce144eb3	// eor3 v19.16b, v21.16b, v20.16b, v19.16b
+	WORD	$0xad45d3f5	// ldp q21, q20, [sp, #0xb0]
+	WORD	$0x4e180294	// tbl v20.16b, { v20.16b }, v24.16b
+	WORD	$0x4e1702b5	// tbl v21.16b, { v21.16b }, v23.16b
+	WORD	$0xce145673	// eor3 v19.16b, v19.16b, v20.16b, v21.16b
+	WORD	$0xad42d3f5	// ldp q21, q20, [sp, #0x50]
+	WORD	$0x4e1a0294	// tbl v20.16b, { v20.16b }, v26.16b
+	WORD	$0x4e1902b5	// tbl v21.16b, { v21.16b }, v25.16b
+	WORD	$0xce145673	// eor3 v19.16b, v19.16b, v20.16b, v21.16b
+	WORD	$0x3dc003f4	// ldr q20, [sp]
+	WORD	$0x4e1b01b5	// tbl v21.16b, { v13.16b }, v27.16b
+	WORD	$0x4e080294	// tbl v20.16b, { v20.16b }, v8.16b
+	WORD	$0xce145673	// eor3 v19.16b, v19.16b, v20.16b, v21.16b
+	WORD	$0x4e1f0054	// tbl v20.16b, { v2.16b }, v31.16b
+	WORD	$0x4e1d0075	// tbl v21.16b, { v3.16b }, v29.16b
+	WORD	$0xce145673	// eor3 v19.16b, v19.16b, v20.16b, v21.16b
+	WORD	$0x4e1e0214	// tbl v20.16b, { v16.16b }, v30.16b
+	WORD	$0x4e1c0235	// tbl v21.16b, { v17.16b }, v28.16b
+	WORD	$0xce145673	// eor3 v19.16b, v19.16b, v20.16b, v21.16b
+	WORD	$0x3ca06853	// str q19, [x2, x0]
+	WORD	$0x54fff241	// b.ne 0x160 <.text+0x160>
+	WORD	$0x910743ff	// add sp, sp, #0x1d0
+	WORD	$0x6d4323e9	// ldp d9, d8, [sp, #0x30]
+	WORD	$0x6d422beb	// ldp d11, d10, [sp, #0x20]
+	WORD	$0x6d4133ed	// ldp d13, d12, [sp, #0x10]
+	WORD	$0xf94023fd	// ldr x29, [sp, #0x40]
+	WORD	$0x6cc53bef	// ldp d15, d14, [sp], #0x50
+	WORD	$0xd65f03c0	// ret
+
+// func mulNeon_7x3_mlir_u1h(matrix []byte, in [][]byte, out [][]byte, start int, n int)
+// The frame holds the 560 bytes of stack the kernel reaches below the pointer it is
+// entered with. The glue moves the pointer up 576 bytes before the call, so that
+// all of that stack is inside the frame, and 128 more is there for the register
+// save of the prologue and the alignment.
+TEXT ·mulNeon_7x3_mlir_u1h(SB), $1264-88
+	MOVD	matrix_base+0(FP), R0
+	MOVD	in_base+24(FP), R1
+	MOVD	out_base+48(FP), R2
+	MOVD	start+72(FP), R3
+	MOVD	n+80(FP), R4
+	ADD	$576, RSP
+	CALL	·mulNeon_7x3_mlir_u1hKernel(SB)
+	SUB	$576, RSP
+	RET
+
+// The machine code llc wrote for mulNeon_8x3_mlir_u1h of neon.mlir: 928 bytes of code and 0
+// of constant pool, entered with the arguments in R0 to R4 of the Arm procedure call
+// standard, and 688 bytes of stack below the pointer it is entered with.
+TEXT ·mulNeon_8x3_mlir_u1hKernel(SB), NOSPLIT|NOFRAME, $0-0
+	WORD	$0xd344fc88	// lsr x8, x4, #4
+	WORD	$0xb4001cc8	// cbz x8, 0x39c <.text+0x39c>
+	WORD	$0x6dbb3bef	// stp d15, d14, [sp, #-0x50]!
+	WORD	$0x6d0133ed	// stp d13, d12, [sp, #0x10]
+	WORD	$0x6d022beb	// stp d11, d10, [sp, #0x20]
+	WORD	$0x6d0323e9	// stp d9, d8, [sp, #0x30]
+	WORD	$0xf90023fd	// str x29, [sp, #0x40]
+	WORD	$0xd10943ff	// sub sp, sp, #0x250
+	WORD	$0x3dc00001	// ldr q1, [x0]
+	WORD	$0x3dc00800	// ldr q0, [x0, #0x20]
+	WORD	$0x3dc12805	// ldr q5, [x0, #0x4a0]
+	WORD	$0x4f00e5f8	// movi v24.16b, #0xf
+	WORD	$0xaa1f03e9	// mov x9, xzr
+	WORD	$0xad1187e0	// stp q0, q1, [sp, #0x230]
+	WORD	$0x3dc01001	// ldr q1, [x0, #0x40]
+	WORD	$0x3dc01800	// ldr q0, [x0, #0x60]
+	WORD	$0x3dc13006	// ldr q6, [x0, #0x4c0]
+	WORD	$0x3dc13807	// ldr q7, [x0, #0x4e0]
+	WORD	$0x3dc14010	// ldr q16, [x0, #0x500]
+	WORD	$0x3dc14811	// ldr q17, [x0, #0x520]
+	WORD	$0x3dc15012	// ldr q18, [x0, #0x540]
+	WORD	$0x3dc15813	// ldr q19, [x0, #0x560]
+	WORD	$0x3dc16014	// ldr q20, [x0, #0x580]
+	WORD	$0x3dc16815	// ldr q21, [x0, #0x5a0]
+	WORD	$0x3dc17016	// ldr q22, [x0, #0x5c0]
+	WORD	$0x3dc17817	// ldr q23, [x0, #0x5e0]
+	WORD	$0xf940002a	// ldr x10, [x1]
+	WORD	$0xf9400c2b	// ldr x11, [x1, #0x18]
+	WORD	$0xf940182c	// ldr x12, [x1, #0x30]
+	WORD	$0xf940242d	// ldr x13, [x1, #0x48]
+	WORD	$0xf940302e	// ldr x14, [x1, #0x60]
+	WORD	$0xf9403c2f	// ldr x15, [x1, #0x78]
+	WORD	$0x8b03014a	// add x10, x10, x3
+	WORD	$0x8b03016b	// add x11, x11, x3
+	WORD	$0x8b03018c	// add x12, x12, x3
+	WORD	$0x8b0301ad	// add x13, x13, x3
+	WORD	$0x8b0301ce	// add x14, x14, x3
+	WORD	$0x8b0301ef	// add x15, x15, x3
+	WORD	$0xad1087e0	// stp q0, q1, [sp, #0x210]
+	WORD	$0x3dc02001	// ldr q1, [x0, #0x80]
+	WORD	$0x3dc02800	// ldr q0, [x0, #0xa0]
+	WORD	$0xf9404830	// ldr x16, [x1, #0x90]
+	WORD	$0xf9405431	// ldr x17, [x1, #0xa8]
+	WORD	$0xf9400041	// ldr x1, [x2]
+	WORD	$0xf9400c44	// ldr x4, [x2, #0x18]
+	WORD	$0xf9401845	// ldr x5, [x2, #0x30]
+	WORD	$0x8b030210	// add x16, x16, x3
+	WORD	$0x8b030231	// add x17, x17, x3
+	WORD	$0x8b030021	// add x1, x1, x3
+	WORD	$0x8b030082	// add x2, x4, x3
+	WORD	$0x8b0300a3	// add x3, x5, x3
+	WORD	$0xad0f87e0	// stp q0, q1, [sp, #0x1f0]
+	WORD	$0x3dc03001	// ldr q1, [x0, #0xc0]
+	WORD	$0x3dc03800	// ldr q0, [x0, #0xe0]
+	WORD	$0xad0e87e0	// stp q0, q1, [sp, #0x1d0]
+	WORD	$0x3dc04001	// ldr q1, [x0, #0x100]
+	WORD	$0x3dc04800	// ldr q0, [x0, #0x120]
+	WORD	$0xad0d87e0	// stp q0, q1, [sp, #0x1b0]
+	WORD	$0x3dc05001	// ldr q1, [x0, #0x140]
+	WORD	$0x3dc05800	// ldr q0, [x0, #0x160]
+	WORD	$0xad0c87e0	// stp q0, q1, [sp, #0x190]
+	WORD	$0x3dc06001	// ldr q1, [x0, #0x180]
+	WORD	$0x3dc06800	// ldr q0, [x0, #0x1a0]
+	WORD	$0xad0b87e0	// stp q0, q1, [sp, #0x170]
+	WORD	$0x3dc07001	// ldr q1, [x0, #0x1c0]
+	WORD	$0x3dc07800	// ldr q0, [x0, #0x1e0]
+	WORD	$0xad0a87e0	// stp q0, q1, [sp, #0x150]
+	WORD	$0x3dc08001	// ldr q1, [x0, #0x200]
+	WORD	$0x3dc08800	// ldr q0, [x0, #0x220]
+	WORD	$0xad0987e0	// stp q0, q1, [sp, #0x130]
+	WORD	$0x3dc09001	// ldr q1, [x0, #0x240]
+	WORD	$0x3dc09800	// ldr q0, [x0, #0x260]
+	WORD	$0xad0887e0	// stp q0, q1, [sp, #0x110]
+	WORD	$0x3dc0a001	// ldr q1, [x0, #0x280]
+	WORD	$0x3dc0a800	// ldr q0, [x0, #0x2a0]
+	WORD	$0xad0787e0	// stp q0, q1, [sp, #0xf0]
+	WORD	$0x3dc0b001	// ldr q1, [x0, #0x2c0]
+	WORD	$0x3dc0b800	// ldr q0, [x0, #0x2e0]
+	WORD	$0xad0687e0	// stp q0, q1, [sp, #0xd0]
+	WORD	$0x3dc0c001	// ldr q1, [x0, #0x300]
+	WORD	$0x3dc0c800	// ldr q0, [x0, #0x320]
+	WORD	$0xad0587e0	// stp q0, q1, [sp, #0xb0]
+	WORD	$0x3dc0d001	// ldr q1, [x0, #0x340]
+	WORD	$0x3dc0d800	// ldr q0, [x0, #0x360]
+	WORD	$0xad0487e0	// stp q0, q1, [sp, #0x90]
+	WORD	$0x3dc0e001	// ldr q1, [x0, #0x380]
+	WORD	$0x3dc0e800	// ldr q0, [x0, #0x3a0]
+	WORD	$0xad0387e0	// stp q0, q1, [sp, #0x70]
+	WORD	$0x3dc0f001	// ldr q1, [x0, #0x3c0]
+	WORD	$0x3dc0f800	// ldr q0, [x0, #0x3e0]
+	WORD	$0xad0287e0	// stp q0, q1, [sp, #0x50]
+	WORD	$0x3dc10001	// ldr q1, [x0, #0x400]
+	WORD	$0x3dc10800	// ldr q0, [x0, #0x420]
+	WORD	$0xad0187e0	// stp q0, q1, [sp, #0x30]
+	WORD	$0x3dc11001	// ldr q1, [x0, #0x440]
+	WORD	$0x3dc11800	// ldr q0, [x0, #0x460]
+	WORD	$0xad0087e0	// stp q0, q1, [sp, #0x10]
+	WORD	$0x3dc12000	// ldr q0, [x0, #0x480]
+	WORD	$0x3d8003e0	// str q0, [sp]
+	WORD	$0xd37ced20	// lsl x0, x9, #4
+	WORD	$0x3dc07be4	// ldr q4, [sp, #0x1e0]
+	WORD	$0x3dc08be3	// ldr q3, [sp, #0x220]
+	WORD	$0x91000529	// add x9, x9, #0x1
+	WORD	$0x3ce06940	// ldr q0, [x10, x0]
+	WORD	$0x3ce069eb	// ldr q11, [x15, x0]
+	WORD	$0x3ce06a0e	// ldr q14, [x16, x0]
+	WORD	$0x3ce06a21	// ldr q1, [x17, x0]
+	WORD	$0xeb09011f	// cmp x8, x9
+	WORD	$0x6f0c041b	// ushr v27.16b, v0.16b, #0x4
+	WORD	$0x4e381c1c	// and v28.16b, v0.16b, v24.16b
+	WORD	$0x3ce06980	// ldr q0, [x12, x0]
+	WORD	$0x6f0c056d	// ushr v13.16b, v11.16b, #0x4
+	WORD	$0x6f0c05cc	// ushr v12.16b, v14.16b, #0x4
+	WORD	$0x4e381dcf	// and v15.16b, v14.16b, v24.16b
+	WORD	$0x4e381c2e	// and v14.16b, v1.16b, v24.16b
+	WORD	$0x3ce0697a	// ldr q26, [x11, x0]
+	WORD	$0x6f0c0759	// ushr v25.16b, v26.16b, #0x4
+	WORD	$0x4e381f5a	// and v26.16b, v26.16b, v24.16b
+	WORD	$0x3ce069a8	// ldr q8, [x13, x0]
+	WORD	$0x6f0c051f	// ushr v31.16b, v8.16b, #0x4
+	WORD	$0x4e381d08	// and v8.16b, v8.16b, v24.16b
+	WORD	$0x4e1a0084	// tbl v4.16b, { v4.16b }, v26.16b
+	WORD	$0x4e1c0063	// tbl v3.16b, { v3.16b }, v28.16b
+	WORD	$0x6f0c041d	// ushr v29.16b, v0.16b, #0x4
+	WORD	$0x4e381c1e	// and v30.16b, v0.16b, v24.16b
+	WORD	$0x3ce069c0	// ldr q0, [x14, x0]
+	WORD	$0x6f0c0409	// ushr v9.16b, v0.16b, #0x4
+	WORD	$0x4e381c0a	// and v10.16b, v0.16b, v24.16b
+	WORD	$0x4e381d60	// and v0.16b, v11.16b, v24.16b
+	WORD	$0x6f0c042b	// ushr v11.16b, v1.16b, #0x4
+	WORD	$0xad5187e2	// ldp q2, q1, [sp, #0x230]
+	WORD	$0x4e1c0021	// tbl v1.16b, { v1.16b }, v28.16b
+	WORD	$0x4e1b0042	// tbl v2.16b, { v2.16b }, v27.16b
+	WORD	$0x6e211c41	// eor v1.16b, v2.16b, v1.16b
+	WORD	$0x3dc077e2	// ldr q2, [sp, #0x1d0]
+	WORD	$0x4e190042	// tbl v2.16b, { v2.16b }, v25.16b
+	WORD	$0xce040821	// eor3 v1.16b, v1.16b, v4.16b, v2.16b
+	WORD	$0x3dc087e2	// ldr q2, [sp, #0x210]
+	WORD	$0x3dc073e4	// ldr q4, [sp, #0x1c0]
+	WORD	$0x4e1b0042	// tbl v2.16b, { v2.16b }, v27.16b
+	WORD	$0x4e1a0084	// tbl v4.16b, { v4.16b }, v26.16b
+	WORD	$0x6e231c42	// eor v2.16b, v2.16b, v3.16b
+	WORD	$0x3dc06fe3	// ldr q3, [sp, #0x1b0]
+	WORD	$0x4e190063	// tbl v3.16b, { v3.16b }, v25.16b
+	WORD	$0xce040c42	// eor3 v2.16b, v2.16b, v4.16b, v3.16b
+	WORD	$0xad4b8fe4	// ldp q4, q3, [sp, #0x170]
+	WORD	$0x4e1e0063	// tbl v3.16b, { v3.16b }, v30.16b
+	WORD	$0x4e1d0084	// tbl v4.16b, { v4.16b }, v29.16b
+	WORD	$0xce031021	// eor3 v1.16b, v1.16b, v3.16b, v4.16b
+	WORD	$0xad4a8fe4	// ldp q4, q3, [sp, #0x150]
+	WORD	$0x4e1e0063	// tbl v3.16b, { v3.16b }, v30.16b
+	WORD	$0x4e1d0084	// tbl v4.16b, { v4.16b }, v29.16b
+	WORD	$0xce031042	// eor3 v2.16b, v2.16b, v3.16b, v4.16b
+	WORD	$0xad488fe4	// ldp q4, q3, [sp, #0x110]
+	WORD	$0x4e080063	// tbl v3.16b, { v3.16b }, v8.16b
+	WORD	$0x4e1f0084	// tbl v4.16b, { v4.16b }, v31.16b
+	WORD	$0xce031021	// eor3 v1.16b, v1.16b, v3.16b, v4.16b
+	WORD	$0xad478fe4	// ldp q4, q3, [sp, #0xf0]
+	WORD	$0x4e080063	// tbl v3.16b, { v3.16b }, v8.16b
+	WORD	$0x4e1f0084	// tbl v4.16b, { v4.16b }, v31.16b
+	WORD	$0xce031042	// eor3 v2.16b, v2.16b, v3.16b, v4.16b
+	WORD	$0xad458fe4	// ldp q4, q3, [sp, #0xb0]
+	WORD	$0x4e0a0063	// tbl v3.16b, { v3.16b }, v10.16b
+	WORD	$0x4e090084	// tbl v4.16b, { v4.16b }, v9.16b
+	WORD	$0xce031021	// eor3 v1.16b, v1.16b, v3.16b, v4.16b
+	WORD	$0xad448fe4	// ldp q4, q3, [sp, #0x90]
+	WORD	$0x4e0a0063	// tbl v3.16b, { v3.16b }, v10.16b
+	WORD	$0x4e090084	// tbl v4.16b, { v4.16b }, v9.16b
+	WORD	$0xce031042	// eor3 v2.16b, v2.16b, v3.16b, v4.16b
+	WORD	$0xad428fe4	// ldp q4, q3, [sp, #0x50]
+	WORD	$0x4e000063	// tbl v3.16b, { v3.16b }, v0.16b
+	WORD	$0x4e0d0084	// tbl v4.16b, { v4.16b }, v13.16b
+	WORD	$0xce031021	// eor3 v1.16b, v1.16b, v3.16b, v4.16b
+	WORD	$0xad418fe4	// ldp q4, q3, [sp, #0x30]
+	WORD	$0x4e000063	// tbl v3.16b, { v3.16b }, v0.16b
+	WORD	$0x4e0d0084	// tbl v4.16b, { v4.16b }, v13.16b
+	WORD	$0xce031042	// eor3 v2.16b, v2.16b, v3.16b, v4.16b
+	WORD	$0x3dc003e3	// ldr q3, [sp]
+	WORD	$0x4e0c00a4	// tbl v4.16b, { v5.16b }, v12.16b
+	WORD	$0x4e0f0063	// tbl v3.16b, { v3.16b }, v15.16b
+	WORD	$0xce031021	// eor3 v1.16b, v1.16b, v3.16b, v4.16b
+	WORD	$0x4e0f00c3	// tbl v3.16b, { v6.16b }, v15.16b
+	WORD	$0x4e0c00e4	// tbl v4.16b, { v7.16b }, v12.16b
+	WORD	$0xce031042	// eor3 v2.16b, v2.16b, v3.16b, v4.16b
+	WORD	$0x4e0e0243	// tbl v3.16b, { v18.16b }, v14.16b
+	WORD	$0x4e0b0264	// tbl v4.16b, { v19.16b }, v11.16b
+	WORD	$0xce031021	// eor3 v1.16b, v1.16b, v3.16b, v4.16b
+	WORD	$0x4e0e0283	// tbl v3.16b, { v20.16b }, v14.16b
+	WORD	$0x4e0b02a4	// tbl v4.16b, { v21.16b }, v11.16b
+	WORD	$0xce031042	// eor3 v2.16b, v2.16b, v3.16b, v4.16b
+	WORD	$0xad4f8fe4	// ldp q4, q3, [sp, #0x1f0]
+	WORD	$0x3ca06821	// str q1, [x1, x0]
+	WORD	$0x3ca06842	// str q2, [x2, x0]
+	WORD	$0x4e1c0063	// tbl v3.16b, { v3.16b }, v28.16b
+	WORD	$0x4e1b0084	// tbl v4.16b, { v4.16b }, v27.16b
+	WORD	$0x6e231c83	// eor v3.16b, v4.16b, v3.16b
+	WORD	$0x3dc06be4	// ldr q4, [sp, #0x1a0]
+	WORD	$0x4e1a0084	// tbl v4.16b, { v4.16b }, v26.16b
+	WORD	$0x3dc067fa	// ldr q26, [sp, #0x190]
+	WORD	$0x4e190359	// tbl v25.16b, { v26.16b }, v25.16b
+	WORD	$0xce046463	// eor3 v3.16b, v3.16b, v4.16b, v25.16b
+	WORD	$0xad4993f9	// ldp q25, q4, [sp, #0x130]
+	WORD	$0x4e1e0084	// tbl v4.16b, { v4.16b }, v30.16b
+	WORD	$0x4e1d0339	// tbl v25.16b, { v25.16b }, v29.16b
+	WORD	$0xce046463	// eor3 v3.16b, v3.16b, v4.16b, v25.16b
+	WORD	$0xad4693f9	// ldp q25, q4, [sp, #0xd0]
+	WORD	$0x4e080084	// tbl v4.16b, { v4.16b }, v8.16b
+	WORD	$0x4e1f0339	// tbl v25.16b, { v25.16b }, v31.16b
+	WORD	$0xce046463	// eor3 v3.16b, v3.16b, v4.16b, v25.16b
+	WORD	$0xad4393f9	// ldp q25, q4, [sp, #0x70]
+	WORD	$0x4e0a0084	// tbl v4.16b, { v4.16b }, v10.16b
+	WORD	$0x4e090339	// tbl v25.16b, { v25.16b }, v9.16b
+	WORD	$0xce046463	// eor3 v3.16b, v3.16b, v4.16b, v25.16b
+	WORD	$0xad4087e4	// ldp q4, q1, [sp, #0x10]
+	WORD	$0x4e000020	// tbl v0.16b, { v1.16b }, v0.16b
+	WORD	$0x4e0d0084	// tbl v4.16b, { v4.16b }, v13.16b
+	WORD	$0xce001060	// eor3 v0.16b, v3.16b, v0.16b, v4.16b
+	WORD	$0x4e0f0203	// tbl v3.16b, { v16.16b }, v15.16b
+	WORD	$0x4e0c0224	// tbl v4.16b, { v17.16b }, v12.16b
+	WORD	$0xce031000	// eor3 v0.16b, v0.16b, v3.16b, v4.16b
+	WORD	$0x4e0e02c3	// tbl v3.16b, { v22.16b }, v14.16b
+	WORD	$0x4e0b02e4	// tbl v4.16b, { v23.16b }, v11.16b
+	WORD	$0xce031000	// eor3 v0.16b, v0.16b, v3.16b, v4.16b
+	WORD	$0x3ca06860	// str q0, [x3, x0]
+	WORD	$0x54fff061	// b.ne 0x18c <.text+0x18c>
+	WORD	$0x910943ff	// add sp, sp, #0x250
+	WORD	$0x6d4323e9	// ldp d9, d8, [sp, #0x30]
+	WORD	$0x6d422beb	// ldp d11, d10, [sp, #0x20]
+	WORD	$0x6d4133ed	// ldp d13, d12, [sp, #0x10]
+	WORD	$0xf94023fd	// ldr x29, [sp, #0x40]
+	WORD	$0x6cc53bef	// ldp d15, d14, [sp], #0x50
+	WORD	$0xd65f03c0	// ret
+
+// func mulNeon_8x3_mlir_u1h(matrix []byte, in [][]byte, out [][]byte, start int, n int)
+// The frame holds the 688 bytes of stack the kernel reaches below the pointer it is
+// entered with. The glue moves the pointer up 704 bytes before the call, so that
+// all of that stack is inside the frame, and 128 more is there for the register
+// save of the prologue and the alignment.
+TEXT ·mulNeon_8x3_mlir_u1h(SB), $1520-88
+	MOVD	matrix_base+0(FP), R0
+	MOVD	in_base+24(FP), R1
+	MOVD	out_base+48(FP), R2
+	MOVD	start+72(FP), R3
+	MOVD	n+80(FP), R4
+	ADD	$704, RSP
+	CALL	·mulNeon_8x3_mlir_u1hKernel(SB)
+	SUB	$704, RSP
+	RET
+
+// The machine code llc wrote for mulNeon_9x3_mlir_u1h of neon.mlir: 1040 bytes of code and 0
+// of constant pool, entered with the arguments in R0 to R4 of the Arm procedure call
+// standard, and 816 bytes of stack below the pointer it is entered with.
+TEXT ·mulNeon_9x3_mlir_u1hKernel(SB), NOSPLIT|NOFRAME, $0-0
+	WORD	$0xd344fc88	// lsr x8, x4, #4
+	WORD	$0xb4002048	// cbz x8, 0x40c <.text+0x40c>
+	WORD	$0x6dbb3bef	// stp d15, d14, [sp, #-0x50]!
+	WORD	$0x6d0133ed	// stp d13, d12, [sp, #0x10]
+	WORD	$0x6d022beb	// stp d11, d10, [sp, #0x20]
+	WORD	$0x6d0323e9	// stp d9, d8, [sp, #0x30]
+	WORD	$0xf90023fd	// str x29, [sp, #0x40]
+	WORD	$0xd10b43ff	// sub sp, sp, #0x2d0
+	WORD	$0x3dc00001	// ldr q1, [x0]
+	WORD	$0x3dc00800	// ldr q0, [x0, #0x20]
+	WORD	$0x3dc16815	// ldr q21, [x0, #0x5a0]
+	WORD	$0x4f00e5fe	// movi v30.16b, #0xf
+	WORD	$0xaa1f03e9	// mov x9, xzr
+	WORD	$0xad1587e0	// stp q0, q1, [sp, #0x2b0]
+	WORD	$0x3dc01001	// ldr q1, [x0, #0x40]
+	WORD	$0x3dc01800	// ldr q0, [x0, #0x60]
+	WORD	$0x3dc17016	// ldr q22, [x0, #0x5c0]
+	WORD	$0x3dc17817	// ldr q23, [x0, #0x5e0]
+	WORD	$0x3dc18018	// ldr q24, [x0, #0x600]
+	WORD	$0x3dc18819	// ldr q25, [x0, #0x620]
+	WORD	$0x3dc1901a	// ldr q26, [x0, #0x640]
+	WORD	$0x3dc1981b	// ldr q27, [x0, #0x660]
+	WORD	$0x3dc1a01c	// ldr q28, [x0, #0x680]
+	WORD	$0x3dc1a81d	// ldr q29, [x0, #0x6a0]
+	WORD	$0xf940002a	// ldr x10, [x1]
+	WORD	$0xf9400c2b	// ldr x11, [x1, #0x18]
+	WORD	$0xf940182c	// ldr x12, [x1, #0x30]
+	WORD	$0xf940242d	// ldr x13, [x1, #0x48]
+	WORD	$0xf940302e	// ldr x14, [x1, #0x60]
+	WORD	$0xf9403c2f	// ldr x15, [x1, #0x78]
+	WORD	$0xf9404830	// ldr x16, [x1, #0x90]
+	WORD	$0xf9405431	// ldr x17, [x1, #0xa8]
+	WORD	$0x8b03014a	// add x10, x10, x3
+	WORD	$0x8b03016b	// add x11, x11, x3
+	WORD	$0x8b03018c	// add x12, x12, x3
+	WORD	$0x8b0301ad	// add x13, x13, x3
+	WORD	$0x8b0301ce	// add x14, x14, x3
+	WORD	$0x8b0301ef	// add x15, x15, x3
+	WORD	$0x8b030210	// add x16, x16, x3
+	WORD	$0x8b030231	// add x17, x17, x3
+	WORD	$0xad1487e0	// stp q0, q1, [sp, #0x290]
+	WORD	$0x3dc02001	// ldr q1, [x0, #0x80]
+	WORD	$0x3dc02800	// ldr q0, [x0, #0xa0]
+	WORD	$0xf9406021	// ldr x1, [x1, #0xc0]
+	WORD	$0xf9400044	// ldr x4, [x2]
+	WORD	$0xf9400c45	// ldr x5, [x2, #0x18]
+	WORD	$0xf9401846	// ldr x6, [x2, #0x30]
+	WORD	$0x8b030021	// add x1, x1, x3
+	WORD	$0x8b030082	// add x2, x4, x3
+	WORD	$0x8b0300a4	// add x4, x5, x3
+	WORD	$0x8b0300c3	// add x3, x6, x3
+	WORD	$0xad1387e0	// stp q0, q1, [sp, #0x270]
+	WORD	$0x3dc03001	// ldr q1, [x0, #0xc0]
+	WORD	$0x3dc03800	// ldr q0, [x0, #0xe0]
+	WORD	$0xad1287e0	// stp q0, q1, [sp, #0x250]
+	WORD	$0x3dc04001	// ldr q1, [x0, #0x100]
+	WORD	$0x3dc04800	// ldr q0, [x0, #0x120]
+	WORD	$0xad1187e0	// stp q0, q1, [sp, #0x230]
+	WORD	$0x3dc05001	// ldr q1, [x0, #0x140]
+	WORD	$0x3dc05800	// ldr q0, [x0, #0x160]
+	WORD	$0xad1087e0	// stp q0, q1, [sp, #0x210]
+	WORD	$0x3dc06001	// ldr q1, [x0, #0x180]
+	WORD	$0x3dc06800	// ldr q0, [x0, #0x1a0]
+	WORD	$0xad0f87e0	// stp q0, q1, [sp, #0x1f0]
+	WORD	$0x3dc07001	// ldr q1, [x0, #0x1c0]
+	WORD	$0x3dc07800	// ldr q0, [x0, #0x1e0]
+	WORD	$0xad0e87e0	// stp q0, q1, [sp, #0x1d0]
+	WORD	$0x3dc08001	// ldr q1, [x0, #0x200]
+	WORD	$0x3dc08800	// ldr q0, [x0, #0x220]
+	WORD	$0xad0d87e0	// stp q0, q1, [sp, #0x1b0]
+	WORD	$0x3dc09001	// ldr q1, [x0, #0x240]
+	WORD	$0x3dc09800	// ldr q0, [x0, #0x260]
+	WORD	$0xad0c87e0	// stp q0, q1, [sp, #0x190]
+	WORD	$0x3dc0a001	// ldr q1, [x0, #0x280]
+	WORD	$0x3dc0a800	// ldr q0, [x0, #0x2a0]
+	WORD	$0xad0b87e0	// stp q0, q1, [sp, #0x170]
+	WORD	$0x3dc0b001	// ldr q1, [x0, #0x2c0]
+	WORD	$0x3dc0b800	// ldr q0, [x0, #0x2e0]
+	WORD	$0xad0a87e0	// stp q0, q1, [sp, #0x150]
+	WORD	$0x3dc0c001	// ldr q1, [x0, #0x300]
+	WORD	$0x3dc0c800	// ldr q0, [x0, #0x320]
+	WORD	$0xad0987e0	// stp q0, q1, [sp, #0x130]
+	WORD	$0x3dc0d001	// ldr q1, [x0, #0x340]
+	WORD	$0x3dc0d800	// ldr q0, [x0, #0x360]
+	WORD	$0xad0887e0	// stp q0, q1, [sp, #0x110]
+	WORD	$0x3dc0e001	// ldr q1, [x0, #0x380]
+	WORD	$0x3dc0e800	// ldr q0, [x0, #0x3a0]
+	WORD	$0xad0787e0	// stp q0, q1, [sp, #0xf0]
+	WORD	$0x3dc0f001	// ldr q1, [x0, #0x3c0]
+	WORD	$0x3dc0f800	// ldr q0, [x0, #0x3e0]
+	WORD	$0xad0687e0	// stp q0, q1, [sp, #0xd0]
+	WORD	$0x3dc10001	// ldr q1, [x0, #0x400]
+	WORD	$0x3dc10800	// ldr q0, [x0, #0x420]
+	WORD	$0xad0587e0	// stp q0, q1, [sp, #0xb0]
+	WORD	$0x3dc11001	// ldr q1, [x0, #0x440]
+	WORD	$0x3dc11800	// ldr q0, [x0, #0x460]
+	WORD	$0xad0487e0	// stp q0, q1, [sp, #0x90]
+	WORD	$0x3dc12001	// ldr q1, [x0, #0x480]
+	WORD	$0x3dc12800	// ldr q0, [x0, #0x4a0]
+	WORD	$0xad0387e0	// stp q0, q1, [sp, #0x70]
+	WORD	$0x3dc13001	// ldr q1, [x0, #0x4c0]
+	WORD	$0x3dc13800	// ldr q0, [x0, #0x4e0]
+	WORD	$0xad0287e0	// stp q0, q1, [sp, #0x50]
+	WORD	$0x3dc14001	// ldr q1, [x0, #0x500]
+	WORD	$0x3dc14800	// ldr q0, [x0, #0x520]
+	WORD	$0xad0187e0	// stp q0, q1, [sp, #0x30]
+	WORD	$0x3dc15001	// ldr q1, [x0, #0x540]
+	WORD	$0x3dc15800	// ldr q0, [x0, #0x560]
+	WORD	$0xad0087e0	// stp q0, q1, [sp, #0x10]
+	WORD	$0x3dc16000	// ldr q0, [x0, #0x580]
+	WORD	$0x3d8003e0	// str q0, [sp]
+	WORD	$0xd503201f	// nop
+	WORD	$0xd37ced20	// lsl x0, x9, #4
+	WORD	$0x3dc09bf4	// ldr q20, [sp, #0x260]
+	WORD	$0x3dc0abf3	// ldr q19, [sp, #0x2a0]
+	WORD	$0x91000529	// add x9, x9, #0x1
+	WORD	$0x3ce06a03	// ldr q3, [x16, x0]
+	WORD	$0x3ce06a26	// ldr q6, [x17, x0]
+	WORD	$0x3ce06831	// ldr q17, [x1, x0]
+	WORD	$0x3ce06940	// ldr q0, [x10, x0]
+	WORD	$0xeb09011f	// cmp x8, x9
+	WORD	$0x6f0c0465	// ushr v5.16b, v3.16b, #0x4
+	WORD	$0x4e3e1c70	// and v16.16b, v3.16b, v30.16b
+	WORD	$0x6f0c04c4	// ushr v4.16b, v6.16b, #0x4
+	WORD	$0x4e3e1cc7	// and v7.16b, v6.16b, v30.16b
+	WORD	$0x6f0c0623	// ushr v3.16b, v17.16b, #0x4
+	WORD	$0x4e3e1e26	// and v6.16b, v17.16b, v30.16b
+	WORD	$0xad55c7f2	// ldp q18, q17, [sp, #0x2b0]
+	WORD	$0x6f0c041f	// ushr v31.16b, v0.16b, #0x4
+	WORD	$0x4e3e1c08	// and v8.16b, v0.16b, v30.16b
+	WORD	$0x3ce06960	// ldr q0, [x11, x0]
+	WORD	$0x3ce069a1	// ldr q1, [x13, x0]
+	WORD	$0x6f0c042d	// ushr v13.16b, v1.16b, #0x4
+	WORD	$0x4e3e1c2e	// and v14.16b, v1.16b, v30.16b
+	WORD	$0x3ce069e2	// ldr q2, [x15, x0]
+	WORD	$0x6f0c0441	// ushr v1.16b, v2.16b, #0x4
+	WORD	$0x4e3e1c42	// and v2.16b, v2.16b, v30.16b
+	WORD	$0x4e080273	// tbl v19.16b, { v19.16b }, v8.16b
+	WORD	$0x4e080231	// tbl v17.16b, { v17.16b }, v8.16b
+	WORD	$0x4e1f0252	// tbl v18.16b, { v18.16b }, v31.16b
+	WORD	$0x6f0c0409	// ushr v9.16b, v0.16b, #0x4
+	WORD	$0x4e3e1c0a	// and v10.16b, v0.16b, v30.16b
+	WORD	$0x3ce06980	// ldr q0, [x12, x0]
+	WORD	$0x6e311e51	// eor v17.16b, v18.16b, v17.16b
+	WORD	$0x3dc097f2	// ldr q18, [sp, #0x250]
+	WORD	$0x4e0a0294	// tbl v20.16b, { v20.16b }, v10.16b
+	WORD	$0x6f0c040b	// ushr v11.16b, v0.16b, #0x4
+	WORD	$0x4e3e1c0c	// and v12.16b, v0.16b, v30.16b
+	WORD	$0x3ce069c0	// ldr q0, [x14, x0]
+	WORD	$0x4e090252	// tbl v18.16b, { v18.16b }, v9.16b
+	WORD	$0xce144a31	// eor3 v17.16b, v17.16b, v20.16b, v18.16b
+	WORD	$0x3dc0a7f2	// ldr q18, [sp, #0x290]
+	WORD	$0x3dc093f4	// ldr q20, [sp, #0x240]
+	WORD	$0x6f0c040f	// ushr v15.16b, v0.16b, #0x4
+	WORD	$0x4e3e1c00	// and v0.16b, v0.16b, v30.16b
+	WORD	$0x4e1f0252	// tbl v18.16b, { v18.16b }, v31.16b
+	WORD	$0x4e0a0294	// tbl v20.16b, { v20.16b }, v10.16b
+	WORD	$0x6e331e52	// eor v18.16b, v18.16b, v19.16b
+	WORD	$0x3dc08ff3	// ldr q19, [sp, #0x230]
+	WORD	$0x4e090273	// tbl v19.16b, { v19.16b }, v9.16b
+	WORD	$0xce144e52	// eor3 v18.16b, v18.16b, v20.16b, v19.16b
+	WORD	$0xad4fcff4	// ldp q20, q19, [sp, #0x1f0]
+	WORD	$0x4e0c0273	// tbl v19.16b, { v19.16b }, v12.16b
+	WORD	$0x4e0b0294	// tbl v20.16b, { v20.16b }, v11.16b
+	WORD	$0xce135231	// eor3 v17.16b, v17.16b, v19.16b, v20.16b
+	WORD	$0xad4ecff4	// ldp q20, q19, [sp, #0x1d0]
+	WORD	$0x4e0c0273	// tbl v19.16b, { v19.16b }, v12.16b
+	WORD	$0x4e0b0294	// tbl v20.16b, { v20.16b }, v11.16b
+	WORD	$0xce135252	// eor3 v18.16b, v18.16b, v19.16b, v20.16b
+	WORD	$0xad4ccff4	// ldp q20, q19, [sp, #0x190]
+	WORD	$0x4e0e0273	// tbl v19.16b, { v19.16b }, v14.16b
+	WORD	$0x4e0d0294	// tbl v20.16b, { v20.16b }, v13.16b
+	WORD	$0xce135231	// eor3 v17.16b, v17.16b, v19.16b, v20.16b
+	WORD	$0xad4bcff4	// ldp q20, q19, [sp, #0x170]
+	WORD	$0x4e0e0273	// tbl v19.16b, { v19.16b }, v14.16b
+	WORD	$0x4e0d0294	// tbl v20.16b, { v20.16b }, v13.16b
+	WORD	$0xce135252	// eor3 v18.16b, v18.16b, v19.16b, v20.16b
+	WORD	$0xad49cff4	// ldp q20, q19, [sp, #0x130]
+	WORD	$0x4e000273	// tbl v19.16b, { v19.16b }, v0.16b
+	WORD	$0x4e0f0294	// tbl v20.16b, { v20.16b }, v15.16b
+	WORD	$0xce135231	// eor3 v17.16b, v17.16b, v19.16b, v20.16b
+	WORD	$0xad48cff4	// ldp q20, q19, [sp, #0x110]
+	WORD	$0x4e000273	// tbl v19.16b, { v19.16b }, v0.16b
+	WORD	$0x4e0f0294	// tbl v20.16b, { v20.16b }, v15.16b
+	WORD	$0xce135252	// eor3 v18.16b, v18.16b, v19.16b, v20.16b
+	WORD	$0xad46cff4	// ldp q20, q19, [sp, #0xd0]
+	WORD	$0x4e020273	// tbl v19.16b, { v19.16b }, v2.16b
+	WORD	$0x4e010294	// tbl v20.16b, { v20.16b }, v1.16b
+	WORD	$0xce135231	// eor3 v17.16b, v17.16b, v19.16b, v20.16b
+	WORD	$0xad45cff4	// ldp q20, q19, [sp, #0xb0]
+	WORD	$0x4e020273	// tbl v19.16b, { v19.16b }, v2.16b
+	WORD	$0x4e010294	// tbl v20.16b, { v20.16b }, v1.16b
+	WORD	$0xce135252	// eor3 v18.16b, v18.16b, v19.16b, v20.16b
+	WORD	$0xad43cff4	// ldp q20, q19, [sp, #0x70]
+	WORD	$0x4e100273	// tbl v19.16b, { v19.16b }, v16.16b
+	WORD	$0x4e050294	// tbl v20.16b, { v20.16b }, v5.16b
+	WORD	$0xce135231	// eor3 v17.16b, v17.16b, v19.16b, v20.16b
+	WORD	$0xad42cff4	// ldp q20, q19, [sp, #0x50]
+	WORD	$0x4e100273	// tbl v19.16b, { v19.16b }, v16.16b
+	WORD	$0x4e050294	// tbl v20.16b, { v20.16b }, v5.16b
+	WORD	$0xce135252	// eor3 v18.16b, v18.16b, v19.16b, v20.16b
+	WORD	$0xad40cff4	// ldp q20, q19, [sp, #0x10]
+	WORD	$0x4e070273	// tbl v19.16b, { v19.16b }, v7.16b
+	WORD	$0x4e040294	// tbl v20.16b, { v20.16b }, v4.16b
+	WORD	$0xce135231	// eor3 v17.16b, v17.16b, v19.16b, v20.16b
+	WORD	$0x3dc003f3	// ldr q19, [sp]
+	WORD	$0x4e0402b4	// tbl v20.16b, { v21.16b }, v4.16b
+	WORD	$0x4e070273	// tbl v19.16b, { v19.16b }, v7.16b
+	WORD	$0xce135252	// eor3 v18.16b, v18.16b, v19.16b, v20.16b
+	WORD	$0x4e060313	// tbl v19.16b, { v24.16b }, v6.16b
+	WORD	$0x4e030334	// tbl v20.16b, { v25.16b }, v3.16b
+	WORD	$0xce135231	// eor3 v17.16b, v17.16b, v19.16b, v20.16b
+	WORD	$0x4e060353	// tbl v19.16b, { v26.16b }, v6.16b
+	WORD	$0x4e030374	// tbl v20.16b, { v27.16b }, v3.16b
+	WORD	$0xce135252	// eor3 v18.16b, v18.16b, v19.16b, v20.16b
+	WORD	$0xad53cff4	// ldp q20, q19, [sp, #0x270]
+	WORD	$0x3ca06851	// str q17, [x2, x0]
+	WORD	$0x3ca06892	// str q18, [x4, x0]
+	WORD	$0x4e080273	// tbl v19.16b, { v19.16b }, v8.16b
+	WORD	$0x4e1f0294	// tbl v20.16b, { v20.16b }, v31.16b
+	WORD	$0x6e331e93	// eor v19.16b, v20.16b, v19.16b
+	WORD	$0xad50d3ff	// ldp q31, q20, [sp, #0x210]
+	WORD	$0x4e0a0294	// tbl v20.16b, { v20.16b }, v10.16b
+	WORD	$0x4e0903ff	// tbl v31.16b, { v31.16b }, v9.16b
+	WORD	$0xce147e73	// eor3 v19.16b, v19.16b, v20.16b, v31.16b
+	WORD	$0xad4dd3ff	// ldp q31, q20, [sp, #0x1b0]
+	WORD	$0x4e0c0294	// tbl v20.16b, { v20.16b }, v12.16b
+	WORD	$0x4e0b03ff	// tbl v31.16b, { v31.16b }, v11.16b
+	WORD	$0xce147e73	// eor3 v19.16b, v19.16b, v20.16b, v31.16b
+	WORD	$0xad4ad3ff	// ldp q31, q20, [sp, #0x150]
+	WORD	$0x4e0e0294	// tbl v20.16b, { v20.16b }, v14.16b
+	WORD	$0x4e0d03ff	// tbl v31.16b, { v31.16b }, v13.16b
+	WORD	$0xce147e73	// eor3 v19.16b, v19.16b, v20.16b, v31.16b
+	WORD	$0xad47fff4	// ldp q20, q31, [sp, #0xf0]
+	WORD	$0x4e0003e0	// tbl v0.16b, { v31.16b }, v0.16b
+	WORD	$0x4e0f0294	// tbl v20.16b, { v20.16b }, v15.16b
+	WORD	$0xce005260	// eor3 v0.16b, v19.16b, v0.16b, v20.16b
+	WORD	$0xad44d3f3	// ldp q19, q20, [sp, #0x90]
+	WORD	$0x4e020282	// tbl v2.16b, { v20.16b }, v2.16b
+	WORD	$0x4e010261	// tbl v1.16b, { v19.16b }, v1.16b
+	WORD	$0xce020400	// eor3 v0.16b, v0.16b, v2.16b, v1.16b
+	WORD	$0xad4187e2	// ldp q2, q1, [sp, #0x30]
+	WORD	$0x4e100021	// tbl v1.16b, { v1.16b }, v16.16b
+	WORD	$0x4e050042	// tbl v2.16b, { v2.16b }, v5.16b
+	WORD	$0xce010800	// eor3 v0.16b, v0.16b, v1.16b, v2.16b
+	WORD	$0x4e0702c1	// tbl v1.16b, { v22.16b }, v7.16b
+	WORD	$0x4e0402e2	// tbl v2.16b, { v23.16b }, v4.16b
+	WORD	$0xce010800	// eor3 v0.16b, v0.16b, v1.16b, v2.16b
+	WORD	$0x4e060381	// tbl v1.16b, { v28.16b }, v6.16b
+	WORD	$0x4e0303a2	// tbl v2.16b, { v29.16b }, v3.16b
+	WORD	$0xce010800	// eor3 v0.16b, v0.16b, v1.16b, v2.16b
+	WORD	$0x3ca06860	// str q0, [x3, x0]
+	WORD	$0x54ffee81	// b.ne 0x1c0 <.text+0x1c0>
+	WORD	$0x910b43ff	// add sp, sp, #0x2d0
+	WORD	$0x6d4323e9	// ldp d9, d8, [sp, #0x30]
+	WORD	$0x6d422beb	// ldp d11, d10, [sp, #0x20]
+	WORD	$0x6d4133ed	// ldp d13, d12, [sp, #0x10]
+	WORD	$0xf94023fd	// ldr x29, [sp, #0x40]
+	WORD	$0x6cc53bef	// ldp d15, d14, [sp], #0x50
+	WORD	$0xd65f03c0	// ret
+
+// func mulNeon_9x3_mlir_u1h(matrix []byte, in [][]byte, out [][]byte, start int, n int)
+// The frame holds the 816 bytes of stack the kernel reaches below the pointer it is
+// entered with. The glue moves the pointer up 832 bytes before the call, so that
+// all of that stack is inside the frame, and 128 more is there for the register
+// save of the prologue and the alignment.
+TEXT ·mulNeon_9x3_mlir_u1h(SB), $1776-88
+	MOVD	matrix_base+0(FP), R0
+	MOVD	in_base+24(FP), R1
+	MOVD	out_base+48(FP), R2
+	MOVD	start+72(FP), R3
+	MOVD	n+80(FP), R4
+	ADD	$832, RSP
+	CALL	·mulNeon_9x3_mlir_u1hKernel(SB)
+	SUB	$832, RSP
+	RET
+
+// The machine code llc wrote for mulNeon_10x3_mlir_u1h of neon.mlir: 1140 bytes of code and 0
+// of constant pool, entered with the arguments in R0 to R4 of the Arm procedure call
+// standard, and 944 bytes of stack below the pointer it is entered with.
+TEXT ·mulNeon_10x3_mlir_u1hKernel(SB), NOSPLIT|NOFRAME, $0-0
+	WORD	$0xd344fc88	// lsr x8, x4, #4
+	WORD	$0xb4002368	// cbz x8, 0x470 <.text+0x470>
+	WORD	$0x6dbb3bef	// stp d15, d14, [sp, #-0x50]!
+	WORD	$0x6d0133ed	// stp d13, d12, [sp, #0x10]
+	WORD	$0x6d022beb	// stp d11, d10, [sp, #0x20]
+	WORD	$0x6d0323e9	// stp d9, d8, [sp, #0x30]
+	WORD	$0xa9044ffd	// stp x29, x19, [sp, #0x40]
+	WORD	$0xd10d43ff	// sub sp, sp, #0x350
+	WORD	$0x3dc00001	// ldr q1, [x0]
+	WORD	$0x3dc00800	// ldr q0, [x0, #0x20]
+	WORD	$0x3dc1a81d	// ldr q29, [x0, #0x6a0]
+	WORD	$0x4f00e5ec	// movi v12.16b, #0xf
+	WORD	$0xaa1f03e9	// mov x9, xzr
+	WORD	$0xad1987e0	// stp q0, q1, [sp, #0x330]
+	WORD	$0x3dc01001	// ldr q1, [x0, #0x40]
+	WORD	$0x3dc01800	// ldr q0, [x0, #0x60]
+	WORD	$0x3dc1b01e	// ldr q30, [x0, #0x6c0]
+	WORD	$0x3dc1b81f	// ldr q31, [x0, #0x6e0]
+	WORD	$0x3dc1c008	// ldr q8, [x0, #0x700]
+	WORD	$0x3dc1c809	// ldr q9, [x0, #0x720]
+	WORD	$0x3dc1d00a	// ldr q10, [x0, #0x740]
+	WORD	$0x3dc1d80b	// ldr q11, [x0, #0x760]
+	WORD	$0xf940002a	// ldr x10, [x1]
+	WORD	$0xf9400c2b	// ldr x11, [x1, #0x18]
+	WORD	$0xf940182c	// ldr x12, [x1, #0x30]
+	WORD	$0xf940242d	// ldr x13, [x1, #0x48]
+	WORD	$0xf940302e	// ldr x14, [x1, #0x60]
+	WORD	$0xf9403c2f	// ldr x15, [x1, #0x78]
+	WORD	$0xf9404830	// ldr x16, [x1, #0x90]
+	WORD	$0xf9405431	// ldr x17, [x1, #0xa8]
+	WORD	$0xf9406024	// ldr x4, [x1, #0xc0]
+	WORD	$0xf9406c25	// ldr x5, [x1, #0xd8]
+	WORD	$0x8b03014a	// add x10, x10, x3
+	WORD	$0x8b03016b	// add x11, x11, x3
+	WORD	$0x8b03018c	// add x12, x12, x3
+	WORD	$0x8b0301ad	// add x13, x13, x3
+	WORD	$0x8b0301ce	// add x14, x14, x3
+	WORD	$0x8b0301ef	// add x15, x15, x3
+	WORD	$0x8b030210	// add x16, x16, x3
+	WORD	$0x8b030231	// add x17, x17, x3
+	WORD	$0x8b030081	// add x1, x4, x3
+	WORD	$0xad1887e0	// stp q0, q1, [sp, #0x310]
+	WORD	$0x3dc02001	// ldr q1, [x0, #0x80]
+	WORD	$0x3dc02800	// ldr q0, [x0, #0xa0]
+	WORD	$0xf9400046	// ldr x6, [x2]
+	WORD	$0xf9400c47	// ldr x7, [x2, #0x18]
+	WORD	$0xf9401853	// ldr x19, [x2, #0x30]
+	WORD	$0x8b0300a2	// add x2, x5, x3
+	WORD	$0x8b0300c4	// add x4, x6, x3
+	WORD	$0x8b0300e5	// add x5, x7, x3
+	WORD	$0x8b030263	// add x3, x19, x3
+	WORD	$0xad1787e0	// stp q0, q1, [sp, #0x2f0]
+	WORD	$0x3dc03001	// ldr q1, [x0, #0xc0]
+	WORD	$0x3dc03800	// ldr q0, [x0, #0xe0]
+	WORD	$0xad1687e0	// stp q0, q1, [sp, #0x2d0]
+	WORD	$0x3dc04001	// ldr q1, [x0, #0x100]
+	WORD	$0x3dc04800	// ldr q0, [x0, #0x120]
+	WORD	$0xad1587e0	// stp q0, q1, [sp, #0x2b0]
+	WORD	$0x3dc05001	// ldr q1, [x0, #0x140]
+	WORD	$0x3dc05800	// ldr q0, [x0, #0x160]
+	WORD	$0xad1487e0	// stp q0, q1, [sp, #0x290]
+	WORD	$0x3dc06001	// ldr q1, [x0, #0x180]
+	WORD	$0x3dc06800	// ldr q0, [x0, #0x1a0]
+	WORD	$0xad1387e0	// stp q0, q1, [sp, #0x270]
+	WORD	$0x3dc07001	// ldr q1, [x0, #0x1c0]
+	WORD	$0x3dc07800	// ldr q0, [x0, #0x1e0]
+	WORD	$0xad1287e0	// stp q0, q1, [sp, #0x250]
+	WORD	$0x3dc08001	// ldr q1, [x0, #0x200]
+	WORD	$0x3dc08800	// ldr q0, [x0, #0x220]
+	WORD	$0xad1187e0	// stp q0, q1, [sp, #0x230]
+	WORD	$0x3dc09001	// ldr q1, [x0, #0x240]
+	WORD	$0x3dc09800	// ldr q0, [x0, #0x260]
+	WORD	$0xad1087e0	// stp q0, q1, [sp, #0x210]
+	WORD	$0x3dc0a001	// ldr q1, [x0, #0x280]
+	WORD	$0x3dc0a800	// ldr q0, [x0, #0x2a0]
+	WORD	$0xad0f87e0	// stp q0, q1, [sp, #0x1f0]
+	WORD	$0x3dc0b001	// ldr q1, [x0, #0x2c0]
+	WORD	$0x3dc0b800	// ldr q0, [x0, #0x2e0]
+	WORD	$0xad0e87e0	// stp q0, q1, [sp, #0x1d0]
+	WORD	$0x3dc0c001	// ldr q1, [x0, #0x300]
+	WORD	$0x3dc0c800	// ldr q0, [x0, #0x320]
+	WORD	$0xad0d87e0	// stp q0, q1, [sp, #0x1b0]
+	WORD	$0x3dc0d001	// ldr q1, [x0, #0x340]
+	WORD	$0x3dc0d800	// ldr q0, [x0, #0x360]
+	WORD	$0xad0c87e0	// stp q0, q1, [sp, #0x190]
+	WORD	$0x3dc0e001	// ldr q1, [x0, #0x380]
+	WORD	$0x3dc0e800	// ldr q0, [x0, #0x3a0]
+	WORD	$0xad0b87e0	// stp q0, q1, [sp, #0x170]
+	WORD	$0x3dc0f001	// ldr q1, [x0, #0x3c0]
+	WORD	$0x3dc0f800	// ldr q0, [x0, #0x3e0]
+	WORD	$0xad0a87e0	// stp q0, q1, [sp, #0x150]
+	WORD	$0x3dc10001	// ldr q1, [x0, #0x400]
+	WORD	$0x3dc10800	// ldr q0, [x0, #0x420]
+	WORD	$0xad0987e0	// stp q0, q1, [sp, #0x130]
+	WORD	$0x3dc11001	// ldr q1, [x0, #0x440]
+	WORD	$0x3dc11800	// ldr q0, [x0, #0x460]
+	WORD	$0xad0887e0	// stp q0, q1, [sp, #0x110]
+	WORD	$0x3dc12001	// ldr q1, [x0, #0x480]
+	WORD	$0x3dc12800	// ldr q0, [x0, #0x4a0]
+	WORD	$0xad0787e0	// stp q0, q1, [sp, #0xf0]
+	WORD	$0x3dc13001	// ldr q1, [x0, #0x4c0]
+	WORD	$0x3dc13800	// ldr q0, [x0, #0x4e0]
+	WORD	$0xad0687e0	// stp q0, q1, [sp, #0xd0]
+	WORD	$0x3dc14001	// ldr q1, [x0, #0x500]
+	WORD	$0x3dc14800	// ldr q0, [x0, #0x520]
+	WORD	$0xad0587e0	// stp q0, q1, [sp, #0xb0]
+	WORD	$0x3dc15001	// ldr q1, [x0, #0x540]
+	WORD	$0x3dc15800	// ldr q0, [x0, #0x560]
+	WORD	$0xad0487e0	// stp q0, q1, [sp, #0x90]
+	WORD	$0x3dc16001	// ldr q1, [x0, #0x580]
+	WORD	$0x3dc16800	// ldr q0, [x0, #0x5a0]
+	WORD	$0xad0387e0	// stp q0, q1, [sp, #0x70]
+	WORD	$0x3dc17001	// ldr q1, [x0, #0x5c0]
+	WORD	$0x3dc17800	// ldr q0, [x0, #0x5e0]
+	WORD	$0xad0287e0	// stp q0, q1, [sp, #0x50]
+	WORD	$0x3dc18001	// ldr q1, [x0, #0x600]
+	WORD	$0x3dc18800	// ldr q0, [x0, #0x620]
+	WORD	$0xad0187e0	// stp q0, q1, [sp, #0x30]
+	WORD	$0x3dc19001	// ldr q1, [x0, #0x640]
+	WORD	$0x3dc19800	// ldr q0, [x0, #0x660]
+	WORD	$0xad0087e0	// stp q0, q1, [sp, #0x10]
+	WORD	$0x3dc1a000	// ldr q0, [x0, #0x680]
+	WORD	$0x3d8003e0	// str q0, [sp]
+	WORD	$0xd37ced20	// lsl x0, x9, #4
+	WORD	$0x91000529	// add x9, x9, #0x1
+	WORD	$0x3ce06940	// ldr q0, [x10, x0]
+	WORD	$0x3ce06983	// ldr q3, [x12, x0]
+	WORD	$0x3ce069e6	// ldr q6, [x15, x0]
+	WORD	$0x3ce06a39	// ldr q25, [x17, x0]
+	WORD	$0x3ce069af	// ldr q15, [x13, x0]
+	WORD	$0x3ce0683a	// ldr q26, [x1, x0]
+	WORD	$0xeb09011f	// cmp x8, x9
+	WORD	$0x6f0c0401	// ushr v1.16b, v0.16b, #0x4
+	WORD	$0x4e2c1c02	// and v2.16b, v0.16b, v12.16b
+	WORD	$0x3ce06960	// ldr q0, [x11, x0]
+	WORD	$0x6f0c046d	// ushr v13.16b, v3.16b, #0x4
+	WORD	$0x4e2c1c6e	// and v14.16b, v3.16b, v12.16b
+	WORD	$0x3ce0685b	// ldr q27, [x2, x0]
+	WORD	$0x6f0c0416	// ushr v22.16b, v0.16b, #0x4
+	WORD	$0x4e2c1c17	// and v23.16b, v0.16b, v12.16b
+	WORD	$0xad5993e0	// ldp q0, q4, [sp, #0x330]
+	WORD	$0x4e020090	// tbl v16.16b, { v4.16b }, v2.16b
+	WORD	$0xad5897e4	// ldp q4, q5, [sp, #0x310]
+	WORD	$0x4e010015	// tbl v21.16b, { v0.16b }, v1.16b
+	WORD	$0x3ce069c0	// ldr q0, [x14, x0]
+	WORD	$0x4e0200b3	// tbl v19.16b, { v5.16b }, v2.16b
+	WORD	$0x6e301eb5	// eor v21.16b, v21.16b, v16.16b
+	WORD	$0x4e010094	// tbl v20.16b, { v4.16b }, v1.16b
+	WORD	$0x3dc0c3e4	// ldr q4, [sp, #0x300]
+	WORD	$0x6f0c0410	// ushr v16.16b, v0.16b, #0x4
+	WORD	$0x4e020084	// tbl v4.16b, { v4.16b }, v2.16b
+	WORD	$0x3dc0bfe2	// ldr q2, [sp, #0x2f0]
+	WORD	$0x4e010047	// tbl v7.16b, { v2.16b }, v1.16b
+	WORD	$0xad568be1	// ldp q1, q2, [sp, #0x2d0]
+	WORD	$0x6e241cf8	// eor v24.16b, v7.16b, v4.16b
+	WORD	$0x3ce06a04	// ldr q4, [x16, x0]
+	WORD	$0x6f0c04c7	// ushr v7.16b, v6.16b, #0x4
+	WORD	$0x4e170051	// tbl v17.16b, { v2.16b }, v23.16b
+	WORD	$0x4e160032	// tbl v18.16b, { v1.16b }, v22.16b
+	WORD	$0xad558be1	// ldp q1, q2, [sp, #0x2b0]
+	WORD	$0xce114abc	// eor3 v28.16b, v21.16b, v17.16b, v18.16b
+	WORD	$0x4e2c1c95	// and v21.16b, v4.16b, v12.16b
+	WORD	$0x4e2c1f31	// and v17.16b, v25.16b, v12.16b
+	WORD	$0x4e2c1f52	// and v18.16b, v26.16b, v12.16b
+	WORD	$0x4e170043	// tbl v3.16b, { v2.16b }, v23.16b
+	WORD	$0x4e160025	// tbl v5.16b, { v1.16b }, v22.16b
+	WORD	$0xad5487e2	// ldp q2, q1, [sp, #0x290]
+	WORD	$0x4e170021	// tbl v1.16b, { v1.16b }, v23.16b
+	WORD	$0x6e331e97	// eor v23.16b, v20.16b, v19.16b
+	WORD	$0x4e2c1cd4	// and v20.16b, v6.16b, v12.16b
+	WORD	$0x6f0c0486	// ushr v6.16b, v4.16b, #0x4
+	WORD	$0x6f0c0724	// ushr v4.16b, v25.16b, #0x4
+	WORD	$0x6f0c05f3	// ushr v19.16b, v15.16b, #0x4
+	WORD	$0x4e160042	// tbl v2.16b, { v2.16b }, v22.16b
+	WORD	$0xce0316f7	// eor3 v23.16b, v23.16b, v3.16b, v5.16b
+	WORD	$0x4e2c1df6	// and v22.16b, v15.16b, v12.16b
+	WORD	$0x4e2c1c0f	// and v15.16b, v0.16b, v12.16b
+	WORD	$0x6f0c0743	// ushr v3.16b, v26.16b, #0x4
+	WORD	$0x6f0c0760	// ushr v0.16b, v27.16b, #0x4
+	WORD	$0x4e2c1f65	// and v5.16b, v27.16b, v12.16b
+	WORD	$0xce010b01	// eor3 v1.16b, v24.16b, v1.16b, v2.16b
+	WORD	$0xad538bf8	// ldp q24, q2, [sp, #0x270]
+	WORD	$0x4e0e0042	// tbl v2.16b, { v2.16b }, v14.16b
+	WORD	$0x4e0d0318	// tbl v24.16b, { v24.16b }, v13.16b
+	WORD	$0xce026382	// eor3 v2.16b, v28.16b, v2.16b, v24.16b
+	WORD	$0xad52e3f9	// ldp q25, q24, [sp, #0x250]
+	WORD	$0x4e0e0318	// tbl v24.16b, { v24.16b }, v14.16b
+	WORD	$0x4e0d0339	// tbl v25.16b, { v25.16b }, v13.16b
+	WORD	$0xce1866f7	// eor3 v23.16b, v23.16b, v24.16b, v25.16b
+	WORD	$0xad50e3f9	// ldp q25, q24, [sp, #0x210]
+	WORD	$0x4e160318	// tbl v24.16b, { v24.16b }, v22.16b
+	WORD	$0x4e130339	// tbl v25.16b, { v25.16b }, v19.16b
+	WORD	$0xce186442	// eor3 v2.16b, v2.16b, v24.16b, v25.16b
+	WORD	$0xad4fe3f9	// ldp q25, q24, [sp, #0x1f0]
+	WORD	$0x4e160318	// tbl v24.16b, { v24.16b }, v22.16b
+	WORD	$0x4e130339	// tbl v25.16b, { v25.16b }, v19.16b
+	WORD	$0xce1866f7	// eor3 v23.16b, v23.16b, v24.16b, v25.16b
+	WORD	$0xad4de3f9	// ldp q25, q24, [sp, #0x1b0]
+	WORD	$0x4e0f0318	// tbl v24.16b, { v24.16b }, v15.16b
+	WORD	$0x4e100339	// tbl v25.16b, { v25.16b }, v16.16b
+	WORD	$0xce186442	// eor3 v2.16b, v2.16b, v24.16b, v25.16b
+	WORD	$0xad4ce3f9	// ldp q25, q24, [sp, #0x190]
+	WORD	$0x4e0f0318	// tbl v24.16b, { v24.16b }, v15.16b
+	WORD	$0x4e100339	// tbl v25.16b, { v25.16b }, v16.16b
+	WORD	$0xce1866f7	// eor3 v23.16b, v23.16b, v24.16b, v25.16b
+	WORD	$0xad4ae3f9	// ldp q25, q24, [sp, #0x150]
+	WORD	$0x4e140318	// tbl v24.16b, { v24.16b }, v20.16b
+	WORD	$0x4e070339	// tbl v25.16b, { v25.16b }, v7.16b
+	WORD	$0xce186442	// eor3 v2.16b, v2.16b, v24.16b, v25.16b
+	WORD	$0xad49e3f9	// ldp q25, q24, [sp, #0x130]
+	WORD	$0x4e140318	// tbl v24.16b, { v24.16b }, v20.16b
+	WORD	$0x4e070339	// tbl v25.16b, { v25.16b }, v7.16b
+	WORD	$0xce1866f7	// eor3 v23.16b, v23.16b, v24.16b, v25.16b
+	WORD	$0xad47e3f9	// ldp q25, q24, [sp, #0xf0]
+	WORD	$0x4e150318	// tbl v24.16b, { v24.16b }, v21.16b
+	WORD	$0x4e060339	// tbl v25.16b, { v25.16b }, v6.16b
+	WORD	$0xce186442	// eor3 v2.16b, v2.16b, v24.16b, v25.16b
+	WORD	$0xad46e3f9	// ldp q25, q24, [sp, #0xd0]
+	WORD	$0x4e150318	// tbl v24.16b, { v24.16b }, v21.16b
+	WORD	$0x4e060339	// tbl v25.16b, { v25.16b }, v6.16b
+	WORD	$0xce1866f7	// eor3 v23.16b, v23.16b, v24.16b, v25.16b
+	WORD	$0xad44e3f9	// ldp q25, q24, [sp, #0x90]
+	WORD	$0x4e110318	// tbl v24.16b, { v24.16b }, v17.16b
+	WORD	$0x4e040339	// tbl v25.16b, { v25.16b }, v4.16b
+	WORD	$0xce186442	// eor3 v2.16b, v2.16b, v24.16b, v25.16b
+	WORD	$0xad43e3f9	// ldp q25, q24, [sp, #0x70]
+	WORD	$0x4e110318	// tbl v24.16b, { v24.16b }, v17.16b
+	WORD	$0x4e040339	// tbl v25.16b, { v25.16b }, v4.16b
+	WORD	$0xce1866f7	// eor3 v23.16b, v23.16b, v24.16b, v25.16b
+	WORD	$0xad41e3f9	// ldp q25, q24, [sp, #0x30]
+	WORD	$0x4e120318	// tbl v24.16b, { v24.16b }, v18.16b
+	WORD	$0x4e030339	// tbl v25.16b, { v25.16b }, v3.16b
+	WORD	$0xce186442	// eor3 v2.16b, v2.16b, v24.16b, v25.16b
+	WORD	$0xad40e3f9	// ldp q25, q24, [sp, #0x10]
+	WORD	$0x4e120318	// tbl v24.16b, { v24.16b }, v18.16b
+	WORD	$0x4e030339	// tbl v25.16b, { v25.16b }, v3.16b
+	WORD	$0x4e0303a3	// tbl v3.16b, { v29.16b }, v3.16b
+	WORD	$0xce1866f7	// eor3 v23.16b, v23.16b, v24.16b, v25.16b
+	WORD	$0x4e0503d8	// tbl v24.16b, { v30.16b }, v5.16b
+	WORD	$0x4e0003f9	// tbl v25.16b, { v31.16b }, v0.16b
+	WORD	$0xce186442	// eor3 v2.16b, v2.16b, v24.16b, v25.16b
+	WORD	$0x4e050118	// tbl v24.16b, { v8.16b }, v5.16b
+	WORD	$0x4e000139	// tbl v25.16b, { v9.16b }, v0.16b
+	WORD	$0x4e000160	// tbl v0.16b, { v11.16b }, v0.16b
+	WORD	$0xce1866f7	// eor3 v23.16b, v23.16b, v24.16b, v25.16b
+	WORD	$0xad51e3f9	// ldp q25, q24, [sp, #0x230]
+	WORD	$0x3ca06882	// str q2, [x4, x0]
+	WORD	$0x3ca068b7	// str q23, [x5, x0]
+	WORD	$0x4e0e0318	// tbl v24.16b, { v24.16b }, v14.16b
+	WORD	$0x4e0d0339	// tbl v25.16b, { v25.16b }, v13.16b
+	WORD	$0xce186421	// eor3 v1.16b, v1.16b, v24.16b, v25.16b
+	WORD	$0xad4ee7f8	// ldp q24, q25, [sp, #0x1d0]
+	WORD	$0x4e160336	// tbl v22.16b, { v25.16b }, v22.16b
+	WORD	$0x4e130313	// tbl v19.16b, { v24.16b }, v19.16b
+	WORD	$0xce164c21	// eor3 v1.16b, v1.16b, v22.16b, v19.16b
+	WORD	$0xad4bcff6	// ldp q22, q19, [sp, #0x170]
+	WORD	$0x4e0f0273	// tbl v19.16b, { v19.16b }, v15.16b
+	WORD	$0x4e1002d0	// tbl v16.16b, { v22.16b }, v16.16b
+	WORD	$0xce134021	// eor3 v1.16b, v1.16b, v19.16b, v16.16b
+	WORD	$0xad48c3f3	// ldp q19, q16, [sp, #0x110]
+	WORD	$0x4e140210	// tbl v16.16b, { v16.16b }, v20.16b
+	WORD	$0x4e070267	// tbl v7.16b, { v19.16b }, v7.16b
+	WORD	$0xce101c21	// eor3 v1.16b, v1.16b, v16.16b, v7.16b
+	WORD	$0xad459ff0	// ldp q16, q7, [sp, #0xb0]
+	WORD	$0x4e1500e7	// tbl v7.16b, { v7.16b }, v21.16b
+	WORD	$0x4e060206	// tbl v6.16b, { v16.16b }, v6.16b
+	WORD	$0xce071821	// eor3 v1.16b, v1.16b, v7.16b, v6.16b
+	WORD	$0xad429be7	// ldp q7, q6, [sp, #0x50]
+	WORD	$0x4e1100c6	// tbl v6.16b, { v6.16b }, v17.16b
+	WORD	$0x4e0400e4	// tbl v4.16b, { v7.16b }, v4.16b
+	WORD	$0xce061021	// eor3 v1.16b, v1.16b, v6.16b, v4.16b
+	WORD	$0x3dc003e4	// ldr q4, [sp]
+	WORD	$0x4e120084	// tbl v4.16b, { v4.16b }, v18.16b
+	WORD	$0xce040c21	// eor3 v1.16b, v1.16b, v4.16b, v3.16b
+	WORD	$0x4e050143	// tbl v3.16b, { v10.16b }, v5.16b
+	WORD	$0xce030020	// eor3 v0.16b, v1.16b, v3.16b, v0.16b
+	WORD	$0x3ca06860	// str q0, [x3, x0]
+	WORD	$0x54ffecc1	// b.ne 0x1ec <.text+0x1ec>
+	WORD	$0x910d43ff	// add sp, sp, #0x350
+	WORD	$0x6d4323e9	// ldp d9, d8, [sp, #0x30]
+	WORD	$0x6d422beb	// ldp d11, d10, [sp, #0x20]
+	WORD	$0x6d4133ed	// ldp d13, d12, [sp, #0x10]
+	WORD	$0xa9444ffd	// ldp x29, x19, [sp, #0x40]
+	WORD	$0x6cc53bef	// ldp d15, d14, [sp], #0x50
+	WORD	$0xd65f03c0	// ret
+
+// func mulNeon_10x3_mlir_u1h(matrix []byte, in [][]byte, out [][]byte, start int, n int)
+// The frame holds the 944 bytes of stack the kernel reaches below the pointer it is
+// entered with. The glue moves the pointer up 960 bytes before the call, so that
+// all of that stack is inside the frame, and 128 more is there for the register
+// save of the prologue and the alignment.
+TEXT ·mulNeon_10x3_mlir_u1h(SB), $2032-88
+	MOVD	matrix_base+0(FP), R0
+	MOVD	in_base+24(FP), R1
+	MOVD	out_base+48(FP), R2
+	MOVD	start+72(FP), R3
+	MOVD	n+80(FP), R4
+	ADD	$960, RSP
+	CALL	·mulNeon_10x3_mlir_u1hKernel(SB)
+	SUB	$960, RSP
+	RET
+
+// The machine code llc wrote for mulNeon_2x2_mlir_u1h of neon.mlir: 168 bytes of code and 0
+// of constant pool, entered with the arguments in R0 to R4 of the Arm procedure call
+// standard, and 0 bytes of stack below the pointer it is entered with.
+TEXT ·mulNeon_2x2_mlir_u1hKernel(SB), NOSPLIT|NOFRAME, $0-0
+	WORD	$0xd344fc88	// lsr x8, x4, #4
+	WORD	$0xb4000508	// cbz x8, 0xa4 <.text+0xa4>
+	WORD	$0x3dc00000	// ldr q0, [x0]
+	WORD	$0x3dc00801	// ldr q1, [x0, #0x20]
+	WORD	$0x3dc01002	// ldr q2, [x0, #0x40]
+	WORD	$0x4f00e5f0	// movi v16.16b, #0xf
+	WORD	$0x3dc01803	// ldr q3, [x0, #0x60]
+	WORD	$0x3dc02004	// ldr q4, [x0, #0x80]
+	WORD	$0x3dc02805	// ldr q5, [x0, #0xa0]
+	WORD	$0x3dc03006	// ldr q6, [x0, #0xc0]
+	WORD	$0x3dc03807	// ldr q7, [x0, #0xe0]
+	WORD	$0xf9400029	// ldr x9, [x1]
+	WORD	$0x8b030129	// add x9, x9, x3
+	WORD	$0xf9400c2a	// ldr x10, [x1, #0x18]
+	WORD	$0xf940004b	// ldr x11, [x2]
+	WORD	$0xf9400c4c	// ldr x12, [x2, #0x18]
+	WORD	$0x8b03014a	// add x10, x10, x3
+	WORD	$0x8b03016b	// add x11, x11, x3
+	WORD	$0x8b03018c	// add x12, x12, x3
+	WORD	$0x3cc10531	// ldr q17, [x9], #0x10
+	WORD	$0x3cc10555	// ldr q21, [x10], #0x10
+	WORD	$0xf1000508	// subs x8, x8, #0x1
+	WORD	$0x6f0c0632	// ushr v18.16b, v17.16b, #0x4
+	WORD	$0x4e301e31	// and v17.16b, v17.16b, v16.16b
+	WORD	$0x6f0c06b6	// ushr v22.16b, v21.16b, #0x4
+	WORD	$0x4e301eb5	// and v21.16b, v21.16b, v16.16b
+	WORD	$0x4e110013	// tbl v19.16b, { v0.16b }, v17.16b
+	WORD	$0x4e120034	// tbl v20.16b, { v1.16b }, v18.16b
+	WORD	$0x4e110051	// tbl v17.16b, { v2.16b }, v17.16b
+	WORD	$0x4e120072	// tbl v18.16b, { v3.16b }, v18.16b
+	WORD	$0x4e150097	// tbl v23.16b, { v4.16b }, v21.16b
+	WORD	$0x4e1600b8	// tbl v24.16b, { v5.16b }, v22.16b
+	WORD	$0x6e331e93	// eor v19.16b, v20.16b, v19.16b
+	WORD	$0x4e1500d4	// tbl v20.16b, { v6.16b }, v21.16b
+	WORD	$0x4e1600f5	// tbl v21.16b, { v7.16b }, v22.16b
+	WORD	$0x6e311e51	// eor v17.16b, v18.16b, v17.16b
+	WORD	$0xce176273	// eor3 v19.16b, v19.16b, v23.16b, v24.16b
+	WORD	$0xce145631	// eor3 v17.16b, v17.16b, v20.16b, v21.16b
+	WORD	$0x3c810573	// str q19, [x11], #0x10
+	WORD	$0x3c810591	// str q17, [x12], #0x10
+	WORD	$0x54fffd61	// b.ne 0x4c <.text+0x4c>
+	WORD	$0xd65f03c0	// ret
+
+// func mulNeon_2x2_mlir_u1h(matrix []byte, in [][]byte, out [][]byte, start int, n int)
+// The frame holds the 0 bytes of stack the kernel reaches, plus 128 more for the
+// return address of the call, the register save of the prologue and the alignment.
+TEXT ·mulNeon_2x2_mlir_u1h(SB), $128-88
+	MOVD	matrix_base+0(FP), R0
+	MOVD	in_base+24(FP), R1
+	MOVD	out_base+48(FP), R2
+	MOVD	start+72(FP), R3
+	MOVD	n+80(FP), R4
+	CALL	·mulNeon_2x2_mlir_u1hKernel(SB)
+	RET
+
+// The machine code llc wrote for mulNeon_2x2_mlir_u2l of neon.mlir: 268 bytes of code and 0
+// of constant pool, entered with the arguments in R0 to R4 of the Arm procedure call
+// standard, and 0 bytes of stack below the pointer it is entered with.
+TEXT ·mulNeon_2x2_mlir_u2lKernel(SB), NOSPLIT|NOFRAME, $0-0
+	WORD	$0xd345fc88	// lsr x8, x4, #5
+	WORD	$0xb4000828	// cbz x8, 0x108 <.text+0x108>
+	WORD	$0xf940002c	// ldr x12, [x1]
+	WORD	$0xf9400c2b	// ldr x11, [x1, #0x18]
+	WORD	$0xf940004a	// ldr x10, [x2]
+	WORD	$0x9100406d	// add x13, x3, #0x10
+	WORD	$0x4f00e5e0	// movi v0.16b, #0xf
+	WORD	$0x8b0d014a	// add x10, x10, x13
+	WORD	$0xf9400c49	// ldr x9, [x2, #0x18]
+	WORD	$0x8b0d0129	// add x9, x9, x13
+	WORD	$0x8b0d016b	// add x11, x11, x13
+	WORD	$0x8b0d018c	// add x12, x12, x13
+	WORD	$0xd503201f	// nop
+	WORD	$0xd503201f	// nop
+	WORD	$0xd503201f	// nop
+	WORD	$0xd503201f	// nop
+	WORD	$0xad7f8981	// ldp q1, q2, [x12, #-0x10]
+	WORD	$0x3dc00003	// ldr q3, [x0]
+	WORD	$0xf1000508	// subs x8, x8, #0x1
+	WORD	$0x9100818c	// add x12, x12, #0x20
+	WORD	$0x6f0c0455	// ushr v21.16b, v2.16b, #0x4
+	WORD	$0x3dc00804	// ldr q4, [x0, #0x20]
+	WORD	$0x3dc01005	// ldr q5, [x0, #0x40]
+	WORD	$0x3dc01806	// ldr q6, [x0, #0x60]
+	WORD	$0xad7fc167	// ldp q7, q16, [x11, #-0x10]
+	WORD	$0x4e201c42	// and v2.16b, v2.16b, v0.16b
+	WORD	$0x3dc02011	// ldr q17, [x0, #0x80]
+	WORD	$0x3dc02812	// ldr q18, [x0, #0xa0]
+	WORD	$0x3dc03013	// ldr q19, [x0, #0xc0]
+	WORD	$0x6f0c0617	// ushr v23.16b, v16.16b, #0x4
+	WORD	$0x4e201e10	// and v16.16b, v16.16b, v0.16b
+	WORD	$0x9100816b	// add x11, x11, #0x20
+	WORD	$0x6f0c0434	// ushr v20.16b, v1.16b, #0x4
+	WORD	$0x4e201c21	// and v1.16b, v1.16b, v0.16b
+	WORD	$0x6f0c04f6	// ushr v22.16b, v7.16b, #0x4
+	WORD	$0x4e201ce7	// and v7.16b, v7.16b, v0.16b
+	WORD	$0x4e010078	// tbl v24.16b, { v3.16b }, v1.16b
+	WORD	$0x4e140099	// tbl v25.16b, { v4.16b }, v20.16b
+	WORD	$0x4e020063	// tbl v3.16b, { v3.16b }, v2.16b
+	WORD	$0x4e0100a1	// tbl v1.16b, { v5.16b }, v1.16b
+	WORD	$0x4e1400d4	// tbl v20.16b, { v6.16b }, v20.16b
+	WORD	$0x4e0200a2	// tbl v2.16b, { v5.16b }, v2.16b
+	WORD	$0x4e1500c5	// tbl v5.16b, { v6.16b }, v21.16b
+	WORD	$0x3dc03806	// ldr q6, [x0, #0xe0]
+	WORD	$0x4e150084	// tbl v4.16b, { v4.16b }, v21.16b
+	WORD	$0x4e070235	// tbl v21.16b, { v17.16b }, v7.16b
+	WORD	$0x4e100231	// tbl v17.16b, { v17.16b }, v16.16b
+	WORD	$0x4e070267	// tbl v7.16b, { v19.16b }, v7.16b
+	WORD	$0x4e100270	// tbl v16.16b, { v19.16b }, v16.16b
+	WORD	$0x4e160253	// tbl v19.16b, { v18.16b }, v22.16b
+	WORD	$0x4e170252	// tbl v18.16b, { v18.16b }, v23.16b
+	WORD	$0x6e231c83	// eor v3.16b, v4.16b, v3.16b
+	WORD	$0x6e211e81	// eor v1.16b, v20.16b, v1.16b
+	WORD	$0x6e221ca2	// eor v2.16b, v5.16b, v2.16b
+	WORD	$0xce114863	// eor3 v3.16b, v3.16b, v17.16b, v18.16b
+	WORD	$0x4e1600d6	// tbl v22.16b, { v6.16b }, v22.16b
+	WORD	$0x4e1700c6	// tbl v6.16b, { v6.16b }, v23.16b
+	WORD	$0x6e381f37	// eor v23.16b, v25.16b, v24.16b
+	WORD	$0xce154ee4	// eor3 v4.16b, v23.16b, v21.16b, v19.16b
+	WORD	$0xce075821	// eor3 v1.16b, v1.16b, v7.16b, v22.16b
+	WORD	$0xce101842	// eor3 v2.16b, v2.16b, v16.16b, v6.16b
+	WORD	$0xad3f8d44	// stp q4, q3, [x10, #-0x10]
+	WORD	$0xad3f8921	// stp q1, q2, [x9, #-0x10]
+	WORD	$0x91008129	// add x9, x9, #0x20
+	WORD	$0x9100814a	// add x10, x10, #0x20
+	WORD	$0x54fff9e1	// b.ne 0x40 <.text+0x40>
+	WORD	$0xd65f03c0	// ret
+
+// func mulNeon_2x2_mlir_u2l(matrix []byte, in [][]byte, out [][]byte, start int, n int)
+// The frame holds the 0 bytes of stack the kernel reaches, plus 128 more for the
+// return address of the call, the register save of the prologue and the alignment.
+TEXT ·mulNeon_2x2_mlir_u2l(SB), $128-88
+	MOVD	matrix_base+0(FP), R0
+	MOVD	in_base+24(FP), R1
+	MOVD	out_base+48(FP), R2
+	MOVD	start+72(FP), R3
+	MOVD	n+80(FP), R4
+	CALL	·mulNeon_2x2_mlir_u2lKernel(SB)
+	RET
+
+// The machine code llc wrote for mulNeon_3x2_mlir_u1h of neon.mlir: 236 bytes of code and 0
+// of constant pool, entered with the arguments in R0 to R4 of the Arm procedure call
+// standard, and 32 bytes of stack below the pointer it is entered with.
+TEXT ·mulNeon_3x2_mlir_u1hKernel(SB), NOSPLIT|NOFRAME, $0-0
+	WORD	$0xd344fc88	// lsr x8, x4, #4
+	WORD	$0xb4000728	// cbz x8, 0xe8 <.text+0xe8>
+	WORD	$0xfc1f0fe8	// str d8, [sp, #-0x10]!
+	WORD	$0x3dc00000	// ldr q0, [x0]
+	WORD	$0x3dc00801	// ldr q1, [x0, #0x20]
+	WORD	$0x3dc01002	// ldr q2, [x0, #0x40]
+	WORD	$0x4f00e5f3	// movi v19.16b, #0xf
+	WORD	$0x3dc01803	// ldr q3, [x0, #0x60]
+	WORD	$0x3dc02004	// ldr q4, [x0, #0x80]
+	WORD	$0x3dc02805	// ldr q5, [x0, #0xa0]
+	WORD	$0x3dc03006	// ldr q6, [x0, #0xc0]
+	WORD	$0x3dc03807	// ldr q7, [x0, #0xe0]
+	WORD	$0x3dc04010	// ldr q16, [x0, #0x100]
+	WORD	$0x3dc04811	// ldr q17, [x0, #0x120]
+	WORD	$0x3dc05012	// ldr q18, [x0, #0x140]
+	WORD	$0x3dc05814	// ldr q20, [x0, #0x160]
+	WORD	$0xf9400029	// ldr x9, [x1]
+	WORD	$0x8b030129	// add x9, x9, x3
+	WORD	$0xf9400c2a	// ldr x10, [x1, #0x18]
+	WORD	$0xf940182b	// ldr x11, [x1, #0x30]
+	WORD	$0x8b03014a	// add x10, x10, x3
+	WORD	$0x8b03016b	// add x11, x11, x3
+	WORD	$0xf940004c	// ldr x12, [x2]
+	WORD	$0x8b03018c	// add x12, x12, x3
+	WORD	$0xf9400c4d	// ldr x13, [x2, #0x18]
+	WORD	$0x8b0301ad	// add x13, x13, x3
+	WORD	$0x3cc10535	// ldr q21, [x9], #0x10
+	WORD	$0x3cc10559	// ldr q25, [x10], #0x10
+	WORD	$0x3cc1057d	// ldr q29, [x11], #0x10
+	WORD	$0xf1000508	// subs x8, x8, #0x1
+	WORD	$0x6f0c06b6	// ushr v22.16b, v21.16b, #0x4
+	WORD	$0x4e331eb5	// and v21.16b, v21.16b, v19.16b
+	WORD	$0x6f0c073a	// ushr v26.16b, v25.16b, #0x4
+	WORD	$0x4e331f39	// and v25.16b, v25.16b, v19.16b
+	WORD	$0x6f0c07be	// ushr v30.16b, v29.16b, #0x4
+	WORD	$0x4e331fbd	// and v29.16b, v29.16b, v19.16b
+	WORD	$0x4e150017	// tbl v23.16b, { v0.16b }, v21.16b
+	WORD	$0x4e160038	// tbl v24.16b, { v1.16b }, v22.16b
+	WORD	$0x4e150055	// tbl v21.16b, { v2.16b }, v21.16b
+	WORD	$0x4e160076	// tbl v22.16b, { v3.16b }, v22.16b
+	WORD	$0x4e19009b	// tbl v27.16b, { v4.16b }, v25.16b
+	WORD	$0x4e1a00bc	// tbl v28.16b, { v5.16b }, v26.16b
+	WORD	$0x4e1900d9	// tbl v25.16b, { v6.16b }, v25.16b
+	WORD	$0x4e1a00fa	// tbl v26.16b, { v7.16b }, v26.16b
+	WORD	$0x4e1d021f	// tbl v31.16b, { v16.16b }, v29.16b
+	WORD	$0x4e1e0228	// tbl v8.16b, { v17.16b }, v30.16b
+	WORD	$0x6e371f17	// eor v23.16b, v24.16b, v23.16b
+	WORD	$0x6e351ed5	// eor v21.16b, v22.16b, v21.16b
+	WORD	$0x4e1d0258	// tbl v24.16b, { v18.16b }, v29.16b
+	WORD	$0xce1b72f7	// eor3 v23.16b, v23.16b, v27.16b, v28.16b
+	WORD	$0x4e1e029b	// tbl v27.16b, { v20.16b }, v30.16b
+	WORD	$0xce196ab5	// eor3 v21.16b, v21.16b, v25.16b, v26.16b
+	WORD	$0xce1f22f7	// eor3 v23.16b, v23.16b, v31.16b, v8.16b
+	WORD	$0xce186eb5	// eor3 v21.16b, v21.16b, v24.16b, v27.16b
+	WORD	$0x3c810597	// str q23, [x12], #0x10
+	WORD	$0x3c8105b5	// str q21, [x13], #0x10
+	WORD	$0x54fffc41	// b.ne 0x68 <.text+0x68>
+	WORD	$0xfc4107e8	// ldr d8, [sp], #0x10
+	WORD	$0xd65f03c0	// ret
+
+// func mulNeon_3x2_mlir_u1h(matrix []byte, in [][]byte, out [][]byte, start int, n int)
+// The frame holds the 32 bytes of stack the kernel reaches below the pointer it is
+// entered with. The glue moves the pointer up 48 bytes before the call, so that
+// all of that stack is inside the frame, and 128 more is there for the register
+// save of the prologue and the alignment.
+TEXT ·mulNeon_3x2_mlir_u1h(SB), $208-88
+	MOVD	matrix_base+0(FP), R0
+	MOVD	in_base+24(FP), R1
+	MOVD	out_base+48(FP), R2
+	MOVD	start+72(FP), R3
+	MOVD	n+80(FP), R4
+	ADD	$48, RSP
+	CALL	·mulNeon_3x2_mlir_u1hKernel(SB)
+	SUB	$48, RSP
+	RET
+
+// The machine code llc wrote for mulNeon_3x2_mlir_u2l of neon.mlir: 356 bytes of code and 0
+// of constant pool, entered with the arguments in R0 to R4 of the Arm procedure call
+// standard, and 0 bytes of stack below the pointer it is entered with.
+TEXT ·mulNeon_3x2_mlir_u2lKernel(SB), NOSPLIT|NOFRAME, $0-0
+	WORD	$0xd345fc88	// lsr x8, x4, #5
+	WORD	$0xb4000ae8	// cbz x8, 0x160 <.text+0x160>
+	WORD	$0xf940002d	// ldr x13, [x1]
+	WORD	$0xf9400c2c	// ldr x12, [x1, #0x18]
+	WORD	$0xf940182b	// ldr x11, [x1, #0x30]
+	WORD	$0x9100406e	// add x14, x3, #0x10
+	WORD	$0x4f00e5e0	// movi v0.16b, #0xf
+	WORD	$0x8b0e016b	// add x11, x11, x14
+	WORD	$0xf940004a	// ldr x10, [x2]
+	WORD	$0xf9400c49	// ldr x9, [x2, #0x18]
+	WORD	$0x8b0e0129	// add x9, x9, x14
+	WORD	$0x8b0e014a	// add x10, x10, x14
+	WORD	$0x8b0e018c	// add x12, x12, x14
+	WORD	$0x8b0e01ad	// add x13, x13, x14
+	WORD	$0xd503201f	// nop
+	WORD	$0xd503201f	// nop
+	WORD	$0xad7f89a1	// ldp q1, q2, [x13, #-0x10]
+	WORD	$0xad7fc187	// ldp q7, q16, [x12, #-0x10]
+	WORD	$0xf1000508	// subs x8, x8, #0x1
+	WORD	$0x9100818c	// add x12, x12, #0x20
+	WORD	$0x910081ad	// add x13, x13, #0x20
+	WORD	$0x6f0c0456	// ushr v22.16b, v2.16b, #0x4
+	WORD	$0x3dc00003	// ldr q3, [x0]
+	WORD	$0x3dc00804	// ldr q4, [x0, #0x20]
+	WORD	$0x3dc01005	// ldr q5, [x0, #0x40]
+	WORD	$0x3dc01806	// ldr q6, [x0, #0x60]
+	WORD	$0x3dc02011	// ldr q17, [x0, #0x80]
+	WORD	$0x3dc02812	// ldr q18, [x0, #0xa0]
+	WORD	$0x3dc03013	// ldr q19, [x0, #0xc0]
+	WORD	$0x3dc03814	// ldr q20, [x0, #0xe0]
+	WORD	$0x4e201c42	// and v2.16b, v2.16b, v0.16b
+	WORD	$0x6f0c0618	// ushr v24.16b, v16.16b, #0x4
+	WORD	$0x4e201e10	// and v16.16b, v16.16b, v0.16b
+	WORD	$0xad7fe979	// ldp q25, q26, [x11, #-0x10]
+	WORD	$0x3dc0401b	// ldr q27, [x0, #0x100]
+	WORD	$0x9100816b	// add x11, x11, #0x20
+	WORD	$0x6f0c0435	// ushr v21.16b, v1.16b, #0x4
+	WORD	$0x4e201c21	// and v1.16b, v1.16b, v0.16b
+	WORD	$0x6f0c04f7	// ushr v23.16b, v7.16b, #0x4
+	WORD	$0x4e201ce7	// and v7.16b, v7.16b, v0.16b
+	WORD	$0x3dc0481c	// ldr q28, [x0, #0x120]
+	WORD	$0x3dc0501d	// ldr q29, [x0, #0x140]
+	WORD	$0x4e01007e	// tbl v30.16b, { v3.16b }, v1.16b
+	WORD	$0x4e15009f	// tbl v31.16b, { v4.16b }, v21.16b
+	WORD	$0x4e020063	// tbl v3.16b, { v3.16b }, v2.16b
+	WORD	$0x4e160084	// tbl v4.16b, { v4.16b }, v22.16b
+	WORD	$0x4e0100a1	// tbl v1.16b, { v5.16b }, v1.16b
+	WORD	$0x4e1500d5	// tbl v21.16b, { v6.16b }, v21.16b
+	WORD	$0x4e0200a2	// tbl v2.16b, { v5.16b }, v2.16b
+	WORD	$0x4e1600c5	// tbl v5.16b, { v6.16b }, v22.16b
+	WORD	$0x4e070226	// tbl v6.16b, { v17.16b }, v7.16b
+	WORD	$0x4e170256	// tbl v22.16b, { v18.16b }, v23.16b
+	WORD	$0x4e100231	// tbl v17.16b, { v17.16b }, v16.16b
+	WORD	$0x4e070267	// tbl v7.16b, { v19.16b }, v7.16b
+	WORD	$0x4e170297	// tbl v23.16b, { v20.16b }, v23.16b
+	WORD	$0x4e100270	// tbl v16.16b, { v19.16b }, v16.16b
+	WORD	$0x4e180293	// tbl v19.16b, { v20.16b }, v24.16b
+	WORD	$0x3dc05814	// ldr q20, [x0, #0x160]
+	WORD	$0x4e180252	// tbl v18.16b, { v18.16b }, v24.16b
+	WORD	$0x6f0c0738	// ushr v24.16b, v25.16b, #0x4
+	WORD	$0x4e201f39	// and v25.16b, v25.16b, v0.16b
+	WORD	$0x6e3e1ffe	// eor v30.16b, v31.16b, v30.16b
+	WORD	$0x6f0c075f	// ushr v31.16b, v26.16b, #0x4
+	WORD	$0x4e201f5a	// and v26.16b, v26.16b, v0.16b
+	WORD	$0x6e231c83	// eor v3.16b, v4.16b, v3.16b
+	WORD	$0x6e211ea1	// eor v1.16b, v21.16b, v1.16b
+	WORD	$0x6e221ca2	// eor v2.16b, v5.16b, v2.16b
+	WORD	$0x4e190364	// tbl v4.16b, { v27.16b }, v25.16b
+	WORD	$0x4e180385	// tbl v5.16b, { v28.16b }, v24.16b
+	WORD	$0x4e1903b9	// tbl v25.16b, { v29.16b }, v25.16b
+	WORD	$0x4e1a0375	// tbl v21.16b, { v27.16b }, v26.16b
+	WORD	$0x4e1f039b	// tbl v27.16b, { v28.16b }, v31.16b
+	WORD	$0x4e1a03ba	// tbl v26.16b, { v29.16b }, v26.16b
+	WORD	$0xce065bc6	// eor3 v6.16b, v30.16b, v6.16b, v22.16b
+	WORD	$0xce114863	// eor3 v3.16b, v3.16b, v17.16b, v18.16b
+	WORD	$0xce075c21	// eor3 v1.16b, v1.16b, v7.16b, v23.16b
+	WORD	$0xce104c42	// eor3 v2.16b, v2.16b, v16.16b, v19.16b
+	WORD	$0x4e180298	// tbl v24.16b, { v20.16b }, v24.16b
+	WORD	$0x4e1f0294	// tbl v20.16b, { v20.16b }, v31.16b
+	WORD	$0xce0414c4	// eor3 v4.16b, v6.16b, v4.16b, v5.16b
+	WORD	$0xce156c63	// eor3 v3.16b, v3.16b, v21.16b, v27.16b
+	WORD	$0xce196021	// eor3 v1.16b, v1.16b, v25.16b, v24.16b
+	WORD	$0xce1a5042	// eor3 v2.16b, v2.16b, v26.16b, v20.16b
+	WORD	$0xad3f8d44	// stp q4, q3, [x10, #-0x10]
+	WORD	$0x9100814a	// add x10, x10, #0x20
+	WORD	$0xad3f8921	// stp q1, q2, [x9, #-0x10]
+	WORD	$0x91008129	// add x9, x9, #0x20
+	WORD	$0x54fff721	// b.ne 0x40 <.text+0x40>
+	WORD	$0xd65f03c0	// ret
+
+// func mulNeon_3x2_mlir_u2l(matrix []byte, in [][]byte, out [][]byte, start int, n int)
+// The frame holds the 0 bytes of stack the kernel reaches, plus 128 more for the
+// return address of the call, the register save of the prologue and the alignment.
+TEXT ·mulNeon_3x2_mlir_u2l(SB), $128-88
+	MOVD	matrix_base+0(FP), R0
+	MOVD	in_base+24(FP), R1
+	MOVD	out_base+48(FP), R2
+	MOVD	start+72(FP), R3
+	MOVD	n+80(FP), R4
+	CALL	·mulNeon_3x2_mlir_u2lKernel(SB)
+	RET
+
+// The machine code llc wrote for mulNeon_11x2_mlir_u1h of neon.mlir: 920 bytes of code and 0
+// of constant pool, entered with the arguments in R0 to R4 of the Arm procedure call
+// standard, and 688 bytes of stack below the pointer it is entered with.
+TEXT ·mulNeon_11x2_mlir_u1hKernel(SB), NOSPLIT|NOFRAME, $0-0
+	WORD	$0xd344fc88	// lsr x8, x4, #4
+	WORD	$0xb4001c88	// cbz x8, 0x394 <.text+0x394>
+	WORD	$0x6dbb3bef	// stp d15, d14, [sp, #-0x50]!
+	WORD	$0x6d0133ed	// stp d13, d12, [sp, #0x10]
+	WORD	$0x6d022beb	// stp d11, d10, [sp, #0x20]
+	WORD	$0x6d0323e9	// stp d9, d8, [sp, #0x30]
+	WORD	$0xa9044ffd	// stp x29, x19, [sp, #0x40]
+	WORD	$0xd10903ff	// sub sp, sp, #0x240
+	WORD	$0x3dc00001	// ldr q1, [x0]
+	WORD	$0x3dc00800	// ldr q0, [x0, #0x20]
+	WORD	$0x3dc12004	// ldr q4, [x0, #0x480]
+	WORD	$0x4f00e5f4	// movi v20.16b, #0xf
+	WORD	$0xaa1f03e9	// mov x9, xzr
+	WORD	$0xad1107e0	// stp q0, q1, [sp, #0x220]
+	WORD	$0x3dc01001	// ldr q1, [x0, #0x40]
+	WORD	$0x3dc01800	// ldr q0, [x0, #0x60]
+	WORD	$0x3dc12805	// ldr q5, [x0, #0x4a0]
+	WORD	$0x3dc13006	// ldr q6, [x0, #0x4c0]
+	WORD	$0x3dc13807	// ldr q7, [x0, #0x4e0]
+	WORD	$0x3dc14010	// ldr q16, [x0, #0x500]
+	WORD	$0x3dc14811	// ldr q17, [x0, #0x520]
+	WORD	$0x3dc15012	// ldr q18, [x0, #0x540]
+	WORD	$0x3dc15813	// ldr q19, [x0, #0x560]
+	WORD	$0xf940002a	// ldr x10, [x1]
+	WORD	$0xf9400c2b	// ldr x11, [x1, #0x18]
+	WORD	$0xf940182c	// ldr x12, [x1, #0x30]
+	WORD	$0xf940242d	// ldr x13, [x1, #0x48]
+	WORD	$0xf940302e	// ldr x14, [x1, #0x60]
+	WORD	$0xf9403c2f	// ldr x15, [x1, #0x78]
+	WORD	$0xf9404830	// ldr x16, [x1, #0x90]
+	WORD	$0xf9405431	// ldr x17, [x1, #0xa8]
+	WORD	$0xf9406024	// ldr x4, [x1, #0xc0]
+	WORD	$0x8b03014a	// add x10, x10, x3
+	WORD	$0x8b03016b	// add x11, x11, x3
+	WORD	$0x8b03018c	// add x12, x12, x3
+	WORD	$0x8b0301ad	// add x13, x13, x3
+	WORD	$0x8b0301ce	// add x14, x14, x3
+	WORD	$0x8b0301ef	// add x15, x15, x3
+	WORD	$0x8b030210	// add x16, x16, x3
+	WORD	$0x8b030231	// add x17, x17, x3
+	WORD	$0xad1007e0	// stp q0, q1, [sp, #0x200]
+	WORD	$0x3dc02001	// ldr q1, [x0, #0x80]
+	WORD	$0x3dc02800	// ldr q0, [x0, #0xa0]
+	WORD	$0xf9406c25	// ldr x5, [x1, #0xd8]
+	WORD	$0xf9407826	// ldr x6, [x1, #0xf0]
+	WORD	$0xf9400047	// ldr x7, [x2]
+	WORD	$0xf9400c53	// ldr x19, [x2, #0x18]
+	WORD	$0x8b030081	// add x1, x4, x3
+	WORD	$0x8b0300a2	// add x2, x5, x3
+	WORD	$0x8b0300c4	// add x4, x6, x3
+	WORD	$0x8b0300e5	// add x5, x7, x3
+	WORD	$0x8b030263	// add x3, x19, x3
+	WORD	$0xad0f07e0	// stp q0, q1, [sp, #0x1e0]
+	WORD	$0x3dc03001	// ldr q1, [x0, #0xc0]
+	WORD	$0x3dc03800	// ldr q0, [x0, #0xe0]
+	WORD	$0xad0e07e0	// stp q0, q1, [sp, #0x1c0]
+	WORD	$0x3dc04001	// ldr q1, [x0, #0x100]
+	WORD	$0x3dc04800	// ldr q0, [x0, #0x120]
+	WORD	$0xad0d07e0	// stp q0, q1, [sp, #0x1a0]
+	WORD	$0x3dc05001	// ldr q1, [x0, #0x140]
+	WORD	$0x3dc05800	// ldr q0, [x0, #0x160]
+	WORD	$0xad0c07e0	// stp q0, q1, [sp, #0x180]
+	WORD	$0x3dc06001	// ldr q1, [x0, #0x180]
+	WORD	$0x3dc06800	// ldr q0, [x0, #0x1a0]
+	WORD	$0xad0b07e0	// stp q0, q1, [sp, #0x160]
+	WORD	$0x3dc07001	// ldr q1, [x0, #0x1c0]
+	WORD	$0x3dc07800	// ldr q0, [x0, #0x1e0]
+	WORD	$0xad0a07e0	// stp q0, q1, [sp, #0x140]
+	WORD	$0x3dc08001	// ldr q1, [x0, #0x200]
+	WORD	$0x3dc08800	// ldr q0, [x0, #0x220]
+	WORD	$0xad0907e0	// stp q0, q1, [sp, #0x120]
+	WORD	$0x3dc09001	// ldr q1, [x0, #0x240]
+	WORD	$0x3dc09800	// ldr q0, [x0, #0x260]
+	WORD	$0xad0807e0	// stp q0, q1, [sp, #0x100]
+	WORD	$0x3dc0a001	// ldr q1, [x0, #0x280]
+	WORD	$0x3dc0a800	// ldr q0, [x0, #0x2a0]
+	WORD	$0xad0707e0	// stp q0, q1, [sp, #0xe0]
+	WORD	$0x3dc0b001	// ldr q1, [x0, #0x2c0]
+	WORD	$0x3dc0b800	// ldr q0, [x0, #0x2e0]
+	WORD	$0xad0607e0	// stp q0, q1, [sp, #0xc0]
+	WORD	$0x3dc0c001	// ldr q1, [x0, #0x300]
+	WORD	$0x3dc0c800	// ldr q0, [x0, #0x320]
+	WORD	$0xad0507e0	// stp q0, q1, [sp, #0xa0]
+	WORD	$0x3dc0d001	// ldr q1, [x0, #0x340]
+	WORD	$0x3dc0d800	// ldr q0, [x0, #0x360]
+	WORD	$0xad0407e0	// stp q0, q1, [sp, #0x80]
+	WORD	$0x3dc0e001	// ldr q1, [x0, #0x380]
+	WORD	$0x3dc0e800	// ldr q0, [x0, #0x3a0]
+	WORD	$0xad0307e0	// stp q0, q1, [sp, #0x60]
+	WORD	$0x3dc0f001	// ldr q1, [x0, #0x3c0]
+	WORD	$0x3dc0f800	// ldr q0, [x0, #0x3e0]
+	WORD	$0xad0207e0	// stp q0, q1, [sp, #0x40]
+	WORD	$0x3dc10001	// ldr q1, [x0, #0x400]
+	WORD	$0x3dc10800	// ldr q0, [x0, #0x420]
+	WORD	$0xad0107e0	// stp q0, q1, [sp, #0x20]
+	WORD	$0x3dc11001	// ldr q1, [x0, #0x440]
+	WORD	$0x3dc11800	// ldr q0, [x0, #0x460]
+	WORD	$0xad0007e0	// stp q0, q1, [sp]
+	WORD	$0xd37ced20	// lsl x0, x9, #4
+	WORD	$0xad5107e0	// ldp q0, q1, [sp, #0x220]
+	WORD	$0x3dc03fe3	// ldr q3, [sp, #0xf0]
+	WORD	$0x91000529	// add x9, x9, #0x1
+	WORD	$0xeb09011f	// cmp x8, x9
+	WORD	$0x3ce06956	// ldr q22, [x10, x0]
+	WORD	$0x3ce06978	// ldr q24, [x11, x0]
+	WORD	$0x3ce06999	// ldr q25, [x12, x0]
+	WORD	$0x6f0c06d5	// ushr v21.16b, v22.16b, #0x4
+	WORD	$0x4e341ed7	// and v23.16b, v22.16b, v20.16b
+	WORD	$0x6f0c0716	// ushr v22.16b, v24.16b, #0x4
+	WORD	$0x4e341f18	// and v24.16b, v24.16b, v20.16b
+	WORD	$0x3ce069ba	// ldr q26, [x13, x0]
+	WORD	$0x6f0c073b	// ushr v27.16b, v25.16b, #0x4
+	WORD	$0x4e341f3d	// and v29.16b, v25.16b, v20.16b
+	WORD	$0x6f0c0759	// ushr v25.16b, v26.16b, #0x4
+	WORD	$0x4e341f5a	// and v26.16b, v26.16b, v20.16b
+	WORD	$0x3ce069de	// ldr q30, [x14, x0]
+	WORD	$0x3ce069e8	// ldr q8, [x15, x0]
+	WORD	$0x6f0c07dc	// ushr v28.16b, v30.16b, #0x4
+	WORD	$0x4e341fde	// and v30.16b, v30.16b, v20.16b
+	WORD	$0x6f0c051f	// ushr v31.16b, v8.16b, #0x4
+	WORD	$0x4e341d08	// and v8.16b, v8.16b, v20.16b
+	WORD	$0x4e170029	// tbl v9.16b, { v1.16b }, v23.16b
+	WORD	$0x4e15000a	// tbl v10.16b, { v0.16b }, v21.16b
+	WORD	$0xad4f07e0	// ldp q0, q1, [sp, #0x1e0]
+	WORD	$0x4e080063	// tbl v3.16b, { v3.16b }, v8.16b
+	WORD	$0x6e291d49	// eor v9.16b, v10.16b, v9.16b
+	WORD	$0x3ce06a0a	// ldr q10, [x16, x0]
+	WORD	$0x4e18002b	// tbl v11.16b, { v1.16b }, v24.16b
+	WORD	$0x4e16000c	// tbl v12.16b, { v0.16b }, v22.16b
+	WORD	$0xad4d07e0	// ldp q0, q1, [sp, #0x1a0]
+	WORD	$0xce0b3129	// eor3 v9.16b, v9.16b, v11.16b, v12.16b
+	WORD	$0x3dc03bec	// ldr q12, [sp, #0xe0]
+	WORD	$0x6f0c054b	// ushr v11.16b, v10.16b, #0x4
+	WORD	$0x4e341d4a	// and v10.16b, v10.16b, v20.16b
+	WORD	$0x4e1d002d	// tbl v13.16b, { v1.16b }, v29.16b
+	WORD	$0x4e1b000e	// tbl v14.16b, { v0.16b }, v27.16b
+	WORD	$0xad4b07e0	// ldp q0, q1, [sp, #0x160]
+	WORD	$0xce0d3929	// eor3 v9.16b, v9.16b, v13.16b, v14.16b
+	WORD	$0x4e1f018c	// tbl v12.16b, { v12.16b }, v31.16b
+	WORD	$0x4e1a002f	// tbl v15.16b, { v1.16b }, v26.16b
+	WORD	$0xad4907e2	// ldp q2, q1, [sp, #0x120]
+	WORD	$0xad4537ee	// ldp q14, q13, [sp, #0xa0]
+	WORD	$0x4e190000	// tbl v0.16b, { v0.16b }, v25.16b
+	WORD	$0x4e0a01ad	// tbl v13.16b, { v13.16b }, v10.16b
+	WORD	$0x4e1e0021	// tbl v1.16b, { v1.16b }, v30.16b
+	WORD	$0xce0f0120	// eor3 v0.16b, v9.16b, v15.16b, v0.16b
+	WORD	$0x3ce06a29	// ldr q9, [x17, x0]
+	WORD	$0x4e0b01ce	// tbl v14.16b, { v14.16b }, v11.16b
+	WORD	$0x4e1c0042	// tbl v2.16b, { v2.16b }, v28.16b
+	WORD	$0xce010800	// eor3 v0.16b, v0.16b, v1.16b, v2.16b
+	WORD	$0xad4307e2	// ldp q2, q1, [sp, #0x60]
+	WORD	$0x6f0c052f	// ushr v15.16b, v9.16b, #0x4
+	WORD	$0x4e341d29	// and v9.16b, v9.16b, v20.16b
+	WORD	$0xce033000	// eor3 v0.16b, v0.16b, v3.16b, v12.16b
+	WORD	$0x3ce06823	// ldr q3, [x1, x0]
+	WORD	$0x4e090021	// tbl v1.16b, { v1.16b }, v9.16b
+	WORD	$0xce0d3800	// eor3 v0.16b, v0.16b, v13.16b, v14.16b
+	WORD	$0x3ce0684e	// ldr q14, [x2, x0]
+	WORD	$0x4e0f0042	// tbl v2.16b, { v2.16b }, v15.16b
+	WORD	$0xce010800	// eor3 v0.16b, v0.16b, v1.16b, v2.16b
+	WORD	$0xad4137e2	// ldp q2, q13, [sp, #0x20]
+	WORD	$0x6f0c046c	// ushr v12.16b, v3.16b, #0x4
+	WORD	$0x4e341c63	// and v3.16b, v3.16b, v20.16b
+	WORD	$0x4e0301ad	// tbl v13.16b, { v13.16b }, v3.16b
+	WORD	$0x6f0c05c1	// ushr v1.16b, v14.16b, #0x4
+	WORD	$0x4e341dce	// and v14.16b, v14.16b, v20.16b
+	WORD	$0x4e0c0042	// tbl v2.16b, { v2.16b }, v12.16b
+	WORD	$0xce0d0800	// eor3 v0.16b, v0.16b, v13.16b, v2.16b
+	WORD	$0x4e0e0082	// tbl v2.16b, { v4.16b }, v14.16b
+	WORD	$0x4e0100ad	// tbl v13.16b, { v5.16b }, v1.16b
+	WORD	$0x4e0100e1	// tbl v1.16b, { v7.16b }, v1.16b
+	WORD	$0xce023400	// eor3 v0.16b, v0.16b, v2.16b, v13.16b
+	WORD	$0x3dc087e2	// ldr q2, [sp, #0x210]
+	WORD	$0x4e170042	// tbl v2.16b, { v2.16b }, v23.16b
+	WORD	$0x3dc083f7	// ldr q23, [sp, #0x200]
+	WORD	$0x4e1502f5	// tbl v21.16b, { v23.16b }, v21.16b
+	WORD	$0x6e221ea2	// eor v2.16b, v21.16b, v2.16b
+	WORD	$0xad4e57f7	// ldp q23, q21, [sp, #0x1c0]
+	WORD	$0x4e1802b5	// tbl v21.16b, { v21.16b }, v24.16b
+	WORD	$0x4e1602f6	// tbl v22.16b, { v23.16b }, v22.16b
+	WORD	$0xce155842	// eor3 v2.16b, v2.16b, v21.16b, v22.16b
+	WORD	$0xad4c5ff8	// ldp q24, q23, [sp, #0x180]
+	WORD	$0x3ce06895	// ldr q21, [x4, x0]
+	WORD	$0x4e1d02f7	// tbl v23.16b, { v23.16b }, v29.16b
+	WORD	$0x4e1b0318	// tbl v24.16b, { v24.16b }, v27.16b
+	WORD	$0x6f0c06b6	// ushr v22.16b, v21.16b, #0x4
+	WORD	$0x4e341eb5	// and v21.16b, v21.16b, v20.16b
+	WORD	$0xce176042	// eor3 v2.16b, v2.16b, v23.16b, v24.16b
+	WORD	$0x4e150217	// tbl v23.16b, { v16.16b }, v21.16b
+	WORD	$0x4e160238	// tbl v24.16b, { v17.16b }, v22.16b
+	WORD	$0xce176000	// eor3 v0.16b, v0.16b, v23.16b, v24.16b
+	WORD	$0xad4a5ff8	// ldp q24, q23, [sp, #0x140]
+	WORD	$0x3ca068a0	// str q0, [x5, x0]
+	WORD	$0x4e1a02f7	// tbl v23.16b, { v23.16b }, v26.16b
+	WORD	$0x4e190318	// tbl v24.16b, { v24.16b }, v25.16b
+	WORD	$0xce176042	// eor3 v2.16b, v2.16b, v23.16b, v24.16b
+	WORD	$0xad485ff8	// ldp q24, q23, [sp, #0x100]
+	WORD	$0x4e1e02f7	// tbl v23.16b, { v23.16b }, v30.16b
+	WORD	$0x4e1c0318	// tbl v24.16b, { v24.16b }, v28.16b
+	WORD	$0xce176042	// eor3 v2.16b, v2.16b, v23.16b, v24.16b
+	WORD	$0xad465ff8	// ldp q24, q23, [sp, #0xc0]
+	WORD	$0x4e0802f7	// tbl v23.16b, { v23.16b }, v8.16b
+	WORD	$0x4e1f0318	// tbl v24.16b, { v24.16b }, v31.16b
+	WORD	$0xce176042	// eor3 v2.16b, v2.16b, v23.16b, v24.16b
+	WORD	$0xad445ff8	// ldp q24, q23, [sp, #0x80]
+	WORD	$0x4e0a02f7	// tbl v23.16b, { v23.16b }, v10.16b
+	WORD	$0x4e0b0318	// tbl v24.16b, { v24.16b }, v11.16b
+	WORD	$0xce176042	// eor3 v2.16b, v2.16b, v23.16b, v24.16b
+	WORD	$0xad425ff8	// ldp q24, q23, [sp, #0x40]
+	WORD	$0x4e0902f7	// tbl v23.16b, { v23.16b }, v9.16b
+	WORD	$0x4e0f0318	// tbl v24.16b, { v24.16b }, v15.16b
+	WORD	$0xce176042	// eor3 v2.16b, v2.16b, v23.16b, v24.16b
+	WORD	$0xad4063f7	// ldp q23, q24, [sp]
+	WORD	$0x4e030303	// tbl v3.16b, { v24.16b }, v3.16b
+	WORD	$0x4e0c02f7	// tbl v23.16b, { v23.16b }, v12.16b
+	WORD	$0xce035c42	// eor3 v2.16b, v2.16b, v3.16b, v23.16b
+	WORD	$0x4e0e00c3	// tbl v3.16b, { v6.16b }, v14.16b
+	WORD	$0xce030441	// eor3 v1.16b, v2.16b, v3.16b, v1.16b
+	WORD	$0x4e150242	// tbl v2.16b, { v18.16b }, v21.16b
+	WORD	$0x4e160263	// tbl v3.16b, { v19.16b }, v22.16b
+	WORD	$0xce020c21	// eor3 v1.16b, v1.16b, v2.16b, v3.16b
+	WORD	$0x3ca06861	// str q1, [x3, x0]
+	WORD	$0x54fff081	// b.ne 0x188 <.text+0x188>
+	WORD	$0x910903ff	// add sp, sp, #0x240
+	WORD	$0x6d4323e9	// ldp d9, d8, [sp, #0x30]
+	WORD	$0x6d422beb	// ldp d11, d10, [sp, #0x20]
+	WORD	$0x6d4133ed	// ldp d13, d12, [sp, #0x10]
+	WORD	$0xa9444ffd	// ldp x29, x19, [sp, #0x40]
+	WORD	$0x6cc53bef	// ldp d15, d14, [sp], #0x50
+	WORD	$0xd65f03c0	// ret
+
+// func mulNeon_11x2_mlir_u1h(matrix []byte, in [][]byte, out [][]byte, start int, n int)
+// The frame holds the 688 bytes of stack the kernel reaches below the pointer it is
+// entered with. The glue moves the pointer up 704 bytes before the call, so that
+// all of that stack is inside the frame, and 128 more is there for the register
+// save of the prologue and the alignment.
+TEXT ·mulNeon_11x2_mlir_u1h(SB), $1520-88
+	MOVD	matrix_base+0(FP), R0
+	MOVD	in_base+24(FP), R1
+	MOVD	out_base+48(FP), R2
+	MOVD	start+72(FP), R3
+	MOVD	n+80(FP), R4
+	ADD	$704, RSP
+	CALL	·mulNeon_11x2_mlir_u1hKernel(SB)
+	SUB	$704, RSP
+	RET
+
+// The machine code llc wrote for mulNeon_11x2_mlir_u2l of neon.mlir: 1396 bytes of code and 0
+// of constant pool, entered with the arguments in R0 to R4 of the Arm procedure call
+// standard, and 736 bytes of stack below the pointer it is entered with.
+TEXT ·mulNeon_11x2_mlir_u2lKernel(SB), NOSPLIT|NOFRAME, $0-0
+	WORD	$0xd345fc88	// lsr x8, x4, #5
+	WORD	$0xb4002b68	// cbz x8, 0x570 <.text+0x570>
+	WORD	$0x6dbb3bef	// stp d15, d14, [sp, #-0x50]!
+	WORD	$0x6d0133ed	// stp d13, d12, [sp, #0x10]
+	WORD	$0x6d022beb	// stp d11, d10, [sp, #0x20]
+	WORD	$0x6d0323e9	// stp d9, d8, [sp, #0x30]
+	WORD	$0xf90023fd	// str x29, [sp, #0x40]
+	WORD	$0xd109c3ff	// sub sp, sp, #0x270
+	WORD	$0xf9400045	// ldr x5, [x2]
+	WORD	$0xf9400c42	// ldr x2, [x2, #0x18]
+	WORD	$0xf9400029	// ldr x9, [x1]
+	WORD	$0x4f00e5fa	// movi v26.16b, #0xf
+	WORD	$0x91004042	// add x2, x2, #0x10
+	WORD	$0xf9400c2a	// ldr x10, [x1, #0x18]
+	WORD	$0xf940182b	// ldr x11, [x1, #0x30]
+	WORD	$0xf940242c	// ldr x12, [x1, #0x48]
+	WORD	$0xf940302d	// ldr x13, [x1, #0x60]
+	WORD	$0xf9403c2e	// ldr x14, [x1, #0x78]
+	WORD	$0xf940482f	// ldr x15, [x1, #0x90]
+	WORD	$0xf9405430	// ldr x16, [x1, #0xa8]
+	WORD	$0xf9406031	// ldr x17, [x1, #0xc0]
+	WORD	$0xf9406c24	// ldr x4, [x1, #0xd8]
+	WORD	$0xf9407821	// ldr x1, [x1, #0xf0]
+	WORD	$0xd503201f	// nop
+	WORD	$0x8b030126	// add x6, x9, x3
+	WORD	$0x3dc00002	// ldr q2, [x0]
+	WORD	$0x3dc00813	// ldr q19, [x0, #0x20]
+	WORD	$0x3dc02017	// ldr q23, [x0, #0x80]
+	WORD	$0xf1000508	// subs x8, x8, #0x1
+	WORD	$0x91008129	// add x9, x9, #0x20
+	WORD	$0x3dc02805	// ldr q5, [x0, #0xa0]
+	WORD	$0x3d806fe5	// str q5, [sp, #0x1b0]
+	WORD	$0x3dc04018	// ldr q24, [x0, #0x100]
+	WORD	$0xad400cc0	// ldp q0, q3, [x6]
+	WORD	$0x8b030146	// add x6, x10, x3
+	WORD	$0xad0f0fe2	// stp q2, q3, [sp, #0x1e0]
+	WORD	$0x3dc0481b	// ldr q27, [x0, #0x120]
+	WORD	$0x3dc0601d	// ldr q29, [x0, #0x180]
+	WORD	$0x3dc0681e	// ldr q30, [x0, #0x1a0]
+	WORD	$0x3dc08008	// ldr q8, [x0, #0x200]
+	WORD	$0x3dc08809	// ldr q9, [x0, #0x220]
+	WORD	$0x3dc0a00b	// ldr q11, [x0, #0x280]
+	WORD	$0x3dc0a81c	// ldr q28, [x0, #0x2a0]
+	WORD	$0x3dc0c00d	// ldr q13, [x0, #0x300]
+	WORD	$0x3dc0c80e	// ldr q14, [x0, #0x320]
+	WORD	$0x9100814a	// add x10, x10, #0x20
+	WORD	$0x6f0c0401	// ushr v1.16b, v0.16b, #0x4
+	WORD	$0x4e3a1c00	// and v0.16b, v0.16b, v26.16b
+	WORD	$0x4e010263	// tbl v3.16b, { v19.16b }, v1.16b
+	WORD	$0xad1287e0	// stp q0, q1, [sp, #0x250]
+	WORD	$0xad4058c1	// ldp q1, q22, [x6]
+	WORD	$0x4e000040	// tbl v0.16b, { v2.16b }, v0.16b
+	WORD	$0x8b030166	// add x6, x11, x3
+	WORD	$0x9100816b	// add x11, x11, #0x20
+	WORD	$0x6e201c60	// eor v0.16b, v3.16b, v0.16b
+	WORD	$0x6f0c0422	// ushr v2.16b, v1.16b, #0x4
+	WORD	$0x4e3a1c21	// and v1.16b, v1.16b, v26.16b
+	WORD	$0xad118be1	// stp q1, q2, [sp, #0x230]
+	WORD	$0x4e0102e4	// tbl v4.16b, { v23.16b }, v1.16b
+	WORD	$0x4e0200a6	// tbl v6.16b, { v5.16b }, v2.16b
+	WORD	$0xad4008c1	// ldp q1, q2, [x6]
+	WORD	$0x8b030186	// add x6, x12, x3
+	WORD	$0x9100818c	// add x12, x12, #0x20
+	WORD	$0xce041800	// eor3 v0.16b, v0.16b, v4.16b, v6.16b
+	WORD	$0x3d8047e2	// str q2, [sp, #0x110]
+	WORD	$0x6f0c0422	// ushr v2.16b, v1.16b, #0x4
+	WORD	$0x4e3a1c21	// and v1.16b, v1.16b, v26.16b
+	WORD	$0xad108be1	// stp q1, q2, [sp, #0x210]
+	WORD	$0x4e010307	// tbl v7.16b, { v24.16b }, v1.16b
+	WORD	$0xad4064c1	// ldp q1, q25, [x6]
+	WORD	$0x4e020365	// tbl v5.16b, { v27.16b }, v2.16b
+	WORD	$0x8b0301a6	// add x6, x13, x3
+	WORD	$0x910081ad	// add x13, x13, #0x20
+	WORD	$0xce071400	// eor3 v0.16b, v0.16b, v7.16b, v5.16b
+	WORD	$0x3dc0e007	// ldr q7, [x0, #0x380]
+	WORD	$0x3dc0e805	// ldr q5, [x0, #0x3a0]
+	WORD	$0x6f0c0422	// ushr v2.16b, v1.16b, #0x4
+	WORD	$0x4e3a1c21	// and v1.16b, v1.16b, v26.16b
+	WORD	$0x3d8077e2	// str q2, [sp, #0x1d0]
+	WORD	$0x3d8083e1	// str q1, [sp, #0x200]
+	WORD	$0x4e0103b0	// tbl v16.16b, { v29.16b }, v1.16b
+	WORD	$0x4e0203c2	// tbl v2.16b, { v30.16b }, v2.16b
+	WORD	$0xce100800	// eor3 v0.16b, v0.16b, v16.16b, v2.16b
+	WORD	$0xad407cc1	// ldp q1, q31, [x6]
+	WORD	$0x8b0301c6	// add x6, x14, x3
+	WORD	$0xad4028c2	// ldp q2, q10, [x6]
+	WORD	$0x8b0301e6	// add x6, x15, x3
+	WORD	$0x910081ef	// add x15, x15, #0x20
+	WORD	$0x910081ce	// add x14, x14, #0x20
+	WORD	$0x6f0c0431	// ushr v17.16b, v1.16b, #0x4
+	WORD	$0x4e3a1c21	// and v1.16b, v1.16b, v26.16b
+	WORD	$0xad0b87f1	// stp q17, q1, [sp, #0x170]
+	WORD	$0x4e010101	// tbl v1.16b, { v8.16b }, v1.16b
+	WORD	$0x4e110123	// tbl v3.16b, { v9.16b }, v17.16b
+	WORD	$0x6f0c0444	// ushr v4.16b, v2.16b, #0x4
+	WORD	$0x4e3a1c42	// and v2.16b, v2.16b, v26.16b
+	WORD	$0xce010c00	// eor3 v0.16b, v0.16b, v1.16b, v3.16b
+	WORD	$0xad0a93e2	// stp q2, q4, [sp, #0x150]
+	WORD	$0x4e020161	// tbl v1.16b, { v11.16b }, v2.16b
+	WORD	$0x4e040382	// tbl v2.16b, { v28.16b }, v4.16b
+	WORD	$0x3dc10004	// ldr q4, [x0, #0x400]
+	WORD	$0xce010800	// eor3 v0.16b, v0.16b, v1.16b, v2.16b
+	WORD	$0xad4030c1	// ldp q1, q12, [x6]
+	WORD	$0x8b030206	// add x6, x16, x3
+	WORD	$0x91008210	// add x16, x16, #0x20
+	WORD	$0x6f0c0423	// ushr v3.16b, v1.16b, #0x4
+	WORD	$0x4e3a1c21	// and v1.16b, v1.16b, v26.16b
+	WORD	$0xad098fe1	// stp q1, q3, [sp, #0x130]
+	WORD	$0x4e0101a1	// tbl v1.16b, { v13.16b }, v1.16b
+	WORD	$0x4e0301c2	// tbl v2.16b, { v14.16b }, v3.16b
+	WORD	$0xce010800	// eor3 v0.16b, v0.16b, v1.16b, v2.16b
+	WORD	$0xad403cc1	// ldp q1, q15, [x6]
+	WORD	$0x8b030226	// add x6, x17, x3
+	WORD	$0x91008231	// add x17, x17, #0x20
+	WORD	$0x6f0c0423	// ushr v3.16b, v1.16b, #0x4
+	WORD	$0x4e3a1c21	// and v1.16b, v1.16b, v26.16b
+	WORD	$0xad068fe1	// stp q1, q3, [sp, #0xd0]
+	WORD	$0x4e0100e1	// tbl v1.16b, { v7.16b }, v1.16b
+	WORD	$0x4e0300a2	// tbl v2.16b, { v5.16b }, v3.16b
+	WORD	$0x3dc10803	// ldr q3, [x0, #0x420]
+	WORD	$0xce010800	// eor3 v0.16b, v0.16b, v1.16b, v2.16b
+	WORD	$0xad4054c1	// ldp q1, q21, [x6]
+	WORD	$0x8b030086	// add x6, x4, x3
+	WORD	$0x91008084	// add x4, x4, #0x20
+	WORD	$0x6f0c0426	// ushr v6.16b, v1.16b, #0x4
+	WORD	$0x4e3a1c21	// and v1.16b, v1.16b, v26.16b
+	WORD	$0xad059be1	// stp q1, q6, [sp, #0xb0]
+	WORD	$0x4e010081	// tbl v1.16b, { v4.16b }, v1.16b
+	WORD	$0x4e060062	// tbl v2.16b, { v3.16b }, v6.16b
+	WORD	$0x3dc12006	// ldr q6, [x0, #0x480]
+	WORD	$0xce010810	// eor3 v16.16b, v0.16b, v1.16b, v2.16b
+	WORD	$0x3dc12802	// ldr q2, [x0, #0x4a0]
+	WORD	$0xad4050c0	// ldp q0, q20, [x6]
+	WORD	$0x8b030026	// add x6, x1, x3
+	WORD	$0x91008021	// add x1, x1, #0x20
+	WORD	$0x6f0c0401	// ushr v1.16b, v0.16b, #0x4
+	WORD	$0x4e3a1c00	// and v0.16b, v0.16b, v26.16b
+	WORD	$0x4e0000d1	// tbl v17.16b, { v6.16b }, v0.16b
+	WORD	$0x4e010052	// tbl v18.16b, { v2.16b }, v1.16b
+	WORD	$0xce114a10	// eor3 v16.16b, v16.16b, v17.16b, v18.16b
+	WORD	$0xad0487e0	// stp q0, q1, [sp, #0x90]
+	WORD	$0xad4000d1	// ldp q17, q0, [x6]
+	WORD	$0x8b0300a6	// add x6, x5, x3
+	WORD	$0x910080a5	// add x5, x5, #0x20
+	WORD	$0x3d804be0	// str q0, [sp, #0x120]
+	WORD	$0x3dc14000	// ldr q0, [x0, #0x500]
+	WORD	$0x6f0c0621	// ushr v1.16b, v17.16b, #0x4
+	WORD	$0x4e3a1e31	// and v17.16b, v17.16b, v26.16b
+	WORD	$0xad0cc7e1	// stp q1, q17, [sp, #0x190]
+	WORD	$0x3d8043e0	// str q0, [sp, #0x100]
+	WORD	$0x4e110011	// tbl v17.16b, { v0.16b }, v17.16b
+	WORD	$0x3dc14800	// ldr q0, [x0, #0x520]
+	WORD	$0x4e010012	// tbl v18.16b, { v0.16b }, v1.16b
+	WORD	$0x3d803fe0	// str q0, [sp, #0xf0]
+	WORD	$0xce114a10	// eor3 v16.16b, v16.16b, v17.16b, v18.16b
+	WORD	$0x3d8073f0	// str q16, [sp, #0x1c0]
+	WORD	$0xad4f47f0	// ldp q16, q17, [sp, #0x1e0]
+	WORD	$0x6f0c0620	// ushr v0.16b, v17.16b, #0x4
+	WORD	$0x4e3a1e21	// and v1.16b, v17.16b, v26.16b
+	WORD	$0x3dc0b011	// ldr q17, [x0, #0x2c0]
+	WORD	$0x3d8023e0	// str q0, [sp, #0x80]
+	WORD	$0x3d807fe1	// str q1, [sp, #0x1f0]
+	WORD	$0x4e010212	// tbl v18.16b, { v16.16b }, v1.16b
+	WORD	$0x4e000273	// tbl v19.16b, { v19.16b }, v0.16b
+	WORD	$0x6f0c06c1	// ushr v1.16b, v22.16b, #0x4
+	WORD	$0x4e3a1ec0	// and v0.16b, v22.16b, v26.16b
+	WORD	$0xad0183e1	// stp q1, q0, [sp, #0x30]
+	WORD	$0x4e0002f6	// tbl v22.16b, { v23.16b }, v0.16b
+	WORD	$0x3dc06fe0	// ldr q0, [sp, #0x1b0]
+	WORD	$0x6e321e73	// eor v19.16b, v19.16b, v18.16b
+	WORD	$0x3dc09812	// ldr q18, [x0, #0x260]
+	WORD	$0x4e010017	// tbl v23.16b, { v0.16b }, v1.16b
+	WORD	$0x3dc047e0	// ldr q0, [sp, #0x110]
+	WORD	$0xce165e73	// eor3 v19.16b, v19.16b, v22.16b, v23.16b
+	WORD	$0x6f0c0401	// ushr v1.16b, v0.16b, #0x4
+	WORD	$0x4e3a1c00	// and v0.16b, v0.16b, v26.16b
+	WORD	$0x3d801fe1	// str q1, [sp, #0x70]
+	WORD	$0x3d8047e0	// str q0, [sp, #0x110]
+	WORD	$0x4e000317	// tbl v23.16b, { v24.16b }, v0.16b
+	WORD	$0x4e010378	// tbl v24.16b, { v27.16b }, v1.16b
+	WORD	$0x6f0c0720	// ushr v0.16b, v25.16b, #0x4
+	WORD	$0x4e3a1f21	// and v1.16b, v25.16b, v26.16b
+	WORD	$0x3dc01019	// ldr q25, [x0, #0x40]
+	WORD	$0xce176273	// eor3 v19.16b, v19.16b, v23.16b, v24.16b
+	WORD	$0xad0083e1	// stp q1, q0, [sp, #0x10]
+	WORD	$0x4e0103b7	// tbl v23.16b, { v29.16b }, v1.16b
+	WORD	$0x4e0003d8	// tbl v24.16b, { v30.16b }, v0.16b
+	WORD	$0x6f0c07e0	// ushr v0.16b, v31.16b, #0x4
+	WORD	$0x4e3a1fe1	// and v1.16b, v31.16b, v26.16b
+	WORD	$0xce176278	// eor3 v24.16b, v19.16b, v23.16b, v24.16b
+	WORD	$0x3d807be0	// str q0, [sp, #0x1e0]
+	WORD	$0x3d806fe1	// str q1, [sp, #0x1b0]
+	WORD	$0x4e01011b	// tbl v27.16b, { v8.16b }, v1.16b
+	WORD	$0x4e00013d	// tbl v29.16b, { v9.16b }, v0.16b
+	WORD	$0x6f0c0540	// ushr v0.16b, v10.16b, #0x4
+	WORD	$0x4e3a1d41	// and v1.16b, v10.16b, v26.16b
+	WORD	$0x4e3a1de9	// and v9.16b, v15.16b, v26.16b
+	WORD	$0x6f0c06aa	// ushr v10.16b, v21.16b, #0x4
+	WORD	$0xce1b771d	// eor3 v29.16b, v24.16b, v27.16b, v29.16b
+	WORD	$0x4e01017e	// tbl v30.16b, { v11.16b }, v1.16b
+	WORD	$0x4e00039c	// tbl v28.16b, { v28.16b }, v0.16b
+	WORD	$0x4e0900e7	// tbl v7.16b, { v7.16b }, v9.16b
+	WORD	$0x4e3a1eab	// and v11.16b, v21.16b, v26.16b
+	WORD	$0x4e0a0063	// tbl v3.16b, { v3.16b }, v10.16b
+	WORD	$0xad0283e1	// stp q1, q0, [sp, #0x50]
+	WORD	$0x3dc01815	// ldr q21, [x0, #0x60]
+	WORD	$0xce1e73bd	// eor3 v29.16b, v29.16b, v30.16b, v28.16b
+	WORD	$0x6f0c059c	// ushr v28.16b, v12.16b, #0x4
+	WORD	$0x4e3a1d9e	// and v30.16b, v12.16b, v26.16b
+	WORD	$0x4e0b0084	// tbl v4.16b, { v4.16b }, v11.16b
+	WORD	$0x3dc0580c	// ldr q12, [x0, #0x160]
+	WORD	$0x4e1e01bf	// tbl v31.16b, { v13.16b }, v30.16b
+	WORD	$0x4e1c01c8	// tbl v8.16b, { v14.16b }, v28.16b
+	WORD	$0x3dc0780e	// ldr q14, [x0, #0x1e0]
+	WORD	$0xce1f23bd	// eor3 v29.16b, v29.16b, v31.16b, v8.16b
+	WORD	$0x6f0c05ff	// ushr v31.16b, v15.16b, #0x4
+	WORD	$0x4e3a1e88	// and v8.16b, v20.16b, v26.16b
+	WORD	$0x4e1f00a5	// tbl v5.16b, { v5.16b }, v31.16b
+	WORD	$0x4e0800c1	// tbl v1.16b, { v6.16b }, v8.16b
+	WORD	$0x3dc03806	// ldr q6, [x0, #0xe0]
+	WORD	$0xce0717a5	// eor3 v5.16b, v29.16b, v7.16b, v5.16b
+	WORD	$0x6f0c069d	// ushr v29.16b, v20.16b, #0x4
+	WORD	$0x3dc05014	// ldr q20, [x0, #0x140]
+	WORD	$0xce040ca3	// eor3 v3.16b, v5.16b, v4.16b, v3.16b
+	WORD	$0x4e1d0040	// tbl v0.16b, { v2.16b }, v29.16b
+	WORD	$0x3dc03005	// ldr q5, [x0, #0xc0]
+	WORD	$0xce010060	// eor3 v0.16b, v3.16b, v1.16b, v0.16b
+	WORD	$0x3d8003e0	// str q0, [sp]
+	WORD	$0xad5283e2	// ldp q2, q0, [sp, #0x250]
+	WORD	$0x4e0002a3	// tbl v3.16b, { v21.16b }, v0.16b
+	WORD	$0x4e020321	// tbl v1.16b, { v25.16b }, v2.16b
+	WORD	$0x6e211c61	// eor v1.16b, v3.16b, v1.16b
+	WORD	$0xad5183e2	// ldp q2, q0, [sp, #0x230]
+	WORD	$0x4e0000c7	// tbl v7.16b, { v6.16b }, v0.16b
+	WORD	$0x4e0200a4	// tbl v4.16b, { v5.16b }, v2.16b
+	WORD	$0xad5083e2	// ldp q2, q0, [sp, #0x210]
+	WORD	$0xce041c21	// eor3 v1.16b, v1.16b, v4.16b, v7.16b
+	WORD	$0x3dc0d804	// ldr q4, [x0, #0x360]
+	WORD	$0x4e00018d	// tbl v13.16b, { v12.16b }, v0.16b
+	WORD	$0x3dc083e0	// ldr q0, [sp, #0x200]
+	WORD	$0x4e020287	// tbl v7.16b, { v20.16b }, v2.16b
+	WORD	$0xce073421	// eor3 v1.16b, v1.16b, v7.16b, v13.16b
+	WORD	$0x3dc07007	// ldr q7, [x0, #0x1c0]
+	WORD	$0x4e0000ed	// tbl v13.16b, { v7.16b }, v0.16b
+	WORD	$0x3dc077e0	// ldr q0, [sp, #0x1d0]
+	WORD	$0x4e0001cf	// tbl v15.16b, { v14.16b }, v0.16b
+	WORD	$0xce0d3c21	// eor3 v1.16b, v1.16b, v13.16b, v15.16b
+	WORD	$0x3dc0900d	// ldr q13, [x0, #0x240]
+	WORD	$0xad4b8be0	// ldp q0, q2, [sp, #0x170]
+	WORD	$0x4e000250	// tbl v16.16b, { v18.16b }, v0.16b
+	WORD	$0x4e0201af	// tbl v15.16b, { v13.16b }, v2.16b
+	WORD	$0xad4a83e2	// ldp q2, q0, [sp, #0x150]
+	WORD	$0xce0f4021	// eor3 v1.16b, v1.16b, v15.16b, v16.16b
+	WORD	$0x3dc0b810	// ldr q16, [x0, #0x2e0]
+	WORD	$0x4e02022f	// tbl v15.16b, { v17.16b }, v2.16b
+	WORD	$0x4e000213	// tbl v19.16b, { v16.16b }, v0.16b
+	WORD	$0xad4983e2	// ldp q2, q0, [sp, #0x130]
+	WORD	$0xce0f4c21	// eor3 v1.16b, v1.16b, v15.16b, v19.16b
+	WORD	$0x3dc0d013	// ldr q19, [x0, #0x340]
+	WORD	$0x4e000096	// tbl v22.16b, { v4.16b }, v0.16b
+	WORD	$0x4e1c0084	// tbl v4.16b, { v4.16b }, v28.16b
+	WORD	$0x4e02026f	// tbl v15.16b, { v19.16b }, v2.16b
+	WORD	$0xad4683e3	// ldp q3, q0, [sp, #0xd0]
+	WORD	$0x3dc0f802	// ldr q2, [x0, #0x3e0]
+	WORD	$0xce0f5821	// eor3 v1.16b, v1.16b, v15.16b, v22.16b
+	WORD	$0x3dc0f016	// ldr q22, [x0, #0x3c0]
+	WORD	$0x4e000057	// tbl v23.16b, { v2.16b }, v0.16b
+	WORD	$0x4e1f0042	// tbl v2.16b, { v2.16b }, v31.16b
+	WORD	$0x4e0302cf	// tbl v15.16b, { v22.16b }, v3.16b
+	WORD	$0xce0f5c21	// eor3 v1.16b, v1.16b, v15.16b, v23.16b
+	WORD	$0x3dc11017	// ldr q23, [x0, #0x440]
+	WORD	$0xad458fe0	// ldp q0, q3, [sp, #0xb0]
+	WORD	$0x4e0002ef	// tbl v15.16b, { v23.16b }, v0.16b
+	WORD	$0x3dc11800	// ldr q0, [x0, #0x460]
+	WORD	$0x4e030018	// tbl v24.16b, { v0.16b }, v3.16b
+	WORD	$0xad44efe3	// ldp q3, q27, [sp, #0x90]
+	WORD	$0x4e0a0000	// tbl v0.16b, { v0.16b }, v10.16b
+	WORD	$0xce0f6021	// eor3 v1.16b, v1.16b, v15.16b, v24.16b
+	WORD	$0x3dc13018	// ldr q24, [x0, #0x4c0]
+	WORD	$0x4e03030f	// tbl v15.16b, { v24.16b }, v3.16b
+	WORD	$0x3dc13803	// ldr q3, [x0, #0x4e0]
+	WORD	$0x4e1b007b	// tbl v27.16b, { v3.16b }, v27.16b
+	WORD	$0x4e1d0063	// tbl v3.16b, { v3.16b }, v29.16b
+	WORD	$0xce0f6c21	// eor3 v1.16b, v1.16b, v15.16b, v27.16b
+	WORD	$0x3dc07ffb	// ldr q27, [sp, #0x1f0]
+	WORD	$0x4e1b0339	// tbl v25.16b, { v25.16b }, v27.16b
+	WORD	$0x3dc023fb	// ldr q27, [sp, #0x80]
+	WORD	$0x4e1b02b5	// tbl v21.16b, { v21.16b }, v27.16b
+	WORD	$0xad41f3fb	// ldp q27, q28, [sp, #0x30]
+	WORD	$0x6e391eb5	// eor v21.16b, v21.16b, v25.16b
+	WORD	$0x4e1c00a5	// tbl v5.16b, { v5.16b }, v28.16b
+	WORD	$0x4e1b00c6	// tbl v6.16b, { v6.16b }, v27.16b
+	WORD	$0xce051aa5	// eor3 v5.16b, v21.16b, v5.16b, v6.16b
+	WORD	$0x3dc047e6	// ldr q6, [sp, #0x110]
+	WORD	$0x4e060286	// tbl v6.16b, { v20.16b }, v6.16b
+	WORD	$0x3dc01ff4	// ldr q20, [sp, #0x70]
+	WORD	$0x4e140194	// tbl v20.16b, { v12.16b }, v20.16b
+	WORD	$0xce0650a5	// eor3 v5.16b, v5.16b, v6.16b, v20.16b
+	WORD	$0xad401bf9	// ldp q25, q6, [sp]
+	WORD	$0xad47d3f5	// ldp q21, q20, [sp, #0xf0]
+	WORD	$0x4e0600e6	// tbl v6.16b, { v7.16b }, v6.16b
+	WORD	$0x3dc00be7	// ldr q7, [sp, #0x20]
+	WORD	$0x4e0701c7	// tbl v7.16b, { v14.16b }, v7.16b
+	WORD	$0xce061ca5	// eor3 v5.16b, v5.16b, v6.16b, v7.16b
+	WORD	$0x3dc04be7	// ldr q7, [sp, #0x120]
+	WORD	$0x6f0c04e6	// ushr v6.16b, v7.16b, #0x4
+	WORD	$0x4e3a1ce7	// and v7.16b, v7.16b, v26.16b
+	WORD	$0x4e070294	// tbl v20.16b, { v20.16b }, v7.16b
+	WORD	$0x4e0602b5	// tbl v21.16b, { v21.16b }, v6.16b
+	WORD	$0xce145734	// eor3 v20.16b, v25.16b, v20.16b, v21.16b
+	WORD	$0x3dc06ff5	// ldr q21, [sp, #0x1b0]
+	WORD	$0x3dc07bf9	// ldr q25, [sp, #0x1e0]
+	WORD	$0x4e1501b5	// tbl v21.16b, { v13.16b }, v21.16b
+	WORD	$0x4e190252	// tbl v18.16b, { v18.16b }, v25.16b
+	WORD	$0xce1548a5	// eor3 v5.16b, v5.16b, v21.16b, v18.16b
+	WORD	$0xad42cbf5	// ldp q21, q18, [sp, #0x50]
+	WORD	$0x4e120210	// tbl v16.16b, { v16.16b }, v18.16b
+	WORD	$0x4e150231	// tbl v17.16b, { v17.16b }, v21.16b
+	WORD	$0xce1140a5	// eor3 v5.16b, v5.16b, v17.16b, v16.16b
+	WORD	$0x4e1e0270	// tbl v16.16b, { v19.16b }, v30.16b
+	WORD	$0xce1010a4	// eor3 v4.16b, v5.16b, v16.16b, v4.16b
+	WORD	$0x4e0902c5	// tbl v5.16b, { v22.16b }, v9.16b
+	WORD	$0xce050882	// eor3 v2.16b, v4.16b, v5.16b, v2.16b
+	WORD	$0x4e0b02e4	// tbl v4.16b, { v23.16b }, v11.16b
+	WORD	$0xad4c97f0	// ldp q16, q5, [sp, #0x190]
+	WORD	$0xce040040	// eor3 v0.16b, v2.16b, v4.16b, v0.16b
+	WORD	$0x3dc15002	// ldr q2, [x0, #0x540]
+	WORD	$0x3dc15804	// ldr q4, [x0, #0x560]
+	WORD	$0x4e050045	// tbl v5.16b, { v2.16b }, v5.16b
+	WORD	$0x4e100090	// tbl v16.16b, { v4.16b }, v16.16b
+	WORD	$0x4e070042	// tbl v2.16b, { v2.16b }, v7.16b
+	WORD	$0xce054021	// eor3 v1.16b, v1.16b, v5.16b, v16.16b
+	WORD	$0x4e080305	// tbl v5.16b, { v24.16b }, v8.16b
+	WORD	$0xce050c00	// eor3 v0.16b, v0.16b, v5.16b, v3.16b
+	WORD	$0x4e060083	// tbl v3.16b, { v4.16b }, v6.16b
+	WORD	$0x3dc073e4	// ldr q4, [sp, #0x1c0]
+	WORD	$0xce020c00	// eor3 v0.16b, v0.16b, v2.16b, v3.16b
+	WORD	$0xad0050c4	// stp q4, q20, [x6]
+	WORD	$0x8b030046	// add x6, x2, x3
+	WORD	$0x91008042	// add x2, x2, #0x20
+	WORD	$0xad3f80c1	// stp q1, q0, [x6, #-0x10]
+	WORD	$0x54ffd861	// b.ne 0x60 <.text+0x60>
+	WORD	$0x9109c3ff	// add sp, sp, #0x270
+	WORD	$0x6d4323e9	// ldp d9, d8, [sp, #0x30]
+	WORD	$0x6d422beb	// ldp d11, d10, [sp, #0x20]
+	WORD	$0x6d4133ed	// ldp d13, d12, [sp, #0x10]
+	WORD	$0xf94023fd	// ldr x29, [sp, #0x40]
+	WORD	$0x6cc53bef	// ldp d15, d14, [sp], #0x50
+	WORD	$0xd65f03c0	// ret
+
+// func mulNeon_11x2_mlir_u2l(matrix []byte, in [][]byte, out [][]byte, start int, n int)
+// The frame holds the 736 bytes of stack the kernel reaches below the pointer it is
+// entered with. The glue moves the pointer up 752 bytes before the call, so that
+// all of that stack is inside the frame, and 128 more is there for the register
+// save of the prologue and the alignment.
+TEXT ·mulNeon_11x2_mlir_u2l(SB), $1616-88
+	MOVD	matrix_base+0(FP), R0
+	MOVD	in_base+24(FP), R1
+	MOVD	out_base+48(FP), R2
+	MOVD	start+72(FP), R3
+	MOVD	n+80(FP), R4
+	ADD	$752, RSP
+	CALL	·mulNeon_11x2_mlir_u2lKernel(SB)
+	SUB	$752, RSP
+	RET
+
+// The machine code llc wrote for mulNeon_13x2_mlir_u1h of neon.mlir: 1108 bytes of code and 0
+// of constant pool, entered with the arguments in R0 to R4 of the Arm procedure call
+// standard, and 896 bytes of stack below the pointer it is entered with.
+TEXT ·mulNeon_13x2_mlir_u1hKernel(SB), NOSPLIT|NOFRAME, $0-0
+	WORD	$0xd344fc88	// lsr x8, x4, #4
+	WORD	$0xb4002268	// cbz x8, 0x450 <.text+0x450>
+	WORD	$0x6dba3bef	// stp d15, d14, [sp, #-0x60]!
+	WORD	$0x6d0133ed	// stp d13, d12, [sp, #0x10]
+	WORD	$0x6d022beb	// stp d11, d10, [sp, #0x20]
+	WORD	$0x6d0323e9	// stp d9, d8, [sp, #0x30]
+	WORD	$0xa90457fd	// stp x29, x21, [sp, #0x40]
+	WORD	$0xa9054ff4	// stp x20, x19, [sp, #0x50]
+	WORD	$0xd10c03ff	// sub sp, sp, #0x300
+	WORD	$0x3dc00001	// ldr q1, [x0]
+	WORD	$0x3dc00800	// ldr q0, [x0, #0x20]
+	WORD	$0x3dc18018	// ldr q24, [x0, #0x600]
+	WORD	$0x4f00e5fc	// movi v28.16b, #0xf
+	WORD	$0xaa1f03e9	// mov x9, xzr
+	WORD	$0xad1707e0	// stp q0, q1, [sp, #0x2e0]
+	WORD	$0x3dc01001	// ldr q1, [x0, #0x40]
+	WORD	$0x3dc01800	// ldr q0, [x0, #0x60]
+	WORD	$0x3dc18819	// ldr q25, [x0, #0x620]
+	WORD	$0x3dc1901a	// ldr q26, [x0, #0x640]
+	WORD	$0x3dc1981b	// ldr q27, [x0, #0x660]
+	WORD	$0xf940002a	// ldr x10, [x1]
+	WORD	$0xf9400c2b	// ldr x11, [x1, #0x18]
+	WORD	$0xf940182c	// ldr x12, [x1, #0x30]
+	WORD	$0xf940242d	// ldr x13, [x1, #0x48]
+	WORD	$0xf940302e	// ldr x14, [x1, #0x60]
+	WORD	$0xf9403c2f	// ldr x15, [x1, #0x78]
+	WORD	$0xf9404830	// ldr x16, [x1, #0x90]
+	WORD	$0xf9405431	// ldr x17, [x1, #0xa8]
+	WORD	$0xf9406024	// ldr x4, [x1, #0xc0]
+	WORD	$0xf9406c25	// ldr x5, [x1, #0xd8]
+	WORD	$0xf9407826	// ldr x6, [x1, #0xf0]
+	WORD	$0xf9408427	// ldr x7, [x1, #0x108]
+	WORD	$0xf9409033	// ldr x19, [x1, #0x120]
+	WORD	$0x8b03014a	// add x10, x10, x3
+	WORD	$0x8b03016b	// add x11, x11, x3
+	WORD	$0x8b03018c	// add x12, x12, x3
+	WORD	$0x8b0301ad	// add x13, x13, x3
+	WORD	$0x8b0301ce	// add x14, x14, x3
+	WORD	$0x8b0301ef	// add x15, x15, x3
+	WORD	$0x8b030210	// add x16, x16, x3
+	WORD	$0x8b030231	// add x17, x17, x3
+	WORD	$0x8b030081	// add x1, x4, x3
+	WORD	$0x8b0300c4	// add x4, x6, x3
+	WORD	$0x8b030266	// add x6, x19, x3
+	WORD	$0xad1607e0	// stp q0, q1, [sp, #0x2c0]
+	WORD	$0x3dc02001	// ldr q1, [x0, #0x80]
+	WORD	$0x3dc02800	// ldr q0, [x0, #0xa0]
+	WORD	$0xf9400054	// ldr x20, [x2]
+	WORD	$0xf9400c55	// ldr x21, [x2, #0x18]
+	WORD	$0x8b0300a2	// add x2, x5, x3
+	WORD	$0x8b0300e5	// add x5, x7, x3
+	WORD	$0x8b030287	// add x7, x20, x3
+	WORD	$0x8b0302a3	// add x3, x21, x3
+	WORD	$0xad1507e0	// stp q0, q1, [sp, #0x2a0]
+	WORD	$0x3dc03001	// ldr q1, [x0, #0xc0]
+	WORD	$0x3dc03800	// ldr q0, [x0, #0xe0]
+	WORD	$0xad1407e0	// stp q0, q1, [sp, #0x280]
+	WORD	$0x3dc04001	// ldr q1, [x0, #0x100]
+	WORD	$0x3dc04800	// ldr q0, [x0, #0x120]
+	WORD	$0xad1307e0	// stp q0, q1, [sp, #0x260]
+	WORD	$0x3dc05001	// ldr q1, [x0, #0x140]
+	WORD	$0x3dc05800	// ldr q0, [x0, #0x160]
+	WORD	$0xad1207e0	// stp q0, q1, [sp, #0x240]
+	WORD	$0x3dc06001	// ldr q1, [x0, #0x180]
+	WORD	$0x3dc06800	// ldr q0, [x0, #0x1a0]
+	WORD	$0xad1107e0	// stp q0, q1, [sp, #0x220]
+	WORD	$0x3dc07001	// ldr q1, [x0, #0x1c0]
+	WORD	$0x3dc07800	// ldr q0, [x0, #0x1e0]
+	WORD	$0xad1007e0	// stp q0, q1, [sp, #0x200]
+	WORD	$0x3dc08001	// ldr q1, [x0, #0x200]
+	WORD	$0x3dc08800	// ldr q0, [x0, #0x220]
+	WORD	$0xad0f07e0	// stp q0, q1, [sp, #0x1e0]
+	WORD	$0x3dc09001	// ldr q1, [x0, #0x240]
+	WORD	$0x3dc09800	// ldr q0, [x0, #0x260]
+	WORD	$0xad0e07e0	// stp q0, q1, [sp, #0x1c0]
+	WORD	$0x3dc0a001	// ldr q1, [x0, #0x280]
+	WORD	$0x3dc0a800	// ldr q0, [x0, #0x2a0]
+	WORD	$0xad0d07e0	// stp q0, q1, [sp, #0x1a0]
+	WORD	$0x3dc0b001	// ldr q1, [x0, #0x2c0]
+	WORD	$0x3dc0b800	// ldr q0, [x0, #0x2e0]
+	WORD	$0xad0c07e0	// stp q0, q1, [sp, #0x180]
+	WORD	$0x3dc0c001	// ldr q1, [x0, #0x300]
+	WORD	$0x3dc0c800	// ldr q0, [x0, #0x320]
+	WORD	$0xad0b07e0	// stp q0, q1, [sp, #0x160]
+	WORD	$0x3dc0d001	// ldr q1, [x0, #0x340]
+	WORD	$0x3dc0d800	// ldr q0, [x0, #0x360]
+	WORD	$0xad0a07e0	// stp q0, q1, [sp, #0x140]
+	WORD	$0x3dc0e001	// ldr q1, [x0, #0x380]
+	WORD	$0x3dc0e800	// ldr q0, [x0, #0x3a0]
+	WORD	$0xad0907e0	// stp q0, q1, [sp, #0x120]
+	WORD	$0x3dc0f001	// ldr q1, [x0, #0x3c0]
+	WORD	$0x3dc0f800	// ldr q0, [x0, #0x3e0]
+	WORD	$0xad0807e0	// stp q0, q1, [sp, #0x100]
+	WORD	$0x3dc10001	// ldr q1, [x0, #0x400]
+	WORD	$0x3dc10800	// ldr q0, [x0, #0x420]
+	WORD	$0xad0707e0	// stp q0, q1, [sp, #0xe0]
+	WORD	$0x3dc11001	// ldr q1, [x0, #0x440]
+	WORD	$0x3dc11800	// ldr q0, [x0, #0x460]
+	WORD	$0xad0607e0	// stp q0, q1, [sp, #0xc0]
+	WORD	$0x3dc12001	// ldr q1, [x0, #0x480]
+	WORD	$0x3dc12800	// ldr q0, [x0, #0x4a0]
+	WORD	$0xad0507e0	// stp q0, q1, [sp, #0xa0]
+	WORD	$0x3dc13001	// ldr q1, [x0, #0x4c0]
+	WORD	$0x3dc13800	// ldr q0, [x0, #0x4e0]
+	WORD	$0xad0407e0	// stp q0, q1, [sp, #0x80]
+	WORD	$0x3dc14001	// ldr q1, [x0, #0x500]
+	WORD	$0x3dc14800	// ldr q0, [x0, #0x520]
+	WORD	$0xad0307e0	// stp q0, q1, [sp, #0x60]
+	WORD	$0x3dc15001	// ldr q1, [x0, #0x540]
+	WORD	$0x3dc15800	// ldr q0, [x0, #0x560]
+	WORD	$0xad0207e0	// stp q0, q1, [sp, #0x40]
+	WORD	$0x3dc16001	// ldr q1, [x0, #0x580]
+	WORD	$0x3dc16800	// ldr q0, [x0, #0x5a0]
+	WORD	$0xad0107e0	// stp q0, q1, [sp, #0x20]
+	WORD	$0x3dc17001	// ldr q1, [x0, #0x5c0]
+	WORD	$0x3dc17800	// ldr q0, [x0, #0x5e0]
+	WORD	$0xad0007e0	// stp q0, q1, [sp]
+	WORD	$0xd503201f	// nop
+	WORD	$0xd503201f	// nop
+	WORD	$0xd503201f	// nop
+	WORD	$0xd37ced20	// lsl x0, x9, #4
+	WORD	$0x91000529	// add x9, x9, #0x1
+	WORD	$0x3ce06940	// ldr q0, [x10, x0]
+	WORD	$0xeb09011f	// cmp x8, x9
+	WORD	$0x6f0c041d	// ushr v29.16b, v0.16b, #0x4
+	WORD	$0x4e3c1c1f	// and v31.16b, v0.16b, v28.16b
+	WORD	$0xad5707e0	// ldp q0, q1, [sp, #0x2e0]
+	WORD	$0x4e1f0023	// tbl v3.16b, { v1.16b }, v31.16b
+	WORD	$0x4e1d0004	// tbl v4.16b, { v0.16b }, v29.16b
+	WORD	$0x3ce06960	// ldr q0, [x11, x0]
+	WORD	$0x6e231c83	// eor v3.16b, v4.16b, v3.16b
+	WORD	$0xad4b5fe4	// ldp q4, q23, [sp, #0x160]
+	WORD	$0x6f0c041e	// ushr v30.16b, v0.16b, #0x4
+	WORD	$0x4e3c1c08	// and v8.16b, v0.16b, v28.16b
+	WORD	$0x3dc0afe0	// ldr q0, [sp, #0x2b0]
+	WORD	$0x4e080005	// tbl v5.16b, { v0.16b }, v8.16b
+	WORD	$0x3ce06980	// ldr q0, [x12, x0]
+	WORD	$0x6f0c0409	// ushr v9.16b, v0.16b, #0x4
+	WORD	$0x4e3c1c0a	// and v10.16b, v0.16b, v28.16b
+	WORD	$0x3dc0abe0	// ldr q0, [sp, #0x2a0]
+	WORD	$0x4e1e0010	// tbl v16.16b, { v0.16b }, v30.16b
+	WORD	$0xad5307e0	// ldp q0, q1, [sp, #0x260]
+	WORD	$0xce054065	// eor3 v5.16b, v3.16b, v5.16b, v16.16b
+	WORD	$0x3ce06a30	// ldr q16, [x17, x0]
+	WORD	$0x4e0a0026	// tbl v6.16b, { v1.16b }, v10.16b
+	WORD	$0x4e090007	// tbl v7.16b, { v0.16b }, v9.16b
+	WORD	$0x3ce069a0	// ldr q0, [x13, x0]
+	WORD	$0xce061ca5	// eor3 v5.16b, v5.16b, v6.16b, v7.16b
+	WORD	$0xad491be7	// ldp q7, q6, [sp, #0x120]
+	WORD	$0x6f0c0603	// ushr v3.16b, v16.16b, #0x4
+	WORD	$0x4e3c1e10	// and v16.16b, v16.16b, v28.16b
+	WORD	$0x6f0c040b	// ushr v11.16b, v0.16b, #0x4
+	WORD	$0x4e3c1c0c	// and v12.16b, v0.16b, v28.16b
+	WORD	$0xad5103e1	// ldp q1, q0, [sp, #0x220]
+	WORD	$0x4e1000c6	// tbl v6.16b, { v6.16b }, v16.16b
+	WORD	$0x4e0300e7	// tbl v7.16b, { v7.16b }, v3.16b
+	WORD	$0x4e0c0011	// tbl v17.16b, { v0.16b }, v12.16b
+	WORD	$0x3ce069c0	// ldr q0, [x14, x0]
+	WORD	$0x4e0b0034	// tbl v20.16b, { v1.16b }, v11.16b
+	WORD	$0xce1150a5	// eor3 v5.16b, v5.16b, v17.16b, v20.16b
+	WORD	$0x3ce06831	// ldr q17, [x1, x0]
+	WORD	$0xad4f0be1	// ldp q1, q2, [sp, #0x1e0]
+	WORD	$0x6f0c040e	// ushr v14.16b, v0.16b, #0x4
+	WORD	$0x4e3c1c00	// and v0.16b, v0.16b, v28.16b
+	WORD	$0x4e0e0033	// tbl v19.16b, { v1.16b }, v14.16b
+	WORD	$0x3ce069e1	// ldr q1, [x15, x0]
+	WORD	$0x4e000052	// tbl v18.16b, { v2.16b }, v0.16b
+	WORD	$0x3ce06a02	// ldr q2, [x16, x0]
+	WORD	$0xce124ca5	// eor3 v5.16b, v5.16b, v18.16b, v19.16b
+	WORD	$0x3dc03ff2	// ldr q18, [sp, #0xf0]
+	WORD	$0x6f0c0634	// ushr v20.16b, v17.16b, #0x4
+	WORD	$0x4e3c1e31	// and v17.16b, v17.16b, v28.16b
+	WORD	$0x3ce06853	// ldr q19, [x2, x0]
+	WORD	$0x6f0c042d	// ushr v13.16b, v1.16b, #0x4
+	WORD	$0x4e3c1c2f	// and v15.16b, v1.16b, v28.16b
+	WORD	$0xad4d07f6	// ldp q22, q1, [sp, #0x1a0]
+	WORD	$0x4e110252	// tbl v18.16b, { v18.16b }, v17.16b
+	WORD	$0x4e0f0035	// tbl v21.16b, { v1.16b }, v15.16b
+	WORD	$0x6f0c0441	// ushr v1.16b, v2.16b, #0x4
+	WORD	$0x4e3c1c42	// and v2.16b, v2.16b, v28.16b
+	WORD	$0x4e0d02d6	// tbl v22.16b, { v22.16b }, v13.16b
+	WORD	$0x4e0202f7	// tbl v23.16b, { v23.16b }, v2.16b
+	WORD	$0x4e010084	// tbl v4.16b, { v4.16b }, v1.16b
+	WORD	$0xce1558a5	// eor3 v5.16b, v5.16b, v21.16b, v22.16b
+	WORD	$0x3dc03bf6	// ldr q22, [sp, #0xe0]
+	WORD	$0x6f0c0675	// ushr v21.16b, v19.16b, #0x4
+	WORD	$0x4e3c1e73	// and v19.16b, v19.16b, v28.16b
+	WORD	$0xce1710a4	// eor3 v4.16b, v5.16b, v23.16b, v4.16b
+	WORD	$0xad4517f7	// ldp q23, q5, [sp, #0xa0]
+	WORD	$0xce061c84	// eor3 v4.16b, v4.16b, v6.16b, v7.16b
+	WORD	$0x3ce06886	// ldr q6, [x4, x0]
+	WORD	$0x4e1402d6	// tbl v22.16b, { v22.16b }, v20.16b
+	WORD	$0x4e1300a5	// tbl v5.16b, { v5.16b }, v19.16b
+	WORD	$0xce125884	// eor3 v4.16b, v4.16b, v18.16b, v22.16b
+	WORD	$0x4e1502f7	// tbl v23.16b, { v23.16b }, v21.16b
+	WORD	$0xad434bf6	// ldp q22, q18, [sp, #0x60]
+	WORD	$0x6f0c04c7	// ushr v7.16b, v6.16b, #0x4
+	WORD	$0x4e3c1cc6	// and v6.16b, v6.16b, v28.16b
+	WORD	$0xce055c84	// eor3 v4.16b, v4.16b, v5.16b, v23.16b
+	WORD	$0x3ce068a5	// ldr q5, [x5, x0]
+	WORD	$0x4e060252	// tbl v18.16b, { v18.16b }, v6.16b
+	WORD	$0x4e0702d6	// tbl v22.16b, { v22.16b }, v7.16b
+	WORD	$0xce125884	// eor3 v4.16b, v4.16b, v18.16b, v22.16b
+	WORD	$0xad414bf6	// ldp q22, q18, [sp, #0x20]
+	WORD	$0x6f0c04b7	// ushr v23.16b, v5.16b, #0x4
+	WORD	$0x4e3c1ca5	// and v5.16b, v5.16b, v28.16b
+	WORD	$0x4e050252	// tbl v18.16b, { v18.16b }, v5.16b
+	WORD	$0x4e1702d6	// tbl v22.16b, { v22.16b }, v23.16b
+	WORD	$0xce125884	// eor3 v4.16b, v4.16b, v18.16b, v22.16b
+	WORD	$0xad564bf6	// ldp q22, q18, [sp, #0x2c0]
+	WORD	$0x4e1f0252	// tbl v18.16b, { v18.16b }, v31.16b
+	WORD	$0x4e1d02d6	// tbl v22.16b, { v22.16b }, v29.16b
+	WORD	$0x6e321ed2	// eor v18.16b, v22.16b, v18.16b
+	WORD	$0xad545bfd	// ldp q29, q22, [sp, #0x280]
+	WORD	$0x4e0802d6	// tbl v22.16b, { v22.16b }, v8.16b
+	WORD	$0x4e1e03bd	// tbl v29.16b, { v29.16b }, v30.16b
+	WORD	$0xad4e7ffe	// ldp q30, q31, [sp, #0x1c0]
+	WORD	$0xce167652	// eor3 v18.16b, v18.16b, v22.16b, v29.16b
+	WORD	$0xad525bfd	// ldp q29, q22, [sp, #0x240]
+	WORD	$0x4e0003e0	// tbl v0.16b, { v31.16b }, v0.16b
+	WORD	$0x4e0a02d6	// tbl v22.16b, { v22.16b }, v10.16b
+	WORD	$0x4e0e03de	// tbl v30.16b, { v30.16b }, v14.16b
+	WORD	$0x4e0903bd	// tbl v29.16b, { v29.16b }, v9.16b
+	WORD	$0xce167652	// eor3 v18.16b, v18.16b, v22.16b, v29.16b
+	WORD	$0xad505bfd	// ldp q29, q22, [sp, #0x200]
+	WORD	$0x4e0c02d6	// tbl v22.16b, { v22.16b }, v12.16b
+	WORD	$0x4e0b03bd	// tbl v29.16b, { v29.16b }, v11.16b
+	WORD	$0xce167652	// eor3 v18.16b, v18.16b, v22.16b, v29.16b
+	WORD	$0x3ce068d6	// ldr q22, [x6, x0]
+	WORD	$0xce007a40	// eor3 v0.16b, v18.16b, v0.16b, v30.16b
+	WORD	$0x6f0c06dd	// ushr v29.16b, v22.16b, #0x4
+	WORD	$0x4e3c1ed6	// and v22.16b, v22.16b, v28.16b
+	WORD	$0x4e160312	// tbl v18.16b, { v24.16b }, v22.16b
+	WORD	$0x4e1d033e	// tbl v30.16b, { v25.16b }, v29.16b
+	WORD	$0xce127884	// eor3 v4.16b, v4.16b, v18.16b, v30.16b
+	WORD	$0xad4c4bfe	// ldp q30, q18, [sp, #0x180]
+	WORD	$0x4e0f0252	// tbl v18.16b, { v18.16b }, v15.16b
+	WORD	$0x3ca068e4	// str q4, [x7, x0]
+	WORD	$0x4e0d03de	// tbl v30.16b, { v30.16b }, v13.16b
+	WORD	$0xce127800	// eor3 v0.16b, v0.16b, v18.16b, v30.16b
+	WORD	$0xad4a7bf2	// ldp q18, q30, [sp, #0x140]
+	WORD	$0x4e0203c2	// tbl v2.16b, { v30.16b }, v2.16b
+	WORD	$0x4e010241	// tbl v1.16b, { v18.16b }, v1.16b
+	WORD	$0xce020400	// eor3 v0.16b, v0.16b, v2.16b, v1.16b
+	WORD	$0xad4807e2	// ldp q2, q1, [sp, #0x100]
+	WORD	$0x4e100021	// tbl v1.16b, { v1.16b }, v16.16b
+	WORD	$0x4e030042	// tbl v2.16b, { v2.16b }, v3.16b
+	WORD	$0xce010800	// eor3 v0.16b, v0.16b, v1.16b, v2.16b
+	WORD	$0xad4607e2	// ldp q2, q1, [sp, #0xc0]
+	WORD	$0x4e110021	// tbl v1.16b, { v1.16b }, v17.16b
+	WORD	$0x4e140042	// tbl v2.16b, { v2.16b }, v20.16b
+	WORD	$0xce010800	// eor3 v0.16b, v0.16b, v1.16b, v2.16b
+	WORD	$0xad4407e2	// ldp q2, q1, [sp, #0x80]
+	WORD	$0x4e130021	// tbl v1.16b, { v1.16b }, v19.16b
+	WORD	$0x4e150042	// tbl v2.16b, { v2.16b }, v21.16b
+	WORD	$0xce010800	// eor3 v0.16b, v0.16b, v1.16b, v2.16b
+	WORD	$0xad4207e2	// ldp q2, q1, [sp, #0x40]
+	WORD	$0x4e060021	// tbl v1.16b, { v1.16b }, v6.16b
+	WORD	$0x4e070042	// tbl v2.16b, { v2.16b }, v7.16b
+	WORD	$0xce010800	// eor3 v0.16b, v0.16b, v1.16b, v2.16b
+	WORD	$0xad4007e2	// ldp q2, q1, [sp]
+	WORD	$0x4e050021	// tbl v1.16b, { v1.16b }, v5.16b
+	WORD	$0x4e170042	// tbl v2.16b, { v2.16b }, v23.16b
+	WORD	$0xce010800	// eor3 v0.16b, v0.16b, v1.16b, v2.16b
+	WORD	$0x4e160341	// tbl v1.16b, { v26.16b }, v22.16b
+	WORD	$0x4e1d0362	// tbl v2.16b, { v27.16b }, v29.16b
+	WORD	$0xce010800	// eor3 v0.16b, v0.16b, v1.16b, v2.16b
+	WORD	$0x3ca06860	// str q0, [x3, x0]
+	WORD	$0x54ffed81	// b.ne 0x1e0 <.text+0x1e0>
+	WORD	$0x910c03ff	// add sp, sp, #0x300
+	WORD	$0x6d4323e9	// ldp d9, d8, [sp, #0x30]
+	WORD	$0x6d422beb	// ldp d11, d10, [sp, #0x20]
+	WORD	$0x6d4133ed	// ldp d13, d12, [sp, #0x10]
+	WORD	$0xa9454ff4	// ldp x20, x19, [sp, #0x50]
+	WORD	$0xa94457fd	// ldp x29, x21, [sp, #0x40]
+	WORD	$0x6cc63bef	// ldp d15, d14, [sp], #0x60
+	WORD	$0xd65f03c0	// ret
+
+// func mulNeon_13x2_mlir_u1h(matrix []byte, in [][]byte, out [][]byte, start int, n int)
+// The frame holds the 896 bytes of stack the kernel reaches below the pointer it is
+// entered with. The glue moves the pointer up 912 bytes before the call, so that
+// all of that stack is inside the frame, and 128 more is there for the register
+// save of the prologue and the alignment.
+TEXT ·mulNeon_13x2_mlir_u1h(SB), $1936-88
+	MOVD	matrix_base+0(FP), R0
+	MOVD	in_base+24(FP), R1
+	MOVD	out_base+48(FP), R2
+	MOVD	start+72(FP), R3
+	MOVD	n+80(FP), R4
+	ADD	$912, RSP
+	CALL	·mulNeon_13x2_mlir_u1hKernel(SB)
+	SUB	$912, RSP
+	RET
+
+// The machine code llc wrote for mulNeon_13x2_mlir_u2l of neon.mlir: 1540 bytes of code and 0
+// of constant pool, entered with the arguments in R0 to R4 of the Arm procedure call
+// standard, and 544 bytes of stack below the pointer it is entered with.
+TEXT ·mulNeon_13x2_mlir_u2lKernel(SB), NOSPLIT|NOFRAME, $0-0
+	WORD	$0xd345fc88	// lsr x8, x4, #5
+	WORD	$0xb4002fe8	// cbz x8, 0x600 <.text+0x600>
+	WORD	$0x6dbb3bef	// stp d15, d14, [sp, #-0x50]!
+	WORD	$0x6d0133ed	// stp d13, d12, [sp, #0x10]
+	WORD	$0x6d022beb	// stp d11, d10, [sp, #0x20]
+	WORD	$0x6d0323e9	// stp d9, d8, [sp, #0x30]
+	WORD	$0xa9044ffd	// stp x29, x19, [sp, #0x40]
+	WORD	$0xd10703ff	// sub sp, sp, #0x1c0
+	WORD	$0xf9400047	// ldr x7, [x2]
+	WORD	$0xf9400c42	// ldr x2, [x2, #0x18]
+	WORD	$0xf9400029	// ldr x9, [x1]
+	WORD	$0x91004042	// add x2, x2, #0x10
+	WORD	$0xf9400c2a	// ldr x10, [x1, #0x18]
+	WORD	$0xf940182b	// ldr x11, [x1, #0x30]
+	WORD	$0xf940242c	// ldr x12, [x1, #0x48]
+	WORD	$0xf940302d	// ldr x13, [x1, #0x60]
+	WORD	$0xf9403c2e	// ldr x14, [x1, #0x78]
+	WORD	$0xf940482f	// ldr x15, [x1, #0x90]
+	WORD	$0xf9405430	// ldr x16, [x1, #0xa8]
+	WORD	$0xf9406031	// ldr x17, [x1, #0xc0]
+	WORD	$0xf9406c24	// ldr x4, [x1, #0xd8]
+	WORD	$0xf9407825	// ldr x5, [x1, #0xf0]
+	WORD	$0xf9408426	// ldr x6, [x1, #0x108]
+	WORD	$0xf9409021	// ldr x1, [x1, #0x120]
+	WORD	$0x8b030133	// add x19, x9, x3
+	WORD	$0x4f00e5fb	// movi v27.16b, #0xf
+	WORD	$0x3dc0000b	// ldr q11, [x0]
+	WORD	$0x3dc00811	// ldr q17, [x0, #0x20]
+	WORD	$0x3dc02007	// ldr q7, [x0, #0x80]
+	WORD	$0xf1000508	// subs x8, x8, #0x1
+	WORD	$0x91008129	// add x9, x9, #0x20
+	WORD	$0x3dc04017	// ldr q23, [x0, #0x100]
+	WORD	$0x3dc0481a	// ldr q26, [x0, #0x120]
+	WORD	$0x3dc06010	// ldr q16, [x0, #0x180]
+	WORD	$0x3dc0681e	// ldr q30, [x0, #0x1a0]
+	WORD	$0x3dc0881d	// ldr q29, [x0, #0x220]
+	WORD	$0xad402260	// ldp q0, q8, [x19]
+	WORD	$0x8b030153	// add x19, x10, x3
+	WORD	$0x9100814a	// add x10, x10, #0x20
+	WORD	$0x6f0c0401	// ushr v1.16b, v0.16b, #0x4
+	WORD	$0x4e3b1c00	// and v0.16b, v0.16b, v27.16b
+	WORD	$0x4e010229	// tbl v9.16b, { v17.16b }, v1.16b
+	WORD	$0xad406662	// ldp q2, q25, [x19]
+	WORD	$0x6f0c0443	// ushr v3.16b, v2.16b, #0x4
+	WORD	$0x4e3b1c5c	// and v28.16b, v2.16b, v27.16b
+	WORD	$0x3dc02802	// ldr q2, [x0, #0xa0]
+	WORD	$0x8b030173	// add x19, x11, x3
+	WORD	$0x3d806fe0	// str q0, [sp, #0x1b0]
+	WORD	$0x4e000160	// tbl v0.16b, { v11.16b }, v0.16b
+	WORD	$0x9100816b	// add x11, x11, #0x20
+	WORD	$0xad0c8fe1	// stp q1, q3, [sp, #0x190]
+	WORD	$0x4e1c00f2	// tbl v18.16b, { v7.16b }, v28.16b
+	WORD	$0x3dc08001	// ldr q1, [x0, #0x200]
+	WORD	$0x6e201d20	// eor v0.16b, v9.16b, v0.16b
+	WORD	$0x4e03004a	// tbl v10.16b, { v2.16b }, v3.16b
+	WORD	$0xce122800	// eor3 v0.16b, v0.16b, v18.16b, v10.16b
+	WORD	$0xad405663	// ldp q3, q21, [x19]
+	WORD	$0x8b030193	// add x19, x12, x3
+	WORD	$0x9100818c	// add x12, x12, #0x20
+	WORD	$0x6f0c0474	// ushr v20.16b, v3.16b, #0x4
+	WORD	$0x4e3b1c65	// and v5.16b, v3.16b, v27.16b
+	WORD	$0xad400e73	// ldp q19, q3, [x19]
+	WORD	$0x8b0301b3	// add x19, x13, x3
+	WORD	$0x910081ad	// add x13, x13, #0x20
+	WORD	$0xad407e78	// ldp q24, q31, [x19]
+	WORD	$0x8b0301d3	// add x19, x14, x3
+	WORD	$0x910081ce	// add x14, x14, #0x20
+	WORD	$0x4e0502ec	// tbl v12.16b, { v23.16b }, v5.16b
+	WORD	$0x4e14034d	// tbl v13.16b, { v26.16b }, v20.16b
+	WORD	$0xce0c3400	// eor3 v0.16b, v0.16b, v12.16b, v13.16b
+	WORD	$0xad402a72	// ldp q18, q10, [x19]
+	WORD	$0x3dc0a80d	// ldr q13, [x0, #0x2a0]
+	WORD	$0x8b0301f3	// add x19, x15, x3
+	WORD	$0x910081ef	// add x15, x15, #0x20
+	WORD	$0x6f0c0666	// ushr v6.16b, v19.16b, #0x4
+	WORD	$0x4e3b1e73	// and v19.16b, v19.16b, v27.16b
+	WORD	$0x6f0c0716	// ushr v22.16b, v24.16b, #0x4
+	WORD	$0x4e3b1f18	// and v24.16b, v24.16b, v27.16b
+	WORD	$0x4e13020e	// tbl v14.16b, { v16.16b }, v19.16b
+	WORD	$0x4e0603cf	// tbl v15.16b, { v30.16b }, v6.16b
+	WORD	$0x4e180029	// tbl v9.16b, { v1.16b }, v24.16b
+	WORD	$0x4e1603a4	// tbl v4.16b, { v29.16b }, v22.16b
+	WORD	$0xce0e3c0c	// eor3 v12.16b, v0.16b, v14.16b, v15.16b
+	WORD	$0x6f0c0640	// ushr v0.16b, v18.16b, #0x4
+	WORD	$0x4e3b1e52	// and v18.16b, v18.16b, v27.16b
+	WORD	$0x3dc0f00f	// ldr q15, [x0, #0x3c0]
+	WORD	$0xce091184	// eor3 v4.16b, v12.16b, v9.16b, v4.16b
+	WORD	$0x3dc0a00c	// ldr q12, [x0, #0x280]
+	WORD	$0x4e0001ae	// tbl v14.16b, { v13.16b }, v0.16b
+	WORD	$0x4e120189	// tbl v9.16b, { v12.16b }, v18.16b
+	WORD	$0xce093889	// eor3 v9.16b, v4.16b, v9.16b, v14.16b
+	WORD	$0x6f0c050e	// ushr v14.16b, v8.16b, #0x4
+	WORD	$0x4e3b1d04	// and v4.16b, v8.16b, v27.16b
+	WORD	$0xad0bbbe4	// stp q4, q14, [sp, #0x170]
+	WORD	$0x4e040164	// tbl v4.16b, { v11.16b }, v4.16b
+	WORD	$0x4e0e0231	// tbl v17.16b, { v17.16b }, v14.16b
+	WORD	$0x6e241e24	// eor v4.16b, v17.16b, v4.16b
+	WORD	$0x6f0c0731	// ushr v17.16b, v25.16b, #0x4
+	WORD	$0x4e3b1f39	// and v25.16b, v25.16b, v27.16b
+	WORD	$0x4e1900e7	// tbl v7.16b, { v7.16b }, v25.16b
+	WORD	$0x4e110042	// tbl v2.16b, { v2.16b }, v17.16b
+	WORD	$0xad09c7f9	// stp q25, q17, [sp, #0x130]
+	WORD	$0x6f0c06b1	// ushr v17.16b, v21.16b, #0x4
+	WORD	$0x3dc01019	// ldr q25, [x0, #0x40]
+	WORD	$0xce070882	// eor3 v2.16b, v4.16b, v7.16b, v2.16b
+	WORD	$0x4e3b1ea4	// and v4.16b, v21.16b, v27.16b
+	WORD	$0x4e110347	// tbl v7.16b, { v26.16b }, v17.16b
+	WORD	$0x3dc01815	// ldr q21, [x0, #0x60]
+	WORD	$0xad07e7f5	// stp q21, q25, [sp, #0xf0]
+	WORD	$0xad0ac7e4	// stp q4, q17, [sp, #0x150]
+	WORD	$0x4e0402e4	// tbl v4.16b, { v23.16b }, v4.16b
+	WORD	$0x6f0c0471	// ushr v17.16b, v3.16b, #0x4
+	WORD	$0x4e3b1c63	// and v3.16b, v3.16b, v27.16b
+	WORD	$0xce041c42	// eor3 v2.16b, v2.16b, v4.16b, v7.16b
+	WORD	$0x3d804be3	// str q3, [sp, #0x120]
+	WORD	$0x4e030203	// tbl v3.16b, { v16.16b }, v3.16b
+	WORD	$0x4e1103c7	// tbl v7.16b, { v30.16b }, v17.16b
+	WORD	$0xce031c42	// eor3 v2.16b, v2.16b, v3.16b, v7.16b
+	WORD	$0x6f0c07f0	// ushr v16.16b, v31.16b, #0x4
+	WORD	$0x4e3b1fe7	// and v7.16b, v31.16b, v27.16b
+	WORD	$0x3dc06fe4	// ldr q4, [sp, #0x1b0]
+	WORD	$0x3dc067e3	// ldr q3, [sp, #0x190]
+	WORD	$0x3d806ff1	// str q17, [sp, #0x1b0]
+	WORD	$0x3dc03011	// ldr q17, [x0, #0xc0]
+	WORD	$0x3d8067f0	// str q16, [sp, #0x190]
+	WORD	$0x3dc1481e	// ldr q30, [x0, #0x520]
+	WORD	$0x4e070021	// tbl v1.16b, { v1.16b }, v7.16b
+	WORD	$0x3d8047e7	// str q7, [sp, #0x110]
+	WORD	$0x4e1003a7	// tbl v7.16b, { v29.16b }, v16.16b
+	WORD	$0x3dc03810	// ldr q16, [x0, #0xe0]
+	WORD	$0xce011c41	// eor3 v1.16b, v2.16b, v1.16b, v7.16b
+	WORD	$0x3dc06be7	// ldr q7, [sp, #0x1a0]
+	WORD	$0x4e040324	// tbl v4.16b, { v25.16b }, v4.16b
+	WORD	$0x4e1c0222	// tbl v2.16b, { v17.16b }, v28.16b
+	WORD	$0x4e0302a3	// tbl v3.16b, { v21.16b }, v3.16b
+	WORD	$0x3dc0c015	// ldr q21, [x0, #0x300]
+	WORD	$0xad06c7f0	// stp q16, q17, [sp, #0xd0]
+	WORD	$0x6e241c63	// eor v3.16b, v3.16b, v4.16b
+	WORD	$0x3dc05811	// ldr q17, [x0, #0x160]
+	WORD	$0x4e070207	// tbl v7.16b, { v16.16b }, v7.16b
+	WORD	$0x3dc05010	// ldr q16, [x0, #0x140]
+	WORD	$0xce021c62	// eor3 v2.16b, v3.16b, v2.16b, v7.16b
+	WORD	$0x3dc07003	// ldr q3, [x0, #0x1c0]
+	WORD	$0x3dc07807	// ldr q7, [x0, #0x1e0]
+	WORD	$0x3d8033f1	// str q17, [sp, #0xc0]
+	WORD	$0x4e140231	// tbl v17.16b, { v17.16b }, v20.16b
+	WORD	$0x4e050204	// tbl v4.16b, { v16.16b }, v5.16b
+	WORD	$0x3dc09005	// ldr q5, [x0, #0x240]
+	WORD	$0x3d806bf0	// str q16, [sp, #0x1a0]
+	WORD	$0xad040fe7	// stp q7, q3, [sp, #0x80]
+	WORD	$0x4e130063	// tbl v3.16b, { v3.16b }, v19.16b
+	WORD	$0xce044442	// eor3 v2.16b, v2.16b, v4.16b, v17.16b
+	WORD	$0x4e0600e4	// tbl v4.16b, { v7.16b }, v6.16b
+	WORD	$0x3dc09806	// ldr q6, [x0, #0x260]
+	WORD	$0xce031042	// eor3 v2.16b, v2.16b, v3.16b, v4.16b
+	WORD	$0x6f0c0544	// ushr v4.16b, v10.16b, #0x4
+	WORD	$0x4e3b1d43	// and v3.16b, v10.16b, v27.16b
+	WORD	$0xad0513e3	// stp q3, q4, [sp, #0xa0]
+	WORD	$0x4e0401b4	// tbl v20.16b, { v13.16b }, v4.16b
+	WORD	$0x3dc0b004	// ldr q4, [x0, #0x2c0]
+	WORD	$0x4e030183	// tbl v3.16b, { v12.16b }, v3.16b
+	WORD	$0x4e1800a7	// tbl v7.16b, { v5.16b }, v24.16b
+	WORD	$0x4e1600d1	// tbl v17.16b, { v6.16b }, v22.16b
+	WORD	$0xce035021	// eor3 v1.16b, v1.16b, v3.16b, v20.16b
+	WORD	$0xad405263	// ldp q3, q20, [x19]
+	WORD	$0x8b030213	// add x19, x16, x3
+	WORD	$0xad0317e6	// stp q6, q5, [sp, #0x60]
+	WORD	$0x3dc12806	// ldr q6, [x0, #0x4a0]
+	WORD	$0x91008210	// add x16, x16, #0x20
+	WORD	$0xce074442	// eor3 v2.16b, v2.16b, v7.16b, v17.16b
+	WORD	$0x3dc0c807	// ldr q7, [x0, #0x320]
+	WORD	$0x3d8017e4	// str q4, [sp, #0x50]
+	WORD	$0x4e120092	// tbl v18.16b, { v4.16b }, v18.16b
+	WORD	$0x3dc0b804	// ldr q4, [x0, #0x2e0]
+	WORD	$0x6f0c0471	// ushr v17.16b, v3.16b, #0x4
+	WORD	$0x4e3b1c63	// and v3.16b, v3.16b, v27.16b
+	WORD	$0x4e1100f7	// tbl v23.16b, { v7.16b }, v17.16b
+	WORD	$0x4e0302b6	// tbl v22.16b, { v21.16b }, v3.16b
+	WORD	$0x4e000080	// tbl v0.16b, { v4.16b }, v0.16b
+	WORD	$0x3d8013e4	// str q4, [sp, #0x40]
+	WORD	$0x6f0c0684	// ushr v4.16b, v20.16b, #0x4
+	WORD	$0xce165d37	// eor3 v23.16b, v9.16b, v22.16b, v23.16b
+	WORD	$0x3dc0f809	// ldr q9, [x0, #0x3e0]
+	WORD	$0x3dc11016	// ldr q22, [x0, #0x440]
+	WORD	$0xce120040	// eor3 v0.16b, v2.16b, v18.16b, v0.16b
+	WORD	$0x4e3b1e82	// and v2.16b, v20.16b, v27.16b
+	WORD	$0x4e0400e7	// tbl v7.16b, { v7.16b }, v4.16b
+	WORD	$0x3dc0e014	// ldr q20, [x0, #0x380]
+	WORD	$0xad0113e2	// stp q2, q4, [sp, #0x20]
+	WORD	$0x3dc0d004	// ldr q4, [x0, #0x340]
+	WORD	$0x4e0202a2	// tbl v2.16b, { v21.16b }, v2.16b
+	WORD	$0x3dc0e815	// ldr q21, [x0, #0x3a0]
+	WORD	$0xce021c21	// eor3 v1.16b, v1.16b, v2.16b, v7.16b
+	WORD	$0xad401e62	// ldp q2, q7, [x19]
+	WORD	$0x8b030233	// add x19, x17, x3
+	WORD	$0x91008231	// add x17, x17, #0x20
+	WORD	$0x3d8007e4	// str q4, [sp, #0x10]
+	WORD	$0x4e030083	// tbl v3.16b, { v4.16b }, v3.16b
+	WORD	$0x3dc0d804	// ldr q4, [x0, #0x360]
+	WORD	$0x6f0c04ed	// ushr v13.16b, v7.16b, #0x4
+	WORD	$0x4e3b1cee	// and v14.16b, v7.16b, v27.16b
+	WORD	$0x6f0c0452	// ushr v18.16b, v2.16b, #0x4
+	WORD	$0x4e3b1c42	// and v2.16b, v2.16b, v27.16b
+	WORD	$0x4e0d02a7	// tbl v7.16b, { v21.16b }, v13.16b
+	WORD	$0x4e020299	// tbl v25.16b, { v20.16b }, v2.16b
+	WORD	$0x4e1202ba	// tbl v26.16b, { v21.16b }, v18.16b
+	WORD	$0x4e110091	// tbl v17.16b, { v4.16b }, v17.16b
+	WORD	$0xce196af7	// eor3 v23.16b, v23.16b, v25.16b, v26.16b
+	WORD	$0x3dc10019	// ldr q25, [x0, #0x400]
+	WORD	$0x3dc1081a	// ldr q26, [x0, #0x420]
+	WORD	$0x3d8003e4	// str q4, [sp]
+	WORD	$0xce034403	// eor3 v3.16b, v0.16b, v3.16b, v17.16b
+	WORD	$0x4e0e0280	// tbl v0.16b, { v20.16b }, v14.16b
+	WORD	$0xce001c27	// eor3 v7.16b, v1.16b, v0.16b, v7.16b
+	WORD	$0xad404660	// ldp q0, q17, [x19]
+	WORD	$0x8b030093	// add x19, x4, x3
+	WORD	$0x91008084	// add x4, x4, #0x20
+	WORD	$0x6f0c062c	// ushr v12.16b, v17.16b, #0x4
+	WORD	$0x4e3b1e38	// and v24.16b, v17.16b, v27.16b
+	WORD	$0x6f0c0414	// ushr v20.16b, v0.16b, #0x4
+	WORD	$0x4e3b1c15	// and v21.16b, v0.16b, v27.16b
+	WORD	$0x4e0c0351	// tbl v17.16b, { v26.16b }, v12.16b
+	WORD	$0x4e150320	// tbl v0.16b, { v25.16b }, v21.16b
+	WORD	$0x4e140341	// tbl v1.16b, { v26.16b }, v20.16b
+	WORD	$0xce0006f7	// eor3 v23.16b, v23.16b, v0.16b, v1.16b
+	WORD	$0x4e0201e1	// tbl v1.16b, { v15.16b }, v2.16b
+	WORD	$0x4e120122	// tbl v2.16b, { v9.16b }, v18.16b
+	WORD	$0x3dc18000	// ldr q0, [x0, #0x600]
+	WORD	$0xce010862	// eor3 v2.16b, v3.16b, v1.16b, v2.16b
+	WORD	$0x4e180323	// tbl v3.16b, { v25.16b }, v24.16b
+	WORD	$0x3dc11819	// ldr q25, [x0, #0x460]
+	WORD	$0x3dc18801	// ldr q1, [x0, #0x620]
+	WORD	$0xce0344e3	// eor3 v3.16b, v7.16b, v3.16b, v17.16b
+	WORD	$0xad406a67	// ldp q7, q26, [x19]
+	WORD	$0x8b0300b3	// add x19, x5, x3
+	WORD	$0x910080a5	// add x5, x5, #0x20
+	WORD	$0x4e140334	// tbl v20.16b, { v25.16b }, v20.16b
+	WORD	$0x4e3b1f48	// and v8.16b, v26.16b, v27.16b
+	WORD	$0x6f0c04fc	// ushr v28.16b, v7.16b, #0x4
+	WORD	$0x4e3b1ce5	// and v5.16b, v7.16b, v27.16b
+	WORD	$0x3dc12007	// ldr q7, [x0, #0x480]
+	WORD	$0x4e1c00d2	// tbl v18.16b, { v6.16b }, v28.16b
+	WORD	$0x4e0500f1	// tbl v17.16b, { v7.16b }, v5.16b
+	WORD	$0x4e0800e7	// tbl v7.16b, { v7.16b }, v8.16b
+	WORD	$0xce114af7	// eor3 v23.16b, v23.16b, v17.16b, v18.16b
+	WORD	$0x4e1502d2	// tbl v18.16b, { v22.16b }, v21.16b
+	WORD	$0x3dc13011	// ldr q17, [x0, #0x4c0]
+	WORD	$0x4e1802d6	// tbl v22.16b, { v22.16b }, v24.16b
+	WORD	$0x4e0c0338	// tbl v24.16b, { v25.16b }, v12.16b
+	WORD	$0xce125042	// eor3 v2.16b, v2.16b, v18.16b, v20.16b
+	WORD	$0x6f0c0752	// ushr v18.16b, v26.16b, #0x4
+	WORD	$0x3dc1401a	// ldr q26, [x0, #0x500]
+	WORD	$0x4e1200c6	// tbl v6.16b, { v6.16b }, v18.16b
+	WORD	$0xce071863	// eor3 v3.16b, v3.16b, v7.16b, v6.16b
+	WORD	$0xad405666	// ldp q6, q21, [x19]
+	WORD	$0x4e050225	// tbl v5.16b, { v17.16b }, v5.16b
+	WORD	$0x8b0300d3	// add x19, x6, x3
+	WORD	$0x4e080231	// tbl v17.16b, { v17.16b }, v8.16b
+	WORD	$0x910080c6	// add x6, x6, #0x20
+	WORD	$0x6f0c04d0	// ushr v16.16b, v6.16b, #0x4
+	WORD	$0x4e3b1cc6	// and v6.16b, v6.16b, v27.16b
+	WORD	$0x4e060347	// tbl v7.16b, { v26.16b }, v6.16b
+	WORD	$0x4e1003d4	// tbl v20.16b, { v30.16b }, v16.16b
+	WORD	$0xce0752f7	// eor3 v23.16b, v23.16b, v7.16b, v20.16b
+	WORD	$0x3dc13814	// ldr q20, [x0, #0x4e0]
+	WORD	$0x6f0c06a7	// ushr v7.16b, v21.16b, #0x4
+	WORD	$0x4e3b1eb5	// and v21.16b, v21.16b, v27.16b
+	WORD	$0x4e15035a	// tbl v26.16b, { v26.16b }, v21.16b
+	WORD	$0x4e1c029c	// tbl v28.16b, { v20.16b }, v28.16b
+	WORD	$0x4e120292	// tbl v18.16b, { v20.16b }, v18.16b
+	WORD	$0xce057045	// eor3 v5.16b, v2.16b, v5.16b, v28.16b
+	WORD	$0x4e0703dc	// tbl v28.16b, { v30.16b }, v7.16b
+	WORD	$0xce1a707e	// eor3 v30.16b, v3.16b, v26.16b, v28.16b
+	WORD	$0xad407e63	// ldp q3, q31, [x19]
+	WORD	$0x3dc1601a	// ldr q26, [x0, #0x580]
+	WORD	$0x3dc1681c	// ldr q28, [x0, #0x5a0]
+	WORD	$0x8b030033	// add x19, x1, x3
+	WORD	$0x91008021	// add x1, x1, #0x20
+	WORD	$0x6f0c046b	// ushr v11.16b, v3.16b, #0x4
+	WORD	$0x4e3b1c64	// and v4.16b, v3.16b, v27.16b
+	WORD	$0x4e040343	// tbl v3.16b, { v26.16b }, v4.16b
+	WORD	$0x4e0b039d	// tbl v29.16b, { v28.16b }, v11.16b
+	WORD	$0xce0376fd	// eor3 v29.16b, v23.16b, v3.16b, v29.16b
+	WORD	$0x3dc15017	// ldr q23, [x0, #0x540]
+	WORD	$0x4e0602e3	// tbl v3.16b, { v23.16b }, v6.16b
+	WORD	$0x3dc15806	// ldr q6, [x0, #0x560]
+	WORD	$0x4e1000d0	// tbl v16.16b, { v6.16b }, v16.16b
+	WORD	$0x4e0700c6	// tbl v6.16b, { v6.16b }, v7.16b
+	WORD	$0xce0340b0	// eor3 v16.16b, v5.16b, v3.16b, v16.16b
+	WORD	$0x6f0c07e5	// ushr v5.16b, v31.16b, #0x4
+	WORD	$0x4e3b1fe3	// and v3.16b, v31.16b, v27.16b
+	WORD	$0x4e03035a	// tbl v26.16b, { v26.16b }, v3.16b
+	WORD	$0x4e05039c	// tbl v28.16b, { v28.16b }, v5.16b
+	WORD	$0xce1a73da	// eor3 v26.16b, v30.16b, v26.16b, v28.16b
+	WORD	$0xad407a7c	// ldp q28, q30, [x19]
+	WORD	$0x8b0300f3	// add x19, x7, x3
+	WORD	$0x910080e7	// add x7, x7, #0x20
+	WORD	$0x6f0c079f	// ushr v31.16b, v28.16b, #0x4
+	WORD	$0x4e3b1f9c	// and v28.16b, v28.16b, v27.16b
+	WORD	$0x4e1c0002	// tbl v2.16b, { v0.16b }, v28.16b
+	WORD	$0x4e1f002a	// tbl v10.16b, { v1.16b }, v31.16b
+	WORD	$0xce022bb3	// eor3 v19.16b, v29.16b, v2.16b, v10.16b
+	WORD	$0x3dc1701d	// ldr q29, [x0, #0x5c0]
+	WORD	$0x3dc1780a	// ldr q10, [x0, #0x5e0]
+	WORD	$0x4e0403a4	// tbl v4.16b, { v29.16b }, v4.16b
+	WORD	$0x4e0b014b	// tbl v11.16b, { v10.16b }, v11.16b
+	WORD	$0x4e0303a3	// tbl v3.16b, { v29.16b }, v3.16b
+	WORD	$0x4e050145	// tbl v5.16b, { v10.16b }, v5.16b
+	WORD	$0xce042e04	// eor3 v4.16b, v16.16b, v4.16b, v11.16b
+	WORD	$0x6f0c07d0	// ushr v16.16b, v30.16b, #0x4
+	WORD	$0x4e3b1fde	// and v30.16b, v30.16b, v27.16b
+	WORD	$0xad469ffb	// ldp q27, q7, [sp, #0xd0]
+	WORD	$0x4e1e0000	// tbl v0.16b, { v0.16b }, v30.16b
+	WORD	$0x4e100021	// tbl v1.16b, { v1.16b }, v16.16b
+	WORD	$0xce000742	// eor3 v2.16b, v26.16b, v0.16b, v1.16b
+	WORD	$0x3dc05fe0	// ldr q0, [sp, #0x170]
+	WORD	$0xad4787fa	// ldp q26, q1, [sp, #0xf0]
+	WORD	$0x4e000021	// tbl v1.16b, { v1.16b }, v0.16b
+	WORD	$0x3dc063e0	// ldr q0, [sp, #0x180]
+	WORD	$0x4e00035a	// tbl v26.16b, { v26.16b }, v0.16b
+	WORD	$0x3dc04fe0	// ldr q0, [sp, #0x130]
+	WORD	$0x6e211f41	// eor v1.16b, v26.16b, v1.16b
+	WORD	$0x3dc06bfa	// ldr q26, [sp, #0x1a0]
+	WORD	$0x4e0000eb	// tbl v11.16b, { v7.16b }, v0.16b
+	WORD	$0x3dc053e0	// ldr q0, [sp, #0x140]
+	WORD	$0x4e000360	// tbl v0.16b, { v27.16b }, v0.16b
+	WORD	$0x3dc033fb	// ldr q27, [sp, #0xc0]
+	WORD	$0xce0b0020	// eor3 v0.16b, v1.16b, v11.16b, v0.16b
+	WORD	$0x3dc057e1	// ldr q1, [sp, #0x150]
+	WORD	$0x4e010341	// tbl v1.16b, { v26.16b }, v1.16b
+	WORD	$0x3dc05bfa	// ldr q26, [sp, #0x160]
+	WORD	$0x4e1a037a	// tbl v26.16b, { v27.16b }, v26.16b
+	WORD	$0xce016800	// eor3 v0.16b, v0.16b, v1.16b, v26.16b
+	WORD	$0x3dc04be1	// ldr q1, [sp, #0x120]
+	WORD	$0xad446bfb	// ldp q27, q26, [sp, #0x80]
+	WORD	$0x4e010341	// tbl v1.16b, { v26.16b }, v1.16b
+	WORD	$0x3dc06ffa	// ldr q26, [sp, #0x1b0]
+	WORD	$0x4e1a037a	// tbl v26.16b, { v27.16b }, v26.16b
+	WORD	$0xce016800	// eor3 v0.16b, v0.16b, v1.16b, v26.16b
+	WORD	$0x3dc047e1	// ldr q1, [sp, #0x110]
+	WORD	$0xad436bfb	// ldp q27, q26, [sp, #0x60]
+	WORD	$0x4e010341	// tbl v1.16b, { v26.16b }, v1.16b
+	WORD	$0x3dc067fa	// ldr q26, [sp, #0x190]
+	WORD	$0x4e1a037a	// tbl v26.16b, { v27.16b }, v26.16b
+	WORD	$0xce016800	// eor3 v0.16b, v0.16b, v1.16b, v26.16b
+	WORD	$0x3dc19001	// ldr q1, [x0, #0x640]
+	WORD	$0x4e1c003a	// tbl v26.16b, { v1.16b }, v28.16b
+	WORD	$0x3dc1981c	// ldr q28, [x0, #0x660]
+	WORD	$0x4e1e0021	// tbl v1.16b, { v1.16b }, v30.16b
+	WORD	$0xad000a73	// stp q19, q2, [x19]
+	WORD	$0x8b030053	// add x19, x2, x3
+	WORD	$0x91008042	// add x2, x2, #0x20
+	WORD	$0x4e1f039f	// tbl v31.16b, { v28.16b }, v31.16b
+	WORD	$0xce1a7c84	// eor3 v4.16b, v4.16b, v26.16b, v31.16b
+	WORD	$0x3dc02bfa	// ldr q26, [sp, #0xa0]
+	WORD	$0xad426fff	// ldp q31, q27, [sp, #0x40]
+	WORD	$0x4e1a037a	// tbl v26.16b, { v27.16b }, v26.16b
+	WORD	$0x3dc02ffb	// ldr q27, [sp, #0xb0]
+	WORD	$0x4e1b03ff	// tbl v31.16b, { v31.16b }, v27.16b
+	WORD	$0xce1a7c00	// eor3 v0.16b, v0.16b, v26.16b, v31.16b
+	WORD	$0x3dc003ff	// ldr q31, [sp]
+	WORD	$0xad40ebfb	// ldp q27, q26, [sp, #0x10]
+	WORD	$0x4e1a037a	// tbl v26.16b, { v27.16b }, v26.16b
+	WORD	$0x3dc00ffb	// ldr q27, [sp, #0x30]
+	WORD	$0x4e1b03ff	// tbl v31.16b, { v31.16b }, v27.16b
+	WORD	$0xce1a7c00	// eor3 v0.16b, v0.16b, v26.16b, v31.16b
+	WORD	$0x4e0e01fa	// tbl v26.16b, { v15.16b }, v14.16b
+	WORD	$0x4e0d013f	// tbl v31.16b, { v9.16b }, v13.16b
+	WORD	$0xce1a7c00	// eor3 v0.16b, v0.16b, v26.16b, v31.16b
+	WORD	$0xce166000	// eor3 v0.16b, v0.16b, v22.16b, v24.16b
+	WORD	$0xce114800	// eor3 v0.16b, v0.16b, v17.16b, v18.16b
+	WORD	$0x4e1502f1	// tbl v17.16b, { v23.16b }, v21.16b
+	WORD	$0xce111800	// eor3 v0.16b, v0.16b, v17.16b, v6.16b
+	WORD	$0xce031400	// eor3 v0.16b, v0.16b, v3.16b, v5.16b
+	WORD	$0x4e100383	// tbl v3.16b, { v28.16b }, v16.16b
+	WORD	$0xce010c00	// eor3 v0.16b, v0.16b, v1.16b, v3.16b
+	WORD	$0xad3f8264	// stp q4, q0, [x19, #-0x10]
+	WORD	$0x54ffd3e1	// b.ne 0x60 <.text+0x60>
+	WORD	$0x910703ff	// add sp, sp, #0x1c0
+	WORD	$0x6d4323e9	// ldp d9, d8, [sp, #0x30]
+	WORD	$0x6d422beb	// ldp d11, d10, [sp, #0x20]
+	WORD	$0x6d4133ed	// ldp d13, d12, [sp, #0x10]
+	WORD	$0xa9444ffd	// ldp x29, x19, [sp, #0x40]
+	WORD	$0x6cc53bef	// ldp d15, d14, [sp], #0x50
+	WORD	$0xd65f03c0	// ret
+
+// func mulNeon_13x2_mlir_u2l(matrix []byte, in [][]byte, out [][]byte, start int, n int)
+// The frame holds the 544 bytes of stack the kernel reaches below the pointer it is
+// entered with. The glue moves the pointer up 560 bytes before the call, so that
+// all of that stack is inside the frame, and 128 more is there for the register
+// save of the prologue and the alignment.
+TEXT ·mulNeon_13x2_mlir_u2l(SB), $1232-88
+	MOVD	matrix_base+0(FP), R0
+	MOVD	in_base+24(FP), R1
+	MOVD	out_base+48(FP), R2
+	MOVD	start+72(FP), R3
+	MOVD	n+80(FP), R4
+	ADD	$560, RSP
+	CALL	·mulNeon_13x2_mlir_u2lKernel(SB)
+	SUB	$560, RSP
+	RET
+
+// The machine code llc wrote for mulNeon_14x2_mlir_u1h of neon.mlir: 1188 bytes of code and 0
+// of constant pool, entered with the arguments in R0 to R4 of the Arm procedure call
+// standard, and 992 bytes of stack below the pointer it is entered with.
+TEXT ·mulNeon_14x2_mlir_u1hKernel(SB), NOSPLIT|NOFRAME, $0-0
+	WORD	$0xd344fc88	// lsr x8, x4, #4
+	WORD	$0xb40024e8	// cbz x8, 0x4a0 <.text+0x4a0>
+	WORD	$0x6dba3bef	// stp d15, d14, [sp, #-0x60]!
+	WORD	$0x6d0133ed	// stp d13, d12, [sp, #0x10]
+	WORD	$0x6d022beb	// stp d11, d10, [sp, #0x20]
+	WORD	$0x6d0323e9	// stp d9, d8, [sp, #0x30]
+	WORD	$0xa90457fd	// stp x29, x21, [sp, #0x40]
+	WORD	$0xa9054ff4	// stp x20, x19, [sp, #0x50]
+	WORD	$0xd10dc3ff	// sub sp, sp, #0x370
+	WORD	$0x3dc00001	// ldr q1, [x0]
+	WORD	$0x3dc00800	// ldr q0, [x0, #0x20]
+	WORD	$0x3dc1b81f	// ldr q31, [x0, #0x6e0]
+	WORD	$0x4f00e5e8	// movi v8.16b, #0xf
+	WORD	$0xaa1f03e9	// mov x9, xzr
+	WORD	$0xad1a87e0	// stp q0, q1, [sp, #0x350]
+	WORD	$0x3dc01001	// ldr q1, [x0, #0x40]
+	WORD	$0x3dc01800	// ldr q0, [x0, #0x60]
+	WORD	$0xf940002a	// ldr x10, [x1]
+	WORD	$0xf9400c2b	// ldr x11, [x1, #0x18]
+	WORD	$0xf940182c	// ldr x12, [x1, #0x30]
+	WORD	$0xf940242d	// ldr x13, [x1, #0x48]
+	WORD	$0xf940302e	// ldr x14, [x1, #0x60]
+	WORD	$0xf9403c2f	// ldr x15, [x1, #0x78]
+	WORD	$0xf9404830	// ldr x16, [x1, #0x90]
+	WORD	$0xf9405431	// ldr x17, [x1, #0xa8]
+	WORD	$0xf9406024	// ldr x4, [x1, #0xc0]
+	WORD	$0xf9406c25	// ldr x5, [x1, #0xd8]
+	WORD	$0xf9407826	// ldr x6, [x1, #0xf0]
+	WORD	$0xf9408427	// ldr x7, [x1, #0x108]
+	WORD	$0xf9409033	// ldr x19, [x1, #0x120]
+	WORD	$0xf9409c34	// ldr x20, [x1, #0x138]
+	WORD	$0xf9400055	// ldr x21, [x2]
+	WORD	$0xf9400c42	// ldr x2, [x2, #0x18]
+	WORD	$0x8b03014a	// add x10, x10, x3
+	WORD	$0x8b03016b	// add x11, x11, x3
+	WORD	$0x8b03018c	// add x12, x12, x3
+	WORD	$0x8b0301ad	// add x13, x13, x3
+	WORD	$0x8b0301ce	// add x14, x14, x3
+	WORD	$0x8b0301ef	// add x15, x15, x3
+	WORD	$0x8b030210	// add x16, x16, x3
+	WORD	$0x8b030231	// add x17, x17, x3
+	WORD	$0x8b030081	// add x1, x4, x3
+	WORD	$0x8b0300a4	// add x4, x5, x3
+	WORD	$0x8b0300c5	// add x5, x6, x3
+	WORD	$0x8b0300e6	// add x6, x7, x3
+	WORD	$0x8b030267	// add x7, x19, x3
+	WORD	$0x8b030293	// add x19, x20, x3
+	WORD	$0x8b0302b4	// add x20, x21, x3
+	WORD	$0x8b030042	// add x2, x2, x3
+	WORD	$0xad1987e0	// stp q0, q1, [sp, #0x330]
+	WORD	$0x3dc02001	// ldr q1, [x0, #0x80]
+	WORD	$0x3dc02800	// ldr q0, [x0, #0xa0]
+	WORD	$0xad1887e0	// stp q0, q1, [sp, #0x310]
+	WORD	$0x3dc03001	// ldr q1, [x0, #0xc0]
+	WORD	$0x3dc03800	// ldr q0, [x0, #0xe0]
+	WORD	$0xad1787e0	// stp q0, q1, [sp, #0x2f0]
+	WORD	$0x3dc04001	// ldr q1, [x0, #0x100]
+	WORD	$0x3dc04800	// ldr q0, [x0, #0x120]
+	WORD	$0xad1687e0	// stp q0, q1, [sp, #0x2d0]
+	WORD	$0x3dc05001	// ldr q1, [x0, #0x140]
+	WORD	$0x3dc05800	// ldr q0, [x0, #0x160]
+	WORD	$0xad1587e0	// stp q0, q1, [sp, #0x2b0]
+	WORD	$0x3dc06001	// ldr q1, [x0, #0x180]
+	WORD	$0x3dc06800	// ldr q0, [x0, #0x1a0]
+	WORD	$0xad1487e0	// stp q0, q1, [sp, #0x290]
+	WORD	$0x3dc07001	// ldr q1, [x0, #0x1c0]
+	WORD	$0x3dc07800	// ldr q0, [x0, #0x1e0]
+	WORD	$0xad1387e0	// stp q0, q1, [sp, #0x270]
+	WORD	$0x3dc08001	// ldr q1, [x0, #0x200]
+	WORD	$0x3dc08800	// ldr q0, [x0, #0x220]
+	WORD	$0xad1287e0	// stp q0, q1, [sp, #0x250]
+	WORD	$0x3dc09001	// ldr q1, [x0, #0x240]
+	WORD	$0x3dc09800	// ldr q0, [x0, #0x260]
+	WORD	$0xad1187e0	// stp q0, q1, [sp, #0x230]
+	WORD	$0x3dc0a001	// ldr q1, [x0, #0x280]
+	WORD	$0x3dc0a800	// ldr q0, [x0, #0x2a0]
+	WORD	$0xad1087e0	// stp q0, q1, [sp, #0x210]
+	WORD	$0x3dc0b001	// ldr q1, [x0, #0x2c0]
+	WORD	$0x3dc0b800	// ldr q0, [x0, #0x2e0]
+	WORD	$0xad0f87e0	// stp q0, q1, [sp, #0x1f0]
+	WORD	$0x3dc0c001	// ldr q1, [x0, #0x300]
+	WORD	$0x3dc0c800	// ldr q0, [x0, #0x320]
+	WORD	$0xad0e87e0	// stp q0, q1, [sp, #0x1d0]
+	WORD	$0x3dc0d001	// ldr q1, [x0, #0x340]
+	WORD	$0x3dc0d800	// ldr q0, [x0, #0x360]
+	WORD	$0xad0d87e0	// stp q0, q1, [sp, #0x1b0]
+	WORD	$0x3dc0e001	// ldr q1, [x0, #0x380]
+	WORD	$0x3dc0e800	// ldr q0, [x0, #0x3a0]
+	WORD	$0xad0c87e0	// stp q0, q1, [sp, #0x190]
+	WORD	$0x3dc0f001	// ldr q1, [x0, #0x3c0]
+	WORD	$0x3dc0f800	// ldr q0, [x0, #0x3e0]
+	WORD	$0xad0b87e0	// stp q0, q1, [sp, #0x170]
+	WORD	$0x3dc10001	// ldr q1, [x0, #0x400]
+	WORD	$0x3dc10800	// ldr q0, [x0, #0x420]
+	WORD	$0xad0a87e0	// stp q0, q1, [sp, #0x150]
+	WORD	$0x3dc11001	// ldr q1, [x0, #0x440]
+	WORD	$0x3dc11800	// ldr q0, [x0, #0x460]
+	WORD	$0xad0987e0	// stp q0, q1, [sp, #0x130]
+	WORD	$0x3dc12001	// ldr q1, [x0, #0x480]
+	WORD	$0x3dc12800	// ldr q0, [x0, #0x4a0]
+	WORD	$0xad0887e0	// stp q0, q1, [sp, #0x110]
+	WORD	$0x3dc13001	// ldr q1, [x0, #0x4c0]
+	WORD	$0x3dc13800	// ldr q0, [x0, #0x4e0]
+	WORD	$0xad0787e0	// stp q0, q1, [sp, #0xf0]
+	WORD	$0x3dc14001	// ldr q1, [x0, #0x500]
+	WORD	$0x3dc14800	// ldr q0, [x0, #0x520]
+	WORD	$0xad0687e0	// stp q0, q1, [sp, #0xd0]
+	WORD	$0x3dc15001	// ldr q1, [x0, #0x540]
+	WORD	$0x3dc15800	// ldr q0, [x0, #0x560]
+	WORD	$0xad0587e0	// stp q0, q1, [sp, #0xb0]
+	WORD	$0x3dc16001	// ldr q1, [x0, #0x580]
+	WORD	$0x3dc16800	// ldr q0, [x0, #0x5a0]
+	WORD	$0xad0487e0	// stp q0, q1, [sp, #0x90]
+	WORD	$0x3dc17001	// ldr q1, [x0, #0x5c0]
+	WORD	$0x3dc17800	// ldr q0, [x0, #0x5e0]
+	WORD	$0xad0387e0	// stp q0, q1, [sp, #0x70]
+	WORD	$0x3dc18001	// ldr q1, [x0, #0x600]
+	WORD	$0x3dc18800	// ldr q0, [x0, #0x620]
+	WORD	$0xad0287e0	// stp q0, q1, [sp, #0x50]
+	WORD	$0x3dc19001	// ldr q1, [x0, #0x640]
+	WORD	$0x3dc19800	// ldr q0, [x0, #0x660]
+	WORD	$0xad0187e0	// stp q0, q1, [sp, #0x30]
+	WORD	$0x3dc1a001	// ldr q1, [x0, #0x680]
+	WORD	$0x3dc1a800	// ldr q0, [x0, #0x6a0]
+	WORD	$0xad0087e0	// stp q0, q1, [sp, #0x10]
+	WORD	$0x3dc1b000	// ldr q0, [x0, #0x6c0]
+	WORD	$0x3d8003e0	// str q0, [sp]
+	WORD	$0xd503201f	// nop
+	WORD	$0xd37ced20	// lsl x0, x9, #4
+	WORD	$0x91000529	// add x9, x9, #0x1
+	WORD	$0x3ce06940	// ldr q0, [x10, x0]
+	WORD	$0x3ce069c2	// ldr q2, [x14, x0]
+	WORD	$0x3ce06a3d	// ldr q29, [x17, x0]
+	WORD	$0x3ce06a05	// ldr q5, [x16, x0]
+	WORD	$0xeb09011f	// cmp x8, x9
+	WORD	$0x6f0c0409	// ushr v9.16b, v0.16b, #0x4
+	WORD	$0x4e281c0b	// and v11.16b, v0.16b, v8.16b
+	WORD	$0xad5a87e0	// ldp q0, q1, [sp, #0x350]
+	WORD	$0x4e0b0027	// tbl v7.16b, { v1.16b }, v11.16b
+	WORD	$0x4e090010	// tbl v16.16b, { v0.16b }, v9.16b
+	WORD	$0x3ce06960	// ldr q0, [x11, x0]
+	WORD	$0x6e271e1e	// eor v30.16b, v16.16b, v7.16b
+	WORD	$0x6f0c07a7	// ushr v7.16b, v29.16b, #0x4
+	WORD	$0x4e281fb0	// and v16.16b, v29.16b, v8.16b
+	WORD	$0x6f0c040a	// ushr v10.16b, v0.16b, #0x4
+	WORD	$0x4e281c0c	// and v12.16b, v0.16b, v8.16b
+	WORD	$0xad5883e1	// ldp q1, q0, [sp, #0x310]
+	WORD	$0x4e0c0011	// tbl v17.16b, { v0.16b }, v12.16b
+	WORD	$0x3ce06980	// ldr q0, [x12, x0]
+	WORD	$0x4e0a0033	// tbl v19.16b, { v1.16b }, v10.16b
+	WORD	$0xce114fd1	// eor3 v17.16b, v30.16b, v17.16b, v19.16b
+	WORD	$0x6f0c040d	// ushr v13.16b, v0.16b, #0x4
+	WORD	$0x4e281c0e	// and v14.16b, v0.16b, v8.16b
+	WORD	$0xad5687e0	// ldp q0, q1, [sp, #0x2d0]
+	WORD	$0xad4cfbf3	// ldp q19, q30, [sp, #0x190]
+	WORD	$0x4e1003dd	// tbl v29.16b, { v30.16b }, v16.16b
+	WORD	$0x4e0e0032	// tbl v18.16b, { v1.16b }, v14.16b
+	WORD	$0x4e07027e	// tbl v30.16b, { v19.16b }, v7.16b
+	WORD	$0x4e0d0014	// tbl v20.16b, { v0.16b }, v13.16b
+	WORD	$0x3ce069a0	// ldr q0, [x13, x0]
+	WORD	$0xad5487e3	// ldp q3, q1, [sp, #0x290]
+	WORD	$0xce125233	// eor3 v19.16b, v17.16b, v18.16b, v20.16b
+	WORD	$0x3ce06832	// ldr q18, [x1, x0]
+	WORD	$0x6f0c040f	// ushr v15.16b, v0.16b, #0x4
+	WORD	$0x4e281c00	// and v0.16b, v0.16b, v8.16b
+	WORD	$0x4e0f0077	// tbl v23.16b, { v3.16b }, v15.16b
+	WORD	$0x4e000035	// tbl v21.16b, { v1.16b }, v0.16b
+	WORD	$0xad5293e3	// ldp q3, q4, [sp, #0x250]
+	WORD	$0x6f0c0441	// ushr v1.16b, v2.16b, #0x4
+	WORD	$0x4e281c42	// and v2.16b, v2.16b, v8.16b
+	WORD	$0x6f0c0651	// ushr v17.16b, v18.16b, #0x4
+	WORD	$0x4e281e52	// and v18.16b, v18.16b, v8.16b
+	WORD	$0xce155e73	// eor3 v19.16b, v19.16b, v21.16b, v23.16b
+	WORD	$0x3ce06895	// ldr q21, [x4, x0]
+	WORD	$0x4e020096	// tbl v22.16b, { v4.16b }, v2.16b
+	WORD	$0xad4ad3f7	// ldp q23, q20, [sp, #0x150]
+	WORD	$0x4e010078	// tbl v24.16b, { v3.16b }, v1.16b
+	WORD	$0x3ce069e3	// ldr q3, [x15, x0]
+	WORD	$0x4e120294	// tbl v20.16b, { v20.16b }, v18.16b
+	WORD	$0xce166276	// eor3 v22.16b, v19.16b, v22.16b, v24.16b
+	WORD	$0x6f0c06b3	// ushr v19.16b, v21.16b, #0x4
+	WORD	$0x4e1102f7	// tbl v23.16b, { v23.16b }, v17.16b
+	WORD	$0x4e281eb5	// and v21.16b, v21.16b, v8.16b
+	WORD	$0x6f0c0464	// ushr v4.16b, v3.16b, #0x4
+	WORD	$0x4e281c66	// and v6.16b, v3.16b, v8.16b
+	WORD	$0xad508ffa	// ldp q26, q3, [sp, #0x210]
+	WORD	$0x4e060079	// tbl v25.16b, { v3.16b }, v6.16b
+	WORD	$0x6f0c04a3	// ushr v3.16b, v5.16b, #0x4
+	WORD	$0x4e281ca5	// and v5.16b, v5.16b, v8.16b
+	WORD	$0x4e04035b	// tbl v27.16b, { v26.16b }, v4.16b
+	WORD	$0xce196ed6	// eor3 v22.16b, v22.16b, v25.16b, v27.16b
+	WORD	$0xad4eebfc	// ldp q28, q26, [sp, #0x1d0]
+	WORD	$0xad48e3f9	// ldp q25, q24, [sp, #0x110]
+	WORD	$0x4e05035a	// tbl v26.16b, { v26.16b }, v5.16b
+	WORD	$0x4e03039c	// tbl v28.16b, { v28.16b }, v3.16b
+	WORD	$0x4e150318	// tbl v24.16b, { v24.16b }, v21.16b
+	WORD	$0xce1a72d6	// eor3 v22.16b, v22.16b, v26.16b, v28.16b
+	WORD	$0x3ce068ba	// ldr q26, [x5, x0]
+	WORD	$0x4e130339	// tbl v25.16b, { v25.16b }, v19.16b
+	WORD	$0xce1d7ad6	// eor3 v22.16b, v22.16b, v29.16b, v30.16b
+	WORD	$0xad46f3fd	// ldp q29, q28, [sp, #0xd0]
+	WORD	$0xce145ed4	// eor3 v20.16b, v22.16b, v20.16b, v23.16b
+	WORD	$0x3ce068d6	// ldr q22, [x6, x0]
+	WORD	$0x6f0c075b	// ushr v27.16b, v26.16b, #0x4
+	WORD	$0x4e281f5a	// and v26.16b, v26.16b, v8.16b
+	WORD	$0xce186694	// eor3 v20.16b, v20.16b, v24.16b, v25.16b
+	WORD	$0x3ce068f9	// ldr q25, [x7, x0]
+	WORD	$0x4e1a039c	// tbl v28.16b, { v28.16b }, v26.16b
+	WORD	$0x4e1b03bd	// tbl v29.16b, { v29.16b }, v27.16b
+	WORD	$0xce1c7694	// eor3 v20.16b, v20.16b, v28.16b, v29.16b
+	WORD	$0xad44e3fc	// ldp q28, q24, [sp, #0x90]
+	WORD	$0x6f0c06d7	// ushr v23.16b, v22.16b, #0x4
+	WORD	$0x4e281ed6	// and v22.16b, v22.16b, v8.16b
+	WORD	$0x4e160318	// tbl v24.16b, { v24.16b }, v22.16b
+	WORD	$0x6f0c073d	// ushr v29.16b, v25.16b, #0x4
+	WORD	$0x4e281f39	// and v25.16b, v25.16b, v8.16b
+	WORD	$0x4e17039c	// tbl v28.16b, { v28.16b }, v23.16b
+	WORD	$0xce187294	// eor3 v20.16b, v20.16b, v24.16b, v28.16b
+	WORD	$0xad42e3fc	// ldp q28, q24, [sp, #0x50]
+	WORD	$0x4e190318	// tbl v24.16b, { v24.16b }, v25.16b
+	WORD	$0x4e1d039c	// tbl v28.16b, { v28.16b }, v29.16b
+	WORD	$0xce187294	// eor3 v20.16b, v20.16b, v24.16b, v28.16b
+	WORD	$0xad59e3fc	// ldp q28, q24, [sp, #0x330]
+	WORD	$0x4e0b0318	// tbl v24.16b, { v24.16b }, v11.16b
+	WORD	$0x4e09039c	// tbl v28.16b, { v28.16b }, v9.16b
+	WORD	$0x6e381f98	// eor v24.16b, v28.16b, v24.16b
+	WORD	$0xad57f3fe	// ldp q30, q28, [sp, #0x2f0]
+	WORD	$0x4e0c039c	// tbl v28.16b, { v28.16b }, v12.16b
+	WORD	$0x4e0a03de	// tbl v30.16b, { v30.16b }, v10.16b
+	WORD	$0xce1c7b18	// eor3 v24.16b, v24.16b, v28.16b, v30.16b
+	WORD	$0xad55f3fe	// ldp q30, q28, [sp, #0x2b0]
+	WORD	$0x4e0e039c	// tbl v28.16b, { v28.16b }, v14.16b
+	WORD	$0x4e0d03de	// tbl v30.16b, { v30.16b }, v13.16b
+	WORD	$0xce1c7b18	// eor3 v24.16b, v24.16b, v28.16b, v30.16b
+	WORD	$0xad53fbfc	// ldp q28, q30, [sp, #0x270]
+	WORD	$0x4e0003c0	// tbl v0.16b, { v30.16b }, v0.16b
+	WORD	$0x4e0f039c	// tbl v28.16b, { v28.16b }, v15.16b
+	WORD	$0xce007300	// eor3 v0.16b, v24.16b, v0.16b, v28.16b
+	WORD	$0xad51f3f8	// ldp q24, q28, [sp, #0x230]
+	WORD	$0x4e020382	// tbl v2.16b, { v28.16b }, v2.16b
+	WORD	$0x4e010301	// tbl v1.16b, { v24.16b }, v1.16b
+	WORD	$0xad4ff3f8	// ldp q24, q28, [sp, #0x1f0]
+	WORD	$0xce020400	// eor3 v0.16b, v0.16b, v2.16b, v1.16b
+	WORD	$0x3ce06a61	// ldr q1, [x19, x0]
+	WORD	$0x4e060386	// tbl v6.16b, { v28.16b }, v6.16b
+	WORD	$0x4e040304	// tbl v4.16b, { v24.16b }, v4.16b
+	WORD	$0xce061000	// eor3 v0.16b, v0.16b, v6.16b, v4.16b
+	WORD	$0x6f0c0422	// ushr v2.16b, v1.16b, #0x4
+	WORD	$0xad4093e6	// ldp q6, q4, [sp, #0x10]
+	WORD	$0x4e281c21	// and v1.16b, v1.16b, v8.16b
+	WORD	$0x4e010084	// tbl v4.16b, { v4.16b }, v1.16b
+	WORD	$0x4e0200c6	// tbl v6.16b, { v6.16b }, v2.16b
+	WORD	$0x4e0203e2	// tbl v2.16b, { v31.16b }, v2.16b
+	WORD	$0xce041a84	// eor3 v4.16b, v20.16b, v4.16b, v6.16b
+	WORD	$0x3dc073e6	// ldr q6, [sp, #0x1c0]
+	WORD	$0x4e0500c5	// tbl v5.16b, { v6.16b }, v5.16b
+	WORD	$0x3dc06fe6	// ldr q6, [sp, #0x1b0]
+	WORD	$0x3ca06a84	// str q4, [x20, x0]
+	WORD	$0x4e0300c3	// tbl v3.16b, { v6.16b }, v3.16b
+	WORD	$0xce050c00	// eor3 v0.16b, v0.16b, v5.16b, v3.16b
+	WORD	$0xad4b8fe5	// ldp q5, q3, [sp, #0x170]
+	WORD	$0x4e100063	// tbl v3.16b, { v3.16b }, v16.16b
+	WORD	$0x4e0700a5	// tbl v5.16b, { v5.16b }, v7.16b
+	WORD	$0xce031400	// eor3 v0.16b, v0.16b, v3.16b, v5.16b
+	WORD	$0xad498fe5	// ldp q5, q3, [sp, #0x130]
+	WORD	$0x4e120063	// tbl v3.16b, { v3.16b }, v18.16b
+	WORD	$0x4e1100a5	// tbl v5.16b, { v5.16b }, v17.16b
+	WORD	$0xce031400	// eor3 v0.16b, v0.16b, v3.16b, v5.16b
+	WORD	$0xad478fe5	// ldp q5, q3, [sp, #0xf0]
+	WORD	$0x4e150063	// tbl v3.16b, { v3.16b }, v21.16b
+	WORD	$0x4e1300a5	// tbl v5.16b, { v5.16b }, v19.16b
+	WORD	$0xce031400	// eor3 v0.16b, v0.16b, v3.16b, v5.16b
+	WORD	$0xad458fe5	// ldp q5, q3, [sp, #0xb0]
+	WORD	$0x4e1a0063	// tbl v3.16b, { v3.16b }, v26.16b
+	WORD	$0x4e1b00a5	// tbl v5.16b, { v5.16b }, v27.16b
+	WORD	$0xce031400	// eor3 v0.16b, v0.16b, v3.16b, v5.16b
+	WORD	$0xad438fe5	// ldp q5, q3, [sp, #0x70]
+	WORD	$0x4e160063	// tbl v3.16b, { v3.16b }, v22.16b
+	WORD	$0x4e1700a5	// tbl v5.16b, { v5.16b }, v23.16b
+	WORD	$0xce031400	// eor3 v0.16b, v0.16b, v3.16b, v5.16b
+	WORD	$0xad418fe5	// ldp q5, q3, [sp, #0x30]
+	WORD	$0x4e190063	// tbl v3.16b, { v3.16b }, v25.16b
+	WORD	$0x4e1d00a5	// tbl v5.16b, { v5.16b }, v29.16b
+	WORD	$0xce031400	// eor3 v0.16b, v0.16b, v3.16b, v5.16b
+	WORD	$0x3dc003e3	// ldr q3, [sp]
+	WORD	$0x4e010061	// tbl v1.16b, { v3.16b }, v1.16b
+	WORD	$0xce010800	// eor3 v0.16b, v0.16b, v1.16b, v2.16b
+	WORD	$0x3ca06840	// str q0, [x2, x0]
+	WORD	$0x54ffec01	// b.ne 0x200 <.text+0x200>
+	WORD	$0x910dc3ff	// add sp, sp, #0x370
+	WORD	$0x6d4323e9	// ldp d9, d8, [sp, #0x30]
+	WORD	$0x6d422beb	// ldp d11, d10, [sp, #0x20]
+	WORD	$0x6d4133ed	// ldp d13, d12, [sp, #0x10]
+	WORD	$0xa9454ff4	// ldp x20, x19, [sp, #0x50]
+	WORD	$0xa94457fd	// ldp x29, x21, [sp, #0x40]
+	WORD	$0x6cc63bef	// ldp d15, d14, [sp], #0x60
+	WORD	$0xd65f03c0	// ret
+
+// func mulNeon_14x2_mlir_u1h(matrix []byte, in [][]byte, out [][]byte, start int, n int)
+// The frame holds the 992 bytes of stack the kernel reaches below the pointer it is
+// entered with. The glue moves the pointer up 1008 bytes before the call, so that
+// all of that stack is inside the frame, and 128 more is there for the register
+// save of the prologue and the alignment.
+TEXT ·mulNeon_14x2_mlir_u1h(SB), $2128-88
+	MOVD	matrix_base+0(FP), R0
+	MOVD	in_base+24(FP), R1
+	MOVD	out_base+48(FP), R2
+	MOVD	start+72(FP), R3
+	MOVD	n+80(FP), R4
+	ADD	$1008, RSP
+	CALL	·mulNeon_14x2_mlir_u1hKernel(SB)
+	SUB	$1008, RSP
+	RET
+
+// The machine code llc wrote for mulNeon_14x2_mlir_u2l of neon.mlir: 1652 bytes of code and 0
+// of constant pool, entered with the arguments in R0 to R4 of the Arm procedure call
+// standard, and 640 bytes of stack below the pointer it is entered with.
+TEXT ·mulNeon_14x2_mlir_u2lKernel(SB), NOSPLIT|NOFRAME, $0-0
+	WORD	$0xd345fc88	// lsr x8, x4, #5
+	WORD	$0xb4003368	// cbz x8, 0x670 <.text+0x670>
+	WORD	$0x6dba3bef	// stp d15, d14, [sp, #-0x60]!
+	WORD	$0x6d0133ed	// stp d13, d12, [sp, #0x10]
+	WORD	$0x6d022beb	// stp d11, d10, [sp, #0x20]
+	WORD	$0x6d0323e9	// stp d9, d8, [sp, #0x30]
+	WORD	$0xf90023fd	// str x29, [sp, #0x40]
+	WORD	$0xa9054ff4	// stp x20, x19, [sp, #0x50]
+	WORD	$0xd10803ff	// sub sp, sp, #0x200
+	WORD	$0xf9400c53	// ldr x19, [x2, #0x18]
+	WORD	$0xf9400029	// ldr x9, [x1]
+	WORD	$0xf9400c2a	// ldr x10, [x1, #0x18]
+	WORD	$0x91004273	// add x19, x19, #0x10
+	WORD	$0xf940182b	// ldr x11, [x1, #0x30]
+	WORD	$0xf940242c	// ldr x12, [x1, #0x48]
+	WORD	$0xf940302d	// ldr x13, [x1, #0x60]
+	WORD	$0xf9403c2e	// ldr x14, [x1, #0x78]
+	WORD	$0xf940482f	// ldr x15, [x1, #0x90]
+	WORD	$0xf9405430	// ldr x16, [x1, #0xa8]
+	WORD	$0xf9406031	// ldr x17, [x1, #0xc0]
+	WORD	$0xf9406c24	// ldr x4, [x1, #0xd8]
+	WORD	$0xf9407825	// ldr x5, [x1, #0xf0]
+	WORD	$0xf9408426	// ldr x6, [x1, #0x108]
+	WORD	$0xf9409027	// ldr x7, [x1, #0x120]
+	WORD	$0xf9409c21	// ldr x1, [x1, #0x138]
+	WORD	$0xf9400042	// ldr x2, [x2]
+	WORD	$0x8b030134	// add x20, x9, x3
+	WORD	$0x3dc00003	// ldr q3, [x0]
+	WORD	$0x4f00e5e7	// movi v7.16b, #0xf
+	WORD	$0x3dc00804	// ldr q4, [x0, #0x20]
+	WORD	$0x4f00e5e9	// movi v9.16b, #0xf
+	WORD	$0x3dc04814	// ldr q20, [x0, #0x120]
+	WORD	$0xf1000508	// subs x8, x8, #0x1
+	WORD	$0x91008129	// add x9, x9, #0x20
+	WORD	$0x3dc0300f	// ldr q15, [x0, #0xc0]
+	WORD	$0x3dc1880a	// ldr q10, [x0, #0x620]
+	WORD	$0xad400680	// ldp q0, q1, [x20]
+	WORD	$0x8b030154	// add x20, x10, x3
+	WORD	$0x9100814a	// add x10, x10, #0x20
+	WORD	$0x6f0c042e	// ushr v14.16b, v1.16b, #0x4
+	WORD	$0x4e271c21	// and v1.16b, v1.16b, v7.16b
+	WORD	$0x3dc1a80c	// ldr q12, [x0, #0x6a0]
+	WORD	$0x4e271c06	// and v6.16b, v0.16b, v7.16b
+	WORD	$0x6f0c0405	// ushr v5.16b, v0.16b, #0x4
+	WORD	$0x3d806fe1	// str q1, [sp, #0x1b0]
+	WORD	$0x3dc01807	// ldr q7, [x0, #0x60]
+	WORD	$0x4e060060	// tbl v0.16b, { v3.16b }, v6.16b
+	WORD	$0x4e010063	// tbl v3.16b, { v3.16b }, v1.16b
+	WORD	$0x3dc01001	// ldr q1, [x0, #0x40]
+	WORD	$0x4e050082	// tbl v2.16b, { v4.16b }, v5.16b
+	WORD	$0x4e0e0084	// tbl v4.16b, { v4.16b }, v14.16b
+	WORD	$0x6e201c40	// eor v0.16b, v2.16b, v0.16b
+	WORD	$0x6e231c83	// eor v3.16b, v4.16b, v3.16b
+	WORD	$0x3dc08004	// ldr q4, [x0, #0x200]
+	WORD	$0xad0f07e7	// stp q7, q1, [sp, #0x1e0]
+	WORD	$0x4e060026	// tbl v6.16b, { v1.16b }, v6.16b
+	WORD	$0xad404a81	// ldp q1, q18, [x20]
+	WORD	$0x4e0500e7	// tbl v7.16b, { v7.16b }, v5.16b
+	WORD	$0x3dc02805	// ldr q5, [x0, #0xa0]
+	WORD	$0x8b030174	// add x20, x11, x3
+	WORD	$0x9100816b	// add x11, x11, #0x20
+	WORD	$0x6e261ce6	// eor v6.16b, v7.16b, v6.16b
+	WORD	$0x6f0c0653	// ushr v19.16b, v18.16b, #0x4
+	WORD	$0x4e291e52	// and v18.16b, v18.16b, v9.16b
+	WORD	$0x6f0c0430	// ushr v16.16b, v1.16b, #0x4
+	WORD	$0x4e291c31	// and v17.16b, v1.16b, v9.16b
+	WORD	$0x3dc02001	// ldr q1, [x0, #0x80]
+	WORD	$0x4e1300b9	// tbl v25.16b, { v5.16b }, v19.16b
+	WORD	$0x4e1000bc	// tbl v28.16b, { v5.16b }, v16.16b
+	WORD	$0xad0e4ff2	// stp q18, q19, [sp, #0x1c0]
+	WORD	$0x3dc04013	// ldr q19, [x0, #0x100]
+	WORD	$0x4e110038	// tbl v24.16b, { v1.16b }, v17.16b
+	WORD	$0x4e120021	// tbl v1.16b, { v1.16b }, v18.16b
+	WORD	$0xad404a85	// ldp q5, q18, [x20]
+	WORD	$0x8b030194	// add x20, x12, x3
+	WORD	$0x4e1101f1	// tbl v17.16b, { v15.16b }, v17.16b
+	WORD	$0x9100818c	// add x12, x12, #0x20
+	WORD	$0xce187000	// eor3 v0.16b, v0.16b, v24.16b, v28.16b
+	WORD	$0x3dc0881c	// ldr q28, [x0, #0x220]
+	WORD	$0xce016479	// eor3 v25.16b, v3.16b, v1.16b, v25.16b
+	WORD	$0x6f0c065a	// ushr v26.16b, v18.16b, #0x4
+	WORD	$0x6f0c04b6	// ushr v22.16b, v5.16b, #0x4
+	WORD	$0x4e291cb7	// and v23.16b, v5.16b, v9.16b
+	WORD	$0x4e291e45	// and v5.16b, v18.16b, v9.16b
+	WORD	$0x4e1a029d	// tbl v29.16b, { v20.16b }, v26.16b
+	WORD	$0xad402292	// ldp q18, q8, [x20]
+	WORD	$0x8b0301b4	// add x20, x13, x3
+	WORD	$0x910081ad	// add x13, x13, #0x20
+	WORD	$0x4e17027e	// tbl v30.16b, { v19.16b }, v23.16b
+	WORD	$0xad0c97fa	// stp q26, q5, [sp, #0x190]
+	WORD	$0x4e05027b	// tbl v27.16b, { v19.16b }, v5.16b
+	WORD	$0x3dc06005	// ldr q5, [x0, #0x180]
+	WORD	$0x3dc06813	// ldr q19, [x0, #0x1a0]
+	WORD	$0x4e16029f	// tbl v31.16b, { v20.16b }, v22.16b
+	WORD	$0x6f0c0514	// ushr v20.16b, v8.16b, #0x4
+	WORD	$0x4e291d18	// and v24.16b, v8.16b, v9.16b
+	WORD	$0xce1e7c00	// eor3 v0.16b, v0.16b, v30.16b, v31.16b
+	WORD	$0x3dc1481f	// ldr q31, [x0, #0x520]
+	WORD	$0x6f0c0655	// ushr v21.16b, v18.16b, #0x4
+	WORD	$0x4e291e5a	// and v26.16b, v18.16b, v9.16b
+	WORD	$0x4e1a00a2	// tbl v2.16b, { v5.16b }, v26.16b
+	WORD	$0x4e150272	// tbl v18.16b, { v19.16b }, v21.16b
+	WORD	$0xad0be3f4	// stp q20, q24, [sp, #0x170]
+	WORD	$0x4e1800a5	// tbl v5.16b, { v5.16b }, v24.16b
+	WORD	$0x4e140273	// tbl v19.16b, { v19.16b }, v20.16b
+	WORD	$0xad406294	// ldp q20, q24, [x20]
+	WORD	$0x8b0301d4	// add x20, x14, x3
+	WORD	$0x910081ce	// add x14, x14, #0x20
+	WORD	$0xce024800	// eor3 v0.16b, v0.16b, v2.16b, v18.16b
+	WORD	$0x6f0c0681	// ushr v1.16b, v20.16b, #0x4
+	WORD	$0x4e291e83	// and v3.16b, v20.16b, v9.16b
+	WORD	$0xce1b7734	// eor3 v20.16b, v25.16b, v27.16b, v29.16b
+	WORD	$0x6f0c0719	// ushr v25.16b, v24.16b, #0x4
+	WORD	$0x4e291f18	// and v24.16b, v24.16b, v9.16b
+	WORD	$0x3dc0a01d	// ldr q29, [x0, #0x280]
+	WORD	$0x3dc1681b	// ldr q27, [x0, #0x5a0]
+	WORD	$0x4e030082	// tbl v2.16b, { v4.16b }, v3.16b
+	WORD	$0x4e010392	// tbl v18.16b, { v28.16b }, v1.16b
+	WORD	$0xad0ae7f8	// stp q24, q25, [sp, #0x150]
+	WORD	$0x4e180084	// tbl v4.16b, { v4.16b }, v24.16b
+	WORD	$0x4e190398	// tbl v24.16b, { v28.16b }, v25.16b
+	WORD	$0xad407299	// ldp q25, q28, [x20]
+	WORD	$0xce054e85	// eor3 v5.16b, v20.16b, v5.16b, v19.16b
+	WORD	$0x3dc0a813	// ldr q19, [x0, #0x2a0]
+	WORD	$0x8b0301f4	// add x20, x15, x3
+	WORD	$0x910081ef	// add x15, x15, #0x20
+	WORD	$0xce024812	// eor3 v18.16b, v0.16b, v2.16b, v18.16b
+	WORD	$0xce0460a4	// eor3 v4.16b, v5.16b, v4.16b, v24.16b
+	WORD	$0x6f0c0720	// ushr v0.16b, v25.16b, #0x4
+	WORD	$0x4e291f22	// and v2.16b, v25.16b, v9.16b
+	WORD	$0x4e0203a5	// tbl v5.16b, { v29.16b }, v2.16b
+	WORD	$0x4e000274	// tbl v20.16b, { v19.16b }, v0.16b
+	WORD	$0xce055245	// eor3 v5.16b, v18.16b, v5.16b, v20.16b
+	WORD	$0x3dc03812	// ldr q18, [x0, #0xe0]
+	WORD	$0x3dc05814	// ldr q20, [x0, #0x160]
+	WORD	$0x3d8053f2	// str q18, [sp, #0x140]
+	WORD	$0x4e100250	// tbl v16.16b, { v18.16b }, v16.16b
+	WORD	$0x3dc05012	// ldr q18, [x0, #0x140]
+	WORD	$0xce1140c6	// eor3 v6.16b, v6.16b, v17.16b, v16.16b
+	WORD	$0x3dc07011	// ldr q17, [x0, #0x1c0]
+	WORD	$0x4e160290	// tbl v16.16b, { v20.16b }, v22.16b
+	WORD	$0x4e170247	// tbl v7.16b, { v18.16b }, v23.16b
+	WORD	$0xad084bf4	// stp q20, q18, [sp, #0x100]
+	WORD	$0x3dc07812	// ldr q18, [x0, #0x1e0]
+	WORD	$0x6f0c0794	// ushr v20.16b, v28.16b, #0x4
+	WORD	$0xce0740c6	// eor3 v6.16b, v6.16b, v7.16b, v16.16b
+	WORD	$0x4e291f87	// and v7.16b, v28.16b, v9.16b
+	WORD	$0x4e140270	// tbl v16.16b, { v19.16b }, v20.16b
+	WORD	$0x3dc0c013	// ldr q19, [x0, #0x300]
+	WORD	$0xad0747f2	// stp q18, q17, [sp, #0xe0]
+	WORD	$0xad0953e7	// stp q7, q20, [sp, #0x120]
+	WORD	$0x4e0703a7	// tbl v7.16b, { v29.16b }, v7.16b
+	WORD	$0x4e1a0231	// tbl v17.16b, { v17.16b }, v26.16b
+	WORD	$0x4e150252	// tbl v18.16b, { v18.16b }, v21.16b
+	WORD	$0xce074084	// eor3 v4.16b, v4.16b, v7.16b, v16.16b
+	WORD	$0xad404287	// ldp q7, q16, [x20]
+	WORD	$0x8b030214	// add x20, x16, x3
+	WORD	$0x4f00e5f5	// movi v21.16b, #0xf
+	WORD	$0x3dc1401d	// ldr q29, [x0, #0x500]
+	WORD	$0x3dc1601a	// ldr q26, [x0, #0x580]
+	WORD	$0x91008210	// add x16, x16, #0x20
+	WORD	$0xce1148c6	// eor3 v6.16b, v6.16b, v17.16b, v18.16b
+	WORD	$0x3dc0c811	// ldr q17, [x0, #0x320]
+	WORD	$0x6f0c04f2	// ushr v18.16b, v7.16b, #0x4
+	WORD	$0x4e291ce7	// and v7.16b, v7.16b, v9.16b
+	WORD	$0x4e070274	// tbl v20.16b, { v19.16b }, v7.16b
+	WORD	$0x4e120237	// tbl v23.16b, { v17.16b }, v18.16b
+	WORD	$0xce145ca5	// eor3 v5.16b, v5.16b, v20.16b, v23.16b
+	WORD	$0x3dc09014	// ldr q20, [x0, #0x240]
+	WORD	$0x3d802ff4	// str q20, [sp, #0xb0]
+	WORD	$0x4e030283	// tbl v3.16b, { v20.16b }, v3.16b
+	WORD	$0x3dc09814	// ldr q20, [x0, #0x260]
+	WORD	$0x4e010281	// tbl v1.16b, { v20.16b }, v1.16b
+	WORD	$0x3d802bf4	// str q20, [sp, #0xa0]
+	WORD	$0x6f0c0614	// ushr v20.16b, v16.16b, #0x4
+	WORD	$0xce0304c1	// eor3 v1.16b, v6.16b, v3.16b, v1.16b
+	WORD	$0x4e291e03	// and v3.16b, v16.16b, v9.16b
+	WORD	$0x4e140226	// tbl v6.16b, { v17.16b }, v20.16b
+	WORD	$0x3dc0e011	// ldr q17, [x0, #0x380]
+	WORD	$0xad0653e3	// stp q3, q20, [sp, #0xc0]
+	WORD	$0x4e030263	// tbl v3.16b, { v19.16b }, v3.16b
+	WORD	$0x3dc0e813	// ldr q19, [x0, #0x3a0]
+	WORD	$0xce031883	// eor3 v3.16b, v4.16b, v3.16b, v6.16b
+	WORD	$0xad401a84	// ldp q4, q6, [x20]
+	WORD	$0x8b030234	// add x20, x17, x3
+	WORD	$0x91008231	// add x17, x17, #0x20
+	WORD	$0x6f0c0490	// ushr v16.16b, v4.16b, #0x4
+	WORD	$0x4e291c84	// and v4.16b, v4.16b, v9.16b
+	WORD	$0x4e040234	// tbl v20.16b, { v17.16b }, v4.16b
+	WORD	$0x4e100278	// tbl v24.16b, { v19.16b }, v16.16b
+	WORD	$0xce1460a5	// eor3 v5.16b, v5.16b, v20.16b, v24.16b
+	WORD	$0x3dc0b014	// ldr q20, [x0, #0x2c0]
+	WORD	$0x3d8023f4	// str q20, [sp, #0x80]
+	WORD	$0x4e020282	// tbl v2.16b, { v20.16b }, v2.16b
+	WORD	$0x3dc0b816	// ldr q22, [x0, #0x2e0]
+	WORD	$0x4e0002c0	// tbl v0.16b, { v22.16b }, v0.16b
+	WORD	$0x6f0c04d4	// ushr v20.16b, v6.16b, #0x4
+	WORD	$0xce020020	// eor3 v0.16b, v1.16b, v2.16b, v0.16b
+	WORD	$0x4e291cc1	// and v1.16b, v6.16b, v9.16b
+	WORD	$0x4e140262	// tbl v2.16b, { v19.16b }, v20.16b
+	WORD	$0x3dc10813	// ldr q19, [x0, #0x420]
+	WORD	$0x3d8027f4	// str q20, [sp, #0x90]
+	WORD	$0xad0307f6	// stp q22, q1, [sp, #0x60]
+	WORD	$0x4e010221	// tbl v1.16b, { v17.16b }, v1.16b
+	WORD	$0xce010861	// eor3 v1.16b, v3.16b, v1.16b, v2.16b
+	WORD	$0xad400e82	// ldp q2, q3, [x20]
+	WORD	$0x8b030094	// add x20, x4, x3
+	WORD	$0x91008084	// add x4, x4, #0x20
+	WORD	$0x6f0c0446	// ushr v6.16b, v2.16b, #0x4
+	WORD	$0x4e291c51	// and v17.16b, v2.16b, v9.16b
+	WORD	$0x3dc10002	// ldr q2, [x0, #0x400]
+	WORD	$0x3dc18009	// ldr q9, [x0, #0x600]
+	WORD	$0x4e060278	// tbl v24.16b, { v19.16b }, v6.16b
+	WORD	$0x4e110054	// tbl v20.16b, { v2.16b }, v17.16b
+	WORD	$0xce1460a5	// eor3 v5.16b, v5.16b, v20.16b, v24.16b
+	WORD	$0x3dc0d016	// ldr q22, [x0, #0x340]
+	WORD	$0x4e0702c7	// tbl v7.16b, { v22.16b }, v7.16b
+	WORD	$0x3dc0d814	// ldr q20, [x0, #0x360]
+	WORD	$0x4e120292	// tbl v18.16b, { v20.16b }, v18.16b
+	WORD	$0xce074800	// eor3 v0.16b, v0.16b, v7.16b, v18.16b
+	WORD	$0x4f00e5e7	// movi v7.16b, #0xf
+	WORD	$0x6f0c0472	// ushr v18.16b, v3.16b, #0x4
+	WORD	$0x4e271c63	// and v3.16b, v3.16b, v7.16b
+	WORD	$0xad024bf6	// stp q22, q18, [sp, #0x40]
+	WORD	$0xad010ff4	// stp q20, q3, [sp, #0x20]
+	WORD	$0x4e030042	// tbl v2.16b, { v2.16b }, v3.16b
+	WORD	$0x4e120263	// tbl v3.16b, { v19.16b }, v18.16b
+	WORD	$0x3dc12814	// ldr q20, [x0, #0x4a0]
+	WORD	$0xce020c21	// eor3 v1.16b, v1.16b, v2.16b, v3.16b
+	WORD	$0xad400e82	// ldp q2, q3, [x20]
+	WORD	$0x8b0300b4	// add x20, x5, x3
+	WORD	$0x910080a5	// add x5, x5, #0x20
+	WORD	$0x4e271c53	// and v19.16b, v2.16b, v7.16b
+	WORD	$0x3dc12007	// ldr q7, [x0, #0x480]
+	WORD	$0x6f0c0452	// ushr v18.16b, v2.16b, #0x4
+	WORD	$0x4e120298	// tbl v24.16b, { v20.16b }, v18.16b
+	WORD	$0x4e1300e2	// tbl v2.16b, { v7.16b }, v19.16b
+	WORD	$0xce0260a5	// eor3 v5.16b, v5.16b, v2.16b, v24.16b
+	WORD	$0x3dc0f002	// ldr q2, [x0, #0x3c0]
+	WORD	$0x4e040058	// tbl v24.16b, { v2.16b }, v4.16b
+	WORD	$0x3dc0f804	// ldr q4, [x0, #0x3e0]
+	WORD	$0x4e100090	// tbl v16.16b, { v4.16b }, v16.16b
+	WORD	$0xce184018	// eor3 v24.16b, v0.16b, v24.16b, v16.16b
+	WORD	$0x6f0c0460	// ushr v0.16b, v3.16b, #0x4
+	WORD	$0x4e351c63	// and v3.16b, v3.16b, v21.16b
+	WORD	$0x4e0300e7	// tbl v7.16b, { v7.16b }, v3.16b
+	WORD	$0x4e000290	// tbl v16.16b, { v20.16b }, v0.16b
+	WORD	$0xad0003e2	// stp q2, q0, [sp]
+	WORD	$0x4f00e5e0	// movi v0.16b, #0xf
+	WORD	$0x4f00e5e2	// movi v2.16b, #0xf
+	WORD	$0xce074021	// eor3 v1.16b, v1.16b, v7.16b, v16.16b
+	WORD	$0xad405287	// ldp q7, q20, [x20]
+	WORD	$0x8b0300d4	// add x20, x6, x3
+	WORD	$0x910080c6	// add x6, x6, #0x20
+	WORD	$0x6f0c04f9	// ushr v25.16b, v7.16b, #0x4
+	WORD	$0x4e201cfc	// and v28.16b, v7.16b, v0.16b
+	WORD	$0x4e1c03a7	// tbl v7.16b, { v29.16b }, v28.16b
+	WORD	$0x4e1903f0	// tbl v16.16b, { v31.16b }, v25.16b
+	WORD	$0xce0740b6	// eor3 v22.16b, v5.16b, v7.16b, v16.16b
+	WORD	$0x3dc11007	// ldr q7, [x0, #0x440]
+	WORD	$0x3dc11810	// ldr q16, [x0, #0x460]
+	WORD	$0x4e1100e5	// tbl v5.16b, { v7.16b }, v17.16b
+	WORD	$0x4e060206	// tbl v6.16b, { v16.16b }, v6.16b
+	WORD	$0xce051b11	// eor3 v17.16b, v24.16b, v5.16b, v6.16b
+	WORD	$0x6f0c0685	// ushr v5.16b, v20.16b, #0x4
+	WORD	$0x4e201e86	// and v6.16b, v20.16b, v0.16b
+	WORD	$0x4e0603b4	// tbl v20.16b, { v29.16b }, v6.16b
+	WORD	$0x4e0503f8	// tbl v24.16b, { v31.16b }, v5.16b
+	WORD	$0xce146021	// eor3 v1.16b, v1.16b, v20.16b, v24.16b
+	WORD	$0xad407694	// ldp q20, q29, [x20]
+	WORD	$0x8b0300f4	// add x20, x7, x3
+	WORD	$0x910080e7	// add x7, x7, #0x20
+	WORD	$0x6f0c0695	// ushr v21.16b, v20.16b, #0x4
+	WORD	$0x4e201e94	// and v20.16b, v20.16b, v0.16b
+	WORD	$0x4e140358	// tbl v24.16b, { v26.16b }, v20.16b
+	WORD	$0x4e15037f	// tbl v31.16b, { v27.16b }, v21.16b
+	WORD	$0xce187ed6	// eor3 v22.16b, v22.16b, v24.16b, v31.16b
+	WORD	$0x3dc1301f	// ldr q31, [x0, #0x4c0]
+	WORD	$0x3dc13818	// ldr q24, [x0, #0x4e0]
+	WORD	$0x4e1303f3	// tbl v19.16b, { v31.16b }, v19.16b
+	WORD	$0x4e120312	// tbl v18.16b, { v24.16b }, v18.16b
+	WORD	$0x4e0303e3	// tbl v3.16b, { v31.16b }, v3.16b
+	WORD	$0xce134a33	// eor3 v19.16b, v17.16b, v19.16b, v18.16b
+	WORD	$0x6f0c07b1	// ushr v17.16b, v29.16b, #0x4
+	WORD	$0x4e201fbd	// and v29.16b, v29.16b, v0.16b
+	WORD	$0x4e1d0352	// tbl v18.16b, { v26.16b }, v29.16b
+	WORD	$0x4e11037a	// tbl v26.16b, { v27.16b }, v17.16b
+	WORD	$0xce12683a	// eor3 v26.16b, v1.16b, v18.16b, v26.16b
+	WORD	$0xad406e81	// ldp q1, q27, [x20]
+	WORD	$0x8b030034	// add x20, x1, x3
+	WORD	$0x91008021	// add x1, x1, #0x20
+	WORD	$0x6f0c043e	// ushr v30.16b, v1.16b, #0x4
+	WORD	$0x4e201c28	// and v8.16b, v1.16b, v0.16b
+	WORD	$0x3dc053e0	// ldr q0, [sp, #0x140]
+	WORD	$0x4e080121	// tbl v1.16b, { v9.16b }, v8.16b
+	WORD	$0x4e1e0152	// tbl v18.16b, { v10.16b }, v30.16b
+	WORD	$0xce014ad6	// eor3 v22.16b, v22.16b, v1.16b, v18.16b
+	WORD	$0x3dc15001	// ldr q1, [x0, #0x540]
+	WORD	$0x3dc15812	// ldr q18, [x0, #0x560]
+	WORD	$0x4e1c003c	// tbl v28.16b, { v1.16b }, v28.16b
+	WORD	$0x4e190259	// tbl v25.16b, { v18.16b }, v25.16b
+	WORD	$0x4e060021	// tbl v1.16b, { v1.16b }, v6.16b
+	WORD	$0x4e050245	// tbl v5.16b, { v18.16b }, v5.16b
+	WORD	$0xce1c666b	// eor3 v11.16b, v19.16b, v28.16b, v25.16b
+	WORD	$0x6f0c0779	// ushr v25.16b, v27.16b, #0x4
+	WORD	$0x4e221f7c	// and v28.16b, v27.16b, v2.16b
+	WORD	$0x4e1c0133	// tbl v19.16b, { v9.16b }, v28.16b
+	WORD	$0x4e19015b	// tbl v27.16b, { v10.16b }, v25.16b
+	WORD	$0x3dc19809	// ldr q9, [x0, #0x660]
+	WORD	$0xce136f5a	// eor3 v26.16b, v26.16b, v19.16b, v27.16b
+	WORD	$0x3dc17013	// ldr q19, [x0, #0x5c0]
+	WORD	$0x4e1e013e	// tbl v30.16b, { v9.16b }, v30.16b
+	WORD	$0x4e14027b	// tbl v27.16b, { v19.16b }, v20.16b
+	WORD	$0x3dc17814	// ldr q20, [x0, #0x5e0]
+	WORD	$0x4e150295	// tbl v21.16b, { v20.16b }, v21.16b
+	WORD	$0xce1b5575	// eor3 v21.16b, v11.16b, v27.16b, v21.16b
+	WORD	$0x3dc1901b	// ldr q27, [x0, #0x640]
+	WORD	$0x3dc1a00b	// ldr q11, [x0, #0x680]
+	WORD	$0x4e080368	// tbl v8.16b, { v27.16b }, v8.16b
+	WORD	$0xce087ab5	// eor3 v21.16b, v21.16b, v8.16b, v30.16b
+	WORD	$0xad40229e	// ldp q30, q8, [x20]
+	WORD	$0x8b030054	// add x20, x2, x3
+	WORD	$0x91008042	// add x2, x2, #0x20
+	WORD	$0x6f0c07ca	// ushr v10.16b, v30.16b, #0x4
+	WORD	$0x4e221fde	// and v30.16b, v30.16b, v2.16b
+	WORD	$0x4e1e016d	// tbl v13.16b, { v11.16b }, v30.16b
+	WORD	$0x4e0a0197	// tbl v23.16b, { v12.16b }, v10.16b
+	WORD	$0xce0d5ed6	// eor3 v22.16b, v22.16b, v13.16b, v23.16b
+	WORD	$0x3dc07ff7	// ldr q23, [sp, #0x1f0]
+	WORD	$0x3dc06fed	// ldr q13, [sp, #0x1b0]
+	WORD	$0x4e0d02f7	// tbl v23.16b, { v23.16b }, v13.16b
+	WORD	$0x3dc07bed	// ldr q13, [sp, #0x1e0]
+	WORD	$0x4e0e01ad	// tbl v13.16b, { v13.16b }, v14.16b
+	WORD	$0x3dc073ee	// ldr q14, [sp, #0x1c0]
+	WORD	$0x6e371db7	// eor v23.16b, v13.16b, v23.16b
+	WORD	$0x4e0e01ee	// tbl v14.16b, { v15.16b }, v14.16b
+	WORD	$0x3dc077ef	// ldr q15, [sp, #0x1d0]
+	WORD	$0x4e0f000f	// tbl v15.16b, { v0.16b }, v15.16b
+	WORD	$0xad481be0	// ldp q0, q6, [sp, #0x100]
+	WORD	$0xce0e3ef7	// eor3 v23.16b, v23.16b, v14.16b, v15.16b
+	WORD	$0xad4cb7ee	// ldp q14, q13, [sp, #0x190]
+	WORD	$0x4e0d00cd	// tbl v13.16b, { v6.16b }, v13.16b
+	WORD	$0x4e0e000e	// tbl v14.16b, { v0.16b }, v14.16b
+	WORD	$0xad471be0	// ldp q0, q6, [sp, #0xe0]
+	WORD	$0xce0d3af7	// eor3 v23.16b, v23.16b, v13.16b, v14.16b
+	WORD	$0xad4bb7ee	// ldp q14, q13, [sp, #0x170]
+	WORD	$0x4e0d00cd	// tbl v13.16b, { v6.16b }, v13.16b
+	WORD	$0x4e0e000e	// tbl v14.16b, { v0.16b }, v14.16b
+	WORD	$0xad451be0	// ldp q0, q6, [sp, #0xa0]
+	WORD	$0xce0d3af7	// eor3 v23.16b, v23.16b, v13.16b, v14.16b
+	WORD	$0xad4abbed	// ldp q13, q14, [sp, #0x150]
+	WORD	$0x4e0d00cd	// tbl v13.16b, { v6.16b }, v13.16b
+	WORD	$0x4e0e000e	// tbl v14.16b, { v0.16b }, v14.16b
+	WORD	$0xce0d3af7	// eor3 v23.16b, v23.16b, v13.16b, v14.16b
+	WORD	$0x6f0c050d	// ushr v13.16b, v8.16b, #0x4
+	WORD	$0x4e221d08	// and v8.16b, v8.16b, v2.16b
+	WORD	$0x4e08016b	// tbl v11.16b, { v11.16b }, v8.16b
+	WORD	$0x4e0d018c	// tbl v12.16b, { v12.16b }, v13.16b
+	WORD	$0xad4903e2	// ldp q2, q0, [sp, #0x120]
+	WORD	$0xce0b335a	// eor3 v26.16b, v26.16b, v11.16b, v12.16b
+	WORD	$0x3dc023eb	// ldr q11, [sp, #0x80]
+	WORD	$0x3dc01bec	// ldr q12, [sp, #0x60]
+	WORD	$0x4e02016b	// tbl v11.16b, { v11.16b }, v2.16b
+	WORD	$0x4e00018c	// tbl v12.16b, { v12.16b }, v0.16b
+	WORD	$0xce0b32f7	// eor3 v23.16b, v23.16b, v11.16b, v12.16b
+	WORD	$0xad4603e2	// ldp q2, q0, [sp, #0xc0]
+	WORD	$0x3dc013eb	// ldr q11, [sp, #0x40]
+	WORD	$0x3dc00bec	// ldr q12, [sp, #0x20]
+	WORD	$0x4e02016b	// tbl v11.16b, { v11.16b }, v2.16b
+	WORD	$0x4e00018c	// tbl v12.16b, { v12.16b }, v0.16b
+	WORD	$0x3dc01fe0	// ldr q0, [sp, #0x70]
+	WORD	$0x3dc003e2	// ldr q2, [sp]
+	WORD	$0xce0b32f7	// eor3 v23.16b, v23.16b, v11.16b, v12.16b
+	WORD	$0x4e000042	// tbl v2.16b, { v2.16b }, v0.16b
+	WORD	$0x3dc027e0	// ldr q0, [sp, #0x90]
+	WORD	$0x4e000084	// tbl v4.16b, { v4.16b }, v0.16b
+	WORD	$0x3dc00fe0	// ldr q0, [sp, #0x30]
+	WORD	$0xce0212e2	// eor3 v2.16b, v23.16b, v2.16b, v4.16b
+	WORD	$0x4e0000e4	// tbl v4.16b, { v7.16b }, v0.16b
+	WORD	$0x3dc017e0	// ldr q0, [sp, #0x50]
+	WORD	$0x4e000207	// tbl v7.16b, { v16.16b }, v0.16b
+	WORD	$0x3dc007e0	// ldr q0, [sp, #0x10]
+	WORD	$0xce041c42	// eor3 v2.16b, v2.16b, v4.16b, v7.16b
+	WORD	$0x4e000300	// tbl v0.16b, { v24.16b }, v0.16b
+	WORD	$0xce030040	// eor3 v0.16b, v2.16b, v3.16b, v0.16b
+	WORD	$0x3dc1b002	// ldr q2, [x0, #0x6c0]
+	WORD	$0x3dc1b803	// ldr q3, [x0, #0x6e0]
+	WORD	$0xad006a96	// stp q22, q26, [x20]
+	WORD	$0x8b030274	// add x20, x19, x3
+	WORD	$0x91008273	// add x19, x19, #0x20
+	WORD	$0xce011400	// eor3 v0.16b, v0.16b, v1.16b, v5.16b
+	WORD	$0x4e1d0261	// tbl v1.16b, { v19.16b }, v29.16b
+	WORD	$0x4e110285	// tbl v5.16b, { v20.16b }, v17.16b
+	WORD	$0xce011400	// eor3 v0.16b, v0.16b, v1.16b, v5.16b
+	WORD	$0x4e1c0361	// tbl v1.16b, { v27.16b }, v28.16b
+	WORD	$0x4e190125	// tbl v5.16b, { v9.16b }, v25.16b
+	WORD	$0x4e1e0044	// tbl v4.16b, { v2.16b }, v30.16b
+	WORD	$0x4e0a0067	// tbl v7.16b, { v3.16b }, v10.16b
+	WORD	$0xce011400	// eor3 v0.16b, v0.16b, v1.16b, v5.16b
+	WORD	$0x4e080041	// tbl v1.16b, { v2.16b }, v8.16b
+	WORD	$0x4e0d0062	// tbl v2.16b, { v3.16b }, v13.16b
+	WORD	$0xce041ea4	// eor3 v4.16b, v21.16b, v4.16b, v7.16b
+	WORD	$0xce010800	// eor3 v0.16b, v0.16b, v1.16b, v2.16b
+	WORD	$0xad3f8284	// stp q4, q0, [x20, #-0x10]
+	WORD	$0x54ffd0c1	// b.ne 0x68 <.text+0x68>
+	WORD	$0x910803ff	// add sp, sp, #0x200
+	WORD	$0x6d4323e9	// ldp d9, d8, [sp, #0x30]
+	WORD	$0x6d422beb	// ldp d11, d10, [sp, #0x20]
+	WORD	$0x6d4133ed	// ldp d13, d12, [sp, #0x10]
+	WORD	$0xa9454ff4	// ldp x20, x19, [sp, #0x50]
+	WORD	$0xf94023fd	// ldr x29, [sp, #0x40]
+	WORD	$0x6cc63bef	// ldp d15, d14, [sp], #0x60
+	WORD	$0xd65f03c0	// ret
+
+// func mulNeon_14x2_mlir_u2l(matrix []byte, in [][]byte, out [][]byte, start int, n int)
+// The frame holds the 640 bytes of stack the kernel reaches below the pointer it is
+// entered with. The glue moves the pointer up 656 bytes before the call, so that
+// all of that stack is inside the frame, and 128 more is there for the register
+// save of the prologue and the alignment.
+TEXT ·mulNeon_14x2_mlir_u2l(SB), $1424-88
+	MOVD	matrix_base+0(FP), R0
+	MOVD	in_base+24(FP), R1
+	MOVD	out_base+48(FP), R2
+	MOVD	start+72(FP), R3
+	MOVD	n+80(FP), R4
+	ADD	$656, RSP
+	CALL	·mulNeon_14x2_mlir_u2lKernel(SB)
+	SUB	$656, RSP
+	RET
+
+// The machine code llc wrote for mulNeon_2x3_mlir_u1h of neon.mlir: 220 bytes of code and 0
+// of constant pool, entered with the arguments in R0 to R4 of the Arm procedure call
+// standard, and 0 bytes of stack below the pointer it is entered with.
+TEXT ·mulNeon_2x3_mlir_u1hKernel(SB), NOSPLIT|NOFRAME, $0-0
+	WORD	$0xd344fc88	// lsr x8, x4, #4
+	WORD	$0xb40006a8	// cbz x8, 0xd8 <.text+0xd8>
+	WORD	$0x3dc00000	// ldr q0, [x0]
+	WORD	$0x3dc00801	// ldr q1, [x0, #0x20]
+	WORD	$0x3dc01002	// ldr q2, [x0, #0x40]
+	WORD	$0x4f00e5f3	// movi v19.16b, #0xf
+	WORD	$0x3dc01803	// ldr q3, [x0, #0x60]
+	WORD	$0x3dc02004	// ldr q4, [x0, #0x80]
+	WORD	$0x3dc02805	// ldr q5, [x0, #0xa0]
+	WORD	$0x3dc03006	// ldr q6, [x0, #0xc0]
+	WORD	$0x3dc03807	// ldr q7, [x0, #0xe0]
+	WORD	$0x3dc04010	// ldr q16, [x0, #0x100]
+	WORD	$0x3dc04811	// ldr q17, [x0, #0x120]
+	WORD	$0x3dc05012	// ldr q18, [x0, #0x140]
+	WORD	$0x3dc05814	// ldr q20, [x0, #0x160]
+	WORD	$0xf9400029	// ldr x9, [x1]
+	WORD	$0x8b030129	// add x9, x9, x3
+	WORD	$0xf9400c2a	// ldr x10, [x1, #0x18]
+	WORD	$0xf940004b	// ldr x11, [x2]
+	WORD	$0x8b03014a	// add x10, x10, x3
+	WORD	$0x8b03016b	// add x11, x11, x3
+	WORD	$0xf9400c4c	// ldr x12, [x2, #0x18]
+	WORD	$0x8b03018c	// add x12, x12, x3
+	WORD	$0xf940184d	// ldr x13, [x2, #0x30]
+	WORD	$0x8b0301ad	// add x13, x13, x3
+	WORD	$0x3cc10535	// ldr q21, [x9], #0x10
+	WORD	$0x3cc1055b	// ldr q27, [x10], #0x10
+	WORD	$0xf1000508	// subs x8, x8, #0x1
+	WORD	$0x6f0c06b6	// ushr v22.16b, v21.16b, #0x4
+	WORD	$0x4e331eb5	// and v21.16b, v21.16b, v19.16b
+	WORD	$0x6f0c077c	// ushr v28.16b, v27.16b, #0x4
+	WORD	$0x4e331f7b	// and v27.16b, v27.16b, v19.16b
+	WORD	$0x4e150017	// tbl v23.16b, { v0.16b }, v21.16b
+	WORD	$0x4e160038	// tbl v24.16b, { v1.16b }, v22.16b
+	WORD	$0x4e150059	// tbl v25.16b, { v2.16b }, v21.16b
+	WORD	$0x4e16007a	// tbl v26.16b, { v3.16b }, v22.16b
+	WORD	$0x4e1b00dd	// tbl v29.16b, { v6.16b }, v27.16b
+	WORD	$0x4e1c00fe	// tbl v30.16b, { v7.16b }, v28.16b
+	WORD	$0x4e150095	// tbl v21.16b, { v4.16b }, v21.16b
+	WORD	$0x4e1600b6	// tbl v22.16b, { v5.16b }, v22.16b
+	WORD	$0x6e371f17	// eor v23.16b, v24.16b, v23.16b
+	WORD	$0x4e1b0218	// tbl v24.16b, { v16.16b }, v27.16b
+	WORD	$0x6e391f59	// eor v25.16b, v26.16b, v25.16b
+	WORD	$0x4e1c029a	// tbl v26.16b, { v20.16b }, v28.16b
+	WORD	$0x6e351ed5	// eor v21.16b, v22.16b, v21.16b
+	WORD	$0xce1d7af7	// eor3 v23.16b, v23.16b, v29.16b, v30.16b
+	WORD	$0x4e1c023d	// tbl v29.16b, { v17.16b }, v28.16b
+	WORD	$0xce187738	// eor3 v24.16b, v25.16b, v24.16b, v29.16b
+	WORD	$0x4e1b0259	// tbl v25.16b, { v18.16b }, v27.16b
+	WORD	$0xce196ab5	// eor3 v21.16b, v21.16b, v25.16b, v26.16b
+	WORD	$0x3c810577	// str q23, [x11], #0x10
+	WORD	$0x3c810598	// str q24, [x12], #0x10
+	WORD	$0x3c8105b5	// str q21, [x13], #0x10
+	WORD	$0x54fffc81	// b.ne 0x64 <.text+0x64>
+	WORD	$0xd65f03c0	// ret
+
+// func mulNeon_2x3_mlir_u1h(matrix []byte, in [][]byte, out [][]byte, start int, n int)
+// The frame holds the 0 bytes of stack the kernel reaches, plus 128 more for the
+// return address of the call, the register save of the prologue and the alignment.
+TEXT ·mulNeon_2x3_mlir_u1h(SB), $128-88
+	MOVD	matrix_base+0(FP), R0
+	MOVD	in_base+24(FP), R1
+	MOVD	out_base+48(FP), R2
+	MOVD	start+72(FP), R3
+	MOVD	n+80(FP), R4
+	CALL	·mulNeon_2x3_mlir_u1hKernel(SB)
+	RET
+
+// The machine code llc wrote for mulNeon_2x3_mlir_u2l of neon.mlir: 344 bytes of code and 0
+// of constant pool, entered with the arguments in R0 to R4 of the Arm procedure call
+// standard, and 48 bytes of stack below the pointer it is entered with.
+TEXT ·mulNeon_2x3_mlir_u2lKernel(SB), NOSPLIT|NOFRAME, $0-0
+	WORD	$0xd345fc88	// lsr x8, x4, #5
+	WORD	$0xb4000a88	// cbz x8, 0x154 <.text+0x154>
+	WORD	$0x6dbf23e9	// stp d9, d8, [sp, #-0x10]!
+	WORD	$0xf940002d	// ldr x13, [x1]
+	WORD	$0xf9400c2c	// ldr x12, [x1, #0x18]
+	WORD	$0xf940004b	// ldr x11, [x2]
+	WORD	$0x9100406e	// add x14, x3, #0x10
+	WORD	$0x4f00e5e0	// movi v0.16b, #0xf
+	WORD	$0x8b0e016b	// add x11, x11, x14
+	WORD	$0xf9400c4a	// ldr x10, [x2, #0x18]
+	WORD	$0xf9401849	// ldr x9, [x2, #0x30]
+	WORD	$0x8b0e0129	// add x9, x9, x14
+	WORD	$0x8b0e014a	// add x10, x10, x14
+	WORD	$0x8b0e018c	// add x12, x12, x14
+	WORD	$0x8b0e01ad	// add x13, x13, x14
+	WORD	$0xd503201f	// nop
+	WORD	$0xad7f89a1	// ldp q1, q2, [x13, #-0x10]
+	WORD	$0x3dc00003	// ldr q3, [x0]
+	WORD	$0xf1000508	// subs x8, x8, #0x1
+	WORD	$0x910081ad	// add x13, x13, #0x20
+	WORD	$0x6f0c0453	// ushr v19.16b, v2.16b, #0x4
+	WORD	$0x3dc00804	// ldr q4, [x0, #0x20]
+	WORD	$0x3dc01005	// ldr q5, [x0, #0x40]
+	WORD	$0x3dc01806	// ldr q6, [x0, #0x60]
+	WORD	$0x3dc02007	// ldr q7, [x0, #0x80]
+	WORD	$0x3dc02815	// ldr q21, [x0, #0xa0]
+	WORD	$0xad7fc590	// ldp q16, q17, [x12, #-0x10]
+	WORD	$0x4e201c42	// and v2.16b, v2.16b, v0.16b
+	WORD	$0x3dc03016	// ldr q22, [x0, #0xc0]
+	WORD	$0x3dc03817	// ldr q23, [x0, #0xe0]
+	WORD	$0x3dc04018	// ldr q24, [x0, #0x100]
+	WORD	$0x3dc04819	// ldr q25, [x0, #0x120]
+	WORD	$0x3dc0501a	// ldr q26, [x0, #0x140]
+	WORD	$0x6f0c063b	// ushr v27.16b, v17.16b, #0x4
+	WORD	$0x4e201e31	// and v17.16b, v17.16b, v0.16b
+	WORD	$0x9100818c	// add x12, x12, #0x20
+	WORD	$0x6f0c0432	// ushr v18.16b, v1.16b, #0x4
+	WORD	$0x4e201c21	// and v1.16b, v1.16b, v0.16b
+	WORD	$0x6f0c0614	// ushr v20.16b, v16.16b, #0x4
+	WORD	$0x4e201e10	// and v16.16b, v16.16b, v0.16b
+	WORD	$0x4e01007c	// tbl v28.16b, { v3.16b }, v1.16b
+	WORD	$0x4e12009d	// tbl v29.16b, { v4.16b }, v18.16b
+	WORD	$0x4e020063	// tbl v3.16b, { v3.16b }, v2.16b
+	WORD	$0x4e0100be	// tbl v30.16b, { v5.16b }, v1.16b
+	WORD	$0x4e1200df	// tbl v31.16b, { v6.16b }, v18.16b
+	WORD	$0x4e0200a5	// tbl v5.16b, { v5.16b }, v2.16b
+	WORD	$0x4e0100e1	// tbl v1.16b, { v7.16b }, v1.16b
+	WORD	$0x4e1202b2	// tbl v18.16b, { v21.16b }, v18.16b
+	WORD	$0x4e0200e2	// tbl v2.16b, { v7.16b }, v2.16b
+	WORD	$0x4e1302a7	// tbl v7.16b, { v21.16b }, v19.16b
+	WORD	$0x3dc05815	// ldr q21, [x0, #0x160]
+	WORD	$0x4e130084	// tbl v4.16b, { v4.16b }, v19.16b
+	WORD	$0x4e1300c6	// tbl v6.16b, { v6.16b }, v19.16b
+	WORD	$0x4e1002d3	// tbl v19.16b, { v22.16b }, v16.16b
+	WORD	$0x4e1402e8	// tbl v8.16b, { v23.16b }, v20.16b
+	WORD	$0x4e1102d6	// tbl v22.16b, { v22.16b }, v17.16b
+	WORD	$0x4e1b02f7	// tbl v23.16b, { v23.16b }, v27.16b
+	WORD	$0x4e100309	// tbl v9.16b, { v24.16b }, v16.16b
+	WORD	$0x4e110318	// tbl v24.16b, { v24.16b }, v17.16b
+	WORD	$0x4e100350	// tbl v16.16b, { v26.16b }, v16.16b
+	WORD	$0x4e110351	// tbl v17.16b, { v26.16b }, v17.16b
+	WORD	$0x4e14033a	// tbl v26.16b, { v25.16b }, v20.16b
+	WORD	$0x4e1b0339	// tbl v25.16b, { v25.16b }, v27.16b
+	WORD	$0x6e231c83	// eor v3.16b, v4.16b, v3.16b
+	WORD	$0x6e3e1fe4	// eor v4.16b, v31.16b, v30.16b
+	WORD	$0x6e251cc5	// eor v5.16b, v6.16b, v5.16b
+	WORD	$0x6e211e41	// eor v1.16b, v18.16b, v1.16b
+	WORD	$0x6e221ce2	// eor v2.16b, v7.16b, v2.16b
+	WORD	$0xce165c63	// eor3 v3.16b, v3.16b, v22.16b, v23.16b
+	WORD	$0xce096884	// eor3 v4.16b, v4.16b, v9.16b, v26.16b
+	WORD	$0xce1864a5	// eor3 v5.16b, v5.16b, v24.16b, v25.16b
+	WORD	$0x4e1402b4	// tbl v20.16b, { v21.16b }, v20.16b
+	WORD	$0x4e1b02b5	// tbl v21.16b, { v21.16b }, v27.16b
+	WORD	$0x6e3c1fbb	// eor v27.16b, v29.16b, v28.16b
+	WORD	$0xce132366	// eor3 v6.16b, v27.16b, v19.16b, v8.16b
+	WORD	$0xce105021	// eor3 v1.16b, v1.16b, v16.16b, v20.16b
+	WORD	$0xce115442	// eor3 v2.16b, v2.16b, v17.16b, v21.16b
+	WORD	$0xad3f8d66	// stp q6, q3, [x11, #-0x10]
+	WORD	$0x9100816b	// add x11, x11, #0x20
+	WORD	$0xad3f9544	// stp q4, q5, [x10, #-0x10]
+	WORD	$0xad3f8921	// stp q1, q2, [x9, #-0x10]
+	WORD	$0x91008129	// add x9, x9, #0x20
+	WORD	$0x9100814a	// add x10, x10, #0x20
+	WORD	$0x54fff7a1	// b.ne 0x40 <.text+0x40>
+	WORD	$0x6cc123e9	// ldp d9, d8, [sp], #0x10
+	WORD	$0xd65f03c0	// ret
+
+// func mulNeon_2x3_mlir_u2l(matrix []byte, in [][]byte, out [][]byte, start int, n int)
+// The frame holds the 48 bytes of stack the kernel reaches below the pointer it is
+// entered with. The glue moves the pointer up 64 bytes before the call, so that
+// all of that stack is inside the frame, and 128 more is there for the register
+// save of the prologue and the alignment.
+TEXT ·mulNeon_2x3_mlir_u2l(SB), $240-88
+	MOVD	matrix_base+0(FP), R0
+	MOVD	in_base+24(FP), R1
+	MOVD	out_base+48(FP), R2
+	MOVD	start+72(FP), R3
+	MOVD	n+80(FP), R4
+	ADD	$64, RSP
+	CALL	·mulNeon_2x3_mlir_u2lKernel(SB)
+	SUB	$64, RSP
+	RET
+
+// The machine code llc wrote for mulNeon_3x3_mlir_u1h of neon.mlir: 340 bytes of code and 0
+// of constant pool, entered with the arguments in R0 to R4 of the Arm procedure call
+// standard, and 64 bytes of stack below the pointer it is entered with.
+TEXT ·mulNeon_3x3_mlir_u1hKernel(SB), NOSPLIT|NOFRAME, $0-0
+	WORD	$0xd344fc88	// lsr x8, x4, #4
+	WORD	$0xb4000a68	// cbz x8, 0x150 <.text+0x150>
+	WORD	$0xfc1d0fec	// str d12, [sp, #-0x30]!
+	WORD	$0x3dc00000	// ldr q0, [x0]
+	WORD	$0x3dc00801	// ldr q1, [x0, #0x20]
+	WORD	$0x3dc01002	// ldr q2, [x0, #0x40]
+	WORD	$0x4f00e5f9	// movi v25.16b, #0xf
+	WORD	$0x6d012beb	// stp d11, d10, [sp, #0x10]
+	WORD	$0x6d0223e9	// stp d9, d8, [sp, #0x20]
+	WORD	$0x3dc01803	// ldr q3, [x0, #0x60]
+	WORD	$0x3dc02004	// ldr q4, [x0, #0x80]
+	WORD	$0x3dc02805	// ldr q5, [x0, #0xa0]
+	WORD	$0x3dc03006	// ldr q6, [x0, #0xc0]
+	WORD	$0x3dc03807	// ldr q7, [x0, #0xe0]
+	WORD	$0x3dc04010	// ldr q16, [x0, #0x100]
+	WORD	$0x3dc04811	// ldr q17, [x0, #0x120]
+	WORD	$0x3dc05012	// ldr q18, [x0, #0x140]
+	WORD	$0x3dc05813	// ldr q19, [x0, #0x160]
+	WORD	$0x3dc06014	// ldr q20, [x0, #0x180]
+	WORD	$0x3dc06815	// ldr q21, [x0, #0x1a0]
+	WORD	$0x3dc07016	// ldr q22, [x0, #0x1c0]
+	WORD	$0x3dc07817	// ldr q23, [x0, #0x1e0]
+	WORD	$0x3dc08018	// ldr q24, [x0, #0x200]
+	WORD	$0x3dc0881a	// ldr q26, [x0, #0x220]
+	WORD	$0xf9400029	// ldr x9, [x1]
+	WORD	$0x8b030129	// add x9, x9, x3
+	WORD	$0xf9400c2a	// ldr x10, [x1, #0x18]
+	WORD	$0x8b03014a	// add x10, x10, x3
+	WORD	$0xf940182b	// ldr x11, [x1, #0x30]
+	WORD	$0x8b03016b	// add x11, x11, x3
+	WORD	$0xf940004c	// ldr x12, [x2]
+	WORD	$0x8b03018c	// add x12, x12, x3
+	WORD	$0xf9400c4d	// ldr x13, [x2, #0x18]
+	WORD	$0x8b0301ad	// add x13, x13, x3
+	WORD	$0xf940184e	// ldr x14, [x2, #0x30]
+	WORD	$0x8b0301ce	// add x14, x14, x3
+	WORD	$0xd503201f	// nop
+	WORD	$0xd503201f	// nop
+	WORD	$0xd503201f	// nop
+	WORD	$0xd503201f	// nop
+	WORD	$0x3cc1053b	// ldr q27, [x9], #0x10
+	WORD	$0x3cc10548	// ldr q8, [x10], #0x10
+	WORD	$0x3cc1056c	// ldr q12, [x11], #0x10
+	WORD	$0xf1000508	// subs x8, x8, #0x1
+	WORD	$0x6f0c077c	// ushr v28.16b, v27.16b, #0x4
+	WORD	$0x4e391f7b	// and v27.16b, v27.16b, v25.16b
+	WORD	$0x6f0c0509	// ushr v9.16b, v8.16b, #0x4
+	WORD	$0x4e391d08	// and v8.16b, v8.16b, v25.16b
+	WORD	$0x4e1b001d	// tbl v29.16b, { v0.16b }, v27.16b
+	WORD	$0x4e1c003e	// tbl v30.16b, { v1.16b }, v28.16b
+	WORD	$0x4e0800ca	// tbl v10.16b, { v6.16b }, v8.16b
+	WORD	$0x4e0900eb	// tbl v11.16b, { v7.16b }, v9.16b
+	WORD	$0x4e1b005f	// tbl v31.16b, { v2.16b }, v27.16b
+	WORD	$0x4e1b009b	// tbl v27.16b, { v4.16b }, v27.16b
+	WORD	$0x6e3d1fdd	// eor v29.16b, v30.16b, v29.16b
+	WORD	$0x6f0c059e	// ushr v30.16b, v12.16b, #0x4
+	WORD	$0x4e391d8c	// and v12.16b, v12.16b, v25.16b
+	WORD	$0xce0a2fbd	// eor3 v29.16b, v29.16b, v10.16b, v11.16b
+	WORD	$0x4e0c028a	// tbl v10.16b, { v20.16b }, v12.16b
+	WORD	$0x4e1e02ab	// tbl v11.16b, { v21.16b }, v30.16b
+	WORD	$0xce0a2fbd	// eor3 v29.16b, v29.16b, v10.16b, v11.16b
+	WORD	$0x4e1c006a	// tbl v10.16b, { v3.16b }, v28.16b
+	WORD	$0x4e1c00bc	// tbl v28.16b, { v5.16b }, v28.16b
+	WORD	$0x4e08020b	// tbl v11.16b, { v16.16b }, v8.16b
+	WORD	$0x6e3f1d5f	// eor v31.16b, v10.16b, v31.16b
+	WORD	$0x4e09022a	// tbl v10.16b, { v17.16b }, v9.16b
+	WORD	$0x6e3b1f9b	// eor v27.16b, v28.16b, v27.16b
+	WORD	$0x4e08025c	// tbl v28.16b, { v18.16b }, v8.16b
+	WORD	$0x4e090268	// tbl v8.16b, { v19.16b }, v9.16b
+	WORD	$0x3c81059d	// str q29, [x12], #0x10
+	WORD	$0x4e1e035d	// tbl v29.16b, { v26.16b }, v30.16b
+	WORD	$0xce0b2bff	// eor3 v31.16b, v31.16b, v11.16b, v10.16b
+	WORD	$0x4e0c02ca	// tbl v10.16b, { v22.16b }, v12.16b
+	WORD	$0x4e1e02eb	// tbl v11.16b, { v23.16b }, v30.16b
+	WORD	$0xce1c237b	// eor3 v27.16b, v27.16b, v28.16b, v8.16b
+	WORD	$0x4e0c031c	// tbl v28.16b, { v24.16b }, v12.16b
+	WORD	$0xce0a2fff	// eor3 v31.16b, v31.16b, v10.16b, v11.16b
+	WORD	$0xce1c777b	// eor3 v27.16b, v27.16b, v28.16b, v29.16b
+	WORD	$0x3c8105bf	// str q31, [x13], #0x10
+	WORD	$0x3c8105db	// str q27, [x14], #0x10
+	WORD	$0x54fffb01	// b.ne 0xa0 <.text+0xa0>
+	WORD	$0x6d4223e9	// ldp d9, d8, [sp, #0x20]
+	WORD	$0x6d412beb	// ldp d11, d10, [sp, #0x10]
+	WORD	$0xfc4307ec	// ldr d12, [sp], #0x30
+	WORD	$0xd65f03c0	// ret
+
+// func mulNeon_3x3_mlir_u1h(matrix []byte, in [][]byte, out [][]byte, start int, n int)
+// The frame holds the 64 bytes of stack the kernel reaches below the pointer it is
+// entered with. The glue moves the pointer up 80 bytes before the call, so that
+// all of that stack is inside the frame, and 128 more is there for the register
+// save of the prologue and the alignment.
+TEXT ·mulNeon_3x3_mlir_u1h(SB), $272-88
+	MOVD	matrix_base+0(FP), R0
+	MOVD	in_base+24(FP), R1
+	MOVD	out_base+48(FP), R2
+	MOVD	start+72(FP), R3
+	MOVD	n+80(FP), R4
+	ADD	$80, RSP
+	CALL	·mulNeon_3x3_mlir_u1hKernel(SB)
+	SUB	$80, RSP
+	RET
+
+// The machine code llc wrote for mulNeon_3x3_mlir_u2l of neon.mlir: 508 bytes of code and 0
+// of constant pool, entered with the arguments in R0 to R4 of the Arm procedure call
+// standard, and 96 bytes of stack below the pointer it is entered with.
+TEXT ·mulNeon_3x3_mlir_u2lKernel(SB), NOSPLIT|NOFRAME, $0-0
+	WORD	$0xd345fc88	// lsr x8, x4, #5
+	WORD	$0xb4000fa8	// cbz x8, 0x1f8 <.text+0x1f8>
+	WORD	$0x6dbc3bef	// stp d15, d14, [sp, #-0x40]!
+	WORD	$0xf940002e	// ldr x14, [x1]
+	WORD	$0xf9400c2d	// ldr x13, [x1, #0x18]
+	WORD	$0xf940182c	// ldr x12, [x1, #0x30]
+	WORD	$0x9100406f	// add x15, x3, #0x10
+	WORD	$0x4f00e5e0	// movi v0.16b, #0xf
+	WORD	$0x6d0133ed	// stp d13, d12, [sp, #0x10]
+	WORD	$0x6d022beb	// stp d11, d10, [sp, #0x20]
+	WORD	$0x8b0f018c	// add x12, x12, x15
+	WORD	$0xf940004b	// ldr x11, [x2]
+	WORD	$0xf9400c4a	// ldr x10, [x2, #0x18]
+	WORD	$0xf9401849	// ldr x9, [x2, #0x30]
+	WORD	$0x8b0f0129	// add x9, x9, x15
+	WORD	$0x8b0f014a	// add x10, x10, x15
+	WORD	$0x8b0f016b	// add x11, x11, x15
+	WORD	$0x8b0f01ad	// add x13, x13, x15
+	WORD	$0x8b0f01ce	// add x14, x14, x15
+	WORD	$0x6d0323e9	// stp d9, d8, [sp, #0x30]
+	WORD	$0xd503201f	// nop
+	WORD	$0xd503201f	// nop
+	WORD	$0xd503201f	// nop
+	WORD	$0xd503201f	// nop
+	WORD	$0xad7f89c1	// ldp q1, q2, [x14, #-0x10]
+	WORD	$0x3dc00007	// ldr q7, [x0]
+	WORD	$0xf1000508	// subs x8, x8, #0x1
+	WORD	$0x910081ce	// add x14, x14, #0x20
+	WORD	$0x6f0c0444	// ushr v4.16b, v2.16b, #0x4
+	WORD	$0x4e201c45	// and v5.16b, v2.16b, v0.16b
+	WORD	$0x3dc00810	// ldr q16, [x0, #0x20]
+	WORD	$0x3dc01012	// ldr q18, [x0, #0x40]
+	WORD	$0xad7f99a2	// ldp q2, q6, [x13, #-0x10]
+	WORD	$0x3dc01813	// ldr q19, [x0, #0x60]
+	WORD	$0x3dc02016	// ldr q22, [x0, #0x80]
+	WORD	$0x3dc02818	// ldr q24, [x0, #0xa0]
+	WORD	$0x3dc0301b	// ldr q27, [x0, #0xc0]
+	WORD	$0x3dc0381c	// ldr q28, [x0, #0xe0]
+	WORD	$0x3dc0401e	// ldr q30, [x0, #0x100]
+	WORD	$0x3dc04808	// ldr q8, [x0, #0x120]
+	WORD	$0x3dc05009	// ldr q9, [x0, #0x140]
+	WORD	$0x910081ad	// add x13, x13, #0x20
+	WORD	$0x6f0c0423	// ushr v3.16b, v1.16b, #0x4
+	WORD	$0x3dc0580a	// ldr q10, [x0, #0x160]
+	WORD	$0x4e201c21	// and v1.16b, v1.16b, v0.16b
+	WORD	$0xad7fb18b	// ldp q11, q12, [x12, #-0x10]
+	WORD	$0x3dc0600d	// ldr q13, [x0, #0x180]
+	WORD	$0x3dc0680e	// ldr q14, [x0, #0x1a0]
+	WORD	$0x4e040211	// tbl v17.16b, { v16.16b }, v4.16b
+	WORD	$0x4e040275	// tbl v21.16b, { v19.16b }, v4.16b
+	WORD	$0x9100818c	// add x12, x12, #0x20
+	WORD	$0x6f0c04dd	// ushr v29.16b, v6.16b, #0x4
+	WORD	$0x4e201cdf	// and v31.16b, v6.16b, v0.16b
+	WORD	$0x4e030206	// tbl v6.16b, { v16.16b }, v3.16b
+	WORD	$0x4e010250	// tbl v16.16b, { v18.16b }, v1.16b
+	WORD	$0x4e030274	// tbl v20.16b, { v19.16b }, v3.16b
+	WORD	$0x4e050252	// tbl v18.16b, { v18.16b }, v5.16b
+	WORD	$0x4e0102d3	// tbl v19.16b, { v22.16b }, v1.16b
+	WORD	$0x4e03031a	// tbl v26.16b, { v24.16b }, v3.16b
+	WORD	$0x4e0502d6	// tbl v22.16b, { v22.16b }, v5.16b
+	WORD	$0x4e040318	// tbl v24.16b, { v24.16b }, v4.16b
+	WORD	$0x6f0c0459	// ushr v25.16b, v2.16b, #0x4
+	WORD	$0x4e201c57	// and v23.16b, v2.16b, v0.16b
+	WORD	$0x4e0100e2	// tbl v2.16b, { v7.16b }, v1.16b
+	WORD	$0x4e0500e7	// tbl v7.16b, { v7.16b }, v5.16b
+	WORD	$0x4e1f0364	// tbl v4.16b, { v27.16b }, v31.16b
+	WORD	$0x4e1d0385	// tbl v5.16b, { v28.16b }, v29.16b
+	WORD	$0x6e301e90	// eor v16.16b, v20.16b, v16.16b
+	WORD	$0x6f0c0594	// ushr v20.16b, v12.16b, #0x4
+	WORD	$0x4e201d8c	// and v12.16b, v12.16b, v0.16b
+	WORD	$0x6e321eb2	// eor v18.16b, v21.16b, v18.16b
+	WORD	$0x6e331f53	// eor v19.16b, v26.16b, v19.16b
+	WORD	$0x6e361f15	// eor v21.16b, v24.16b, v22.16b
+	WORD	$0x4e170361	// tbl v1.16b, { v27.16b }, v23.16b
+	WORD	$0x4e190383	// tbl v3.16b, { v28.16b }, v25.16b
+	WORD	$0x4e1703db	// tbl v27.16b, { v30.16b }, v23.16b
+	WORD	$0x4e1f03dc	// tbl v28.16b, { v30.16b }, v31.16b
+	WORD	$0x4e17013e	// tbl v30.16b, { v9.16b }, v23.16b
+	WORD	$0x4e1f0137	// tbl v23.16b, { v9.16b }, v31.16b
+	WORD	$0x3dc0701f	// ldr q31, [x0, #0x1c0]
+	WORD	$0x3dc07809	// ldr q9, [x0, #0x1e0]
+	WORD	$0x4e19010f	// tbl v15.16b, { v8.16b }, v25.16b
+	WORD	$0x4e1d0108	// tbl v8.16b, { v8.16b }, v29.16b
+	WORD	$0x4e190159	// tbl v25.16b, { v10.16b }, v25.16b
+	WORD	$0x4e1d015d	// tbl v29.16b, { v10.16b }, v29.16b
+	WORD	$0x3dc0800a	// ldr q10, [x0, #0x200]
+	WORD	$0x6e221cc2	// eor v2.16b, v6.16b, v2.16b
+	WORD	$0x3dc08806	// ldr q6, [x0, #0x220]
+	WORD	$0x6e271e27	// eor v7.16b, v17.16b, v7.16b
+	WORD	$0x6f0c0571	// ushr v17.16b, v11.16b, #0x4
+	WORD	$0x4e201d6b	// and v11.16b, v11.16b, v0.16b
+	WORD	$0x4e0c01ba	// tbl v26.16b, { v13.16b }, v12.16b
+	WORD	$0x4e0b01b6	// tbl v22.16b, { v13.16b }, v11.16b
+	WORD	$0x4e1101d8	// tbl v24.16b, { v14.16b }, v17.16b
+	WORD	$0x4e1401cd	// tbl v13.16b, { v14.16b }, v20.16b
+	WORD	$0xce010c41	// eor3 v1.16b, v2.16b, v1.16b, v3.16b
+	WORD	$0xce0414e2	// eor3 v2.16b, v7.16b, v4.16b, v5.16b
+	WORD	$0xce1b3e03	// eor3 v3.16b, v16.16b, v27.16b, v15.16b
+	WORD	$0xce1c2244	// eor3 v4.16b, v18.16b, v28.16b, v8.16b
+	WORD	$0xce1e6665	// eor3 v5.16b, v19.16b, v30.16b, v25.16b
+	WORD	$0xce1776a7	// eor3 v7.16b, v21.16b, v23.16b, v29.16b
+	WORD	$0xce166021	// eor3 v1.16b, v1.16b, v22.16b, v24.16b
+	WORD	$0xce1a3442	// eor3 v2.16b, v2.16b, v26.16b, v13.16b
+	WORD	$0x4e0b03ee	// tbl v14.16b, { v31.16b }, v11.16b
+	WORD	$0x4e0c03ff	// tbl v31.16b, { v31.16b }, v12.16b
+	WORD	$0x4e0b014b	// tbl v11.16b, { v10.16b }, v11.16b
+	WORD	$0x4e0c014a	// tbl v10.16b, { v10.16b }, v12.16b
+	WORD	$0x4e11012c	// tbl v12.16b, { v9.16b }, v17.16b
+	WORD	$0x4e140129	// tbl v9.16b, { v9.16b }, v20.16b
+	WORD	$0x4e1100d1	// tbl v17.16b, { v6.16b }, v17.16b
+	WORD	$0x4e1400c6	// tbl v6.16b, { v6.16b }, v20.16b
+	WORD	$0xad3f8961	// stp q1, q2, [x11, #-0x10]
+	WORD	$0x9100816b	// add x11, x11, #0x20
+	WORD	$0xce0e3063	// eor3 v3.16b, v3.16b, v14.16b, v12.16b
+	WORD	$0xce1f2484	// eor3 v4.16b, v4.16b, v31.16b, v9.16b
+	WORD	$0xce0b44a5	// eor3 v5.16b, v5.16b, v11.16b, v17.16b
+	WORD	$0xce0a18e1	// eor3 v1.16b, v7.16b, v10.16b, v6.16b
+	WORD	$0xad3f9143	// stp q3, q4, [x10, #-0x10]
+	WORD	$0xad3f8525	// stp q5, q1, [x9, #-0x10]
+	WORD	$0x91008129	// add x9, x9, #0x20
+	WORD	$0x9100814a	// add x10, x10, #0x20
+	WORD	$0x54fff3e1	// b.ne 0x60 <.text+0x60>
+	WORD	$0x6d4323e9	// ldp d9, d8, [sp, #0x30]
+	WORD	$0x6d422beb	// ldp d11, d10, [sp, #0x20]
+	WORD	$0x6d4133ed	// ldp d13, d12, [sp, #0x10]
+	WORD	$0x6cc43bef	// ldp d15, d14, [sp], #0x40
+	WORD	$0xd65f03c0	// ret
+
+// func mulNeon_3x3_mlir_u2l(matrix []byte, in [][]byte, out [][]byte, start int, n int)
+// The frame holds the 96 bytes of stack the kernel reaches below the pointer it is
+// entered with. The glue moves the pointer up 112 bytes before the call, so that
+// all of that stack is inside the frame, and 128 more is there for the register
+// save of the prologue and the alignment.
+TEXT ·mulNeon_3x3_mlir_u2l(SB), $336-88
+	MOVD	matrix_base+0(FP), R0
+	MOVD	in_base+24(FP), R1
+	MOVD	out_base+48(FP), R2
+	MOVD	start+72(FP), R3
+	MOVD	n+80(FP), R4
+	ADD	$112, RSP
+	CALL	·mulNeon_3x3_mlir_u2lKernel(SB)
+	SUB	$112, RSP
+	RET
+
+// The machine code llc wrote for mulNeon_11x3_mlir_u1l of neon.mlir: 968 bytes of code and 0
+// of constant pool, entered with the arguments in R0 to R4 of the Arm procedure call
+// standard, and 64 bytes of stack below the pointer it is entered with.
+TEXT ·mulNeon_11x3_mlir_u1lKernel(SB), NOSPLIT|NOFRAME, $0-0
+	WORD	$0xd344fc88	// lsr x8, x4, #4
+	WORD	$0xb4001e08	// cbz x8, 0x3c4 <.text+0x3c4>
+	WORD	$0x6dbe2beb	// stp d11, d10, [sp, #-0x20]!
+	WORD	$0xf940002a	// ldr x10, [x1]
+	WORD	$0xf9400c2b	// ldr x11, [x1, #0x18]
+	WORD	$0xf940182c	// ldr x12, [x1, #0x30]
+	WORD	$0x4f00e5e0	// movi v0.16b, #0xf
+	WORD	$0x6d0123e9	// stp d9, d8, [sp, #0x10]
+	WORD	$0xaa1f03e9	// mov x9, xzr
+	WORD	$0x8b03014a	// add x10, x10, x3
+	WORD	$0xf940242d	// ldr x13, [x1, #0x48]
+	WORD	$0xf940302e	// ldr x14, [x1, #0x60]
+	WORD	$0xf9403c2f	// ldr x15, [x1, #0x78]
+	WORD	$0xf9404830	// ldr x16, [x1, #0x90]
+	WORD	$0xf9405431	// ldr x17, [x1, #0xa8]
+	WORD	$0xf9406024	// ldr x4, [x1, #0xc0]
+	WORD	$0xf9406c25	// ldr x5, [x1, #0xd8]
+	WORD	$0xf9407821	// ldr x1, [x1, #0xf0]
+	WORD	$0xf9400046	// ldr x6, [x2]
+	WORD	$0xf9400c47	// ldr x7, [x2, #0x18]
+	WORD	$0xf9401842	// ldr x2, [x2, #0x30]
+	WORD	$0x8b03016b	// add x11, x11, x3
+	WORD	$0x8b03018c	// add x12, x12, x3
+	WORD	$0x8b0301ad	// add x13, x13, x3
+	WORD	$0x8b0301ce	// add x14, x14, x3
+	WORD	$0x8b0301ef	// add x15, x15, x3
+	WORD	$0x8b030210	// add x16, x16, x3
+	WORD	$0x8b030231	// add x17, x17, x3
+	WORD	$0x8b030084	// add x4, x4, x3
+	WORD	$0x8b0300a5	// add x5, x5, x3
+	WORD	$0x8b030021	// add x1, x1, x3
+	WORD	$0x8b0300c6	// add x6, x6, x3
+	WORD	$0x8b0300e7	// add x7, x7, x3
+	WORD	$0x8b030042	// add x2, x2, x3
+	WORD	$0xd37ced23	// lsl x3, x9, #4
+	WORD	$0x3dc00804	// ldr q4, [x0, #0x20]
+	WORD	$0x3dc00003	// ldr q3, [x0]
+	WORD	$0x3dc03806	// ldr q6, [x0, #0xe0]
+	WORD	$0x91000529	// add x9, x9, #0x1
+	WORD	$0xeb09011f	// cmp x8, x9
+	WORD	$0x3ce36942	// ldr q2, [x10, x3]
+	WORD	$0x3ce36987	// ldr q7, [x12, x3]
+	WORD	$0x3dc06010	// ldr q16, [x0, #0x180]
+	WORD	$0x6f0c0441	// ushr v1.16b, v2.16b, #0x4
+	WORD	$0x4e201c42	// and v2.16b, v2.16b, v0.16b
+	WORD	$0x3dc03005	// ldr q5, [x0, #0xc0]
+	WORD	$0x3dc09012	// ldr q18, [x0, #0x240]
+	WORD	$0x3dc06811	// ldr q17, [x0, #0x1a0]
+	WORD	$0x3dc09813	// ldr q19, [x0, #0x260]
+	WORD	$0x3dc0c814	// ldr q20, [x0, #0x320]
+	WORD	$0x3ce36a0a	// ldr q10, [x16, x3]
+	WORD	$0x3dc1200b	// ldr q11, [x0, #0x480]
+	WORD	$0x3dc0f008	// ldr q8, [x0, #0x3c0]
+	WORD	$0x3dc0f809	// ldr q9, [x0, #0x3e0]
+	WORD	$0x3dc01015	// ldr q21, [x0, #0x40]
+	WORD	$0x4e010097	// tbl v23.16b, { v4.16b }, v1.16b
+	WORD	$0x3ce36964	// ldr q4, [x11, x3]
+	WORD	$0x4e020076	// tbl v22.16b, { v3.16b }, v2.16b
+	WORD	$0x4e0202b5	// tbl v21.16b, { v21.16b }, v2.16b
+	WORD	$0x6e361ef6	// eor v22.16b, v23.16b, v22.16b
+	WORD	$0x4e201d57	// and v23.16b, v10.16b, v0.16b
+	WORD	$0x6f0c0483	// ushr v3.16b, v4.16b, #0x4
+	WORD	$0x4e201c84	// and v4.16b, v4.16b, v0.16b
+	WORD	$0x4e0300da	// tbl v26.16b, { v6.16b }, v3.16b
+	WORD	$0x4e201ce6	// and v6.16b, v7.16b, v0.16b
+	WORD	$0x4e0400b8	// tbl v24.16b, { v5.16b }, v4.16b
+	WORD	$0x6f0c04e5	// ushr v5.16b, v7.16b, #0x4
+	WORD	$0x4e060219	// tbl v25.16b, { v16.16b }, v6.16b
+	WORD	$0x3ce369b0	// ldr q16, [x13, x3]
+	WORD	$0xce186ad8	// eor3 v24.16b, v22.16b, v24.16b, v26.16b
+	WORD	$0x3dc1281a	// ldr q26, [x0, #0x4a0]
+	WORD	$0x4e05023c	// tbl v28.16b, { v17.16b }, v5.16b
+	WORD	$0x6f0c0556	// ushr v22.16b, v10.16b, #0x4
+	WORD	$0x4e17016a	// tbl v10.16b, { v11.16b }, v23.16b
+	WORD	$0xce197318	// eor3 v24.16b, v24.16b, v25.16b, v28.16b
+	WORD	$0x3ce36a39	// ldr q25, [x17, x3]
+	WORD	$0x3dc1581c	// ldr q28, [x0, #0x560]
+	WORD	$0x6f0c0607	// ushr v7.16b, v16.16b, #0x4
+	WORD	$0x4e201e10	// and v16.16b, v16.16b, v0.16b
+	WORD	$0x4e16034b	// tbl v11.16b, { v26.16b }, v22.16b
+	WORD	$0x3dc1501a	// ldr q26, [x0, #0x540]
+	WORD	$0x4e10025b	// tbl v27.16b, { v18.16b }, v16.16b
+	WORD	$0x3ce369d2	// ldr q18, [x14, x3]
+	WORD	$0x4e07027d	// tbl v29.16b, { v19.16b }, v7.16b
+	WORD	$0x3dc0c013	// ldr q19, [x0, #0x300]
+	WORD	$0xce1b771b	// eor3 v27.16b, v24.16b, v27.16b, v29.16b
+	WORD	$0x6f0c0738	// ushr v24.16b, v25.16b, #0x4
+	WORD	$0x4e201f39	// and v25.16b, v25.16b, v0.16b
+	WORD	$0x4e19035d	// tbl v29.16b, { v26.16b }, v25.16b
+	WORD	$0x4e18039c	// tbl v28.16b, { v28.16b }, v24.16b
+	WORD	$0x6f0c0651	// ushr v17.16b, v18.16b, #0x4
+	WORD	$0x4e201e52	// and v18.16b, v18.16b, v0.16b
+	WORD	$0x4e11029f	// tbl v31.16b, { v20.16b }, v17.16b
+	WORD	$0x3ce369f4	// ldr q20, [x15, x3]
+	WORD	$0x4e12027e	// tbl v30.16b, { v19.16b }, v18.16b
+	WORD	$0xce1e7f7a	// eor3 v26.16b, v27.16b, v30.16b, v31.16b
+	WORD	$0x3ce3689b	// ldr q27, [x4, x3]
+	WORD	$0x3dc1801e	// ldr q30, [x0, #0x600]
+	WORD	$0x6f0c0693	// ushr v19.16b, v20.16b, #0x4
+	WORD	$0x4e201e94	// and v20.16b, v20.16b, v0.16b
+	WORD	$0x4e140108	// tbl v8.16b, { v8.16b }, v20.16b
+	WORD	$0x4e130129	// tbl v9.16b, { v9.16b }, v19.16b
+	WORD	$0xce08275f	// eor3 v31.16b, v26.16b, v8.16b, v9.16b
+	WORD	$0x3dc18808	// ldr q8, [x0, #0x620]
+	WORD	$0x3ce368a9	// ldr q9, [x5, x3]
+	WORD	$0x6f0c077a	// ushr v26.16b, v27.16b, #0x4
+	WORD	$0x4e201f7b	// and v27.16b, v27.16b, v0.16b
+	WORD	$0xce0a2fff	// eor3 v31.16b, v31.16b, v10.16b, v11.16b
+	WORD	$0x3dc1b00a	// ldr q10, [x0, #0x6c0]
+	WORD	$0x3dc1b80b	// ldr q11, [x0, #0x6e0]
+	WORD	$0x4e1b03de	// tbl v30.16b, { v30.16b }, v27.16b
+	WORD	$0xce1d73ff	// eor3 v31.16b, v31.16b, v29.16b, v28.16b
+	WORD	$0x6f0c053c	// ushr v28.16b, v9.16b, #0x4
+	WORD	$0x4e1a0108	// tbl v8.16b, { v8.16b }, v26.16b
+	WORD	$0x4e201d3d	// and v29.16b, v9.16b, v0.16b
+	WORD	$0x4e1d0149	// tbl v9.16b, { v10.16b }, v29.16b
+	WORD	$0x4e1c016a	// tbl v10.16b, { v11.16b }, v28.16b
+	WORD	$0xce1e23fe	// eor3 v30.16b, v31.16b, v30.16b, v8.16b
+	WORD	$0x3ce3683f	// ldr q31, [x1, x3]
+	WORD	$0x3dc1e00b	// ldr q11, [x0, #0x780]
+	WORD	$0xce092bc9	// eor3 v9.16b, v30.16b, v9.16b, v10.16b
+	WORD	$0x3dc1e80a	// ldr q10, [x0, #0x7a0]
+	WORD	$0x6f0c07fe	// ushr v30.16b, v31.16b, #0x4
+	WORD	$0x4e201fe8	// and v8.16b, v31.16b, v0.16b
+	WORD	$0x4e08017f	// tbl v31.16b, { v11.16b }, v8.16b
+	WORD	$0x4e1e014a	// tbl v10.16b, { v10.16b }, v30.16b
+	WORD	$0xce1f293f	// eor3 v31.16b, v9.16b, v31.16b, v10.16b
+	WORD	$0x3dc01809	// ldr q9, [x0, #0x60]
+	WORD	$0x3dc0400a	// ldr q10, [x0, #0x100]
+	WORD	$0x4e010129	// tbl v9.16b, { v9.16b }, v1.16b
+	WORD	$0x4e04014a	// tbl v10.16b, { v10.16b }, v4.16b
+	WORD	$0x6e351d35	// eor v21.16b, v9.16b, v21.16b
+	WORD	$0x3dc04809	// ldr q9, [x0, #0x120]
+	WORD	$0x4e030129	// tbl v9.16b, { v9.16b }, v3.16b
+	WORD	$0xce0a26b5	// eor3 v21.16b, v21.16b, v10.16b, v9.16b
+	WORD	$0x3dc07009	// ldr q9, [x0, #0x1c0]
+	WORD	$0x3dc0780a	// ldr q10, [x0, #0x1e0]
+	WORD	$0x4e060129	// tbl v9.16b, { v9.16b }, v6.16b
+	WORD	$0x4e05014a	// tbl v10.16b, { v10.16b }, v5.16b
+	WORD	$0xce092ab5	// eor3 v21.16b, v21.16b, v9.16b, v10.16b
+	WORD	$0x3dc0a009	// ldr q9, [x0, #0x280]
+	WORD	$0x3dc0a80a	// ldr q10, [x0, #0x2a0]
+	WORD	$0x4e100129	// tbl v9.16b, { v9.16b }, v16.16b
+	WORD	$0x4e07014a	// tbl v10.16b, { v10.16b }, v7.16b
+	WORD	$0xce092ab5	// eor3 v21.16b, v21.16b, v9.16b, v10.16b
+	WORD	$0x3dc0d009	// ldr q9, [x0, #0x340]
+	WORD	$0x3dc0d80a	// ldr q10, [x0, #0x360]
+	WORD	$0x4e120129	// tbl v9.16b, { v9.16b }, v18.16b
+	WORD	$0x4e11014a	// tbl v10.16b, { v10.16b }, v17.16b
+	WORD	$0xce092ab5	// eor3 v21.16b, v21.16b, v9.16b, v10.16b
+	WORD	$0x3dc10009	// ldr q9, [x0, #0x400]
+	WORD	$0x3dc1080a	// ldr q10, [x0, #0x420]
+	WORD	$0x4e140129	// tbl v9.16b, { v9.16b }, v20.16b
+	WORD	$0x4e13014a	// tbl v10.16b, { v10.16b }, v19.16b
+	WORD	$0xce092ab5	// eor3 v21.16b, v21.16b, v9.16b, v10.16b
+	WORD	$0x3dc13009	// ldr q9, [x0, #0x4c0]
+	WORD	$0x3dc1380a	// ldr q10, [x0, #0x4e0]
+	WORD	$0x4e170129	// tbl v9.16b, { v9.16b }, v23.16b
+	WORD	$0x4e16014a	// tbl v10.16b, { v10.16b }, v22.16b
+	WORD	$0xce092ab5	// eor3 v21.16b, v21.16b, v9.16b, v10.16b
+	WORD	$0x3dc16009	// ldr q9, [x0, #0x580]
+	WORD	$0x3dc1680a	// ldr q10, [x0, #0x5a0]
+	WORD	$0x4e190129	// tbl v9.16b, { v9.16b }, v25.16b
+	WORD	$0x4e18014a	// tbl v10.16b, { v10.16b }, v24.16b
+	WORD	$0xce092ab5	// eor3 v21.16b, v21.16b, v9.16b, v10.16b
+	WORD	$0x3dc19009	// ldr q9, [x0, #0x640]
+	WORD	$0x3dc1980a	// ldr q10, [x0, #0x660]
+	WORD	$0x4e1b0129	// tbl v9.16b, { v9.16b }, v27.16b
+	WORD	$0x4e1a014a	// tbl v10.16b, { v10.16b }, v26.16b
+	WORD	$0xce092ab5	// eor3 v21.16b, v21.16b, v9.16b, v10.16b
+	WORD	$0x3dc1c009	// ldr q9, [x0, #0x700]
+	WORD	$0x3dc1c80a	// ldr q10, [x0, #0x720]
+	WORD	$0x4e1d0129	// tbl v9.16b, { v9.16b }, v29.16b
+	WORD	$0x4e1c014a	// tbl v10.16b, { v10.16b }, v28.16b
+	WORD	$0xce092ab5	// eor3 v21.16b, v21.16b, v9.16b, v10.16b
+	WORD	$0x3dc1f009	// ldr q9, [x0, #0x7c0]
+	WORD	$0x3dc1f80a	// ldr q10, [x0, #0x7e0]
+	WORD	$0x4e080129	// tbl v9.16b, { v9.16b }, v8.16b
+	WORD	$0x4e1e014a	// tbl v10.16b, { v10.16b }, v30.16b
+	WORD	$0xce092ab5	// eor3 v21.16b, v21.16b, v9.16b, v10.16b
+	WORD	$0x3dc02009	// ldr q9, [x0, #0x80]
+	WORD	$0x4e020122	// tbl v2.16b, { v9.16b }, v2.16b
+	WORD	$0x3dc02809	// ldr q9, [x0, #0xa0]
+	WORD	$0x4e010121	// tbl v1.16b, { v9.16b }, v1.16b
+	WORD	$0x3dc05009	// ldr q9, [x0, #0x140]
+	WORD	$0x6e221c21	// eor v1.16b, v1.16b, v2.16b
+	WORD	$0x3dc08002	// ldr q2, [x0, #0x200]
+	WORD	$0x4e040124	// tbl v4.16b, { v9.16b }, v4.16b
+	WORD	$0x3dc05809	// ldr q9, [x0, #0x160]
+	WORD	$0x4e060042	// tbl v2.16b, { v2.16b }, v6.16b
+	WORD	$0x4e030123	// tbl v3.16b, { v9.16b }, v3.16b
+	WORD	$0xce040c21	// eor3 v1.16b, v1.16b, v4.16b, v3.16b
+	WORD	$0x3dc08803	// ldr q3, [x0, #0x220]
+	WORD	$0x4e050063	// tbl v3.16b, { v3.16b }, v5.16b
+	WORD	$0xce020c21	// eor3 v1.16b, v1.16b, v2.16b, v3.16b
+	WORD	$0x3dc0b002	// ldr q2, [x0, #0x2c0]
+	WORD	$0x3dc0b803	// ldr q3, [x0, #0x2e0]
+	WORD	$0x4e100042	// tbl v2.16b, { v2.16b }, v16.16b
+	WORD	$0x4e070063	// tbl v3.16b, { v3.16b }, v7.16b
+	WORD	$0xce020c21	// eor3 v1.16b, v1.16b, v2.16b, v3.16b
+	WORD	$0x3dc0e002	// ldr q2, [x0, #0x380]
+	WORD	$0x3dc0e803	// ldr q3, [x0, #0x3a0]
+	WORD	$0x4e120042	// tbl v2.16b, { v2.16b }, v18.16b
+	WORD	$0x4e110063	// tbl v3.16b, { v3.16b }, v17.16b
+	WORD	$0xce020c21	// eor3 v1.16b, v1.16b, v2.16b, v3.16b
+	WORD	$0x3dc11002	// ldr q2, [x0, #0x440]
+	WORD	$0x3dc11803	// ldr q3, [x0, #0x460]
+	WORD	$0x4e140042	// tbl v2.16b, { v2.16b }, v20.16b
+	WORD	$0x4e130063	// tbl v3.16b, { v3.16b }, v19.16b
+	WORD	$0xce020c21	// eor3 v1.16b, v1.16b, v2.16b, v3.16b
+	WORD	$0x3dc14002	// ldr q2, [x0, #0x500]
+	WORD	$0x3dc14803	// ldr q3, [x0, #0x520]
+	WORD	$0x4e170042	// tbl v2.16b, { v2.16b }, v23.16b
+	WORD	$0x4e160063	// tbl v3.16b, { v3.16b }, v22.16b
+	WORD	$0xce020c21	// eor3 v1.16b, v1.16b, v2.16b, v3.16b
+	WORD	$0x3dc17002	// ldr q2, [x0, #0x5c0]
+	WORD	$0x3dc17803	// ldr q3, [x0, #0x5e0]
+	WORD	$0x4e190042	// tbl v2.16b, { v2.16b }, v25.16b
+	WORD	$0x4e180063	// tbl v3.16b, { v3.16b }, v24.16b
+	WORD	$0xce020c21	// eor3 v1.16b, v1.16b, v2.16b, v3.16b
+	WORD	$0x3dc1a002	// ldr q2, [x0, #0x680]
+	WORD	$0x3dc1a803	// ldr q3, [x0, #0x6a0]
+	WORD	$0x4e1b0042	// tbl v2.16b, { v2.16b }, v27.16b
+	WORD	$0x4e1a0063	// tbl v3.16b, { v3.16b }, v26.16b
+	WORD	$0xce020c21	// eor3 v1.16b, v1.16b, v2.16b, v3.16b
+	WORD	$0x3dc1d002	// ldr q2, [x0, #0x740]
+	WORD	$0x3dc1d803	// ldr q3, [x0, #0x760]
+	WORD	$0x4e1d0042	// tbl v2.16b, { v2.16b }, v29.16b
+	WORD	$0x4e1c0063	// tbl v3.16b, { v3.16b }, v28.16b
+	WORD	$0xce020c21	// eor3 v1.16b, v1.16b, v2.16b, v3.16b
+	WORD	$0x3dc20002	// ldr q2, [x0, #0x800]
+	WORD	$0x3dc20803	// ldr q3, [x0, #0x820]
+	WORD	$0x3ca368df	// str q31, [x6, x3]
+	WORD	$0x3ca368f5	// str q21, [x7, x3]
+	WORD	$0x4e080042	// tbl v2.16b, { v2.16b }, v8.16b
+	WORD	$0x4e1e0063	// tbl v3.16b, { v3.16b }, v30.16b
+	WORD	$0xce020c21	// eor3 v1.16b, v1.16b, v2.16b, v3.16b
+	WORD	$0x3ca36841	// str q1, [x2, x3]
+	WORD	$0x54ffe681	// b.ne 0x88 <.text+0x88>
+	WORD	$0x6d4123e9	// ldp d9, d8, [sp, #0x10]
+	WORD	$0x6cc22beb	// ldp d11, d10, [sp], #0x20
+	WORD	$0xd65f03c0	// ret
+
+// func mulNeon_11x3_mlir_u1l(matrix []byte, in [][]byte, out [][]byte, start int, n int)
+// The frame holds the 64 bytes of stack the kernel reaches below the pointer it is
+// entered with. The glue moves the pointer up 80 bytes before the call, so that
+// all of that stack is inside the frame, and 128 more is there for the register
+// save of the prologue and the alignment.
+TEXT ·mulNeon_11x3_mlir_u1l(SB), $272-88
+	MOVD	matrix_base+0(FP), R0
+	MOVD	in_base+24(FP), R1
+	MOVD	out_base+48(FP), R2
+	MOVD	start+72(FP), R3
+	MOVD	n+80(FP), R4
+	ADD	$80, RSP
+	CALL	·mulNeon_11x3_mlir_u1lKernel(SB)
+	SUB	$80, RSP
+	RET
+
+// The machine code llc wrote for mulNeon_11x3_mlir_u2l of neon.mlir: 1988 bytes of code and 0
+// of constant pool, entered with the arguments in R0 to R4 of the Arm procedure call
+// standard, and 864 bytes of stack below the pointer it is entered with.
+TEXT ·mulNeon_11x3_mlir_u2lKernel(SB), NOSPLIT|NOFRAME, $0-0
+	WORD	$0xd345fc88	// lsr x8, x4, #5
+	WORD	$0xb4003de8	// cbz x8, 0x7c0 <.text+0x7c0>
+	WORD	$0x6dbb3bef	// stp d15, d14, [sp, #-0x50]!
+	WORD	$0x6d0133ed	// stp d13, d12, [sp, #0x10]
+	WORD	$0x6d022beb	// stp d11, d10, [sp, #0x20]
+	WORD	$0x6d0323e9	// stp d9, d8, [sp, #0x30]
+	WORD	$0xf90023fd	// str x29, [sp, #0x40]
+	WORD	$0xd10bc3ff	// sub sp, sp, #0x2f0
+	WORD	$0xf9400045	// ldr x5, [x2]
+	WORD	$0xf9400c46	// ldr x6, [x2, #0x18]
+	WORD	$0xf9401842	// ldr x2, [x2, #0x30]
+	WORD	$0x91004042	// add x2, x2, #0x10
+	WORD	$0xf9400029	// ldr x9, [x1]
+	WORD	$0xf9400c2a	// ldr x10, [x1, #0x18]
+	WORD	$0xf940182b	// ldr x11, [x1, #0x30]
+	WORD	$0xf940242c	// ldr x12, [x1, #0x48]
+	WORD	$0xf940302d	// ldr x13, [x1, #0x60]
+	WORD	$0xf9403c2e	// ldr x14, [x1, #0x78]
+	WORD	$0xf940482f	// ldr x15, [x1, #0x90]
+	WORD	$0xf9405430	// ldr x16, [x1, #0xa8]
+	WORD	$0xf9406031	// ldr x17, [x1, #0xc0]
+	WORD	$0xf9406c24	// ldr x4, [x1, #0xd8]
+	WORD	$0xf9407821	// ldr x1, [x1, #0xf0]
+	WORD	$0xd503201f	// nop
+	WORD	$0x3dc00001	// ldr q1, [x0]
+	WORD	$0x8b030127	// add x7, x9, x3
+	WORD	$0x4f00e5ff	// movi v31.16b, #0xf
+	WORD	$0x3dc03818	// ldr q24, [x0, #0xe0]
+	WORD	$0x3dc06005	// ldr q5, [x0, #0x180]
+	WORD	$0xf1000508	// subs x8, x8, #0x1
+	WORD	$0x91008129	// add x9, x9, #0x20
+	WORD	$0x3d805fe5	// str q5, [sp, #0x170]
+	WORD	$0x3dc06819	// ldr q25, [x0, #0x1a0]
+	WORD	$0xad400ce0	// ldp q0, q3, [x7]
+	WORD	$0xad0e8fe1	// stp q1, q3, [sp, #0x1d0]
+	WORD	$0x3dc00803	// ldr q3, [x0, #0x20]
+	WORD	$0x8b030147	// add x7, x10, x3
+	WORD	$0x3dc0c016	// ldr q22, [x0, #0x300]
+	WORD	$0x3dc0981a	// ldr q26, [x0, #0x260]
+	WORD	$0x3dc0c815	// ldr q21, [x0, #0x320]
+	WORD	$0x3dc0f013	// ldr q19, [x0, #0x3c0]
+	WORD	$0x3dc1200d	// ldr q13, [x0, #0x480]
+	WORD	$0x3dc1280e	// ldr q14, [x0, #0x4a0]
+	WORD	$0x9100814a	// add x10, x10, #0x20
+	WORD	$0x6f0c0402	// ushr v2.16b, v0.16b, #0x4
+	WORD	$0x4e3f1c00	// and v0.16b, v0.16b, v31.16b
+	WORD	$0xad1603e2	// stp q2, q0, [sp, #0x2c0]
+	WORD	$0x4e000020	// tbl v0.16b, { v1.16b }, v0.16b
+	WORD	$0xad4078e1	// ldp q1, q30, [x7]
+	WORD	$0x8b030167	// add x7, x11, x3
+	WORD	$0x9100816b	// add x11, x11, #0x20
+	WORD	$0x3d8073e3	// str q3, [sp, #0x1c0]
+	WORD	$0x4e020063	// tbl v3.16b, { v3.16b }, v2.16b
+	WORD	$0x3dc03002	// ldr q2, [x0, #0xc0]
+	WORD	$0x6e201c60	// eor v0.16b, v3.16b, v0.16b
+	WORD	$0x6f0c0424	// ushr v4.16b, v1.16b, #0x4
+	WORD	$0x4e3f1c21	// and v1.16b, v1.16b, v31.16b
+	WORD	$0x3d804fe1	// str q1, [sp, #0x130]
+	WORD	$0x3d80afe4	// str q4, [sp, #0x2b0]
+	WORD	$0x3d806be2	// str q2, [sp, #0x1a0]
+	WORD	$0x4e010047	// tbl v7.16b, { v2.16b }, v1.16b
+	WORD	$0xad400ce2	// ldp q2, q3, [x7]
+	WORD	$0x8b030187	// add x7, x12, x3
+	WORD	$0x9100818c	// add x12, x12, #0x20
+	WORD	$0x4e040301	// tbl v1.16b, { v24.16b }, v4.16b
+	WORD	$0x6f0c0444	// ushr v4.16b, v2.16b, #0x4
+	WORD	$0x4e3f1c42	// and v2.16b, v2.16b, v31.16b
+	WORD	$0xce070400	// eor3 v0.16b, v0.16b, v7.16b, v1.16b
+	WORD	$0x3dc15807	// ldr q7, [x0, #0x560]
+	WORD	$0x3d804be2	// str q2, [sp, #0x120]
+	WORD	$0x4e0200a2	// tbl v2.16b, { v5.16b }, v2.16b
+	WORD	$0xad4018e5	// ldp q5, q6, [x7]
+	WORD	$0x8b0301a7	// add x7, x13, x3
+	WORD	$0x910081ad	// add x13, x13, #0x20
+	WORD	$0x3d80a7e4	// str q4, [sp, #0x290]
+	WORD	$0x4e040324	// tbl v4.16b, { v25.16b }, v4.16b
+	WORD	$0xce021000	// eor3 v0.16b, v0.16b, v2.16b, v4.16b
+	WORD	$0xad0c0fe6	// stp q6, q3, [sp, #0x180]
+	WORD	$0x3dc09006	// ldr q6, [x0, #0x240]
+	WORD	$0x6f0c04b0	// ushr v16.16b, v5.16b, #0x4
+	WORD	$0x4e3f1ca5	// and v5.16b, v5.16b, v31.16b
+	WORD	$0x3d80abe5	// str q5, [sp, #0x2a0]
+	WORD	$0x3d80bbf0	// str q16, [sp, #0x2e0]
+	WORD	$0x3d805be6	// str q6, [sp, #0x160]
+	WORD	$0x4e0500c5	// tbl v5.16b, { v6.16b }, v5.16b
+	WORD	$0xad4070e6	// ldp q6, q28, [x7]
+	WORD	$0x8b0301c7	// add x7, x14, x3
+	WORD	$0x910081ce	// add x14, x14, #0x20
+	WORD	$0xad4050e2	// ldp q2, q20, [x7]
+	WORD	$0x8b0301e7	// add x7, x15, x3
+	WORD	$0x910081ef	// add x15, x15, #0x20
+	WORD	$0x6f0c04d1	// ushr v17.16b, v6.16b, #0x4
+	WORD	$0x4e3f1cd2	// and v18.16b, v6.16b, v31.16b
+	WORD	$0x4e100346	// tbl v6.16b, { v26.16b }, v16.16b
+	WORD	$0x3dc15010	// ldr q16, [x0, #0x540]
+	WORD	$0x6f0c0444	// ushr v4.16b, v2.16b, #0x4
+	WORD	$0x4e3f1c42	// and v2.16b, v2.16b, v31.16b
+	WORD	$0xad120be4	// stp q4, q2, [sp, #0x240]
+	WORD	$0xad13cbf1	// stp q17, q18, [sp, #0x270]
+	WORD	$0x4e1202c3	// tbl v3.16b, { v22.16b }, v18.16b
+	WORD	$0x3dc0f812	// ldr q18, [x0, #0x3e0]
+	WORD	$0x4e1102a1	// tbl v1.16b, { v21.16b }, v17.16b
+	WORD	$0xce051800	// eor3 v0.16b, v0.16b, v5.16b, v6.16b
+	WORD	$0x3dc18005	// ldr q5, [x0, #0x600]
+	WORD	$0xce030400	// eor3 v0.16b, v0.16b, v3.16b, v1.16b
+	WORD	$0x4e020261	// tbl v1.16b, { v19.16b }, v2.16b
+	WORD	$0x4e040242	// tbl v2.16b, { v18.16b }, v4.16b
+	WORD	$0x3dc18804	// ldr q4, [x0, #0x620]
+	WORD	$0xce010800	// eor3 v0.16b, v0.16b, v1.16b, v2.16b
+	WORD	$0xad4024e1	// ldp q1, q9, [x7]
+	WORD	$0x8b030207	// add x7, x16, x3
+	WORD	$0x91008210	// add x16, x16, #0x20
+	WORD	$0x6f0c0422	// ushr v2.16b, v1.16b, #0x4
+	WORD	$0x4e3f1c21	// and v1.16b, v1.16b, v31.16b
+	WORD	$0x3d808fe2	// str q2, [sp, #0x230]
+	WORD	$0x4e0201c2	// tbl v2.16b, { v14.16b }, v2.16b
+	WORD	$0x3d809be1	// str q1, [sp, #0x260]
+	WORD	$0x4e0101a1	// tbl v1.16b, { v13.16b }, v1.16b
+	WORD	$0xce010800	// eor3 v0.16b, v0.16b, v1.16b, v2.16b
+	WORD	$0xad4044e1	// ldp q1, q17, [x7]
+	WORD	$0x8b030227	// add x7, x17, x3
+	WORD	$0x91008231	// add x17, x17, #0x20
+	WORD	$0x6f0c043d	// ushr v29.16b, v1.16b, #0x4
+	WORD	$0x4e3f1c3b	// and v27.16b, v1.16b, v31.16b
+	WORD	$0x4e1b0201	// tbl v1.16b, { v16.16b }, v27.16b
+	WORD	$0x4e1d00e2	// tbl v2.16b, { v7.16b }, v29.16b
+	WORD	$0x3d801bfb	// str q27, [sp, #0x60]
+	WORD	$0xce010800	// eor3 v0.16b, v0.16b, v1.16b, v2.16b
+	WORD	$0xad4018e1	// ldp q1, q6, [x7]
+	WORD	$0x8b030087	// add x7, x4, x3
+	WORD	$0x91008084	// add x4, x4, #0x20
+	WORD	$0x6f0c0428	// ushr v8.16b, v1.16b, #0x4
+	WORD	$0x4e3f1c21	// and v1.16b, v1.16b, v31.16b
+	WORD	$0x3d808be1	// str q1, [sp, #0x220]
+	WORD	$0x4e0100a1	// tbl v1.16b, { v5.16b }, v1.16b
+	WORD	$0x4e080082	// tbl v2.16b, { v4.16b }, v8.16b
+	WORD	$0xad0477e8	// stp q8, q29, [sp, #0x80]
+	WORD	$0xce01080a	// eor3 v10.16b, v0.16b, v1.16b, v2.16b
+	WORD	$0xad400ce0	// ldp q0, q3, [x7]
+	WORD	$0x3dc1b002	// ldr q2, [x0, #0x6c0]
+	WORD	$0x3dc1b801	// ldr q1, [x0, #0x6e0]
+	WORD	$0x8b030027	// add x7, x1, x3
+	WORD	$0x91008021	// add x1, x1, #0x20
+	WORD	$0x6f0c0417	// ushr v23.16b, v0.16b, #0x4
+	WORD	$0x4e3f1c00	// and v0.16b, v0.16b, v31.16b
+	WORD	$0x4e00004b	// tbl v11.16b, { v2.16b }, v0.16b
+	WORD	$0x4e17002c	// tbl v12.16b, { v1.16b }, v23.16b
+	WORD	$0xad105fe0	// stp q0, q23, [sp, #0x200]
+	WORD	$0xce0b314f	// eor3 v15.16b, v10.16b, v11.16b, v12.16b
+	WORD	$0xad4000eb	// ldp q11, q0, [x7]
+	WORD	$0x3dc1e00a	// ldr q10, [x0, #0x780]
+	WORD	$0x8b0300a7	// add x7, x5, x3
+	WORD	$0x910080a5	// add x5, x5, #0x20
+	WORD	$0x6f0c0577	// ushr v23.16b, v11.16b, #0x4
+	WORD	$0x3d8037ea	// str q10, [sp, #0xd0]
+	WORD	$0xad075fe0	// stp q0, q23, [sp, #0xe0]
+	WORD	$0x4e3f1d60	// and v0.16b, v11.16b, v31.16b
+	WORD	$0x3d8043e0	// str q0, [sp, #0x100]
+	WORD	$0x4e000140	// tbl v0.16b, { v10.16b }, v0.16b
+	WORD	$0x3dc1e80a	// ldr q10, [x0, #0x7a0]
+	WORD	$0x4e170157	// tbl v23.16b, { v10.16b }, v23.16b
+	WORD	$0x3d8033ea	// str q10, [sp, #0xc0]
+	WORD	$0xce005de0	// eor3 v0.16b, v15.16b, v0.16b, v23.16b
+	WORD	$0x3d8047e0	// str q0, [sp, #0x110]
+	WORD	$0x3dc07be0	// ldr q0, [sp, #0x1e0]
+	WORD	$0x6f0c040b	// ushr v11.16b, v0.16b, #0x4
+	WORD	$0x4e3f1c0a	// and v10.16b, v0.16b, v31.16b
+	WORD	$0xad4e03f7	// ldp q23, q0, [sp, #0x1c0]
+	WORD	$0x6f0c07df	// ushr v31.16b, v30.16b, #0x4
+	WORD	$0x3d807feb	// str q11, [sp, #0x1f0]
+	WORD	$0x4e1f0318	// tbl v24.16b, { v24.16b }, v31.16b
+	WORD	$0x3d802fea	// str q10, [sp, #0xb0]
+	WORD	$0x4e0a0000	// tbl v0.16b, { v0.16b }, v10.16b
+	WORD	$0x4e0b02f7	// tbl v23.16b, { v23.16b }, v11.16b
+	WORD	$0x6e201ee0	// eor v0.16b, v23.16b, v0.16b
+	WORD	$0x4f00e5f7	// movi v23.16b, #0xf
+	WORD	$0x4e371fcb	// and v11.16b, v30.16b, v23.16b
+	WORD	$0x3dc06bfe	// ldr q30, [sp, #0x1a0]
+	WORD	$0x4e371c6c	// and v12.16b, v3.16b, v23.16b
+	WORD	$0x4e0c0042	// tbl v2.16b, { v2.16b }, v12.16b
+	WORD	$0xad0dffeb	// stp q11, q31, [sp, #0x1b0]
+	WORD	$0x4e0b03de	// tbl v30.16b, { v30.16b }, v11.16b
+	WORD	$0xce1e6000	// eor3 v0.16b, v0.16b, v30.16b, v24.16b
+	WORD	$0x3dc067f8	// ldr q24, [sp, #0x190]
+	WORD	$0x6f0c071e	// ushr v30.16b, v24.16b, #0x4
+	WORD	$0x4e371f1f	// and v31.16b, v24.16b, v23.16b
+	WORD	$0x3dc05ff8	// ldr q24, [sp, #0x170]
+	WORD	$0x4e1e0339	// tbl v25.16b, { v25.16b }, v30.16b
+	WORD	$0xad0efbff	// stp q31, q30, [sp, #0x1d0]
+	WORD	$0x4e1f0318	// tbl v24.16b, { v24.16b }, v31.16b
+	WORD	$0x4e371cdf	// and v31.16b, v6.16b, v23.16b
+	WORD	$0xce186400	// eor3 v0.16b, v0.16b, v24.16b, v25.16b
+	WORD	$0x3dc063f8	// ldr q24, [sp, #0x180]
+	WORD	$0x4e1f00a5	// tbl v5.16b, { v5.16b }, v31.16b
+	WORD	$0x6f0c071e	// ushr v30.16b, v24.16b, #0x4
+	WORD	$0x4e371f19	// and v25.16b, v24.16b, v23.16b
+	WORD	$0x3dc05bf8	// ldr q24, [sp, #0x160]
+	WORD	$0xad0cfbf9	// stp q25, q30, [sp, #0x190]
+	WORD	$0x4e1e035a	// tbl v26.16b, { v26.16b }, v30.16b
+	WORD	$0x4e190319	// tbl v25.16b, { v24.16b }, v25.16b
+	WORD	$0x6f0c0798	// ushr v24.16b, v28.16b, #0x4
+	WORD	$0xce196800	// eor3 v0.16b, v0.16b, v25.16b, v26.16b
+	WORD	$0x4e371f99	// and v25.16b, v28.16b, v23.16b
+	WORD	$0x4e1802b5	// tbl v21.16b, { v21.16b }, v24.16b
+	WORD	$0x4e371e3c	// and v28.16b, v17.16b, v23.16b
+	WORD	$0x3d8017f8	// str q24, [sp, #0x50]
+	WORD	$0x4e1902d6	// tbl v22.16b, { v22.16b }, v25.16b
+	WORD	$0x4e1c0210	// tbl v16.16b, { v16.16b }, v28.16b
+	WORD	$0xad0173ff	// stp q31, q28, [sp, #0x20]
+	WORD	$0xce165400	// eor3 v0.16b, v0.16b, v22.16b, v21.16b
+	WORD	$0x6f0c0695	// ushr v21.16b, v20.16b, #0x4
+	WORD	$0x4e371e94	// and v20.16b, v20.16b, v23.16b
+	WORD	$0x4e140273	// tbl v19.16b, { v19.16b }, v20.16b
+	WORD	$0x4e150252	// tbl v18.16b, { v18.16b }, v21.16b
+	WORD	$0x3d805bf4	// str q20, [sp, #0x160]
+	WORD	$0x6f0c0534	// ushr v20.16b, v9.16b, #0x4
+	WORD	$0xad0be7f5	// stp q21, q25, [sp, #0x170]
+	WORD	$0xce134800	// eor3 v0.16b, v0.16b, v19.16b, v18.16b
+	WORD	$0x4e371d32	// and v18.16b, v9.16b, v23.16b
+	WORD	$0x4e1401d3	// tbl v19.16b, { v14.16b }, v20.16b
+	WORD	$0x3dc0d80e	// ldr q14, [x0, #0x360]
+	WORD	$0xad0a53f2	// stp q18, q20, [sp, #0x140]
+	WORD	$0x4e1201b2	// tbl v18.16b, { v13.16b }, v18.16b
+	WORD	$0xce124c00	// eor3 v0.16b, v0.16b, v18.16b, v19.16b
+	WORD	$0x6f0c0632	// ushr v18.16b, v17.16b, #0x4
+	WORD	$0x3dc01011	// ldr q17, [x0, #0x40]
+	WORD	$0xad494feb	// ldp q11, q19, [sp, #0x120]
+	WORD	$0x4e1200e7	// tbl v7.16b, { v7.16b }, v18.16b
+	WORD	$0x3d802bf2	// str q18, [sp, #0xa0]
+	WORD	$0x3dc01812	// ldr q18, [x0, #0x60]
+	WORD	$0xce101c00	// eor3 v0.16b, v0.16b, v16.16b, v7.16b
+	WORD	$0x6f0c04c7	// ushr v7.16b, v6.16b, #0x4
+	WORD	$0x3dc04810	// ldr q16, [x0, #0x120]
+	WORD	$0x4e070084	// tbl v4.16b, { v4.16b }, v7.16b
+	WORD	$0x3d801fe7	// str q7, [sp, #0x70]
+	WORD	$0x3dc04007	// ldr q7, [x0, #0x100]
+	WORD	$0xce051000	// eor3 v0.16b, v0.16b, v5.16b, v4.16b
+	WORD	$0x6f0c0464	// ushr v4.16b, v3.16b, #0x4
+	WORD	$0x3dc16005	// ldr q5, [x0, #0x580]
+	WORD	$0x4e040021	// tbl v1.16b, { v1.16b }, v4.16b
+	WORD	$0x3d8013e4	// str q4, [sp, #0x40]
+	WORD	$0xce020400	// eor3 v0.16b, v0.16b, v2.16b, v1.16b
+	WORD	$0x4e1300e6	// tbl v6.16b, { v7.16b }, v19.16b
+	WORD	$0x3dc1c002	// ldr q2, [x0, #0x700]
+	WORD	$0xad0033e0	// stp q0, q12, [sp]
+	WORD	$0xad5607e0	// ldp q0, q1, [sp, #0x2c0]
+	WORD	$0x4e010223	// tbl v3.16b, { v17.16b }, v1.16b
+	WORD	$0x4e000244	// tbl v4.16b, { v18.16b }, v0.16b
+	WORD	$0x3dc0afe0	// ldr q0, [sp, #0x2b0]
+	WORD	$0x6e231c83	// eor v3.16b, v4.16b, v3.16b
+	WORD	$0x3dc10804	// ldr q4, [x0, #0x420]
+	WORD	$0x4e000214	// tbl v20.16b, { v16.16b }, v0.16b
+	WORD	$0xad5483e1	// ldp q1, q0, [sp, #0x290]
+	WORD	$0xce065063	// eor3 v3.16b, v3.16b, v6.16b, v20.16b
+	WORD	$0x3dc07006	// ldr q6, [x0, #0x1c0]
+	WORD	$0x3dc07814	// ldr q20, [x0, #0x1e0]
+	WORD	$0x4e0b00d5	// tbl v21.16b, { v6.16b }, v11.16b
+	WORD	$0x4e010296	// tbl v22.16b, { v20.16b }, v1.16b
+	WORD	$0xce155863	// eor3 v3.16b, v3.16b, v21.16b, v22.16b
+	WORD	$0x3dc0a015	// ldr q21, [x0, #0x280]
+	WORD	$0x3dc0a816	// ldr q22, [x0, #0x2a0]
+	WORD	$0x4e0002a9	// tbl v9.16b, { v21.16b }, v0.16b
+	WORD	$0x3dc0bbe0	// ldr q0, [sp, #0x2e0]
+	WORD	$0x4e0002cd	// tbl v13.16b, { v22.16b }, v0.16b
+	WORD	$0xce093463	// eor3 v3.16b, v3.16b, v9.16b, v13.16b
+	WORD	$0x3dc0d00d	// ldr q13, [x0, #0x340]
+	WORD	$0xad5387e0	// ldp q0, q1, [sp, #0x270]
+	WORD	$0x4e0001de	// tbl v30.16b, { v14.16b }, v0.16b
+	WORD	$0x4e0101a9	// tbl v9.16b, { v13.16b }, v1.16b
+	WORD	$0xad5207e0	// ldp q0, q1, [sp, #0x240]
+	WORD	$0xce097863	// eor3 v3.16b, v3.16b, v9.16b, v30.16b
+	WORD	$0x3dc1001e	// ldr q30, [x0, #0x400]
+	WORD	$0x4e00008f	// tbl v15.16b, { v4.16b }, v0.16b
+	WORD	$0x3dc09be0	// ldr q0, [sp, #0x260]
+	WORD	$0x4e0103c9	// tbl v9.16b, { v30.16b }, v1.16b
+	WORD	$0x3dc08fe1	// ldr q1, [sp, #0x230]
+	WORD	$0xce093c63	// eor3 v3.16b, v3.16b, v9.16b, v15.16b
+	WORD	$0x3dc1300f	// ldr q15, [x0, #0x4c0]
+	WORD	$0x3dc13809	// ldr q9, [x0, #0x4e0]
+	WORD	$0x4e0001e0	// tbl v0.16b, { v15.16b }, v0.16b
+	WORD	$0x4e010139	// tbl v25.16b, { v9.16b }, v1.16b
+	WORD	$0xce006461	// eor3 v1.16b, v3.16b, v0.16b, v25.16b
+	WORD	$0x3dc16819	// ldr q25, [x0, #0x5a0]
+	WORD	$0x4e1b00a0	// tbl v0.16b, { v5.16b }, v27.16b
+	WORD	$0x3dc19003	// ldr q3, [x0, #0x640]
+	WORD	$0x4e1d033b	// tbl v27.16b, { v25.16b }, v29.16b
+	WORD	$0xce006c21	// eor3 v1.16b, v1.16b, v0.16b, v27.16b
+	WORD	$0x3dc1981b	// ldr q27, [x0, #0x660]
+	WORD	$0xad5083f7	// ldp q23, q0, [sp, #0x210]
+	WORD	$0x4e000060	// tbl v0.16b, { v3.16b }, v0.16b
+	WORD	$0x4e1f0063	// tbl v3.16b, { v3.16b }, v31.16b
+	WORD	$0x3dc01fff	// ldr q31, [sp, #0x70]
+	WORD	$0x4e08037d	// tbl v29.16b, { v27.16b }, v8.16b
+	WORD	$0xce007421	// eor3 v1.16b, v1.16b, v0.16b, v29.16b
+	WORD	$0x3dc1c81d	// ldr q29, [x0, #0x720]
+	WORD	$0x3dc083e0	// ldr q0, [sp, #0x200]
+	WORD	$0x4e000040	// tbl v0.16b, { v2.16b }, v0.16b
+	WORD	$0x4e1703a8	// tbl v8.16b, { v29.16b }, v23.16b
+	WORD	$0x4e0c0042	// tbl v2.16b, { v2.16b }, v12.16b
+	WORD	$0x3dc013ec	// ldr q12, [sp, #0x40]
+	WORD	$0xce002021	// eor3 v1.16b, v1.16b, v0.16b, v8.16b
+	WORD	$0x4e0a0220	// tbl v0.16b, { v17.16b }, v10.16b
+	WORD	$0x3dc07ff1	// ldr q17, [sp, #0x1f0]
+	WORD	$0x4e110251	// tbl v17.16b, { v18.16b }, v17.16b
+	WORD	$0x6e201e20	// eor v0.16b, v17.16b, v0.16b
+	WORD	$0xad4dc7f2	// ldp q18, q17, [sp, #0x1b0]
+	WORD	$0x4e110210	// tbl v16.16b, { v16.16b }, v17.16b
+	WORD	$0x4e1200e7	// tbl v7.16b, { v7.16b }, v18.16b
+	WORD	$0x3dc0b812	// ldr q18, [x0, #0x2e0]
+	WORD	$0xce074007	// eor3 v7.16b, v0.16b, v7.16b, v16.16b
+	WORD	$0x3dc03be0	// ldr q0, [sp, #0xe0]
+	WORD	$0x4f00e5f0	// movi v16.16b, #0xf
+	WORD	$0x6f0c041a	// ushr v26.16b, v0.16b, #0x4
+	WORD	$0x4e301c0a	// and v10.16b, v0.16b, v16.16b
+	WORD	$0x3dc037e0	// ldr q0, [sp, #0xd0]
+	WORD	$0x4e0a0010	// tbl v16.16b, { v0.16b }, v10.16b
+	WORD	$0x3dc033e0	// ldr q0, [sp, #0xc0]
+	WORD	$0x4e1a0011	// tbl v17.16b, { v0.16b }, v26.16b
+	WORD	$0x3dc003e0	// ldr q0, [sp]
+	WORD	$0xce104400	// eor3 v0.16b, v0.16b, v16.16b, v17.16b
+	WORD	$0x3d803be0	// str q0, [sp, #0xe0]
+	WORD	$0x3dc077e0	// ldr q0, [sp, #0x1d0]
+	WORD	$0x4e0000c6	// tbl v6.16b, { v6.16b }, v0.16b
+	WORD	$0x3dc07be0	// ldr q0, [sp, #0x1e0]
+	WORD	$0x4e000290	// tbl v16.16b, { v20.16b }, v0.16b
+	WORD	$0x3dc067e0	// ldr q0, [sp, #0x190]
+	WORD	$0x3dc0e814	// ldr q20, [x0, #0x3a0]
+	WORD	$0xce0640e6	// eor3 v6.16b, v7.16b, v6.16b, v16.16b
+	WORD	$0x4e0002a7	// tbl v7.16b, { v21.16b }, v0.16b
+	WORD	$0x3dc06be0	// ldr q0, [sp, #0x1a0]
+	WORD	$0x4e0002d0	// tbl v16.16b, { v22.16b }, v0.16b
+	WORD	$0x3dc063e0	// ldr q0, [sp, #0x180]
+	WORD	$0x3dc11816	// ldr q22, [x0, #0x460]
+	WORD	$0xce0740c6	// eor3 v6.16b, v6.16b, v7.16b, v16.16b
+	WORD	$0x4e1801d0	// tbl v16.16b, { v14.16b }, v24.16b
+	WORD	$0x3dc1d80e	// ldr q14, [x0, #0x760]
+	WORD	$0xad47dff8	// ldp q24, q23, [sp, #0xf0]
+	WORD	$0x4e0001a7	// tbl v7.16b, { v13.16b }, v0.16b
+	WORD	$0x3dc05be0	// ldr q0, [sp, #0x160]
+	WORD	$0xce0740c6	// eor3 v6.16b, v6.16b, v7.16b, v16.16b
+	WORD	$0x4e0003c7	// tbl v7.16b, { v30.16b }, v0.16b
+	WORD	$0x3dc05fe0	// ldr q0, [sp, #0x170]
+	WORD	$0x3dc1781e	// ldr q30, [x0, #0x5e0]
+	WORD	$0x4e000084	// tbl v4.16b, { v4.16b }, v0.16b
+	WORD	$0xce0710c4	// eor3 v4.16b, v6.16b, v7.16b, v4.16b
+	WORD	$0xad4a03e7	// ldp q7, q0, [sp, #0x140]
+	WORD	$0x4e0701e6	// tbl v6.16b, { v15.16b }, v7.16b
+	WORD	$0x4e000127	// tbl v7.16b, { v9.16b }, v0.16b
+	WORD	$0x3dc1a809	// ldr q9, [x0, #0x6a0]
+	WORD	$0xce061c84	// eor3 v4.16b, v4.16b, v6.16b, v7.16b
+	WORD	$0x3dc1f006	// ldr q6, [x0, #0x7c0]
+	WORD	$0x3dc1f807	// ldr q7, [x0, #0x7e0]
+	WORD	$0x4e1700d0	// tbl v16.16b, { v6.16b }, v23.16b
+	WORD	$0x4e1800f1	// tbl v17.16b, { v7.16b }, v24.16b
+	WORD	$0xce104420	// eor3 v0.16b, v1.16b, v16.16b, v17.16b
+	WORD	$0x4e1c00a1	// tbl v1.16b, { v5.16b }, v28.16b
+	WORD	$0x3dc02bfc	// ldr q28, [sp, #0xa0]
+	WORD	$0x3dc08810	// ldr q16, [x0, #0x220]
+	WORD	$0x3d8037e0	// str q0, [sp, #0xd0]
+	WORD	$0x4e1c0325	// tbl v5.16b, { v25.16b }, v28.16b
+	WORD	$0xce011481	// eor3 v1.16b, v4.16b, v1.16b, v5.16b
+	WORD	$0x4e1f0364	// tbl v4.16b, { v27.16b }, v31.16b
+	WORD	$0x3dc1481b	// ldr q27, [x0, #0x520]
+	WORD	$0xce031021	// eor3 v1.16b, v1.16b, v3.16b, v4.16b
+	WORD	$0x4e0c03a3	// tbl v3.16b, { v29.16b }, v12.16b
+	WORD	$0xce020c21	// eor3 v1.16b, v1.16b, v2.16b, v3.16b
+	WORD	$0x4e0a00c2	// tbl v2.16b, { v6.16b }, v10.16b
+	WORD	$0x4e1a00e3	// tbl v3.16b, { v7.16b }, v26.16b
+	WORD	$0x3dc05806	// ldr q6, [x0, #0x160]
+	WORD	$0xce020c20	// eor3 v0.16b, v1.16b, v2.16b, v3.16b
+	WORD	$0x3dc02001	// ldr q1, [x0, #0x80]
+	WORD	$0x3dc02803	// ldr q3, [x0, #0xa0]
+	WORD	$0x3d8033e0	// str q0, [sp, #0xc0]
+	WORD	$0xad5613e0	// ldp q0, q4, [sp, #0x2c0]
+	WORD	$0x4e040022	// tbl v2.16b, { v1.16b }, v4.16b
+	WORD	$0x4e000064	// tbl v4.16b, { v3.16b }, v0.16b
+	WORD	$0x3dc0afe0	// ldr q0, [sp, #0x2b0]
+	WORD	$0x6e221c82	// eor v2.16b, v4.16b, v2.16b
+	WORD	$0x3dc05004	// ldr q4, [x0, #0x140]
+	WORD	$0x4e0000c7	// tbl v7.16b, { v6.16b }, v0.16b
+	WORD	$0x3dc0a7e0	// ldr q0, [sp, #0x290]
+	WORD	$0x4e130085	// tbl v5.16b, { v4.16b }, v19.16b
+	WORD	$0xce051c42	// eor3 v2.16b, v2.16b, v5.16b, v7.16b
+	WORD	$0x3dc08005	// ldr q5, [x0, #0x200]
+	WORD	$0x4e000211	// tbl v17.16b, { v16.16b }, v0.16b
+	WORD	$0x3dc0abe0	// ldr q0, [sp, #0x2a0]
+	WORD	$0x4e0b00a7	// tbl v7.16b, { v5.16b }, v11.16b
+	WORD	$0xce074442	// eor3 v2.16b, v2.16b, v7.16b, v17.16b
+	WORD	$0x3dc0b007	// ldr q7, [x0, #0x2c0]
+	WORD	$0x4e0000f1	// tbl v17.16b, { v7.16b }, v0.16b
+	WORD	$0x3dc0bbe0	// ldr q0, [sp, #0x2e0]
+	WORD	$0x4e000253	// tbl v19.16b, { v18.16b }, v0.16b
+	WORD	$0x3dc0a3e0	// ldr q0, [sp, #0x280]
+	WORD	$0xce114c42	// eor3 v2.16b, v2.16b, v17.16b, v19.16b
+	WORD	$0x3dc0e011	// ldr q17, [x0, #0x380]
+	WORD	$0x4e000233	// tbl v19.16b, { v17.16b }, v0.16b
+	WORD	$0x3dc09fe0	// ldr q0, [sp, #0x270]
+	WORD	$0x4e000295	// tbl v21.16b, { v20.16b }, v0.16b
+	WORD	$0x3dc097e0	// ldr q0, [sp, #0x250]
+	WORD	$0xce135442	// eor3 v2.16b, v2.16b, v19.16b, v21.16b
+	WORD	$0x3dc11013	// ldr q19, [x0, #0x440]
+	WORD	$0x4e000275	// tbl v21.16b, { v19.16b }, v0.16b
+	WORD	$0x3dc093e0	// ldr q0, [sp, #0x240]
+	WORD	$0x4e0002d9	// tbl v25.16b, { v22.16b }, v0.16b
+	WORD	$0x3dc09be0	// ldr q0, [sp, #0x260]
+	WORD	$0xce156442	// eor3 v2.16b, v2.16b, v21.16b, v25.16b
+	WORD	$0x3dc14015	// ldr q21, [x0, #0x500]
+	WORD	$0x4e0002b9	// tbl v25.16b, { v21.16b }, v0.16b
+	WORD	$0x3dc08fe0	// ldr q0, [sp, #0x230]
+	WORD	$0x4e00037d	// tbl v29.16b, { v27.16b }, v0.16b
+	WORD	$0x3dc01be0	// ldr q0, [sp, #0x60]
+	WORD	$0xce197442	// eor3 v2.16b, v2.16b, v25.16b, v29.16b
+	WORD	$0x3dc17019	// ldr q25, [x0, #0x5c0]
+	WORD	$0x4e00033d	// tbl v29.16b, { v25.16b }, v0.16b
+	WORD	$0x3dc027e0	// ldr q0, [sp, #0x90]
+	WORD	$0x4e0003c8	// tbl v8.16b, { v30.16b }, v0.16b
+	WORD	$0x3dc08be0	// ldr q0, [sp, #0x220]
+	WORD	$0xce1d2042	// eor3 v2.16b, v2.16b, v29.16b, v8.16b
+	WORD	$0x3dc1a01d	// ldr q29, [x0, #0x680]
+	WORD	$0x4e0003a8	// tbl v8.16b, { v29.16b }, v0.16b
+	WORD	$0x3dc023e0	// ldr q0, [sp, #0x80]
+	WORD	$0x4e00012d	// tbl v13.16b, { v9.16b }, v0.16b
+	WORD	$0x3dc083e0	// ldr q0, [sp, #0x200]
+	WORD	$0xce083442	// eor3 v2.16b, v2.16b, v8.16b, v13.16b
+	WORD	$0x3dc1d008	// ldr q8, [x0, #0x740]
+	WORD	$0x4e00010d	// tbl v13.16b, { v8.16b }, v0.16b
+	WORD	$0x3dc087e0	// ldr q0, [sp, #0x210]
+	WORD	$0x4e0001cf	// tbl v15.16b, { v14.16b }, v0.16b
+	WORD	$0x3dc20800	// ldr q0, [x0, #0x820]
+	WORD	$0xce0d3c42	// eor3 v2.16b, v2.16b, v13.16b, v15.16b
+	WORD	$0x3dc2000d	// ldr q13, [x0, #0x800]
+	WORD	$0x4e18000b	// tbl v11.16b, { v0.16b }, v24.16b
+	WORD	$0x4e1a0000	// tbl v0.16b, { v0.16b }, v26.16b
+	WORD	$0x4e1701af	// tbl v15.16b, { v13.16b }, v23.16b
+	WORD	$0x3dc02ff7	// ldr q23, [sp, #0xb0]
+	WORD	$0xce0f2c42	// eor3 v2.16b, v2.16b, v15.16b, v11.16b
+	WORD	$0x4e170021	// tbl v1.16b, { v1.16b }, v23.16b
+	WORD	$0x3dc07ff7	// ldr q23, [sp, #0x1f0]
+	WORD	$0x4e170063	// tbl v3.16b, { v3.16b }, v23.16b
+	WORD	$0xad4ddff8	// ldp q24, q23, [sp, #0x1b0]
+	WORD	$0x6e211c61	// eor v1.16b, v3.16b, v1.16b
+	WORD	$0x4e1700c6	// tbl v6.16b, { v6.16b }, v23.16b
+	WORD	$0x4e180084	// tbl v4.16b, { v4.16b }, v24.16b
+	WORD	$0xce041821	// eor3 v1.16b, v1.16b, v4.16b, v6.16b
+	WORD	$0xad4e93e3	// ldp q3, q4, [sp, #0x1d0]
+	WORD	$0x4e040204	// tbl v4.16b, { v16.16b }, v4.16b
+	WORD	$0x4e0300a3	// tbl v3.16b, { v5.16b }, v3.16b
+	WORD	$0xce031021	// eor3 v1.16b, v1.16b, v3.16b, v4.16b
+	WORD	$0xad4c93e3	// ldp q3, q4, [sp, #0x190]
+	WORD	$0x4e040244	// tbl v4.16b, { v18.16b }, v4.16b
+	WORD	$0x4e0300e3	// tbl v3.16b, { v7.16b }, v3.16b
+	WORD	$0xce031021	// eor3 v1.16b, v1.16b, v3.16b, v4.16b
+	WORD	$0x3dc063e3	// ldr q3, [sp, #0x180]
+	WORD	$0x3dc017e4	// ldr q4, [sp, #0x50]
+	WORD	$0x4e030223	// tbl v3.16b, { v17.16b }, v3.16b
+	WORD	$0x4e040284	// tbl v4.16b, { v20.16b }, v4.16b
+	WORD	$0xce031021	// eor3 v1.16b, v1.16b, v3.16b, v4.16b
+	WORD	$0xad4b13e3	// ldp q3, q4, [sp, #0x160]
+	WORD	$0x4e0402c4	// tbl v4.16b, { v22.16b }, v4.16b
+	WORD	$0x4e030263	// tbl v3.16b, { v19.16b }, v3.16b
+	WORD	$0xce031021	// eor3 v1.16b, v1.16b, v3.16b, v4.16b
+	WORD	$0xad4a13e3	// ldp q3, q4, [sp, #0x140]
+	WORD	$0x4e040364	// tbl v4.16b, { v27.16b }, v4.16b
+	WORD	$0x4e0302a3	// tbl v3.16b, { v21.16b }, v3.16b
+	WORD	$0xce031021	// eor3 v1.16b, v1.16b, v3.16b, v4.16b
+	WORD	$0x3dc00fe3	// ldr q3, [sp, #0x30]
+	WORD	$0x4e1c03c4	// tbl v4.16b, { v30.16b }, v28.16b
+	WORD	$0x4e030323	// tbl v3.16b, { v25.16b }, v3.16b
+	WORD	$0xce031021	// eor3 v1.16b, v1.16b, v3.16b, v4.16b
+	WORD	$0x3dc00be3	// ldr q3, [sp, #0x20]
+	WORD	$0x4e1f0124	// tbl v4.16b, { v9.16b }, v31.16b
+	WORD	$0x4e0303a3	// tbl v3.16b, { v29.16b }, v3.16b
+	WORD	$0xce031021	// eor3 v1.16b, v1.16b, v3.16b, v4.16b
+	WORD	$0x3dc007e3	// ldr q3, [sp, #0x10]
+	WORD	$0x4e0c01c4	// tbl v4.16b, { v14.16b }, v12.16b
+	WORD	$0x4e030103	// tbl v3.16b, { v8.16b }, v3.16b
+	WORD	$0xce031021	// eor3 v1.16b, v1.16b, v3.16b, v4.16b
+	WORD	$0x4e0a01a3	// tbl v3.16b, { v13.16b }, v10.16b
+	WORD	$0xad4693e5	// ldp q5, q4, [sp, #0xd0]
+	WORD	$0xce030020	// eor3 v0.16b, v1.16b, v3.16b, v0.16b
+	WORD	$0x3dc047e3	// ldr q3, [sp, #0x110]
+	WORD	$0x3dc033e1	// ldr q1, [sp, #0xc0]
+	WORD	$0xad0010e3	// stp q3, q4, [x7]
+	WORD	$0x8b0300c7	// add x7, x6, x3
+	WORD	$0x910080c6	// add x6, x6, #0x20
+	WORD	$0xad0004e5	// stp q5, q1, [x7]
+	WORD	$0x8b030047	// add x7, x2, x3
+	WORD	$0x91008042	// add x2, x2, #0x20
+	WORD	$0xad3f80e2	// stp q2, q0, [x7, #-0x10]
+	WORD	$0x54ffc5e1	// b.ne 0x60 <.text+0x60>
+	WORD	$0x910bc3ff	// add sp, sp, #0x2f0
+	WORD	$0x6d4323e9	// ldp d9, d8, [sp, #0x30]
+	WORD	$0x6d422beb	// ldp d11, d10, [sp, #0x20]
+	WORD	$0x6d4133ed	// ldp d13, d12, [sp, #0x10]
+	WORD	$0xf94023fd	// ldr x29, [sp, #0x40]
+	WORD	$0x6cc53bef	// ldp d15, d14, [sp], #0x50
+	WORD	$0xd65f03c0	// ret
+
+// func mulNeon_11x3_mlir_u2l(matrix []byte, in [][]byte, out [][]byte, start int, n int)
+// The frame holds the 864 bytes of stack the kernel reaches below the pointer it is
+// entered with. The glue moves the pointer up 880 bytes before the call, so that
+// all of that stack is inside the frame, and 128 more is there for the register
+// save of the prologue and the alignment.
+TEXT ·mulNeon_11x3_mlir_u2l(SB), $1872-88
+	MOVD	matrix_base+0(FP), R0
+	MOVD	in_base+24(FP), R1
+	MOVD	out_base+48(FP), R2
+	MOVD	start+72(FP), R3
+	MOVD	n+80(FP), R4
+	ADD	$880, RSP
+	CALL	·mulNeon_11x3_mlir_u2lKernel(SB)
+	SUB	$880, RSP
+	RET
+
+// The machine code llc wrote for mulNeon_13x3_mlir_u1l of neon.mlir: 1168 bytes of code and 0
+// of constant pool, entered with the arguments in R0 to R4 of the Arm procedure call
+// standard, and 112 bytes of stack below the pointer it is entered with.
+TEXT ·mulNeon_13x3_mlir_u1lKernel(SB), NOSPLIT|NOFRAME, $0-0
+	WORD	$0xd344fc88	// lsr x8, x4, #4
+	WORD	$0xb4002448	// cbz x8, 0x48c <.text+0x48c>
+	WORD	$0xd10183ff	// sub sp, sp, #0x60
+	WORD	$0xa9054ff4	// stp x20, x19, [sp, #0x50]
+	WORD	$0xf940002a	// ldr x10, [x1]
+	WORD	$0xf9400c2b	// ldr x11, [x1, #0x18]
+	WORD	$0xf940182c	// ldr x12, [x1, #0x30]
+	WORD	$0x4f00e5e1	// movi v1.16b, #0xf
+	WORD	$0x6d013bef	// stp d15, d14, [sp, #0x10]
+	WORD	$0xaa1f03e9	// mov x9, xzr
+	WORD	$0x8b03014a	// add x10, x10, x3
+	WORD	$0xf940242d	// ldr x13, [x1, #0x48]
+	WORD	$0xf940302e	// ldr x14, [x1, #0x60]
+	WORD	$0xf9403c2f	// ldr x15, [x1, #0x78]
+	WORD	$0xf9404830	// ldr x16, [x1, #0x90]
+	WORD	$0xf9405431	// ldr x17, [x1, #0xa8]
+	WORD	$0xf9406024	// ldr x4, [x1, #0xc0]
+	WORD	$0xf9406c25	// ldr x5, [x1, #0xd8]
+	WORD	$0xf9407826	// ldr x6, [x1, #0xf0]
+	WORD	$0xf9408427	// ldr x7, [x1, #0x108]
+	WORD	$0xf9409021	// ldr x1, [x1, #0x120]
+	WORD	$0xf9400053	// ldr x19, [x2]
+	WORD	$0xf9400c54	// ldr x20, [x2, #0x18]
+	WORD	$0x8b03016b	// add x11, x11, x3
+	WORD	$0x8b03018c	// add x12, x12, x3
+	WORD	$0x8b0301ad	// add x13, x13, x3
+	WORD	$0x8b0301ce	// add x14, x14, x3
+	WORD	$0x8b0301ef	// add x15, x15, x3
+	WORD	$0x8b030210	// add x16, x16, x3
+	WORD	$0x8b030231	// add x17, x17, x3
+	WORD	$0x8b030084	// add x4, x4, x3
+	WORD	$0x8b0300a5	// add x5, x5, x3
+	WORD	$0x8b0300c6	// add x6, x6, x3
+	WORD	$0x8b0300e7	// add x7, x7, x3
+	WORD	$0x8b030021	// add x1, x1, x3
+	WORD	$0x8b030273	// add x19, x19, x3
+	WORD	$0x8b030294	// add x20, x20, x3
+	WORD	$0x6d0233ed	// stp d13, d12, [sp, #0x20]
+	WORD	$0x6d032beb	// stp d11, d10, [sp, #0x30]
+	WORD	$0x6d0423e9	// stp d9, d8, [sp, #0x40]
+	WORD	$0xf9401842	// ldr x2, [x2, #0x30]
+	WORD	$0x8b030042	// add x2, x2, x3
+	WORD	$0xd37ced23	// lsl x3, x9, #4
+	WORD	$0x3dc00003	// ldr q3, [x0]
+	WORD	$0x3dc00805	// ldr q5, [x0, #0x20]
+	WORD	$0x3dc03006	// ldr q6, [x0, #0xc0]
+	WORD	$0x91000529	// add x9, x9, #0x1
+	WORD	$0xeb09011f	// cmp x8, x9
+	WORD	$0x3ce36942	// ldr q2, [x10, x3]
+	WORD	$0x3ce36964	// ldr q4, [x11, x3]
+	WORD	$0x3dc06810	// ldr q16, [x0, #0x1a0]
+	WORD	$0x6f0c0440	// ushr v0.16b, v2.16b, #0x4
+	WORD	$0x4e211c42	// and v2.16b, v2.16b, v1.16b
+	WORD	$0x3dc06007	// ldr q7, [x0, #0x180]
+	WORD	$0x3dc09812	// ldr q18, [x0, #0x260]
+	WORD	$0x3ce369d3	// ldr q19, [x14, x3]
+	WORD	$0x3dc0c014	// ldr q20, [x0, #0x300]
+	WORD	$0x3dc09011	// ldr q17, [x0, #0x240]
+	WORD	$0x3ce36a2e	// ldr q14, [x17, x3]
+	WORD	$0x3dc0c815	// ldr q21, [x0, #0x320]
+	WORD	$0x3dc0f816	// ldr q22, [x0, #0x3e0]
+	WORD	$0x3dc1500f	// ldr q15, [x0, #0x540]
+	WORD	$0x3dc1200c	// ldr q12, [x0, #0x480]
+	WORD	$0x3dc1280d	// ldr q13, [x0, #0x4a0]
+	WORD	$0x3dc01017	// ldr q23, [x0, #0x40]
+	WORD	$0x4e020078	// tbl v24.16b, { v3.16b }, v2.16b
+	WORD	$0x6f0c0483	// ushr v3.16b, v4.16b, #0x4
+	WORD	$0x4e211c84	// and v4.16b, v4.16b, v1.16b
+	WORD	$0x4e0000b9	// tbl v25.16b, { v5.16b }, v0.16b
+	WORD	$0x3dc03805	// ldr q5, [x0, #0xe0]
+	WORD	$0x3d8003e0	// str q0, [sp]
+	WORD	$0x4e0202f7	// tbl v23.16b, { v23.16b }, v2.16b
+	WORD	$0x4e0400da	// tbl v26.16b, { v6.16b }, v4.16b
+	WORD	$0x3ce36986	// ldr q6, [x12, x3]
+	WORD	$0x6e381f38	// eor v24.16b, v25.16b, v24.16b
+	WORD	$0x4e211dd9	// and v25.16b, v14.16b, v1.16b
+	WORD	$0x4e0300bb	// tbl v27.16b, { v5.16b }, v3.16b
+	WORD	$0x6f0c04c5	// ushr v5.16b, v6.16b, #0x4
+	WORD	$0x4e211cc6	// and v6.16b, v6.16b, v1.16b
+	WORD	$0xce1a6f1a	// eor3 v26.16b, v24.16b, v26.16b, v27.16b
+	WORD	$0x3dc1581b	// ldr q27, [x0, #0x560]
+	WORD	$0x6f0c05d8	// ushr v24.16b, v14.16b, #0x4
+	WORD	$0x4e1901ee	// tbl v14.16b, { v15.16b }, v25.16b
+	WORD	$0x4e05021d	// tbl v29.16b, { v16.16b }, v5.16b
+	WORD	$0x3ce369b0	// ldr q16, [x13, x3]
+	WORD	$0x4e0600fc	// tbl v28.16b, { v7.16b }, v6.16b
+	WORD	$0xce1c775a	// eor3 v26.16b, v26.16b, v28.16b, v29.16b
+	WORD	$0x3ce3689c	// ldr q28, [x4, x3]
+	WORD	$0x3dc1801d	// ldr q29, [x0, #0x600]
+	WORD	$0x4e18036f	// tbl v15.16b, { v27.16b }, v24.16b
+	WORD	$0x6f0c0607	// ushr v7.16b, v16.16b, #0x4
+	WORD	$0x4e211e10	// and v16.16b, v16.16b, v1.16b
+	WORD	$0x4e070249	// tbl v9.16b, { v18.16b }, v7.16b
+	WORD	$0x4e211e72	// and v18.16b, v19.16b, v1.16b
+	WORD	$0x4e10023e	// tbl v30.16b, { v17.16b }, v16.16b
+	WORD	$0x6f0c0671	// ushr v17.16b, v19.16b, #0x4
+	WORD	$0x4e211f9b	// and v27.16b, v28.16b, v1.16b
+	WORD	$0x4e12029f	// tbl v31.16b, { v20.16b }, v18.16b
+	WORD	$0x3ce369f4	// ldr q20, [x15, x3]
+	WORD	$0x4e1102a8	// tbl v8.16b, { v21.16b }, v17.16b
+	WORD	$0x3dc0f015	// ldr q21, [x0, #0x3c0]
+	WORD	$0xce1e275e	// eor3 v30.16b, v26.16b, v30.16b, v9.16b
+	WORD	$0x4e1b03a0	// tbl v0.16b, { v29.16b }, v27.16b
+	WORD	$0x3ce368bd	// ldr q29, [x5, x3]
+	WORD	$0x6f0c079a	// ushr v26.16b, v28.16b, #0x4
+	WORD	$0x3dc18809	// ldr q9, [x0, #0x620]
+	WORD	$0xce1f23dc	// eor3 v28.16b, v30.16b, v31.16b, v8.16b
+	WORD	$0x3dc1b01e	// ldr q30, [x0, #0x6c0]
+	WORD	$0x3dc1b808	// ldr q8, [x0, #0x6e0]
+	WORD	$0x6f0c0693	// ushr v19.16b, v20.16b, #0x4
+	WORD	$0x4e211e94	// and v20.16b, v20.16b, v1.16b
+	WORD	$0x4e1a0129	// tbl v9.16b, { v9.16b }, v26.16b
+	WORD	$0x4e1302cb	// tbl v11.16b, { v22.16b }, v19.16b
+	WORD	$0x3ce36a16	// ldr q22, [x16, x3]
+	WORD	$0x4e1402aa	// tbl v10.16b, { v21.16b }, v20.16b
+	WORD	$0xce0a2f9f	// eor3 v31.16b, v28.16b, v10.16b, v11.16b
+	WORD	$0x6f0c07bc	// ushr v28.16b, v29.16b, #0x4
+	WORD	$0x4e211fbd	// and v29.16b, v29.16b, v1.16b
+	WORD	$0x3dc1e00b	// ldr q11, [x0, #0x780]
+	WORD	$0x4e1d03ca	// tbl v10.16b, { v30.16b }, v29.16b
+	WORD	$0x4e1c0108	// tbl v8.16b, { v8.16b }, v28.16b
+	WORD	$0x6f0c06d5	// ushr v21.16b, v22.16b, #0x4
+	WORD	$0x4e211ed6	// and v22.16b, v22.16b, v1.16b
+	WORD	$0x4e16018c	// tbl v12.16b, { v12.16b }, v22.16b
+	WORD	$0x4e1501ad	// tbl v13.16b, { v13.16b }, v21.16b
+	WORD	$0xce0c37fe	// eor3 v30.16b, v31.16b, v12.16b, v13.16b
+	WORD	$0x3ce368df	// ldr q31, [x6, x3]
+	WORD	$0x3dc1e80d	// ldr q13, [x0, #0x7a0]
+	WORD	$0xce0e3fcc	// eor3 v12.16b, v30.16b, v14.16b, v15.16b
+	WORD	$0x3dc2480e	// ldr q14, [x0, #0x920]
+	WORD	$0xce002580	// eor3 v0.16b, v12.16b, v0.16b, v9.16b
+	WORD	$0x3ce368e9	// ldr q9, [x7, x3]
+	WORD	$0x3dc2100c	// ldr q12, [x0, #0x840]
+	WORD	$0x6f0c07fe	// ushr v30.16b, v31.16b, #0x4
+	WORD	$0x4e211fff	// and v31.16b, v31.16b, v1.16b
+	WORD	$0xce0a2000	// eor3 v0.16b, v0.16b, v10.16b, v8.16b
+	WORD	$0x3dc2180a	// ldr q10, [x0, #0x860]
+	WORD	$0x4e1f016b	// tbl v11.16b, { v11.16b }, v31.16b
+	WORD	$0x4e1e01ad	// tbl v13.16b, { v13.16b }, v30.16b
+	WORD	$0xce0b3400	// eor3 v0.16b, v0.16b, v11.16b, v13.16b
+	WORD	$0x3ce3682b	// ldr q11, [x1, x3]
+	WORD	$0x6f0c0528	// ushr v8.16b, v9.16b, #0x4
+	WORD	$0x4e211d29	// and v9.16b, v9.16b, v1.16b
+	WORD	$0x3dc2400d	// ldr q13, [x0, #0x900]
+	WORD	$0x4e09018c	// tbl v12.16b, { v12.16b }, v9.16b
+	WORD	$0x4e08014a	// tbl v10.16b, { v10.16b }, v8.16b
+	WORD	$0xce0c2800	// eor3 v0.16b, v0.16b, v12.16b, v10.16b
+	WORD	$0x6f0c056a	// ushr v10.16b, v11.16b, #0x4
+	WORD	$0x4e211d6c	// and v12.16b, v11.16b, v1.16b
+	WORD	$0x4e0c01ab	// tbl v11.16b, { v13.16b }, v12.16b
+	WORD	$0x4e0a01cd	// tbl v13.16b, { v14.16b }, v10.16b
+	WORD	$0x3dc003ee	// ldr q14, [sp]
+	WORD	$0xce0b340b	// eor3 v11.16b, v0.16b, v11.16b, v13.16b
+	WORD	$0x3dc01800	// ldr q0, [x0, #0x60]
+	WORD	$0x3dc0400d	// ldr q13, [x0, #0x100]
+	WORD	$0x4e0e0000	// tbl v0.16b, { v0.16b }, v14.16b
+	WORD	$0x4e0401ad	// tbl v13.16b, { v13.16b }, v4.16b
+	WORD	$0x6e371c00	// eor v0.16b, v0.16b, v23.16b
+	WORD	$0x3dc04817	// ldr q23, [x0, #0x120]
+	WORD	$0x4e0302f7	// tbl v23.16b, { v23.16b }, v3.16b
+	WORD	$0xce0d5c00	// eor3 v0.16b, v0.16b, v13.16b, v23.16b
+	WORD	$0x3dc07017	// ldr q23, [x0, #0x1c0]
+	WORD	$0x3dc0780d	// ldr q13, [x0, #0x1e0]
+	WORD	$0x4e0602f7	// tbl v23.16b, { v23.16b }, v6.16b
+	WORD	$0x4e0501ad	// tbl v13.16b, { v13.16b }, v5.16b
+	WORD	$0xce173400	// eor3 v0.16b, v0.16b, v23.16b, v13.16b
+	WORD	$0x3dc0a017	// ldr q23, [x0, #0x280]
+	WORD	$0x3dc0a80d	// ldr q13, [x0, #0x2a0]
+	WORD	$0x4e1002f7	// tbl v23.16b, { v23.16b }, v16.16b
+	WORD	$0x4e0701ad	// tbl v13.16b, { v13.16b }, v7.16b
+	WORD	$0xce173400	// eor3 v0.16b, v0.16b, v23.16b, v13.16b
+	WORD	$0x3dc0d017	// ldr q23, [x0, #0x340]
+	WORD	$0x3dc0d80d	// ldr q13, [x0, #0x360]
+	WORD	$0x4e1202f7	// tbl v23.16b, { v23.16b }, v18.16b
+	WORD	$0x4e1101ad	// tbl v13.16b, { v13.16b }, v17.16b
+	WORD	$0xce173400	// eor3 v0.16b, v0.16b, v23.16b, v13.16b
+	WORD	$0x3dc10017	// ldr q23, [x0, #0x400]
+	WORD	$0x3dc1080d	// ldr q13, [x0, #0x420]
+	WORD	$0x4e1402f7	// tbl v23.16b, { v23.16b }, v20.16b
+	WORD	$0x4e1301ad	// tbl v13.16b, { v13.16b }, v19.16b
+	WORD	$0xce173400	// eor3 v0.16b, v0.16b, v23.16b, v13.16b
+	WORD	$0x3dc13017	// ldr q23, [x0, #0x4c0]
+	WORD	$0x3dc1380d	// ldr q13, [x0, #0x4e0]
+	WORD	$0x4e1602f7	// tbl v23.16b, { v23.16b }, v22.16b
+	WORD	$0x4e1501ad	// tbl v13.16b, { v13.16b }, v21.16b
+	WORD	$0xce173400	// eor3 v0.16b, v0.16b, v23.16b, v13.16b
+	WORD	$0x3dc16017	// ldr q23, [x0, #0x580]
+	WORD	$0x3dc1680d	// ldr q13, [x0, #0x5a0]
+	WORD	$0x4e1902f7	// tbl v23.16b, { v23.16b }, v25.16b
+	WORD	$0x4e1801ad	// tbl v13.16b, { v13.16b }, v24.16b
+	WORD	$0xce173400	// eor3 v0.16b, v0.16b, v23.16b, v13.16b
+	WORD	$0x3dc19017	// ldr q23, [x0, #0x640]
+	WORD	$0x3dc1980d	// ldr q13, [x0, #0x660]
+	WORD	$0x4e1b02f7	// tbl v23.16b, { v23.16b }, v27.16b
+	WORD	$0x4e1a01ad	// tbl v13.16b, { v13.16b }, v26.16b
+	WORD	$0xce173400	// eor3 v0.16b, v0.16b, v23.16b, v13.16b
+	WORD	$0x3dc1c017	// ldr q23, [x0, #0x700]
+	WORD	$0x3dc1c80d	// ldr q13, [x0, #0x720]
+	WORD	$0x4e1d02f7	// tbl v23.16b, { v23.16b }, v29.16b
+	WORD	$0x4e1c01ad	// tbl v13.16b, { v13.16b }, v28.16b
+	WORD	$0xce173400	// eor3 v0.16b, v0.16b, v23.16b, v13.16b
+	WORD	$0x3dc1f017	// ldr q23, [x0, #0x7c0]
+	WORD	$0x3dc1f80d	// ldr q13, [x0, #0x7e0]
+	WORD	$0x4e1f02f7	// tbl v23.16b, { v23.16b }, v31.16b
+	WORD	$0x4e1e01ad	// tbl v13.16b, { v13.16b }, v30.16b
+	WORD	$0xce173400	// eor3 v0.16b, v0.16b, v23.16b, v13.16b
+	WORD	$0x3dc22017	// ldr q23, [x0, #0x880]
+	WORD	$0x3dc2280d	// ldr q13, [x0, #0x8a0]
+	WORD	$0x4e0902f7	// tbl v23.16b, { v23.16b }, v9.16b
+	WORD	$0x4e0801ad	// tbl v13.16b, { v13.16b }, v8.16b
+	WORD	$0xce173400	// eor3 v0.16b, v0.16b, v23.16b, v13.16b
+	WORD	$0x3dc25017	// ldr q23, [x0, #0x940]
+	WORD	$0x3dc2580d	// ldr q13, [x0, #0x960]
+	WORD	$0x4e0c02f7	// tbl v23.16b, { v23.16b }, v12.16b
+	WORD	$0x4e0a01ad	// tbl v13.16b, { v13.16b }, v10.16b
+	WORD	$0xce173417	// eor3 v23.16b, v0.16b, v23.16b, v13.16b
+	WORD	$0x3dc02000	// ldr q0, [x0, #0x80]
+	WORD	$0x3dc0500d	// ldr q13, [x0, #0x140]
+	WORD	$0x4e020000	// tbl v0.16b, { v0.16b }, v2.16b
+	WORD	$0x3dc02802	// ldr q2, [x0, #0xa0]
+	WORD	$0x4e0401a4	// tbl v4.16b, { v13.16b }, v4.16b
+	WORD	$0x3dc0580d	// ldr q13, [x0, #0x160]
+	WORD	$0x4e0e0042	// tbl v2.16b, { v2.16b }, v14.16b
+	WORD	$0x4e0301a3	// tbl v3.16b, { v13.16b }, v3.16b
+	WORD	$0x6e201c40	// eor v0.16b, v2.16b, v0.16b
+	WORD	$0x3dc08002	// ldr q2, [x0, #0x200]
+	WORD	$0xce040c00	// eor3 v0.16b, v0.16b, v4.16b, v3.16b
+	WORD	$0x3dc08803	// ldr q3, [x0, #0x220]
+	WORD	$0x4e060042	// tbl v2.16b, { v2.16b }, v6.16b
+	WORD	$0x4e050063	// tbl v3.16b, { v3.16b }, v5.16b
+	WORD	$0xce020c00	// eor3 v0.16b, v0.16b, v2.16b, v3.16b
+	WORD	$0x3dc0b002	// ldr q2, [x0, #0x2c0]
+	WORD	$0x3dc0b803	// ldr q3, [x0, #0x2e0]
+	WORD	$0x4e100042	// tbl v2.16b, { v2.16b }, v16.16b
+	WORD	$0x4e070063	// tbl v3.16b, { v3.16b }, v7.16b
+	WORD	$0xce020c00	// eor3 v0.16b, v0.16b, v2.16b, v3.16b
+	WORD	$0x3dc0e002	// ldr q2, [x0, #0x380]
+	WORD	$0x3dc0e803	// ldr q3, [x0, #0x3a0]
+	WORD	$0x4e120042	// tbl v2.16b, { v2.16b }, v18.16b
+	WORD	$0x4e110063	// tbl v3.16b, { v3.16b }, v17.16b
+	WORD	$0xce020c00	// eor3 v0.16b, v0.16b, v2.16b, v3.16b
+	WORD	$0x3dc11002	// ldr q2, [x0, #0x440]
+	WORD	$0x3dc11803	// ldr q3, [x0, #0x460]
+	WORD	$0x4e140042	// tbl v2.16b, { v2.16b }, v20.16b
+	WORD	$0x4e130063	// tbl v3.16b, { v3.16b }, v19.16b
+	WORD	$0xce020c00	// eor3 v0.16b, v0.16b, v2.16b, v3.16b
+	WORD	$0x3dc14002	// ldr q2, [x0, #0x500]
+	WORD	$0x3dc14803	// ldr q3, [x0, #0x520]
+	WORD	$0x4e160042	// tbl v2.16b, { v2.16b }, v22.16b
+	WORD	$0x4e150063	// tbl v3.16b, { v3.16b }, v21.16b
+	WORD	$0xce020c00	// eor3 v0.16b, v0.16b, v2.16b, v3.16b
+	WORD	$0x3dc17002	// ldr q2, [x0, #0x5c0]
+	WORD	$0x3dc17803	// ldr q3, [x0, #0x5e0]
+	WORD	$0x4e190042	// tbl v2.16b, { v2.16b }, v25.16b
+	WORD	$0x4e180063	// tbl v3.16b, { v3.16b }, v24.16b
+	WORD	$0xce020c00	// eor3 v0.16b, v0.16b, v2.16b, v3.16b
+	WORD	$0x3dc1a002	// ldr q2, [x0, #0x680]
+	WORD	$0x3dc1a803	// ldr q3, [x0, #0x6a0]
+	WORD	$0x4e1b0042	// tbl v2.16b, { v2.16b }, v27.16b
+	WORD	$0x4e1a0063	// tbl v3.16b, { v3.16b }, v26.16b
+	WORD	$0xce020c00	// eor3 v0.16b, v0.16b, v2.16b, v3.16b
+	WORD	$0x3dc1d002	// ldr q2, [x0, #0x740]
+	WORD	$0x3dc1d803	// ldr q3, [x0, #0x760]
+	WORD	$0x4e1d0042	// tbl v2.16b, { v2.16b }, v29.16b
+	WORD	$0x4e1c0063	// tbl v3.16b, { v3.16b }, v28.16b
+	WORD	$0xce020c00	// eor3 v0.16b, v0.16b, v2.16b, v3.16b
+	WORD	$0x3dc20002	// ldr q2, [x0, #0x800]
+	WORD	$0x3dc20803	// ldr q3, [x0, #0x820]
+	WORD	$0x4e1f0042	// tbl v2.16b, { v2.16b }, v31.16b
+	WORD	$0x4e1e0063	// tbl v3.16b, { v3.16b }, v30.16b
+	WORD	$0xce020c00	// eor3 v0.16b, v0.16b, v2.16b, v3.16b
+	WORD	$0x3dc23002	// ldr q2, [x0, #0x8c0]
+	WORD	$0x3dc23803	// ldr q3, [x0, #0x8e0]
+	WORD	$0x4e090042	// tbl v2.16b, { v2.16b }, v9.16b
+	WORD	$0x4e080063	// tbl v3.16b, { v3.16b }, v8.16b
+	WORD	$0xce020c00	// eor3 v0.16b, v0.16b, v2.16b, v3.16b
+	WORD	$0x3dc26002	// ldr q2, [x0, #0x980]
+	WORD	$0x3dc26803	// ldr q3, [x0, #0x9a0]
+	WORD	$0x3ca36a6b	// str q11, [x19, x3]
+	WORD	$0x4e0c0042	// tbl v2.16b, { v2.16b }, v12.16b
+	WORD	$0x4e0a0063	// tbl v3.16b, { v3.16b }, v10.16b
+	WORD	$0x3ca36a97	// str q23, [x20, x3]
+	WORD	$0xce020c00	// eor3 v0.16b, v0.16b, v2.16b, v3.16b
+	WORD	$0x3ca36840	// str q0, [x2, x3]
+	WORD	$0x54ffe1c1	// b.ne 0xa8 <.text+0xa8>
+	WORD	$0x6d4423e9	// ldp d9, d8, [sp, #0x40]
+	WORD	$0x6d432beb	// ldp d11, d10, [sp, #0x30]
+	WORD	$0x6d4233ed	// ldp d13, d12, [sp, #0x20]
+	WORD	$0x6d413bef	// ldp d15, d14, [sp, #0x10]
+	WORD	$0xa9454ff4	// ldp x20, x19, [sp, #0x50]
+	WORD	$0x910183ff	// add sp, sp, #0x60
+	WORD	$0xd65f03c0	// ret
+
+// func mulNeon_13x3_mlir_u1l(matrix []byte, in [][]byte, out [][]byte, start int, n int)
+// The frame holds the 112 bytes of stack the kernel reaches below the pointer it is
+// entered with. The glue moves the pointer up 128 bytes before the call, so that
+// all of that stack is inside the frame, and 128 more is there for the register
+// save of the prologue and the alignment.
+TEXT ·mulNeon_13x3_mlir_u1l(SB), $368-88
+	MOVD	matrix_base+0(FP), R0
+	MOVD	in_base+24(FP), R1
+	MOVD	out_base+48(FP), R2
+	MOVD	start+72(FP), R3
+	MOVD	n+80(FP), R4
+	ADD	$128, RSP
+	CALL	·mulNeon_13x3_mlir_u1lKernel(SB)
+	SUB	$128, RSP
+	RET
+
+// The machine code llc wrote for mulNeon_13x3_mlir_u2l of neon.mlir: 2260 bytes of code and 0
+// of constant pool, entered with the arguments in R0 to R4 of the Arm procedure call
+// standard, and 960 bytes of stack below the pointer it is entered with.
+TEXT ·mulNeon_13x3_mlir_u2lKernel(SB), NOSPLIT|NOFRAME, $0-0
+	WORD	$0xd345fc88	// lsr x8, x4, #5
+	WORD	$0xb4004668	// cbz x8, 0x8d0 <.text+0x8d0>
+	WORD	$0x6dba3bef	// stp d15, d14, [sp, #-0x60]!
+	WORD	$0x6d0133ed	// stp d13, d12, [sp, #0x10]
+	WORD	$0x6d022beb	// stp d11, d10, [sp, #0x20]
+	WORD	$0x6d0323e9	// stp d9, d8, [sp, #0x30]
+	WORD	$0xf90023fd	// str x29, [sp, #0x40]
+	WORD	$0xa9054ff4	// stp x20, x19, [sp, #0x50]
+	WORD	$0xd10d03ff	// sub sp, sp, #0x340
+	WORD	$0xf9401853	// ldr x19, [x2, #0x30]
+	WORD	$0xf9400029	// ldr x9, [x1]
+	WORD	$0xf9400c2a	// ldr x10, [x1, #0x18]
+	WORD	$0x91004273	// add x19, x19, #0x10
+	WORD	$0xf940182b	// ldr x11, [x1, #0x30]
+	WORD	$0xf940242c	// ldr x12, [x1, #0x48]
+	WORD	$0xf940302d	// ldr x13, [x1, #0x60]
+	WORD	$0xf9403c2e	// ldr x14, [x1, #0x78]
+	WORD	$0xf940482f	// ldr x15, [x1, #0x90]
+	WORD	$0xf9405430	// ldr x16, [x1, #0xa8]
+	WORD	$0xf9406031	// ldr x17, [x1, #0xc0]
+	WORD	$0xf9406c24	// ldr x4, [x1, #0xd8]
+	WORD	$0xf9407825	// ldr x5, [x1, #0xf0]
+	WORD	$0xf9408426	// ldr x6, [x1, #0x108]
+	WORD	$0xf9409021	// ldr x1, [x1, #0x120]
+	WORD	$0xf9400047	// ldr x7, [x2]
+	WORD	$0xf9400c42	// ldr x2, [x2, #0x18]
+	WORD	$0x8b030134	// add x20, x9, x3
+	WORD	$0x3dc00002	// ldr q2, [x0]
+	WORD	$0x4f00e5fc	// movi v28.16b, #0xf
+	WORD	$0x3dc06804	// ldr q4, [x0, #0x1a0]
+	WORD	$0x3dc09811	// ldr q17, [x0, #0x260]
+	WORD	$0xf1000508	// subs x8, x8, #0x1
+	WORD	$0x91008129	// add x9, x9, #0x20
+	WORD	$0x3dc09012	// ldr q18, [x0, #0x240]
+	WORD	$0x3dc0c01b	// ldr q27, [x0, #0x300]
+	WORD	$0x3dc1580d	// ldr q13, [x0, #0x560]
+	WORD	$0x3dc1800f	// ldr q15, [x0, #0x600]
+	WORD	$0x3dc1880c	// ldr q12, [x0, #0x620]
+	WORD	$0x3dc1b009	// ldr q9, [x0, #0x6c0]
+	WORD	$0x3dc1b808	// ldr q8, [x0, #0x6e0]
+	WORD	$0x3dc1e01d	// ldr q29, [x0, #0x780]
+	WORD	$0xad405e80	// ldp q0, q23, [x20]
+	WORD	$0x8b030154	// add x20, x10, x3
+	WORD	$0x9100814a	// add x10, x10, #0x20
+	WORD	$0x6f0c0401	// ushr v1.16b, v0.16b, #0x4
+	WORD	$0x4e3c1c00	// and v0.16b, v0.16b, v28.16b
+	WORD	$0x3d80b7e0	// str q0, [sp, #0x2d0]
+	WORD	$0x4e000046	// tbl v6.16b, { v2.16b }, v0.16b
+	WORD	$0x3dc00800	// ldr q0, [x0, #0x20]
+	WORD	$0x3d80cfe1	// str q1, [sp, #0x330]
+	WORD	$0x4e010005	// tbl v5.16b, { v0.16b }, v1.16b
+	WORD	$0x6e261ca5	// eor v5.16b, v5.16b, v6.16b
+	WORD	$0xad0d8be0	// stp q0, q2, [sp, #0x1b0]
+	WORD	$0xad400e80	// ldp q0, q3, [x20]
+	WORD	$0x3dc03002	// ldr q2, [x0, #0xc0]
+	WORD	$0x8b030174	// add x20, x11, x3
+	WORD	$0x9100816b	// add x11, x11, #0x20
+	WORD	$0x6f0c0401	// ushr v1.16b, v0.16b, #0x4
+	WORD	$0x4e3c1c00	// and v0.16b, v0.16b, v28.16b
+	WORD	$0xad0c8fe2	// stp q2, q3, [sp, #0x190]
+	WORD	$0x3d80cbe0	// str q0, [sp, #0x320]
+	WORD	$0x4e00004a	// tbl v10.16b, { v2.16b }, v0.16b
+	WORD	$0x3dc03800	// ldr q0, [x0, #0xe0]
+	WORD	$0x3d80b3e1	// str q1, [sp, #0x2c0]
+	WORD	$0x3d8063e0	// str q0, [sp, #0x180]
+	WORD	$0x4e010000	// tbl v0.16b, { v0.16b }, v1.16b
+	WORD	$0xad400a81	// ldp q1, q2, [x20]
+	WORD	$0x8b030194	// add x20, x12, x3
+	WORD	$0x9100818c	// add x12, x12, #0x20
+	WORD	$0xce0a00a6	// eor3 v6.16b, v5.16b, v10.16b, v0.16b
+	WORD	$0x3dc0c805	// ldr q5, [x0, #0x320]
+	WORD	$0x3dc1500a	// ldr q10, [x0, #0x540]
+	WORD	$0x3d805fe2	// str q2, [sp, #0x170]
+	WORD	$0x3dc06002	// ldr q2, [x0, #0x180]
+	WORD	$0x6f0c0423	// ushr v3.16b, v1.16b, #0x4
+	WORD	$0x4e3c1c21	// and v1.16b, v1.16b, v28.16b
+	WORD	$0xad098be4	// stp q4, q2, [sp, #0x130]
+	WORD	$0xad180fe1	// stp q1, q3, [sp, #0x300]
+	WORD	$0x4e010041	// tbl v1.16b, { v2.16b }, v1.16b
+	WORD	$0x4e030082	// tbl v2.16b, { v4.16b }, v3.16b
+	WORD	$0xad400283	// ldp q3, q0, [x20]
+	WORD	$0x8b0301b4	// add x20, x13, x3
+	WORD	$0x910081ad	// add x13, x13, #0x20
+	WORD	$0xce0108c1	// eor3 v1.16b, v6.16b, v1.16b, v2.16b
+	WORD	$0x6f0c0467	// ushr v7.16b, v3.16b, #0x4
+	WORD	$0x4e3c1c63	// and v3.16b, v3.16b, v28.16b
+	WORD	$0xad171fe3	// stp q3, q7, [sp, #0x2e0]
+	WORD	$0x4e070224	// tbl v4.16b, { v17.16b }, v7.16b
+	WORD	$0x4e030243	// tbl v3.16b, { v18.16b }, v3.16b
+	WORD	$0xad404287	// ldp q7, q16, [x20]
+	WORD	$0x8b0301d4	// add x20, x14, x3
+	WORD	$0x910081ce	// add x14, x14, #0x20
+	WORD	$0xce031023	// eor3 v3.16b, v1.16b, v3.16b, v4.16b
+	WORD	$0xad400682	// ldp q2, q1, [x20]
+	WORD	$0x8b0301f4	// add x20, x15, x3
+	WORD	$0x910081ef	// add x15, x15, #0x20
+	WORD	$0xad0883f0	// stp q16, q0, [sp, #0x110]
+	WORD	$0x6f0c04f3	// ushr v19.16b, v7.16b, #0x4
+	WORD	$0x4e3c1ce7	// and v7.16b, v7.16b, v28.16b
+	WORD	$0x3d8087e7	// str q7, [sp, #0x210]
+	WORD	$0x4e070367	// tbl v7.16b, { v27.16b }, v7.16b
+	WORD	$0x4e1300b0	// tbl v16.16b, { v5.16b }, v19.16b
+	WORD	$0x6f0c045f	// ushr v31.16b, v2.16b, #0x4
+	WORD	$0x4e3c1c46	// and v6.16b, v2.16b, v28.16b
+	WORD	$0x3dc0f002	// ldr q2, [x0, #0x3c0]
+	WORD	$0xce074064	// eor3 v4.16b, v3.16b, v7.16b, v16.16b
+	WORD	$0x3dc0f803	// ldr q3, [x0, #0x3e0]
+	WORD	$0xad154fe6	// stp q6, q19, [sp, #0x2a0]
+	WORD	$0x3d800bff	// str q31, [sp, #0x20]
+	WORD	$0x4e060046	// tbl v6.16b, { v2.16b }, v6.16b
+	WORD	$0x4e1f0067	// tbl v7.16b, { v3.16b }, v31.16b
+	WORD	$0xce061c90	// eor3 v16.16b, v4.16b, v6.16b, v7.16b
+	WORD	$0xad401286	// ldp q6, q4, [x20]
+	WORD	$0x8b030214	// add x20, x16, x3
+	WORD	$0x91008210	// add x16, x16, #0x20
+	WORD	$0x6f0c04d4	// ushr v20.16b, v6.16b, #0x4
+	WORD	$0x4e3c1cc7	// and v7.16b, v6.16b, v28.16b
+	WORD	$0x3dc12006	// ldr q6, [x0, #0x480]
+	WORD	$0xad1453e7	// stp q7, q20, [sp, #0x280]
+	WORD	$0x4e0700d3	// tbl v19.16b, { v6.16b }, v7.16b
+	WORD	$0x3dc12807	// ldr q7, [x0, #0x4a0]
+	WORD	$0x4e1400f4	// tbl v20.16b, { v7.16b }, v20.16b
+	WORD	$0xce135213	// eor3 v19.16b, v16.16b, v19.16b, v20.16b
+	WORD	$0xad404294	// ldp q20, q16, [x20]
+	WORD	$0x8b030234	// add x20, x17, x3
+	WORD	$0x91008231	// add x17, x17, #0x20
+	WORD	$0x6f0c0695	// ushr v21.16b, v20.16b, #0x4
+	WORD	$0x4e3c1e94	// and v20.16b, v20.16b, v28.16b
+	WORD	$0xad1357f4	// stp q20, q21, [sp, #0x260]
+	WORD	$0x4e140154	// tbl v20.16b, { v10.16b }, v20.16b
+	WORD	$0x4e1501b6	// tbl v22.16b, { v13.16b }, v21.16b
+	WORD	$0xce145a73	// eor3 v19.16b, v19.16b, v20.16b, v22.16b
+	WORD	$0xad403a94	// ldp q20, q14, [x20]
+	WORD	$0x8b030094	// add x20, x4, x3
+	WORD	$0x91008084	// add x4, x4, #0x20
+	WORD	$0x6f0c0695	// ushr v21.16b, v20.16b, #0x4
+	WORD	$0x4e3c1e94	// and v20.16b, v20.16b, v28.16b
+	WORD	$0xad1257f4	// stp q20, q21, [sp, #0x240]
+	WORD	$0x4e1401f4	// tbl v20.16b, { v15.16b }, v20.16b
+	WORD	$0x4e150196	// tbl v22.16b, { v12.16b }, v21.16b
+	WORD	$0xce145a73	// eor3 v19.16b, v19.16b, v20.16b, v22.16b
+	WORD	$0xad402e94	// ldp q20, q11, [x20]
+	WORD	$0x8b0300b4	// add x20, x5, x3
+	WORD	$0x910080a5	// add x5, x5, #0x20
+	WORD	$0x6f0c0695	// ushr v21.16b, v20.16b, #0x4
+	WORD	$0x4e3c1e94	// and v20.16b, v20.16b, v28.16b
+	WORD	$0xad1157f4	// stp q20, q21, [sp, #0x220]
+	WORD	$0x4e140134	// tbl v20.16b, { v9.16b }, v20.16b
+	WORD	$0x4e150116	// tbl v22.16b, { v8.16b }, v21.16b
+	WORD	$0xce145a73	// eor3 v19.16b, v19.16b, v20.16b, v22.16b
+	WORD	$0xad405296	// ldp q22, q20, [x20]
+	WORD	$0x8b0300d4	// add x20, x6, x3
+	WORD	$0x910080c6	// add x6, x6, #0x20
+	WORD	$0x6f0c06c0	// ushr v0.16b, v22.16b, #0x4
+	WORD	$0x4e3c1ed5	// and v21.16b, v22.16b, v28.16b
+	WORD	$0x3dc1e816	// ldr q22, [x0, #0x7a0]
+	WORD	$0x4e1503b8	// tbl v24.16b, { v29.16b }, v21.16b
+	WORD	$0xad0f83f5	// stp q21, q0, [sp, #0x1f0]
+	WORD	$0x4e0002de	// tbl v30.16b, { v22.16b }, v0.16b
+	WORD	$0xce187a79	// eor3 v25.16b, v19.16b, v24.16b, v30.16b
+	WORD	$0xad406293	// ldp q19, q24, [x20]
+	WORD	$0x3dc2101e	// ldr q30, [x0, #0x840]
+	WORD	$0x8b030034	// add x20, x1, x3
+	WORD	$0x91008021	// add x1, x1, #0x20
+	WORD	$0x6f0c0660	// ushr v0.16b, v19.16b, #0x4
+	WORD	$0x4e3c1e73	// and v19.16b, v19.16b, v28.16b
+	WORD	$0x3d8013f3	// str q19, [sp, #0x40]
+	WORD	$0x4e1303da	// tbl v26.16b, { v30.16b }, v19.16b
+	WORD	$0x3dc21813	// ldr q19, [x0, #0x860]
+	WORD	$0x3d801be0	// str q0, [sp, #0x60]
+	WORD	$0x4e000275	// tbl v21.16b, { v19.16b }, v0.16b
+	WORD	$0xce1a5720	// eor3 v0.16b, v25.16b, v26.16b, v21.16b
+	WORD	$0x3dc073f5	// ldr q21, [sp, #0x1c0]
+	WORD	$0x3d8017e0	// str q0, [sp, #0x50]
+	WORD	$0x6f0c06e0	// ushr v0.16b, v23.16b, #0x4
+	WORD	$0x4e3c1ef7	// and v23.16b, v23.16b, v28.16b
+	WORD	$0xad0edfe0	// stp q0, q23, [sp, #0x1d0]
+	WORD	$0x4e1702b5	// tbl v21.16b, { v21.16b }, v23.16b
+	WORD	$0x3dc06ff7	// ldr q23, [sp, #0x1b0]
+	WORD	$0x4e0002f9	// tbl v25.16b, { v23.16b }, v0.16b
+	WORD	$0x6e351f39	// eor v25.16b, v25.16b, v21.16b
+	WORD	$0xad4cebf5	// ldp q21, q26, [sp, #0x190]
+	WORD	$0x4e3c1f57	// and v23.16b, v26.16b, v28.16b
+	WORD	$0x6f0c0740	// ushr v0.16b, v26.16b, #0x4
+	WORD	$0x4e1702ba	// tbl v26.16b, { v21.16b }, v23.16b
+	WORD	$0x3dc063f5	// ldr q21, [sp, #0x180]
+	WORD	$0xad0adfe0	// stp q0, q23, [sp, #0x150]
+	WORD	$0x4e0002b7	// tbl v23.16b, { v21.16b }, v0.16b
+	WORD	$0x3dc05ff5	// ldr q21, [sp, #0x170]
+	WORD	$0xce1a5f37	// eor3 v23.16b, v25.16b, v26.16b, v23.16b
+	WORD	$0x6f0c06a0	// ushr v0.16b, v21.16b, #0x4
+	WORD	$0x4e3c1eb9	// and v25.16b, v21.16b, v28.16b
+	WORD	$0xad49ebf5	// ldp q21, q26, [sp, #0x130]
+	WORD	$0xad0ce7e0	// stp q0, q25, [sp, #0x190]
+	WORD	$0x4e190359	// tbl v25.16b, { v26.16b }, v25.16b
+	WORD	$0x4e0002ba	// tbl v26.16b, { v21.16b }, v0.16b
+	WORD	$0x3dc04bf5	// ldr q21, [sp, #0x120]
+	WORD	$0xce196afa	// eor3 v26.16b, v23.16b, v25.16b, v26.16b
+	WORD	$0x4f00e5f9	// movi v25.16b, #0xf
+	WORD	$0x6f0c06a0	// ushr v0.16b, v21.16b, #0x4
+	WORD	$0x4e3c1eb5	// and v21.16b, v21.16b, v28.16b
+	WORD	$0x4e150252	// tbl v18.16b, { v18.16b }, v21.16b
+	WORD	$0x4e000231	// tbl v17.16b, { v17.16b }, v0.16b
+	WORD	$0xad0983f5	// stp q21, q0, [sp, #0x130]
+	WORD	$0xce124751	// eor3 v17.16b, v26.16b, v18.16b, v17.16b
+	WORD	$0x3dc047f2	// ldr q18, [sp, #0x110]
+	WORD	$0x6f0c0655	// ushr v21.16b, v18.16b, #0x4
+	WORD	$0x4e3c1e40	// and v0.16b, v18.16b, v28.16b
+	WORD	$0x3dc1301c	// ldr q28, [x0, #0x4c0]
+	WORD	$0xad0dd7e0	// stp q0, q21, [sp, #0x1b0]
+	WORD	$0x4e000360	// tbl v0.16b, { v27.16b }, v0.16b
+	WORD	$0x4e1500a5	// tbl v5.16b, { v5.16b }, v21.16b
+	WORD	$0x3dc1081b	// ldr q27, [x0, #0x420]
+	WORD	$0xce001620	// eor3 v0.16b, v17.16b, v0.16b, v5.16b
+	WORD	$0x4f00e5e5	// movi v5.16b, #0xf
+	WORD	$0x6f0c0431	// ushr v17.16b, v1.16b, #0x4
+	WORD	$0x4e251c21	// and v1.16b, v1.16b, v5.16b
+	WORD	$0xad0bc7e1	// stp q1, q17, [sp, #0x170]
+	WORD	$0x4e010041	// tbl v1.16b, { v2.16b }, v1.16b
+	WORD	$0x4e110062	// tbl v2.16b, { v3.16b }, v17.16b
+	WORD	$0x6f0c0483	// ushr v3.16b, v4.16b, #0x4
+	WORD	$0xce010800	// eor3 v0.16b, v0.16b, v1.16b, v2.16b
+	WORD	$0x4e251c81	// and v1.16b, v4.16b, v5.16b
+	WORD	$0x4e0300e2	// tbl v2.16b, { v7.16b }, v3.16b
+	WORD	$0x3dc07007	// ldr q7, [x0, #0x1c0]
+	WORD	$0xad088fe1	// stp q1, q3, [sp, #0x110]
+	WORD	$0x4e0100c1	// tbl v1.16b, { v6.16b }, v1.16b
+	WORD	$0x6f0c0603	// ushr v3.16b, v16.16b, #0x4
+	WORD	$0x3dc1c006	// ldr q6, [x0, #0x700]
+	WORD	$0xce010800	// eor3 v0.16b, v0.16b, v1.16b, v2.16b
+	WORD	$0x4e251e01	// and v1.16b, v16.16b, v5.16b
+	WORD	$0x4e0301a2	// tbl v2.16b, { v13.16b }, v3.16b
+	WORD	$0x3dc0480d	// ldr q13, [x0, #0x120]
+	WORD	$0xad078fe1	// stp q1, q3, [sp, #0xf0]
+	WORD	$0x4e010141	// tbl v1.16b, { v10.16b }, v1.16b
+	WORD	$0x6f0c05c3	// ushr v3.16b, v14.16b, #0x4
+	WORD	$0xad4243ea	// ldp q10, q16, [sp, #0x40]
+	WORD	$0xce010800	// eor3 v0.16b, v0.16b, v1.16b, v2.16b
+	WORD	$0x4e251dc1	// and v1.16b, v14.16b, v5.16b
+	WORD	$0x4e030182	// tbl v2.16b, { v12.16b }, v3.16b
+	WORD	$0x3dc0400c	// ldr q12, [x0, #0x100]
+	WORD	$0xad068fe1	// stp q1, q3, [sp, #0xd0]
+	WORD	$0x4e0101e1	// tbl v1.16b, { v15.16b }, v1.16b
+	WORD	$0x6f0c0563	// ushr v3.16b, v11.16b, #0x4
+	WORD	$0x3dc1000f	// ldr q15, [x0, #0x400]
+	WORD	$0xce010800	// eor3 v0.16b, v0.16b, v1.16b, v2.16b
+	WORD	$0x4e251d61	// and v1.16b, v11.16b, v5.16b
+	WORD	$0x4e030102	// tbl v2.16b, { v8.16b }, v3.16b
+	WORD	$0x3dc0180b	// ldr q11, [x0, #0x60]
+	WORD	$0xad058fe1	// stp q1, q3, [sp, #0xb0]
+	WORD	$0x4e010121	// tbl v1.16b, { v9.16b }, v1.16b
+	WORD	$0x6f0c0683	// ushr v3.16b, v20.16b, #0x4
+	WORD	$0x3dc01009	// ldr q9, [x0, #0x40]
+	WORD	$0xce010800	// eor3 v0.16b, v0.16b, v1.16b, v2.16b
+	WORD	$0x4e251e81	// and v1.16b, v20.16b, v5.16b
+	WORD	$0x4e0302c2	// tbl v2.16b, { v22.16b }, v3.16b
+	WORD	$0xad048fe1	// stp q1, q3, [sp, #0x90]
+	WORD	$0x4e0103a1	// tbl v1.16b, { v29.16b }, v1.16b
+	WORD	$0xce010800	// eor3 v0.16b, v0.16b, v1.16b, v2.16b
+	WORD	$0x6f0c0701	// ushr v1.16b, v24.16b, #0x4
+	WORD	$0x4e251f02	// and v2.16b, v24.16b, v5.16b
+	WORD	$0x3dc1f005	// ldr q5, [x0, #0x7c0]
+	WORD	$0x4e0203d4	// tbl v20.16b, { v30.16b }, v2.16b
+	WORD	$0x4e010273	// tbl v19.16b, { v19.16b }, v1.16b
+	WORD	$0xad0387e2	// stp q2, q1, [sp, #0x70]
+	WORD	$0xad590be1	// ldp q1, q2, [sp, #0x320]
+	WORD	$0xce144c00	// eor3 v0.16b, v0.16b, v20.16b, v19.16b
+	WORD	$0x3d800fe0	// str q0, [sp, #0x30]
+	WORD	$0x3dc0b7e0	// ldr q0, [sp, #0x2d0]
+	WORD	$0x4e020173	// tbl v19.16b, { v11.16b }, v2.16b
+	WORD	$0x4e000120	// tbl v0.16b, { v9.16b }, v0.16b
+	WORD	$0x6e201e60	// eor v0.16b, v19.16b, v0.16b
+	WORD	$0x4e010193	// tbl v19.16b, { v12.16b }, v1.16b
+	WORD	$0x3dc0b3e1	// ldr q1, [sp, #0x2c0]
+	WORD	$0x4e0101b4	// tbl v20.16b, { v13.16b }, v1.16b
+	WORD	$0xce135013	// eor3 v19.16b, v0.16b, v19.16b, v20.16b
+	WORD	$0x3dc07814	// ldr q20, [x0, #0x1e0]
+	WORD	$0xad5803e1	// ldp q1, q0, [sp, #0x300]
+	WORD	$0x4e0100f6	// tbl v22.16b, { v7.16b }, v1.16b
+	WORD	$0x4e000298	// tbl v24.16b, { v20.16b }, v0.16b
+	WORD	$0xad5703e1	// ldp q1, q0, [sp, #0x2e0]
+	WORD	$0xce166273	// eor3 v19.16b, v19.16b, v22.16b, v24.16b
+	WORD	$0x3dc0a016	// ldr q22, [x0, #0x280]
+	WORD	$0x3dc0a818	// ldr q24, [x0, #0x2a0]
+	WORD	$0x4e0102dd	// tbl v29.16b, { v22.16b }, v1.16b
+	WORD	$0x4e00031e	// tbl v30.16b, { v24.16b }, v0.16b
+	WORD	$0x3dc087e0	// ldr q0, [sp, #0x210]
+	WORD	$0xce1d7a73	// eor3 v19.16b, v19.16b, v29.16b, v30.16b
+	WORD	$0x3dc0d01d	// ldr q29, [x0, #0x340]
+	WORD	$0x3dc0d81e	// ldr q30, [x0, #0x360]
+	WORD	$0x4e0003a8	// tbl v8.16b, { v29.16b }, v0.16b
+	WORD	$0xad5507e0	// ldp q0, q1, [sp, #0x2a0]
+	WORD	$0x4e0103ce	// tbl v14.16b, { v30.16b }, v1.16b
+	WORD	$0xce083a73	// eor3 v19.16b, v19.16b, v8.16b, v14.16b
+	WORD	$0x4e0001e8	// tbl v8.16b, { v15.16b }, v0.16b
+	WORD	$0x4e1f036e	// tbl v14.16b, { v27.16b }, v31.16b
+	WORD	$0x3dc1381f	// ldr q31, [x0, #0x4e0]
+	WORD	$0xce083a73	// eor3 v19.16b, v19.16b, v8.16b, v14.16b
+	WORD	$0xad5403e1	// ldp q1, q0, [sp, #0x280]
+	WORD	$0x4e010388	// tbl v8.16b, { v28.16b }, v1.16b
+	WORD	$0x4e0003ee	// tbl v14.16b, { v31.16b }, v0.16b
+	WORD	$0xad5307e0	// ldp q0, q1, [sp, #0x260]
+	WORD	$0xce083a6e	// eor3 v14.16b, v19.16b, v8.16b, v14.16b
+	WORD	$0x3dc16013	// ldr q19, [x0, #0x580]
+	WORD	$0x3dc16808	// ldr q8, [x0, #0x5a0]
+	WORD	$0x4e000260	// tbl v0.16b, { v19.16b }, v0.16b
+	WORD	$0x4e01011a	// tbl v26.16b, { v8.16b }, v1.16b
+	WORD	$0xce0069c1	// eor3 v1.16b, v14.16b, v0.16b, v26.16b
+	WORD	$0x3dc1901a	// ldr q26, [x0, #0x640]
+	WORD	$0x3dc1980e	// ldr q14, [x0, #0x660]
+	WORD	$0xad520be0	// ldp q0, q2, [sp, #0x240]
+	WORD	$0x4e000340	// tbl v0.16b, { v26.16b }, v0.16b
+	WORD	$0x4e0201d7	// tbl v23.16b, { v14.16b }, v2.16b
+	WORD	$0xce005c21	// eor3 v1.16b, v1.16b, v0.16b, v23.16b
+	WORD	$0x3dc1c817	// ldr q23, [x0, #0x720]
+	WORD	$0xad510be0	// ldp q0, q2, [sp, #0x220]
+	WORD	$0x4e0000c0	// tbl v0.16b, { v6.16b }, v0.16b
+	WORD	$0x4e0202f5	// tbl v21.16b, { v23.16b }, v2.16b
+	WORD	$0xce005421	// eor3 v1.16b, v1.16b, v0.16b, v21.16b
+	WORD	$0x3dc1f815	// ldr q21, [x0, #0x7e0]
+	WORD	$0xad4f8be0	// ldp q0, q2, [sp, #0x1f0]
+	WORD	$0x4e0000a0	// tbl v0.16b, { v5.16b }, v0.16b
+	WORD	$0x4e0202b2	// tbl v18.16b, { v21.16b }, v2.16b
+	WORD	$0xce004820	// eor3 v0.16b, v1.16b, v0.16b, v18.16b
+	WORD	$0xad4e87e2	// ldp q2, q1, [sp, #0x1d0]
+	WORD	$0x4e010121	// tbl v1.16b, { v9.16b }, v1.16b
+	WORD	$0x4e020172	// tbl v18.16b, { v11.16b }, v2.16b
+	WORD	$0xad4a8fe2	// ldp q2, q3, [sp, #0x150]
+	WORD	$0x3dc2280b	// ldr q11, [x0, #0x8a0]
+	WORD	$0x6e211e41	// eor v1.16b, v18.16b, v1.16b
+	WORD	$0x4e030192	// tbl v18.16b, { v12.16b }, v3.16b
+	WORD	$0x4e0201a9	// tbl v9.16b, { v13.16b }, v2.16b
+	WORD	$0x3dc24002	// ldr q2, [x0, #0x900]
+	WORD	$0xce122424	// eor3 v4.16b, v1.16b, v18.16b, v9.16b
+	WORD	$0x3dc22012	// ldr q18, [x0, #0x880]
+	WORD	$0x3dc01be1	// ldr q1, [sp, #0x60]
+	WORD	$0x4e0a0249	// tbl v9.16b, { v18.16b }, v10.16b
+	WORD	$0x4e01016c	// tbl v12.16b, { v11.16b }, v1.16b
+	WORD	$0x3dc24801	// ldr q1, [x0, #0x920]
+	WORD	$0xce09300c	// eor3 v12.16b, v0.16b, v9.16b, v12.16b
+	WORD	$0xad400e80	// ldp q0, q3, [x20]
+	WORD	$0x8b0300f4	// add x20, x7, x3
+	WORD	$0x910080e7	// add x7, x7, #0x20
+	WORD	$0x6f0c0409	// ushr v9.16b, v0.16b, #0x4
+	WORD	$0x4e391c0d	// and v13.16b, v0.16b, v25.16b
+	WORD	$0x4e0d0040	// tbl v0.16b, { v2.16b }, v13.16b
+	WORD	$0x4e090031	// tbl v17.16b, { v1.16b }, v9.16b
+	WORD	$0xce004600	// eor3 v0.16b, v16.16b, v0.16b, v17.16b
+	WORD	$0x6f0c0470	// ushr v16.16b, v3.16b, #0x4
+	WORD	$0x3dc08811	// ldr q17, [x0, #0x220]
+	WORD	$0x3d8017e0	// str q0, [sp, #0x50]
+	WORD	$0x3dc06be0	// ldr q0, [sp, #0x1a0]
+	WORD	$0x4e100021	// tbl v1.16b, { v1.16b }, v16.16b
+	WORD	$0x4e0000e0	// tbl v0.16b, { v7.16b }, v0.16b
+	WORD	$0x3dc067e7	// ldr q7, [sp, #0x190]
+	WORD	$0x4e070287	// tbl v7.16b, { v20.16b }, v7.16b
+	WORD	$0xce001c80	// eor3 v0.16b, v4.16b, v0.16b, v7.16b
+	WORD	$0xad499fe4	// ldp q4, q7, [sp, #0x130]
+	WORD	$0x4e070307	// tbl v7.16b, { v24.16b }, v7.16b
+	WORD	$0x4e0402c4	// tbl v4.16b, { v22.16b }, v4.16b
+	WORD	$0xce041c00	// eor3 v0.16b, v0.16b, v4.16b, v7.16b
+	WORD	$0xad4d9fe4	// ldp q4, q7, [sp, #0x1b0]
+	WORD	$0x4e0703c7	// tbl v7.16b, { v30.16b }, v7.16b
+	WORD	$0x3dc1a81e	// ldr q30, [x0, #0x6a0]
+	WORD	$0x4e0403a4	// tbl v4.16b, { v29.16b }, v4.16b
+	WORD	$0xce041c00	// eor3 v0.16b, v0.16b, v4.16b, v7.16b
+	WORD	$0xad4b9fe4	// ldp q4, q7, [sp, #0x170]
+	WORD	$0x4e070367	// tbl v7.16b, { v27.16b }, v7.16b
+	WORD	$0x4e0401e4	// tbl v4.16b, { v15.16b }, v4.16b
+	WORD	$0x4e391c6f	// and v15.16b, v3.16b, v25.16b
+	WORD	$0x3dc01bf9	// ldr q25, [sp, #0x60]
+	WORD	$0xce041c00	// eor3 v0.16b, v0.16b, v4.16b, v7.16b
+	WORD	$0x4e0f0042	// tbl v2.16b, { v2.16b }, v15.16b
+	WORD	$0xad489fe4	// ldp q4, q7, [sp, #0x110]
+	WORD	$0x4e0703e7	// tbl v7.16b, { v31.16b }, v7.16b
+	WORD	$0x4e040384	// tbl v4.16b, { v28.16b }, v4.16b
+	WORD	$0x3dc1781c	// ldr q28, [x0, #0x5e0]
+	WORD	$0xce041c04	// eor3 v4.16b, v0.16b, v4.16b, v7.16b
+	WORD	$0x3dc00fe0	// ldr q0, [sp, #0x30]
+	WORD	$0xce020400	// eor3 v0.16b, v0.16b, v2.16b, v1.16b
+	WORD	$0x3d800fe0	// str q0, [sp, #0x30]
+	WORD	$0xad4783e2	// ldp q2, q0, [sp, #0xf0]
+	WORD	$0x4e020261	// tbl v1.16b, { v19.16b }, v2.16b
+	WORD	$0x4e000102	// tbl v2.16b, { v8.16b }, v0.16b
+	WORD	$0xad4683e3	// ldp q3, q0, [sp, #0xd0]
+	WORD	$0x3dc0b813	// ldr q19, [x0, #0x2e0]
+	WORD	$0x3dc1d808	// ldr q8, [x0, #0x760]
+	WORD	$0xce010881	// eor3 v1.16b, v4.16b, v1.16b, v2.16b
+	WORD	$0x4e030342	// tbl v2.16b, { v26.16b }, v3.16b
+	WORD	$0x4e0001c3	// tbl v3.16b, { v14.16b }, v0.16b
+	WORD	$0x3dc1481a	// ldr q26, [x0, #0x520]
+	WORD	$0xce020c21	// eor3 v1.16b, v1.16b, v2.16b, v3.16b
+	WORD	$0xad4583e3	// ldp q3, q0, [sp, #0xb0]
+	WORD	$0x4e0300c2	// tbl v2.16b, { v6.16b }, v3.16b
+	WORD	$0x4e0002e3	// tbl v3.16b, { v23.16b }, v0.16b
+	WORD	$0x3dc11817	// ldr q23, [x0, #0x460]
+	WORD	$0xce020c21	// eor3 v1.16b, v1.16b, v2.16b, v3.16b
+	WORD	$0xad4483e3	// ldp q3, q0, [sp, #0x90]
+	WORD	$0x4e0300a2	// tbl v2.16b, { v5.16b }, v3.16b
+	WORD	$0x4e0002a3	// tbl v3.16b, { v21.16b }, v0.16b
+	WORD	$0x3dc0e815	// ldr q21, [x0, #0x3a0]
+	WORD	$0xce020c21	// eor3 v1.16b, v1.16b, v2.16b, v3.16b
+	WORD	$0xad4383e3	// ldp q3, q0, [sp, #0x70]
+	WORD	$0x4e030242	// tbl v2.16b, { v18.16b }, v3.16b
+	WORD	$0x4e000163	// tbl v3.16b, { v11.16b }, v0.16b
+	WORD	$0xce020c21	// eor3 v1.16b, v1.16b, v2.16b, v3.16b
+	WORD	$0x3dc25002	// ldr q2, [x0, #0x940]
+	WORD	$0x3dc25803	// ldr q3, [x0, #0x960]
+	WORD	$0x4e0d0044	// tbl v4.16b, { v2.16b }, v13.16b
+	WORD	$0x4e090065	// tbl v5.16b, { v3.16b }, v9.16b
+	WORD	$0x4e0f0042	// tbl v2.16b, { v2.16b }, v15.16b
+	WORD	$0x4e100063	// tbl v3.16b, { v3.16b }, v16.16b
+	WORD	$0xce041586	// eor3 v6.16b, v12.16b, v4.16b, v5.16b
+	WORD	$0xce020c20	// eor3 v0.16b, v1.16b, v2.16b, v3.16b
+	WORD	$0x3dc02001	// ldr q1, [x0, #0x80]
+	WORD	$0x3dc02803	// ldr q3, [x0, #0xa0]
+	WORD	$0x3dc2080c	// ldr q12, [x0, #0x820]
+	WORD	$0xad001be0	// stp q0, q6, [sp]
+	WORD	$0x3dc0b7e0	// ldr q0, [sp, #0x2d0]
+	WORD	$0x3dc05806	// ldr q6, [x0, #0x160]
+	WORD	$0x4e000022	// tbl v2.16b, { v1.16b }, v0.16b
+	WORD	$0xad5917e0	// ldp q0, q5, [sp, #0x320]
+	WORD	$0x4e050064	// tbl v4.16b, { v3.16b }, v5.16b
+	WORD	$0x6e221c82	// eor v2.16b, v4.16b, v2.16b
+	WORD	$0x3dc05004	// ldr q4, [x0, #0x140]
+	WORD	$0x4e000085	// tbl v5.16b, { v4.16b }, v0.16b
+	WORD	$0x3dc0b3e0	// ldr q0, [sp, #0x2c0]
+	WORD	$0x4e0000c7	// tbl v7.16b, { v6.16b }, v0.16b
+	WORD	$0x3dc0c3e0	// ldr q0, [sp, #0x300]
+	WORD	$0xce051c42	// eor3 v2.16b, v2.16b, v5.16b, v7.16b
+	WORD	$0x3dc08005	// ldr q5, [x0, #0x200]
+	WORD	$0x4e0000a7	// tbl v7.16b, { v5.16b }, v0.16b
+	WORD	$0x3dc0c7e0	// ldr q0, [sp, #0x310]
+	WORD	$0x4e000232	// tbl v18.16b, { v17.16b }, v0.16b
+	WORD	$0x3dc0bbe0	// ldr q0, [sp, #0x2e0]
+	WORD	$0xce074842	// eor3 v2.16b, v2.16b, v7.16b, v18.16b
+	WORD	$0x3dc0b007	// ldr q7, [x0, #0x2c0]
+	WORD	$0x4e0000f2	// tbl v18.16b, { v7.16b }, v0.16b
+	WORD	$0x3dc0bfe0	// ldr q0, [sp, #0x2f0]
+	WORD	$0x4e000274	// tbl v20.16b, { v19.16b }, v0.16b
+	WORD	$0x3dc087e0	// ldr q0, [sp, #0x210]
+	WORD	$0xce125042	// eor3 v2.16b, v2.16b, v18.16b, v20.16b
+	WORD	$0x3dc0e012	// ldr q18, [x0, #0x380]
+	WORD	$0x4e000254	// tbl v20.16b, { v18.16b }, v0.16b
+	WORD	$0x3dc0afe0	// ldr q0, [sp, #0x2b0]
+	WORD	$0x4e0002b6	// tbl v22.16b, { v21.16b }, v0.16b
+	WORD	$0x3dc0abe0	// ldr q0, [sp, #0x2a0]
+	WORD	$0xce145842	// eor3 v2.16b, v2.16b, v20.16b, v22.16b
+	WORD	$0x3dc11014	// ldr q20, [x0, #0x440]
+	WORD	$0x4e000296	// tbl v22.16b, { v20.16b }, v0.16b
+	WORD	$0x3dc00be0	// ldr q0, [sp, #0x20]
+	WORD	$0x4e0002f8	// tbl v24.16b, { v23.16b }, v0.16b
+	WORD	$0x3dc0a3e0	// ldr q0, [sp, #0x280]
+	WORD	$0xce166042	// eor3 v2.16b, v2.16b, v22.16b, v24.16b
+	WORD	$0x3dc14016	// ldr q22, [x0, #0x500]
+	WORD	$0x4e0002d8	// tbl v24.16b, { v22.16b }, v0.16b
+	WORD	$0x3dc0a7e0	// ldr q0, [sp, #0x290]
+	WORD	$0x4e00035b	// tbl v27.16b, { v26.16b }, v0.16b
+	WORD	$0x3dc09be0	// ldr q0, [sp, #0x260]
+	WORD	$0xce186c42	// eor3 v2.16b, v2.16b, v24.16b, v27.16b
+	WORD	$0x3dc17018	// ldr q24, [x0, #0x5c0]
+	WORD	$0x4e00031b	// tbl v27.16b, { v24.16b }, v0.16b
+	WORD	$0x3dc09fe0	// ldr q0, [sp, #0x270]
+	WORD	$0x4e00039d	// tbl v29.16b, { v28.16b }, v0.16b
+	WORD	$0x3dc093e0	// ldr q0, [sp, #0x240]
+	WORD	$0xce1b7442	// eor3 v2.16b, v2.16b, v27.16b, v29.16b
+	WORD	$0x3dc1a01b	// ldr q27, [x0, #0x680]
+	WORD	$0x4e00037d	// tbl v29.16b, { v27.16b }, v0.16b
+	WORD	$0x3dc097e0	// ldr q0, [sp, #0x250]
+	WORD	$0x4e0003df	// tbl v31.16b, { v30.16b }, v0.16b
+	WORD	$0x3dc08be0	// ldr q0, [sp, #0x220]
+	WORD	$0xce1d7c42	// eor3 v2.16b, v2.16b, v29.16b, v31.16b
+	WORD	$0x3dc1d01d	// ldr q29, [x0, #0x740]
+	WORD	$0x4e0003bf	// tbl v31.16b, { v29.16b }, v0.16b
+	WORD	$0x3dc08fe0	// ldr q0, [sp, #0x230]
+	WORD	$0x4e00010b	// tbl v11.16b, { v8.16b }, v0.16b
+	WORD	$0x3dc07fe0	// ldr q0, [sp, #0x1f0]
+	WORD	$0xce1f2c42	// eor3 v2.16b, v2.16b, v31.16b, v11.16b
+	WORD	$0x3dc2001f	// ldr q31, [x0, #0x800]
+	WORD	$0x4e0003eb	// tbl v11.16b, { v31.16b }, v0.16b
+	WORD	$0x3dc083e0	// ldr q0, [sp, #0x200]
+	WORD	$0x4e00018e	// tbl v14.16b, { v12.16b }, v0.16b
+	WORD	$0x3dc23800	// ldr q0, [x0, #0x8e0]
+	WORD	$0xce0b3842	// eor3 v2.16b, v2.16b, v11.16b, v14.16b
+	WORD	$0x3dc2300b	// ldr q11, [x0, #0x8c0]
+	WORD	$0x4e0a016e	// tbl v14.16b, { v11.16b }, v10.16b
+	WORD	$0x4e19000a	// tbl v10.16b, { v0.16b }, v25.16b
+	WORD	$0x3dc07bf9	// ldr q25, [sp, #0x1e0]
+	WORD	$0xce0e2842	// eor3 v2.16b, v2.16b, v14.16b, v10.16b
+	WORD	$0x4e190021	// tbl v1.16b, { v1.16b }, v25.16b
+	WORD	$0x3dc077f9	// ldr q25, [sp, #0x1d0]
+	WORD	$0x4e190063	// tbl v3.16b, { v3.16b }, v25.16b
+	WORD	$0x3dc05bf9	// ldr q25, [sp, #0x160]
+	WORD	$0x6e211c61	// eor v1.16b, v3.16b, v1.16b
+	WORD	$0x4e190084	// tbl v4.16b, { v4.16b }, v25.16b
+	WORD	$0x3dc057f9	// ldr q25, [sp, #0x150]
+	WORD	$0x4e1900c6	// tbl v6.16b, { v6.16b }, v25.16b
+	WORD	$0xce041821	// eor3 v1.16b, v1.16b, v4.16b, v6.16b
+	WORD	$0xad4c8fe4	// ldp q4, q3, [sp, #0x190]
+	WORD	$0x4e0300a3	// tbl v3.16b, { v5.16b }, v3.16b
+	WORD	$0x3dc26805	// ldr q5, [x0, #0x9a0]
+	WORD	$0x4e040224	// tbl v4.16b, { v17.16b }, v4.16b
+	WORD	$0xce031021	// eor3 v1.16b, v1.16b, v3.16b, v4.16b
+	WORD	$0xad4993e3	// ldp q3, q4, [sp, #0x130]
+	WORD	$0x4e0900a6	// tbl v6.16b, { v5.16b }, v9.16b
+	WORD	$0x4e040264	// tbl v4.16b, { v19.16b }, v4.16b
+	WORD	$0x4e0300e3	// tbl v3.16b, { v7.16b }, v3.16b
+	WORD	$0xce031021	// eor3 v1.16b, v1.16b, v3.16b, v4.16b
+	WORD	$0x3dc26003	// ldr q3, [x0, #0x980]
+	WORD	$0x4e0d0064	// tbl v4.16b, { v3.16b }, v13.16b
+	WORD	$0xce041842	// eor3 v2.16b, v2.16b, v4.16b, v6.16b
+	WORD	$0xad4d9be4	// ldp q4, q6, [sp, #0x1b0]
+	WORD	$0x4e0602a6	// tbl v6.16b, { v21.16b }, v6.16b
+	WORD	$0x4e040244	// tbl v4.16b, { v18.16b }, v4.16b
+	WORD	$0xce041821	// eor3 v1.16b, v1.16b, v4.16b, v6.16b
+	WORD	$0xad4b9be4	// ldp q4, q6, [sp, #0x170]
+	WORD	$0x4e0602e6	// tbl v6.16b, { v23.16b }, v6.16b
+	WORD	$0x4e040284	// tbl v4.16b, { v20.16b }, v4.16b
+	WORD	$0xce041821	// eor3 v1.16b, v1.16b, v4.16b, v6.16b
+	WORD	$0xad489be4	// ldp q4, q6, [sp, #0x110]
+	WORD	$0x4e060346	// tbl v6.16b, { v26.16b }, v6.16b
+	WORD	$0x4e0402c4	// tbl v4.16b, { v22.16b }, v4.16b
+	WORD	$0xce041821	// eor3 v1.16b, v1.16b, v4.16b, v6.16b
+	WORD	$0xad479be4	// ldp q4, q6, [sp, #0xf0]
+	WORD	$0x4e060386	// tbl v6.16b, { v28.16b }, v6.16b
+	WORD	$0x4e040304	// tbl v4.16b, { v24.16b }, v4.16b
+	WORD	$0xce041821	// eor3 v1.16b, v1.16b, v4.16b, v6.16b
+	WORD	$0xad469be4	// ldp q4, q6, [sp, #0xd0]
+	WORD	$0x4e0603c6	// tbl v6.16b, { v30.16b }, v6.16b
+	WORD	$0x4e040364	// tbl v4.16b, { v27.16b }, v4.16b
+	WORD	$0xce041821	// eor3 v1.16b, v1.16b, v4.16b, v6.16b
+	WORD	$0xad459be4	// ldp q4, q6, [sp, #0xb0]
+	WORD	$0x4e060106	// tbl v6.16b, { v8.16b }, v6.16b
+	WORD	$0x4e0403a4	// tbl v4.16b, { v29.16b }, v4.16b
+	WORD	$0xce041821	// eor3 v1.16b, v1.16b, v4.16b, v6.16b
+	WORD	$0xad449be4	// ldp q4, q6, [sp, #0x90]
+	WORD	$0x4e060186	// tbl v6.16b, { v12.16b }, v6.16b
+	WORD	$0x4e0403e4	// tbl v4.16b, { v31.16b }, v4.16b
+	WORD	$0xce041821	// eor3 v1.16b, v1.16b, v4.16b, v6.16b
+	WORD	$0xad439be4	// ldp q4, q6, [sp, #0x70]
+	WORD	$0x4e060000	// tbl v0.16b, { v0.16b }, v6.16b
+	WORD	$0x4e040164	// tbl v4.16b, { v11.16b }, v4.16b
+	WORD	$0xce040020	// eor3 v0.16b, v1.16b, v4.16b, v0.16b
+	WORD	$0x4e0f0061	// tbl v1.16b, { v3.16b }, v15.16b
+	WORD	$0x4e1000a3	// tbl v3.16b, { v5.16b }, v16.16b
+	WORD	$0xce010c00	// eor3 v0.16b, v0.16b, v1.16b, v3.16b
+	WORD	$0x3dc017e3	// ldr q3, [sp, #0x50]
+	WORD	$0x3dc00fe1	// ldr q1, [sp, #0x30]
+	WORD	$0xad000683	// stp q3, q1, [x20]
+	WORD	$0xad400fe1	// ldp q1, q3, [sp]
+	WORD	$0x8b030054	// add x20, x2, x3
+	WORD	$0x91008042	// add x2, x2, #0x20
+	WORD	$0xad000683	// stp q3, q1, [x20]
+	WORD	$0x8b030274	// add x20, x19, x3
+	WORD	$0x91008273	// add x19, x19, #0x20
+	WORD	$0xad3f8282	// stp q2, q0, [x20, #-0x10]
+	WORD	$0x54ffbdc1	// b.ne 0x68 <.text+0x68>
+	WORD	$0x910d03ff	// add sp, sp, #0x340
+	WORD	$0x6d4323e9	// ldp d9, d8, [sp, #0x30]
+	WORD	$0x6d422beb	// ldp d11, d10, [sp, #0x20]
+	WORD	$0x6d4133ed	// ldp d13, d12, [sp, #0x10]
+	WORD	$0xa9454ff4	// ldp x20, x19, [sp, #0x50]
+	WORD	$0xf94023fd	// ldr x29, [sp, #0x40]
+	WORD	$0x6cc63bef	// ldp d15, d14, [sp], #0x60
+	WORD	$0xd65f03c0	// ret
+
+// func mulNeon_13x3_mlir_u2l(matrix []byte, in [][]byte, out [][]byte, start int, n int)
+// The frame holds the 960 bytes of stack the kernel reaches below the pointer it is
+// entered with. The glue moves the pointer up 976 bytes before the call, so that
+// all of that stack is inside the frame, and 128 more is there for the register
+// save of the prologue and the alignment.
+TEXT ·mulNeon_13x3_mlir_u2l(SB), $2064-88
+	MOVD	matrix_base+0(FP), R0
+	MOVD	in_base+24(FP), R1
+	MOVD	out_base+48(FP), R2
+	MOVD	start+72(FP), R3
+	MOVD	n+80(FP), R4
+	ADD	$976, RSP
+	CALL	·mulNeon_13x3_mlir_u2lKernel(SB)
+	SUB	$976, RSP
+	RET
+
+// The machine code llc wrote for mulNeon_14x3_mlir_u1l of neon.mlir: 1288 bytes of code and 0
+// of constant pool, entered with the arguments in R0 to R4 of the Arm procedure call
+// standard, and 208 bytes of stack below the pointer it is entered with.
+TEXT ·mulNeon_14x3_mlir_u1lKernel(SB), NOSPLIT|NOFRAME, $0-0
+	WORD	$0xd344fc88	// lsr x8, x4, #4
+	WORD	$0xb4002808	// cbz x8, 0x504 <.text+0x504>
+	WORD	$0xd102c3ff	// sub sp, sp, #0xb0
+	WORD	$0xf9004bf5	// str x21, [sp, #0x90]
+	WORD	$0xa90a4ff4	// stp x20, x19, [sp, #0xa0]
+	WORD	$0xf940002a	// ldr x10, [x1]
+	WORD	$0xf9400c2b	// ldr x11, [x1, #0x18]
+	WORD	$0xf940182c	// ldr x12, [x1, #0x30]
+	WORD	$0xaa1f03e9	// mov x9, xzr
+	WORD	$0x8b03014a	// add x10, x10, x3
+	WORD	$0xf940242d	// ldr x13, [x1, #0x48]
+	WORD	$0xf940302e	// ldr x14, [x1, #0x60]
+	WORD	$0xf9403c2f	// ldr x15, [x1, #0x78]
+	WORD	$0xf9404830	// ldr x16, [x1, #0x90]
+	WORD	$0xf9405431	// ldr x17, [x1, #0xa8]
+	WORD	$0xf9406024	// ldr x4, [x1, #0xc0]
+	WORD	$0xf9406c25	// ldr x5, [x1, #0xd8]
+	WORD	$0xf9407826	// ldr x6, [x1, #0xf0]
+	WORD	$0xf9408427	// ldr x7, [x1, #0x108]
+	WORD	$0xf9409033	// ldr x19, [x1, #0x120]
+	WORD	$0xf9409c21	// ldr x1, [x1, #0x138]
+	WORD	$0xf9400054	// ldr x20, [x2]
+	WORD	$0x8b03016b	// add x11, x11, x3
+	WORD	$0x8b03018c	// add x12, x12, x3
+	WORD	$0x8b0301ad	// add x13, x13, x3
+	WORD	$0x8b0301ce	// add x14, x14, x3
+	WORD	$0x8b0301ef	// add x15, x15, x3
+	WORD	$0x8b030210	// add x16, x16, x3
+	WORD	$0x8b030231	// add x17, x17, x3
+	WORD	$0x8b030084	// add x4, x4, x3
+	WORD	$0x8b0300a5	// add x5, x5, x3
+	WORD	$0x8b0300c6	// add x6, x6, x3
+	WORD	$0x8b0300e7	// add x7, x7, x3
+	WORD	$0x8b030273	// add x19, x19, x3
+	WORD	$0x8b030021	// add x1, x1, x3
+	WORD	$0x8b030294	// add x20, x20, x3
+	WORD	$0x6d053bef	// stp d15, d14, [sp, #0x50]
+	WORD	$0x6d0633ed	// stp d13, d12, [sp, #0x60]
+	WORD	$0xf9400c55	// ldr x21, [x2, #0x18]
+	WORD	$0x8b0302b5	// add x21, x21, x3
+	WORD	$0x6d072beb	// stp d11, d10, [sp, #0x70]
+	WORD	$0x6d0823e9	// stp d9, d8, [sp, #0x80]
+	WORD	$0xf9401842	// ldr x2, [x2, #0x30]
+	WORD	$0x8b030042	// add x2, x2, x3
+	WORD	$0xd503201f	// nop
+	WORD	$0xd503201f	// nop
+	WORD	$0xd503201f	// nop
+	WORD	$0xd503201f	// nop
+	WORD	$0xd37ced23	// lsl x3, x9, #4
+	WORD	$0x4f00e5e6	// movi v6.16b, #0xf
+	WORD	$0x3dc06007	// ldr q7, [x0, #0x180]
+	WORD	$0x3dc06810	// ldr q16, [x0, #0x1a0]
+	WORD	$0x3dc09011	// ldr q17, [x0, #0x240]
+	WORD	$0x91000529	// add x9, x9, #0x1
+	WORD	$0xeb09011f	// cmp x8, x9
+	WORD	$0x3ce36940	// ldr q0, [x10, x3]
+	WORD	$0x3dc09812	// ldr q18, [x0, #0x260]
+	WORD	$0x3dc0c013	// ldr q19, [x0, #0x300]
+	WORD	$0x6f0c0401	// ushr v1.16b, v0.16b, #0x4
+	WORD	$0x4e261c02	// and v2.16b, v0.16b, v6.16b
+	WORD	$0x3dc00000	// ldr q0, [x0]
+	WORD	$0x3dc0c814	// ldr q20, [x0, #0x320]
+	WORD	$0x3dc0f015	// ldr q21, [x0, #0x3c0]
+	WORD	$0x3dc0f816	// ldr q22, [x0, #0x3e0]
+	WORD	$0x3dc1200c	// ldr q12, [x0, #0x480]
+	WORD	$0x3dc1280d	// ldr q13, [x0, #0x4a0]
+	WORD	$0x3ce36a2f	// ldr q15, [x17, x3]
+	WORD	$0x3dc1580e	// ldr q14, [x0, #0x560]
+	WORD	$0xad018be1	// stp q1, q2, [sp, #0x30]
+	WORD	$0x4e020018	// tbl v24.16b, { v0.16b }, v2.16b
+	WORD	$0x3ce36960	// ldr q0, [x11, x3]
+	WORD	$0x6f0c0402	// ushr v2.16b, v0.16b, #0x4
+	WORD	$0x4e261c04	// and v4.16b, v0.16b, v6.16b
+	WORD	$0x3dc00800	// ldr q0, [x0, #0x20]
+	WORD	$0x4e01001a	// tbl v26.16b, { v0.16b }, v1.16b
+	WORD	$0x3dc03000	// ldr q0, [x0, #0xc0]
+	WORD	$0x6e381f57	// eor v23.16b, v26.16b, v24.16b
+	WORD	$0x6f0c05f8	// ushr v24.16b, v15.16b, #0x4
+	WORD	$0x4e261dfa	// and v26.16b, v15.16b, v6.16b
+	WORD	$0x3dc1800f	// ldr q15, [x0, #0x600]
+	WORD	$0x4e1801ce	// tbl v14.16b, { v14.16b }, v24.16b
+	WORD	$0x4e040019	// tbl v25.16b, { v0.16b }, v4.16b
+	WORD	$0x3ce36980	// ldr q0, [x12, x3]
+	WORD	$0x6f0c0401	// ushr v1.16b, v0.16b, #0x4
+	WORD	$0x4e261c05	// and v5.16b, v0.16b, v6.16b
+	WORD	$0x3dc01000	// ldr q0, [x0, #0x40]
+	WORD	$0x4e0500fb	// tbl v27.16b, { v7.16b }, v5.16b
+	WORD	$0x4e01021c	// tbl v28.16b, { v16.16b }, v1.16b
+	WORD	$0xad0087e2	// stp q2, q1, [sp, #0x10]
+	WORD	$0x3d8003e0	// str q0, [sp]
+	WORD	$0x3dc03800	// ldr q0, [x0, #0xe0]
+	WORD	$0x4e02001d	// tbl v29.16b, { v0.16b }, v2.16b
+	WORD	$0x3ce369a0	// ldr q0, [x13, x3]
+	WORD	$0xce1976f7	// eor3 v23.16b, v23.16b, v25.16b, v29.16b
+	WORD	$0x3ce3689d	// ldr q29, [x4, x3]
+	WORD	$0xce1b72f7	// eor3 v23.16b, v23.16b, v27.16b, v28.16b
+	WORD	$0x3dc1881c	// ldr q28, [x0, #0x620]
+	WORD	$0x6f0c0407	// ushr v7.16b, v0.16b, #0x4
+	WORD	$0x4e261c10	// and v16.16b, v0.16b, v6.16b
+	WORD	$0x3ce369c0	// ldr q0, [x14, x3]
+	WORD	$0x4e10023e	// tbl v30.16b, { v17.16b }, v16.16b
+	WORD	$0x4e07025f	// tbl v31.16b, { v18.16b }, v7.16b
+	WORD	$0x6f0c07b9	// ushr v25.16b, v29.16b, #0x4
+	WORD	$0x4e261fbb	// and v27.16b, v29.16b, v6.16b
+	WORD	$0x3ce368bd	// ldr q29, [x5, x3]
+	WORD	$0xce1e7ef7	// eor3 v23.16b, v23.16b, v30.16b, v31.16b
+	WORD	$0x3dc1b81f	// ldr q31, [x0, #0x6e0]
+	WORD	$0x4e190381	// tbl v1.16b, { v28.16b }, v25.16b
+	WORD	$0x3dc1b01e	// ldr q30, [x0, #0x6c0]
+	WORD	$0x4e1b01ef	// tbl v15.16b, { v15.16b }, v27.16b
+	WORD	$0x6f0c0411	// ushr v17.16b, v0.16b, #0x4
+	WORD	$0x4e261c12	// and v18.16b, v0.16b, v6.16b
+	WORD	$0x3ce369e0	// ldr q0, [x15, x3]
+	WORD	$0x4e120268	// tbl v8.16b, { v19.16b }, v18.16b
+	WORD	$0x4e11028b	// tbl v11.16b, { v20.16b }, v17.16b
+	WORD	$0x6f0c07bc	// ushr v28.16b, v29.16b, #0x4
+	WORD	$0x4e261fbd	// and v29.16b, v29.16b, v6.16b
+	WORD	$0xce082ef7	// eor3 v23.16b, v23.16b, v8.16b, v11.16b
+	WORD	$0x4e1c03e2	// tbl v2.16b, { v31.16b }, v28.16b
+	WORD	$0x3ce368df	// ldr q31, [x6, x3]
+	WORD	$0x3dc1e008	// ldr q8, [x0, #0x780]
+	WORD	$0x4e1d03cb	// tbl v11.16b, { v30.16b }, v29.16b
+	WORD	$0x6f0c0413	// ushr v19.16b, v0.16b, #0x4
+	WORD	$0x4e261c14	// and v20.16b, v0.16b, v6.16b
+	WORD	$0x3ce36a00	// ldr q0, [x16, x3]
+	WORD	$0x4e1402a9	// tbl v9.16b, { v21.16b }, v20.16b
+	WORD	$0x4e1302ca	// tbl v10.16b, { v22.16b }, v19.16b
+	WORD	$0xce092af7	// eor3 v23.16b, v23.16b, v9.16b, v10.16b
+	WORD	$0x3dc1e809	// ldr q9, [x0, #0x7a0]
+	WORD	$0x6f0c07fe	// ushr v30.16b, v31.16b, #0x4
+	WORD	$0x4e261fff	// and v31.16b, v31.16b, v6.16b
+	WORD	$0x6f0c0415	// ushr v21.16b, v0.16b, #0x4
+	WORD	$0x4e261c16	// and v22.16b, v0.16b, v6.16b
+	WORD	$0x3dc15000	// ldr q0, [x0, #0x540]
+	WORD	$0x4e1f010a	// tbl v10.16b, { v8.16b }, v31.16b
+	WORD	$0x4e16018c	// tbl v12.16b, { v12.16b }, v22.16b
+	WORD	$0x4e1501ad	// tbl v13.16b, { v13.16b }, v21.16b
+	WORD	$0xce0c36f7	// eor3 v23.16b, v23.16b, v12.16b, v13.16b
+	WORD	$0x3dc2100c	// ldr q12, [x0, #0x840]
+	WORD	$0x4e1e012d	// tbl v13.16b, { v9.16b }, v30.16b
+	WORD	$0x4e1a0000	// tbl v0.16b, { v0.16b }, v26.16b
+	WORD	$0xce003ae0	// eor3 v0.16b, v23.16b, v0.16b, v14.16b
+	WORD	$0x3ce368f7	// ldr q23, [x7, x3]
+	WORD	$0xce0f0400	// eor3 v0.16b, v0.16b, v15.16b, v1.16b
+	WORD	$0x3dc21801	// ldr q1, [x0, #0x860]
+	WORD	$0xce0b0800	// eor3 v0.16b, v0.16b, v11.16b, v2.16b
+	WORD	$0x3ce36a62	// ldr q2, [x19, x3]
+	WORD	$0x4e261ee9	// and v9.16b, v23.16b, v6.16b
+	WORD	$0x6f0c06e8	// ushr v8.16b, v23.16b, #0x4
+	WORD	$0xce0a3400	// eor3 v0.16b, v0.16b, v10.16b, v13.16b
+	WORD	$0x3dc2480d	// ldr q13, [x0, #0x920]
+	WORD	$0x4e090197	// tbl v23.16b, { v12.16b }, v9.16b
+	WORD	$0x3dc2400c	// ldr q12, [x0, #0x900]
+	WORD	$0x4e080021	// tbl v1.16b, { v1.16b }, v8.16b
+	WORD	$0x6f0c044a	// ushr v10.16b, v2.16b, #0x4
+	WORD	$0x4e261c4b	// and v11.16b, v2.16b, v6.16b
+	WORD	$0xce170400	// eor3 v0.16b, v0.16b, v23.16b, v1.16b
+	WORD	$0x3ce36821	// ldr q1, [x1, x3]
+	WORD	$0x3dc27017	// ldr q23, [x0, #0x9c0]
+	WORD	$0x4e0b0182	// tbl v2.16b, { v12.16b }, v11.16b
+	WORD	$0x4e0a01ac	// tbl v12.16b, { v13.16b }, v10.16b
+	WORD	$0xce023000	// eor3 v0.16b, v0.16b, v2.16b, v12.16b
+	WORD	$0x3dc27802	// ldr q2, [x0, #0x9e0]
+	WORD	$0x6f0c042c	// ushr v12.16b, v1.16b, #0x4
+	WORD	$0x4e261c2e	// and v14.16b, v1.16b, v6.16b
+	WORD	$0x3dc00be6	// ldr q6, [sp, #0x20]
+	WORD	$0x4e0e02e1	// tbl v1.16b, { v23.16b }, v14.16b
+	WORD	$0xad41dfef	// ldp q15, q23, [sp, #0x30]
+	WORD	$0x4e0c0042	// tbl v2.16b, { v2.16b }, v12.16b
+	WORD	$0xce01080d	// eor3 v13.16b, v0.16b, v1.16b, v2.16b
+	WORD	$0x3dc01800	// ldr q0, [x0, #0x60]
+	WORD	$0xad400fe1	// ldp q1, q3, [sp]
+	WORD	$0x3dc04002	// ldr q2, [x0, #0x100]
+	WORD	$0x4e170021	// tbl v1.16b, { v1.16b }, v23.16b
+	WORD	$0x4e0f0000	// tbl v0.16b, { v0.16b }, v15.16b
+	WORD	$0x4e040042	// tbl v2.16b, { v2.16b }, v4.16b
+	WORD	$0x6e211c00	// eor v0.16b, v0.16b, v1.16b
+	WORD	$0x3dc04801	// ldr q1, [x0, #0x120]
+	WORD	$0x4e030021	// tbl v1.16b, { v1.16b }, v3.16b
+	WORD	$0xce020400	// eor3 v0.16b, v0.16b, v2.16b, v1.16b
+	WORD	$0x3dc07001	// ldr q1, [x0, #0x1c0]
+	WORD	$0x3dc07802	// ldr q2, [x0, #0x1e0]
+	WORD	$0x4e050021	// tbl v1.16b, { v1.16b }, v5.16b
+	WORD	$0x4e060042	// tbl v2.16b, { v2.16b }, v6.16b
+	WORD	$0xce010800	// eor3 v0.16b, v0.16b, v1.16b, v2.16b
+	WORD	$0x3dc0a001	// ldr q1, [x0, #0x280]
+	WORD	$0x3dc0a802	// ldr q2, [x0, #0x2a0]
+	WORD	$0x4e100021	// tbl v1.16b, { v1.16b }, v16.16b
+	WORD	$0x4e070042	// tbl v2.16b, { v2.16b }, v7.16b
+	WORD	$0xce010800	// eor3 v0.16b, v0.16b, v1.16b, v2.16b
+	WORD	$0x3dc0d001	// ldr q1, [x0, #0x340]
+	WORD	$0x3dc0d802	// ldr q2, [x0, #0x360]
+	WORD	$0x4e120021	// tbl v1.16b, { v1.16b }, v18.16b
+	WORD	$0x4e110042	// tbl v2.16b, { v2.16b }, v17.16b
+	WORD	$0xce010800	// eor3 v0.16b, v0.16b, v1.16b, v2.16b
+	WORD	$0x3dc10001	// ldr q1, [x0, #0x400]
+	WORD	$0x3dc10802	// ldr q2, [x0, #0x420]
+	WORD	$0x4e140021	// tbl v1.16b, { v1.16b }, v20.16b
+	WORD	$0x4e130042	// tbl v2.16b, { v2.16b }, v19.16b
+	WORD	$0xce010800	// eor3 v0.16b, v0.16b, v1.16b, v2.16b
+	WORD	$0x3dc13001	// ldr q1, [x0, #0x4c0]
+	WORD	$0x3dc13802	// ldr q2, [x0, #0x4e0]
+	WORD	$0x4e160021	// tbl v1.16b, { v1.16b }, v22.16b
+	WORD	$0x4e150042	// tbl v2.16b, { v2.16b }, v21.16b
+	WORD	$0xce010800	// eor3 v0.16b, v0.16b, v1.16b, v2.16b
+	WORD	$0x3dc16001	// ldr q1, [x0, #0x580]
+	WORD	$0x3dc16802	// ldr q2, [x0, #0x5a0]
+	WORD	$0x4e1a0021	// tbl v1.16b, { v1.16b }, v26.16b
+	WORD	$0x4e180042	// tbl v2.16b, { v2.16b }, v24.16b
+	WORD	$0xce010800	// eor3 v0.16b, v0.16b, v1.16b, v2.16b
+	WORD	$0x3dc19001	// ldr q1, [x0, #0x640]
+	WORD	$0x3dc19802	// ldr q2, [x0, #0x660]
+	WORD	$0x4e1b0021	// tbl v1.16b, { v1.16b }, v27.16b
+	WORD	$0x4e190042	// tbl v2.16b, { v2.16b }, v25.16b
+	WORD	$0xce010800	// eor3 v0.16b, v0.16b, v1.16b, v2.16b
+	WORD	$0x3dc1c001	// ldr q1, [x0, #0x700]
+	WORD	$0x3dc1c802	// ldr q2, [x0, #0x720]
+	WORD	$0x4e1d0021	// tbl v1.16b, { v1.16b }, v29.16b
+	WORD	$0x4e1c0042	// tbl v2.16b, { v2.16b }, v28.16b
+	WORD	$0xce010800	// eor3 v0.16b, v0.16b, v1.16b, v2.16b
+	WORD	$0x3dc1f001	// ldr q1, [x0, #0x7c0]
+	WORD	$0x3dc1f802	// ldr q2, [x0, #0x7e0]
+	WORD	$0x4e1f0021	// tbl v1.16b, { v1.16b }, v31.16b
+	WORD	$0x4e1e0042	// tbl v2.16b, { v2.16b }, v30.16b
+	WORD	$0xce010800	// eor3 v0.16b, v0.16b, v1.16b, v2.16b
+	WORD	$0x3dc22001	// ldr q1, [x0, #0x880]
+	WORD	$0x3dc22802	// ldr q2, [x0, #0x8a0]
+	WORD	$0x4e090021	// tbl v1.16b, { v1.16b }, v9.16b
+	WORD	$0x4e080042	// tbl v2.16b, { v2.16b }, v8.16b
+	WORD	$0xce010800	// eor3 v0.16b, v0.16b, v1.16b, v2.16b
+	WORD	$0x3dc25001	// ldr q1, [x0, #0x940]
+	WORD	$0x3dc25802	// ldr q2, [x0, #0x960]
+	WORD	$0x4e0b0021	// tbl v1.16b, { v1.16b }, v11.16b
+	WORD	$0x4e0a0042	// tbl v2.16b, { v2.16b }, v10.16b
+	WORD	$0xce010800	// eor3 v0.16b, v0.16b, v1.16b, v2.16b
+	WORD	$0x3dc28001	// ldr q1, [x0, #0xa00]
+	WORD	$0x3dc28802	// ldr q2, [x0, #0xa20]
+	WORD	$0x4e0e0021	// tbl v1.16b, { v1.16b }, v14.16b
+	WORD	$0x4e0c0042	// tbl v2.16b, { v2.16b }, v12.16b
+	WORD	$0xce010800	// eor3 v0.16b, v0.16b, v1.16b, v2.16b
+	WORD	$0x3dc02001	// ldr q1, [x0, #0x80]
+	WORD	$0x3dc02802	// ldr q2, [x0, #0xa0]
+	WORD	$0x4e170021	// tbl v1.16b, { v1.16b }, v23.16b
+	WORD	$0x3dc05017	// ldr q23, [x0, #0x140]
+	WORD	$0x4e0f0042	// tbl v2.16b, { v2.16b }, v15.16b
+	WORD	$0x6e211c41	// eor v1.16b, v2.16b, v1.16b
+	WORD	$0x3dc08002	// ldr q2, [x0, #0x200]
+	WORD	$0x4e0402e4	// tbl v4.16b, { v23.16b }, v4.16b
+	WORD	$0x3dc05817	// ldr q23, [x0, #0x160]
+	WORD	$0x4e050042	// tbl v2.16b, { v2.16b }, v5.16b
+	WORD	$0x4e0302f7	// tbl v23.16b, { v23.16b }, v3.16b
+	WORD	$0xce045c21	// eor3 v1.16b, v1.16b, v4.16b, v23.16b
+	WORD	$0x3dc08804	// ldr q4, [x0, #0x220]
+	WORD	$0x4e060084	// tbl v4.16b, { v4.16b }, v6.16b
+	WORD	$0xce021021	// eor3 v1.16b, v1.16b, v2.16b, v4.16b
+	WORD	$0x3dc0b002	// ldr q2, [x0, #0x2c0]
+	WORD	$0x3dc0b804	// ldr q4, [x0, #0x2e0]
+	WORD	$0x4e100042	// tbl v2.16b, { v2.16b }, v16.16b
+	WORD	$0x4e070084	// tbl v4.16b, { v4.16b }, v7.16b
+	WORD	$0xce021021	// eor3 v1.16b, v1.16b, v2.16b, v4.16b
+	WORD	$0x3dc0e002	// ldr q2, [x0, #0x380]
+	WORD	$0x3dc0e804	// ldr q4, [x0, #0x3a0]
+	WORD	$0x4e120042	// tbl v2.16b, { v2.16b }, v18.16b
+	WORD	$0x4e110084	// tbl v4.16b, { v4.16b }, v17.16b
+	WORD	$0xce021021	// eor3 v1.16b, v1.16b, v2.16b, v4.16b
+	WORD	$0x3dc11002	// ldr q2, [x0, #0x440]
+	WORD	$0x3dc11804	// ldr q4, [x0, #0x460]
+	WORD	$0x4e140042	// tbl v2.16b, { v2.16b }, v20.16b
+	WORD	$0x4e130084	// tbl v4.16b, { v4.16b }, v19.16b
+	WORD	$0xce021021	// eor3 v1.16b, v1.16b, v2.16b, v4.16b
+	WORD	$0x3dc14002	// ldr q2, [x0, #0x500]
+	WORD	$0x3dc14804	// ldr q4, [x0, #0x520]
+	WORD	$0x4e160042	// tbl v2.16b, { v2.16b }, v22.16b
+	WORD	$0x4e150084	// tbl v4.16b, { v4.16b }, v21.16b
+	WORD	$0xce021021	// eor3 v1.16b, v1.16b, v2.16b, v4.16b
+	WORD	$0x3dc17002	// ldr q2, [x0, #0x5c0]
+	WORD	$0x3dc17804	// ldr q4, [x0, #0x5e0]
+	WORD	$0x4e1a0042	// tbl v2.16b, { v2.16b }, v26.16b
+	WORD	$0x4e180084	// tbl v4.16b, { v4.16b }, v24.16b
+	WORD	$0xce021021	// eor3 v1.16b, v1.16b, v2.16b, v4.16b
+	WORD	$0x3dc1a002	// ldr q2, [x0, #0x680]
+	WORD	$0x3dc1a804	// ldr q4, [x0, #0x6a0]
+	WORD	$0x4e1b0042	// tbl v2.16b, { v2.16b }, v27.16b
+	WORD	$0x4e190084	// tbl v4.16b, { v4.16b }, v25.16b
+	WORD	$0xce021021	// eor3 v1.16b, v1.16b, v2.16b, v4.16b
+	WORD	$0x3dc1d002	// ldr q2, [x0, #0x740]
+	WORD	$0x3dc1d804	// ldr q4, [x0, #0x760]
+	WORD	$0x4e1d0042	// tbl v2.16b, { v2.16b }, v29.16b
+	WORD	$0x4e1c0084	// tbl v4.16b, { v4.16b }, v28.16b
+	WORD	$0xce021021	// eor3 v1.16b, v1.16b, v2.16b, v4.16b
+	WORD	$0x3dc20002	// ldr q2, [x0, #0x800]
+	WORD	$0x3dc20804	// ldr q4, [x0, #0x820]
+	WORD	$0x4e1f0042	// tbl v2.16b, { v2.16b }, v31.16b
+	WORD	$0x4e1e0084	// tbl v4.16b, { v4.16b }, v30.16b
+	WORD	$0xce021021	// eor3 v1.16b, v1.16b, v2.16b, v4.16b
+	WORD	$0x3dc23002	// ldr q2, [x0, #0x8c0]
+	WORD	$0x3dc23804	// ldr q4, [x0, #0x8e0]
+	WORD	$0x4e090042	// tbl v2.16b, { v2.16b }, v9.16b
+	WORD	$0x4e080084	// tbl v4.16b, { v4.16b }, v8.16b
+	WORD	$0xce021021	// eor3 v1.16b, v1.16b, v2.16b, v4.16b
+	WORD	$0x3dc26002	// ldr q2, [x0, #0x980]
+	WORD	$0x3dc26804	// ldr q4, [x0, #0x9a0]
+	WORD	$0x4e0b0042	// tbl v2.16b, { v2.16b }, v11.16b
+	WORD	$0x4e0a0084	// tbl v4.16b, { v4.16b }, v10.16b
+	WORD	$0xce021021	// eor3 v1.16b, v1.16b, v2.16b, v4.16b
+	WORD	$0x3dc29002	// ldr q2, [x0, #0xa40]
+	WORD	$0x3dc29804	// ldr q4, [x0, #0xa60]
+	WORD	$0x3ca36a8d	// str q13, [x20, x3]
+	WORD	$0x3ca36aa0	// str q0, [x21, x3]
+	WORD	$0x4e0e0042	// tbl v2.16b, { v2.16b }, v14.16b
+	WORD	$0x4e0c0084	// tbl v4.16b, { v4.16b }, v12.16b
+	WORD	$0xce021021	// eor3 v1.16b, v1.16b, v2.16b, v4.16b
+	WORD	$0x3ca36841	// str q1, [x2, x3]
+	WORD	$0x54ffdee1	// b.ne 0xc0 <.text+0xc0>
+	WORD	$0x6d4823e9	// ldp d9, d8, [sp, #0x80]
+	WORD	$0x6d472beb	// ldp d11, d10, [sp, #0x70]
+	WORD	$0x6d4633ed	// ldp d13, d12, [sp, #0x60]
+	WORD	$0x6d453bef	// ldp d15, d14, [sp, #0x50]
+	WORD	$0xa94a4ff4	// ldp x20, x19, [sp, #0xa0]
+	WORD	$0xf9404bf5	// ldr x21, [sp, #0x90]
+	WORD	$0x9102c3ff	// add sp, sp, #0xb0
+	WORD	$0xd65f03c0	// ret
+
+// func mulNeon_14x3_mlir_u1l(matrix []byte, in [][]byte, out [][]byte, start int, n int)
+// The frame holds the 208 bytes of stack the kernel reaches below the pointer it is
+// entered with. The glue moves the pointer up 224 bytes before the call, so that
+// all of that stack is inside the frame, and 128 more is there for the register
+// save of the prologue and the alignment.
+TEXT ·mulNeon_14x3_mlir_u1l(SB), $560-88
+	MOVD	matrix_base+0(FP), R0
+	MOVD	in_base+24(FP), R1
+	MOVD	out_base+48(FP), R2
+	MOVD	start+72(FP), R3
+	MOVD	n+80(FP), R4
+	ADD	$224, RSP
+	CALL	·mulNeon_14x3_mlir_u1lKernel(SB)
+	SUB	$224, RSP
+	RET
+
+// The machine code llc wrote for mulNeon_14x3_mlir_u2l of neon.mlir: 2496 bytes of code and 0
+// of constant pool, entered with the arguments in R0 to R4 of the Arm procedure call
+// standard, and 1088 bytes of stack below the pointer it is entered with.
+TEXT ·mulNeon_14x3_mlir_u2lKernel(SB), NOSPLIT|NOFRAME, $0-0
+	WORD	$0xd345fc88	// lsr x8, x4, #5
+	WORD	$0xb4004dc8	// cbz x8, 0x9bc <.text+0x9bc>
+	WORD	$0x6dba3bef	// stp d15, d14, [sp, #-0x60]!
+	WORD	$0x6d0133ed	// stp d13, d12, [sp, #0x10]
+	WORD	$0x6d022beb	// stp d11, d10, [sp, #0x20]
+	WORD	$0x6d0323e9	// stp d9, d8, [sp, #0x30]
+	WORD	$0xa90457fd	// stp x29, x21, [sp, #0x40]
+	WORD	$0xa9054ff4	// stp x20, x19, [sp, #0x50]
+	WORD	$0xd10f03ff	// sub sp, sp, #0x3c0
+	WORD	$0xf9401854	// ldr x20, [x2, #0x30]
+	WORD	$0xf9400029	// ldr x9, [x1]
+	WORD	$0xf9400c2a	// ldr x10, [x1, #0x18]
+	WORD	$0x91004294	// add x20, x20, #0x10
+	WORD	$0xf940182b	// ldr x11, [x1, #0x30]
+	WORD	$0xf940242c	// ldr x12, [x1, #0x48]
+	WORD	$0xf940302d	// ldr x13, [x1, #0x60]
+	WORD	$0xf9403c2e	// ldr x14, [x1, #0x78]
+	WORD	$0xf940482f	// ldr x15, [x1, #0x90]
+	WORD	$0xf9405430	// ldr x16, [x1, #0xa8]
+	WORD	$0xf9406031	// ldr x17, [x1, #0xc0]
+	WORD	$0xf9406c24	// ldr x4, [x1, #0xd8]
+	WORD	$0xf9407825	// ldr x5, [x1, #0xf0]
+	WORD	$0xf9408426	// ldr x6, [x1, #0x108]
+	WORD	$0xf9409027	// ldr x7, [x1, #0x120]
+	WORD	$0xf9409c21	// ldr x1, [x1, #0x138]
+	WORD	$0xf9400053	// ldr x19, [x2]
+	WORD	$0xf9400c42	// ldr x2, [x2, #0x18]
+	WORD	$0x8b030135	// add x21, x9, x3
+	WORD	$0x3dc00001	// ldr q1, [x0]
+	WORD	$0x4f00e5f4	// movi v20.16b, #0xf
+	WORD	$0x3dc09010	// ldr q16, [x0, #0x240]
+	WORD	$0x3dc1500d	// ldr q13, [x0, #0x540]
+	WORD	$0xf1000508	// subs x8, x8, #0x1
+	WORD	$0x91008129	// add x9, x9, #0x20
+	WORD	$0x3d8053f0	// str q16, [sp, #0x140]
+	WORD	$0x3dc1800c	// ldr q12, [x0, #0x600]
+	WORD	$0xad400ea0	// ldp q0, q3, [x21]
+	WORD	$0xad0f8fe1	// stp q1, q3, [sp, #0x1f0]
+	WORD	$0x8b030155	// add x21, x10, x3
+	WORD	$0x3dc1880b	// ldr q11, [x0, #0x620]
+	WORD	$0x3dc1b009	// ldr q9, [x0, #0x6c0]
+	WORD	$0x3dc1b808	// ldr q8, [x0, #0x6e0]
+	WORD	$0x3dc1e01a	// ldr q26, [x0, #0x780]
+	WORD	$0x3dc1e81d	// ldr q29, [x0, #0x7a0]
+	WORD	$0x3dc2101b	// ldr q27, [x0, #0x840]
+	WORD	$0x3dc2181c	// ldr q28, [x0, #0x860]
+	WORD	$0x3dc24819	// ldr q25, [x0, #0x920]
+	WORD	$0x9100814a	// add x10, x10, #0x20
+	WORD	$0x6f0c0402	// ushr v2.16b, v0.16b, #0x4
+	WORD	$0x4e341c00	// and v0.16b, v0.16b, v20.16b
+	WORD	$0x3d80efe0	// str q0, [sp, #0x3b0]
+	WORD	$0x4e000021	// tbl v1.16b, { v1.16b }, v0.16b
+	WORD	$0x3dc00800	// ldr q0, [x0, #0x20]
+	WORD	$0x3d801fe2	// str q2, [sp, #0x70]
+	WORD	$0x4e020004	// tbl v4.16b, { v0.16b }, v2.16b
+	WORD	$0x3dc03002	// ldr q2, [x0, #0xc0]
+	WORD	$0x3d8077e0	// str q0, [sp, #0x1d0]
+	WORD	$0x6e211c84	// eor v4.16b, v4.16b, v1.16b
+	WORD	$0x3dc0c001	// ldr q1, [x0, #0x300]
+	WORD	$0xad4016a0	// ldp q0, q5, [x21]
+	WORD	$0x8b030175	// add x21, x11, x3
+	WORD	$0x9100816b	// add x11, x11, #0x20
+	WORD	$0xad0d97e2	// stp q2, q5, [sp, #0x1b0]
+	WORD	$0x3dc03805	// ldr q5, [x0, #0xe0]
+	WORD	$0x6f0c0403	// ushr v3.16b, v0.16b, #0x4
+	WORD	$0x4e341c00	// and v0.16b, v0.16b, v20.16b
+	WORD	$0xad1c8fe0	// stp q0, q3, [sp, #0x390]
+	WORD	$0x4e000042	// tbl v2.16b, { v2.16b }, v0.16b
+	WORD	$0x4e0300a0	// tbl v0.16b, { v5.16b }, v3.16b
+	WORD	$0xad401ea3	// ldp q3, q7, [x21]
+	WORD	$0x8b030195	// add x21, x12, x3
+	WORD	$0x3d8067e5	// str q5, [sp, #0x190]
+	WORD	$0x3dc06005	// ldr q5, [x0, #0x180]
+	WORD	$0x9100818c	// add x12, x12, #0x20
+	WORD	$0xce020080	// eor3 v0.16b, v4.16b, v2.16b, v0.16b
+	WORD	$0x6f0c0466	// ushr v6.16b, v3.16b, #0x4
+	WORD	$0x4e341c63	// and v3.16b, v3.16b, v20.16b
+	WORD	$0xad0b9fe5	// stp q5, q7, [sp, #0x170]
+	WORD	$0xad1b9be3	// stp q3, q6, [sp, #0x370]
+	WORD	$0x4e0300a5	// tbl v5.16b, { v5.16b }, v3.16b
+	WORD	$0x3dc06803	// ldr q3, [x0, #0x1a0]
+	WORD	$0x3d805be3	// str q3, [sp, #0x160]
+	WORD	$0x4e060063	// tbl v3.16b, { v3.16b }, v6.16b
+	WORD	$0xce050c00	// eor3 v0.16b, v0.16b, v5.16b, v3.16b
+	WORD	$0x3dc0f005	// ldr q5, [x0, #0x3c0]
+	WORD	$0xad401ea6	// ldp q6, q7, [x21]
+	WORD	$0x8b0301b5	// add x21, x13, x3
+	WORD	$0x910081ad	// add x13, x13, #0x20
+	WORD	$0x3d8057e7	// str q7, [sp, #0x150]
+	WORD	$0x6f0c04c7	// ushr v7.16b, v6.16b, #0x4
+	WORD	$0x4e341cc6	// and v6.16b, v6.16b, v20.16b
+	WORD	$0xad1a9be7	// stp q7, q6, [sp, #0x350]
+	WORD	$0x4e060206	// tbl v6.16b, { v16.16b }, v6.16b
+	WORD	$0x3dc09810	// ldr q16, [x0, #0x260]
+	WORD	$0x3d804ff0	// str q16, [sp, #0x130]
+	WORD	$0x4e070207	// tbl v7.16b, { v16.16b }, v7.16b
+	WORD	$0xce061c00	// eor3 v0.16b, v0.16b, v6.16b, v7.16b
+	WORD	$0x3dc0f806	// ldr q6, [x0, #0x3e0]
+	WORD	$0xad4046b0	// ldp q16, q17, [x21]
+	WORD	$0x8b0301d5	// add x21, x14, x3
+	WORD	$0xad400ea4	// ldp q4, q3, [x21]
+	WORD	$0x8b0301f5	// add x21, x15, x3
+	WORD	$0x910081ef	// add x15, x15, #0x20
+	WORD	$0x910081ce	// add x14, x14, #0x20
+	WORD	$0x3d804bf1	// str q17, [sp, #0x120]
+	WORD	$0x6f0c0612	// ushr v18.16b, v16.16b, #0x4
+	WORD	$0x4e341e10	// and v16.16b, v16.16b, v20.16b
+	WORD	$0x6f0c0487	// ushr v7.16b, v4.16b, #0x4
+	WORD	$0x4e341c84	// and v4.16b, v4.16b, v20.16b
+	WORD	$0xad189fe4	// stp q4, q7, [sp, #0x310]
+	WORD	$0x4e100031	// tbl v17.16b, { v1.16b }, v16.16b
+	WORD	$0xad19c3f2	// stp q18, q16, [sp, #0x330]
+	WORD	$0x3dc0c810	// ldr q16, [x0, #0x320]
+	WORD	$0x4e120202	// tbl v2.16b, { v16.16b }, v18.16b
+	WORD	$0x3dc12812	// ldr q18, [x0, #0x4a0]
+	WORD	$0xce110800	// eor3 v0.16b, v0.16b, v17.16b, v2.16b
+	WORD	$0x4e0400a2	// tbl v2.16b, { v5.16b }, v4.16b
+	WORD	$0x4e0700c4	// tbl v4.16b, { v6.16b }, v7.16b
+	WORD	$0x3dc12011	// ldr q17, [x0, #0x480]
+	WORD	$0xce021000	// eor3 v0.16b, v0.16b, v2.16b, v4.16b
+	WORD	$0xad401ea2	// ldp q2, q7, [x21]
+	WORD	$0x8b030215	// add x21, x16, x3
+	WORD	$0x91008210	// add x16, x16, #0x20
+	WORD	$0x6f0c0453	// ushr v19.16b, v2.16b, #0x4
+	WORD	$0x4e341c42	// and v2.16b, v2.16b, v20.16b
+	WORD	$0x4e130244	// tbl v4.16b, { v18.16b }, v19.16b
+	WORD	$0xad17cfe2	// stp q2, q19, [sp, #0x2f0]
+	WORD	$0x4e020222	// tbl v2.16b, { v17.16b }, v2.16b
+	WORD	$0xce021000	// eor3 v0.16b, v0.16b, v2.16b, v4.16b
+	WORD	$0xad404ea2	// ldp q2, q19, [x21]
+	WORD	$0x3dc15804	// ldr q4, [x0, #0x560]
+	WORD	$0x8b030235	// add x21, x17, x3
+	WORD	$0x91008231	// add x17, x17, #0x20
+	WORD	$0x6f0c0455	// ushr v21.16b, v2.16b, #0x4
+	WORD	$0x4e341c42	// and v2.16b, v2.16b, v20.16b
+	WORD	$0xad16d7e2	// stp q2, q21, [sp, #0x2d0]
+	WORD	$0x4e0201a2	// tbl v2.16b, { v13.16b }, v2.16b
+	WORD	$0x4e150097	// tbl v23.16b, { v4.16b }, v21.16b
+	WORD	$0xce025c00	// eor3 v0.16b, v0.16b, v2.16b, v23.16b
+	WORD	$0xad400ab7	// ldp q23, q2, [x21]
+	WORD	$0x8b030095	// add x21, x4, x3
+	WORD	$0x91008084	// add x4, x4, #0x20
+	WORD	$0x6f0c06f5	// ushr v21.16b, v23.16b, #0x4
+	WORD	$0x4e341ef6	// and v22.16b, v23.16b, v20.16b
+	WORD	$0x4e160197	// tbl v23.16b, { v12.16b }, v22.16b
+	WORD	$0x4e150178	// tbl v24.16b, { v11.16b }, v21.16b
+	WORD	$0xce176000	// eor3 v0.16b, v0.16b, v23.16b, v24.16b
+	WORD	$0xad402ab7	// ldp q23, q10, [x21]
+	WORD	$0xad15d7f6	// stp q22, q21, [sp, #0x2b0]
+	WORD	$0x8b0300b5	// add x21, x5, x3
+	WORD	$0x910080a5	// add x5, x5, #0x20
+	WORD	$0x6f0c06f5	// ushr v21.16b, v23.16b, #0x4
+	WORD	$0x4e341ef6	// and v22.16b, v23.16b, v20.16b
+	WORD	$0x4e160137	// tbl v23.16b, { v9.16b }, v22.16b
+	WORD	$0x4e150118	// tbl v24.16b, { v8.16b }, v21.16b
+	WORD	$0xad1457f6	// stp q22, q21, [sp, #0x280]
+	WORD	$0xce176000	// eor3 v0.16b, v0.16b, v23.16b, v24.16b
+	WORD	$0xad407eb7	// ldp q23, q31, [x21]
+	WORD	$0x8b0300d5	// add x21, x6, x3
+	WORD	$0x910080c6	// add x6, x6, #0x20
+	WORD	$0x6f0c06f5	// ushr v21.16b, v23.16b, #0x4
+	WORD	$0x4e341ef6	// and v22.16b, v23.16b, v20.16b
+	WORD	$0x4e160357	// tbl v23.16b, { v26.16b }, v22.16b
+	WORD	$0x4e1503b8	// tbl v24.16b, { v29.16b }, v21.16b
+	WORD	$0xad1357f6	// stp q22, q21, [sp, #0x260]
+	WORD	$0xce176000	// eor3 v0.16b, v0.16b, v23.16b, v24.16b
+	WORD	$0xad407ab7	// ldp q23, q30, [x21]
+	WORD	$0x8b0300f5	// add x21, x7, x3
+	WORD	$0x910080e7	// add x7, x7, #0x20
+	WORD	$0x6f0c06f5	// ushr v21.16b, v23.16b, #0x4
+	WORD	$0x4e341ef6	// and v22.16b, v23.16b, v20.16b
+	WORD	$0x4e160377	// tbl v23.16b, { v27.16b }, v22.16b
+	WORD	$0x4e150398	// tbl v24.16b, { v28.16b }, v21.16b
+	WORD	$0xce176000	// eor3 v0.16b, v0.16b, v23.16b, v24.16b
+	WORD	$0xad405eb8	// ldp q24, q23, [x21]
+	WORD	$0xad1257f6	// stp q22, q21, [sp, #0x240]
+	WORD	$0x8b030035	// add x21, x1, x3
+	WORD	$0x3dc27016	// ldr q22, [x0, #0x9c0]
+	WORD	$0x91008021	// add x1, x1, #0x20
+	WORD	$0x6f0c0715	// ushr v21.16b, v24.16b, #0x4
+	WORD	$0x4e341f14	// and v20.16b, v24.16b, v20.16b
+	WORD	$0x3dc24018	// ldr q24, [x0, #0x900]
+	WORD	$0x4e15032f	// tbl v15.16b, { v25.16b }, v21.16b
+	WORD	$0xad1157f4	// stp q20, q21, [sp, #0x220]
+	WORD	$0x4e14030e	// tbl v14.16b, { v24.16b }, v20.16b
+	WORD	$0xce0e3c15	// eor3 v21.16b, v0.16b, v14.16b, v15.16b
+	WORD	$0xad4002ae	// ldp q14, q0, [x21]
+	WORD	$0x8b030275	// add x21, x19, x3
+	WORD	$0x91008273	// add x19, x19, #0x20
+	WORD	$0xad0203f6	// stp q22, q0, [sp, #0x40]
+	WORD	$0x4f00e5e0	// movi v0.16b, #0xf
+	WORD	$0x4e201dd4	// and v20.16b, v14.16b, v0.16b
+	WORD	$0x6f0c05cf	// ushr v15.16b, v14.16b, #0x4
+	WORD	$0x3d8023f4	// str q20, [sp, #0x80]
+	WORD	$0x4e1402d6	// tbl v22.16b, { v22.16b }, v20.16b
+	WORD	$0x3dc27814	// ldr q20, [x0, #0x9e0]
+	WORD	$0x3d80abef	// str q15, [sp, #0x2a0]
+	WORD	$0x3d800ff4	// str q20, [sp, #0x30]
+	WORD	$0x4e0f0294	// tbl v20.16b, { v20.16b }, v15.16b
+	WORD	$0xce1652b4	// eor3 v20.16b, v21.16b, v22.16b, v20.16b
+	WORD	$0x3d801bf4	// str q20, [sp, #0x60]
+	WORD	$0x3dc083f4	// ldr q20, [sp, #0x200]
+	WORD	$0x6f0c0696	// ushr v22.16b, v20.16b, #0x4
+	WORD	$0x4e201e95	// and v21.16b, v20.16b, v0.16b
+	WORD	$0x3dc07ff4	// ldr q20, [sp, #0x1f0]
+	WORD	$0x3d807bf5	// str q21, [sp, #0x1e0]
+	WORD	$0x3d8087f6	// str q22, [sp, #0x210]
+	WORD	$0x4e150294	// tbl v20.16b, { v20.16b }, v21.16b
+	WORD	$0x3dc077f5	// ldr q21, [sp, #0x1d0]
+	WORD	$0x4e1602b5	// tbl v21.16b, { v21.16b }, v22.16b
+	WORD	$0x6e341eb4	// eor v20.16b, v21.16b, v20.16b
+	WORD	$0x3dc073f5	// ldr q21, [sp, #0x1c0]
+	WORD	$0x6f0c06ae	// ushr v14.16b, v21.16b, #0x4
+	WORD	$0x4e201eb6	// and v22.16b, v21.16b, v0.16b
+	WORD	$0x3dc06ff5	// ldr q21, [sp, #0x1b0]
+	WORD	$0x3d8073f6	// str q22, [sp, #0x1c0]
+	WORD	$0x3d806bee	// str q14, [sp, #0x1a0]
+	WORD	$0x4e1602b5	// tbl v21.16b, { v21.16b }, v22.16b
+	WORD	$0x3dc067f6	// ldr q22, [sp, #0x190]
+	WORD	$0x4e0e02d6	// tbl v22.16b, { v22.16b }, v14.16b
+	WORD	$0xce155a94	// eor3 v20.16b, v20.16b, v21.16b, v22.16b
+	WORD	$0x3dc063f5	// ldr q21, [sp, #0x180]
+	WORD	$0x6f0c06af	// ushr v15.16b, v21.16b, #0x4
+	WORD	$0x4e201eb6	// and v22.16b, v21.16b, v0.16b
+	WORD	$0x3dc05ff5	// ldr q21, [sp, #0x170]
+	WORD	$0xad0fdbef	// stp q15, q22, [sp, #0x1f0]
+	WORD	$0x4e1602b5	// tbl v21.16b, { v21.16b }, v22.16b
+	WORD	$0x3dc05bf6	// ldr q22, [sp, #0x160]
+	WORD	$0x4e0f02d6	// tbl v22.16b, { v22.16b }, v15.16b
+	WORD	$0x3dc01fef	// ldr q15, [sp, #0x70]
+	WORD	$0xce155a94	// eor3 v20.16b, v20.16b, v21.16b, v22.16b
+	WORD	$0x3dc057f5	// ldr q21, [sp, #0x150]
+	WORD	$0x6f0c06ae	// ushr v14.16b, v21.16b, #0x4
+	WORD	$0x4e201eb6	// and v22.16b, v21.16b, v0.16b
+	WORD	$0x3dc053f5	// ldr q21, [sp, #0x140]
+	WORD	$0x3d806ff6	// str q22, [sp, #0x1b0]
+	WORD	$0x3d8067ee	// str q14, [sp, #0x190]
+	WORD	$0x4e1602b5	// tbl v21.16b, { v21.16b }, v22.16b
+	WORD	$0x3dc04ff6	// ldr q22, [sp, #0x130]
+	WORD	$0x4e0e02d6	// tbl v22.16b, { v22.16b }, v14.16b
+	WORD	$0x6f0c044e	// ushr v14.16b, v2.16b, #0x4
+	WORD	$0x4e201c42	// and v2.16b, v2.16b, v0.16b
+	WORD	$0xce155a94	// eor3 v20.16b, v20.16b, v21.16b, v22.16b
+	WORD	$0x3dc04bf5	// ldr q21, [sp, #0x120]
+	WORD	$0x3d8047e2	// str q2, [sp, #0x110]
+	WORD	$0x4e020182	// tbl v2.16b, { v12.16b }, v2.16b
+	WORD	$0x3d800bee	// str q14, [sp, #0x20]
+	WORD	$0x6f0c06b6	// ushr v22.16b, v21.16b, #0x4
+	WORD	$0x4e201eb5	// and v21.16b, v21.16b, v0.16b
+	WORD	$0x4e150021	// tbl v1.16b, { v1.16b }, v21.16b
+	WORD	$0x4e160210	// tbl v16.16b, { v16.16b }, v22.16b
+	WORD	$0xad0adbf5	// stp q21, q22, [sp, #0x150]
+	WORD	$0xce014281	// eor3 v1.16b, v20.16b, v1.16b, v16.16b
+	WORD	$0x6f0c0470	// ushr v16.16b, v3.16b, #0x4
+	WORD	$0x4e201c63	// and v3.16b, v3.16b, v0.16b
+	WORD	$0x3d8077e3	// str q3, [sp, #0x1d0]
+	WORD	$0x4e0300a3	// tbl v3.16b, { v5.16b }, v3.16b
+	WORD	$0x4e1000c5	// tbl v5.16b, { v6.16b }, v16.16b
+	WORD	$0x6f0c04e6	// ushr v6.16b, v7.16b, #0x4
+	WORD	$0xce031421	// eor3 v1.16b, v1.16b, v3.16b, v5.16b
+	WORD	$0x4e201ce3	// and v3.16b, v7.16b, v0.16b
+	WORD	$0x4e060245	// tbl v5.16b, { v18.16b }, v6.16b
+	WORD	$0xad0b9be3	// stp q3, q6, [sp, #0x170]
+	WORD	$0x4e030223	// tbl v3.16b, { v17.16b }, v3.16b
+	WORD	$0x3dc1c806	// ldr q6, [x0, #0x720]
+	WORD	$0xce031421	// eor3 v1.16b, v1.16b, v3.16b, v5.16b
+	WORD	$0x6f0c0665	// ushr v5.16b, v19.16b, #0x4
+	WORD	$0x4e201e63	// and v3.16b, v19.16b, v0.16b
+	WORD	$0xad090ff0	// stp q16, q3, [sp, #0x120]
+	WORD	$0x4e0301a3	// tbl v3.16b, { v13.16b }, v3.16b
+	WORD	$0x4e050084	// tbl v4.16b, { v4.16b }, v5.16b
+	WORD	$0xce031021	// eor3 v1.16b, v1.16b, v3.16b, v4.16b
+	WORD	$0x4e0e0163	// tbl v3.16b, { v11.16b }, v14.16b
+	WORD	$0x6f0c0544	// ushr v4.16b, v10.16b, #0x4
+	WORD	$0x3d8053e5	// str q5, [sp, #0x140]
+	WORD	$0x3dc16805	// ldr q5, [x0, #0x5a0]
+	WORD	$0xce020c21	// eor3 v1.16b, v1.16b, v2.16b, v3.16b
+	WORD	$0x4e201d42	// and v2.16b, v10.16b, v0.16b
+	WORD	$0x4e040103	// tbl v3.16b, { v8.16b }, v4.16b
+	WORD	$0x3dc0a008	// ldr q8, [x0, #0x280]
+	WORD	$0xad0793e2	// stp q2, q4, [sp, #0xf0]
+	WORD	$0x4e020122	// tbl v2.16b, { v9.16b }, v2.16b
+	WORD	$0x6f0c07e4	// ushr v4.16b, v31.16b, #0x4
+	WORD	$0x3dc0a809	// ldr q9, [x0, #0x2a0]
+	WORD	$0xce020c21	// eor3 v1.16b, v1.16b, v2.16b, v3.16b
+	WORD	$0x4e201fe2	// and v2.16b, v31.16b, v0.16b
+	WORD	$0x4e0403a3	// tbl v3.16b, { v29.16b }, v4.16b
+	WORD	$0x3dc0781f	// ldr q31, [x0, #0x1e0]
+	WORD	$0xad0693e2	// stp q2, q4, [sp, #0xd0]
+	WORD	$0x4e020342	// tbl v2.16b, { v26.16b }, v2.16b
+	WORD	$0x3dc1f804	// ldr q4, [x0, #0x7e0]
+	WORD	$0xce020c21	// eor3 v1.16b, v1.16b, v2.16b, v3.16b
+	WORD	$0x6f0c07c3	// ushr v3.16b, v30.16b, #0x4
+	WORD	$0x4e201fc2	// and v2.16b, v30.16b, v0.16b
+	WORD	$0x4e201ee0	// and v0.16b, v23.16b, v0.16b
+	WORD	$0x3dc0701e	// ldr q30, [x0, #0x1c0]
+	WORD	$0xad058fe2	// stp q2, q3, [sp, #0xb0]
+	WORD	$0x4e020362	// tbl v2.16b, { v27.16b }, v2.16b
+	WORD	$0x4e030394	// tbl v20.16b, { v28.16b }, v3.16b
+	WORD	$0x3dc0481b	// ldr q27, [x0, #0x120]
+	WORD	$0x3dc19803	// ldr q3, [x0, #0x660]
+	WORD	$0xce025034	// eor3 v20.16b, v1.16b, v2.16b, v20.16b
+	WORD	$0x6f0c06e1	// ushr v1.16b, v23.16b, #0x4
+	WORD	$0x4e000317	// tbl v23.16b, { v24.16b }, v0.16b
+	WORD	$0x4e010338	// tbl v24.16b, { v25.16b }, v1.16b
+	WORD	$0xad0487e0	// stp q0, q1, [sp, #0x90]
+	WORD	$0x3dc0efe0	// ldr q0, [sp, #0x3b0]
+	WORD	$0xce17629a	// eor3 v26.16b, v20.16b, v23.16b, v24.16b
+	WORD	$0x3dc01017	// ldr q23, [x0, #0x40]
+	WORD	$0x3dc01818	// ldr q24, [x0, #0x60]
+	WORD	$0x4e0002f4	// tbl v20.16b, { v23.16b }, v0.16b
+	WORD	$0x4e0f0319	// tbl v25.16b, { v24.16b }, v15.16b
+	WORD	$0xad5c83e1	// ldp q1, q0, [sp, #0x390]
+	WORD	$0x6e341f34	// eor v20.16b, v25.16b, v20.16b
+	WORD	$0x3dc04019	// ldr q25, [x0, #0x100]
+	WORD	$0x4e00037d	// tbl v29.16b, { v27.16b }, v0.16b
+	WORD	$0x4e01033c	// tbl v28.16b, { v25.16b }, v1.16b
+	WORD	$0xad5b83e1	// ldp q1, q0, [sp, #0x370]
+	WORD	$0xce1c7694	// eor3 v20.16b, v20.16b, v28.16b, v29.16b
+	WORD	$0x4e0003fd	// tbl v29.16b, { v31.16b }, v0.16b
+	WORD	$0x4e0103dc	// tbl v28.16b, { v30.16b }, v1.16b
+	WORD	$0xad5a87e0	// ldp q0, q1, [sp, #0x350]
+	WORD	$0xce1c7694	// eor3 v20.16b, v20.16b, v28.16b, v29.16b
+	WORD	$0x4e01011c	// tbl v28.16b, { v8.16b }, v1.16b
+	WORD	$0x4e00013d	// tbl v29.16b, { v9.16b }, v0.16b
+	WORD	$0xce1c7694	// eor3 v20.16b, v20.16b, v28.16b, v29.16b
+	WORD	$0x3dc0d01c	// ldr q28, [x0, #0x340]
+	WORD	$0x3dc0d81d	// ldr q29, [x0, #0x360]
+	WORD	$0xad5987e0	// ldp q0, q1, [sp, #0x330]
+	WORD	$0x4e01038a	// tbl v10.16b, { v28.16b }, v1.16b
+	WORD	$0x4e0003ab	// tbl v11.16b, { v29.16b }, v0.16b
+	WORD	$0xad5883e1	// ldp q1, q0, [sp, #0x310]
+	WORD	$0xce0a2e94	// eor3 v20.16b, v20.16b, v10.16b, v11.16b
+	WORD	$0x3dc1000a	// ldr q10, [x0, #0x400]
+	WORD	$0x3dc1080b	// ldr q11, [x0, #0x420]
+	WORD	$0x4e01014c	// tbl v12.16b, { v10.16b }, v1.16b
+	WORD	$0x4e00016d	// tbl v13.16b, { v11.16b }, v0.16b
+	WORD	$0xad5787e0	// ldp q0, q1, [sp, #0x2f0]
+	WORD	$0xce0c3694	// eor3 v20.16b, v20.16b, v12.16b, v13.16b
+	WORD	$0x3dc1300c	// ldr q12, [x0, #0x4c0]
+	WORD	$0x3dc1380d	// ldr q13, [x0, #0x4e0]
+	WORD	$0x4e000180	// tbl v0.16b, { v12.16b }, v0.16b
+	WORD	$0x4e0101b5	// tbl v21.16b, { v13.16b }, v1.16b
+	WORD	$0xad5687e2	// ldp q2, q1, [sp, #0x2d0]
+	WORD	$0xce005680	// eor3 v0.16b, v20.16b, v0.16b, v21.16b
+	WORD	$0x3dc16015	// ldr q21, [x0, #0x580]
+	WORD	$0x4e0100b3	// tbl v19.16b, { v5.16b }, v1.16b
+	WORD	$0x4e0202b4	// tbl v20.16b, { v21.16b }, v2.16b
+	WORD	$0xad5587e2	// ldp q2, q1, [sp, #0x2b0]
+	WORD	$0xce144c00	// eor3 v0.16b, v0.16b, v20.16b, v19.16b
+	WORD	$0x3dc19013	// ldr q19, [x0, #0x640]
+	WORD	$0x4e010072	// tbl v18.16b, { v3.16b }, v1.16b
+	WORD	$0x4e0e0063	// tbl v3.16b, { v3.16b }, v14.16b
+	WORD	$0x3dc0800e	// ldr q14, [x0, #0x200]
+	WORD	$0x4e020274	// tbl v20.16b, { v19.16b }, v2.16b
+	WORD	$0xce144800	// eor3 v0.16b, v0.16b, v20.16b, v18.16b
+	WORD	$0x3dc1c012	// ldr q18, [x0, #0x700]
+	WORD	$0xad5407e2	// ldp q2, q1, [sp, #0x280]
+	WORD	$0x4e0100d1	// tbl v17.16b, { v6.16b }, v1.16b
+	WORD	$0x4e020254	// tbl v20.16b, { v18.16b }, v2.16b
+	WORD	$0xad5307e2	// ldp q2, q1, [sp, #0x260]
+	WORD	$0xce144400	// eor3 v0.16b, v0.16b, v20.16b, v17.16b
+	WORD	$0x3dc1f011	// ldr q17, [x0, #0x7c0]
+	WORD	$0x4e010090	// tbl v16.16b, { v4.16b }, v1.16b
+	WORD	$0xad5207e7	// ldp q7, q1, [sp, #0x240]
+	WORD	$0x4e020234	// tbl v20.16b, { v17.16b }, v2.16b
+	WORD	$0x3dc22802	// ldr q2, [x0, #0x8a0]
+	WORD	$0xce144000	// eor3 v0.16b, v0.16b, v20.16b, v16.16b
+	WORD	$0x3dc22010	// ldr q16, [x0, #0x880]
+	WORD	$0x4e070214	// tbl v20.16b, { v16.16b }, v7.16b
+	WORD	$0x4e010047	// tbl v7.16b, { v2.16b }, v1.16b
+	WORD	$0x3dc25801	// ldr q1, [x0, #0x960]
+	WORD	$0xce141c00	// eor3 v0.16b, v0.16b, v20.16b, v7.16b
+	WORD	$0x3dc25007	// ldr q7, [x0, #0x940]
+	WORD	$0xad515bf4	// ldp q20, q22, [sp, #0x220]
+	WORD	$0x4e160036	// tbl v22.16b, { v1.16b }, v22.16b
+	WORD	$0x4e1400f4	// tbl v20.16b, { v7.16b }, v20.16b
+	WORD	$0xce145816	// eor3 v22.16b, v0.16b, v20.16b, v22.16b
+	WORD	$0x3dc07be0	// ldr q0, [sp, #0x1e0]
+	WORD	$0x3dc087f4	// ldr q20, [sp, #0x210]
+	WORD	$0x4e0002e0	// tbl v0.16b, { v23.16b }, v0.16b
+	WORD	$0x4e140314	// tbl v20.16b, { v24.16b }, v20.16b
+	WORD	$0x3dc06bf7	// ldr q23, [sp, #0x1a0]
+	WORD	$0x4f00e5f8	// movi v24.16b, #0xf
+	WORD	$0x6e201e80	// eor v0.16b, v20.16b, v0.16b
+	WORD	$0x3dc073f4	// ldr q20, [sp, #0x1c0]
+	WORD	$0x4e170377	// tbl v23.16b, { v27.16b }, v23.16b
+	WORD	$0x3dc1481b	// ldr q27, [x0, #0x520]
+	WORD	$0x4e140334	// tbl v20.16b, { v25.16b }, v20.16b
+	WORD	$0xce145c00	// eor3 v0.16b, v0.16b, v20.16b, v23.16b
+	WORD	$0xad4fd3f7	// ldp q23, q20, [sp, #0x1f0]
+	WORD	$0x4e1403d4	// tbl v20.16b, { v30.16b }, v20.16b
+	WORD	$0x3dc1101e	// ldr q30, [x0, #0x440]
+	WORD	$0x4e1703f7	// tbl v23.16b, { v31.16b }, v23.16b
+	WORD	$0x3dc0501f	// ldr q31, [x0, #0x140]
+	WORD	$0xce145c00	// eor3 v0.16b, v0.16b, v20.16b, v23.16b
+	WORD	$0x3dc06ff4	// ldr q20, [sp, #0x1b0]
+	WORD	$0x3dc067f7	// ldr q23, [sp, #0x190]
+	WORD	$0x4e140114	// tbl v20.16b, { v8.16b }, v20.16b
+	WORD	$0x4e170137	// tbl v23.16b, { v9.16b }, v23.16b
+	WORD	$0x3dc0b008	// ldr q8, [x0, #0x2c0]
+	WORD	$0x3dc11809	// ldr q9, [x0, #0x460]
+	WORD	$0xce145c17	// eor3 v23.16b, v0.16b, v20.16b, v23.16b
+	WORD	$0x3dc017e0	// ldr q0, [sp, #0x50]
+	WORD	$0x6f0c0414	// ushr v20.16b, v0.16b, #0x4
+	WORD	$0x4e381c18	// and v24.16b, v0.16b, v24.16b
+	WORD	$0x3dc013e0	// ldr q0, [sp, #0x40]
+	WORD	$0xad0063f4	// stp q20, q24, [sp]
+	WORD	$0x4e180018	// tbl v24.16b, { v0.16b }, v24.16b
+	WORD	$0x3dc00fe0	// ldr q0, [sp, #0x30]
+	WORD	$0x4e140019	// tbl v25.16b, { v0.16b }, v20.16b
+	WORD	$0x3dc05814	// ldr q20, [x0, #0x160]
+	WORD	$0xce186740	// eor3 v0.16b, v26.16b, v24.16b, v25.16b
+	WORD	$0x3dc2801a	// ldr q26, [x0, #0xa00]
+	WORD	$0x3d8017e0	// str q0, [sp, #0x50]
+	WORD	$0x3dc057e0	// ldr q0, [sp, #0x150]
+	WORD	$0x4e000398	// tbl v24.16b, { v28.16b }, v0.16b
+	WORD	$0x3dc05be0	// ldr q0, [sp, #0x160]
+	WORD	$0x3dc0881c	// ldr q28, [x0, #0x220]
+	WORD	$0x4e0003b9	// tbl v25.16b, { v29.16b }, v0.16b
+	WORD	$0x3dc077e0	// ldr q0, [sp, #0x1d0]
+	WORD	$0x3dc2881d	// ldr q29, [x0, #0xa20]
+	WORD	$0xce1866f7	// eor3 v23.16b, v23.16b, v24.16b, v25.16b
+	WORD	$0x4e000158	// tbl v24.16b, { v10.16b }, v0.16b
+	WORD	$0x3dc04be0	// ldr q0, [sp, #0x120]
+	WORD	$0x3dc1d80a	// ldr q10, [x0, #0x760]
+	WORD	$0x4e000179	// tbl v25.16b, { v11.16b }, v0.16b
+	WORD	$0x3dc05fe0	// ldr q0, [sp, #0x170]
+	WORD	$0xce1866f7	// eor3 v23.16b, v23.16b, v24.16b, v25.16b
+	WORD	$0x4e000198	// tbl v24.16b, { v12.16b }, v0.16b
+	WORD	$0x3dc063e0	// ldr q0, [sp, #0x180]
+	WORD	$0x3dc2080c	// ldr q12, [x0, #0x820]
+	WORD	$0x4e0001b9	// tbl v25.16b, { v13.16b }, v0.16b
+	WORD	$0x3dc04fe0	// ldr q0, [sp, #0x130]
+	WORD	$0xce1866f7	// eor3 v23.16b, v23.16b, v24.16b, v25.16b
+	WORD	$0x3dc02819	// ldr q25, [x0, #0xa0]
+	WORD	$0x4e0002b5	// tbl v21.16b, { v21.16b }, v0.16b
+	WORD	$0x3dc053e0	// ldr q0, [sp, #0x140]
+	WORD	$0x4e0000a5	// tbl v5.16b, { v5.16b }, v0.16b
+	WORD	$0x3dc047e0	// ldr q0, [sp, #0x110]
+	WORD	$0xce1516e5	// eor3 v5.16b, v23.16b, v21.16b, v5.16b
+	WORD	$0x3dc02017	// ldr q23, [x0, #0x80]
+	WORD	$0x3dc1a815	// ldr q21, [x0, #0x6a0]
+	WORD	$0x4e000273	// tbl v19.16b, { v19.16b }, v0.16b
+	WORD	$0x3dc023e0	// ldr q0, [sp, #0x80]
+	WORD	$0xce130ca3	// eor3 v3.16b, v5.16b, v19.16b, v3.16b
+	WORD	$0x4e000345	// tbl v5.16b, { v26.16b }, v0.16b
+	WORD	$0x3dc0abe0	// ldr q0, [sp, #0x2a0]
+	WORD	$0x4e0003b3	// tbl v19.16b, { v29.16b }, v0.16b
+	WORD	$0xce054ec0	// eor3 v0.16b, v22.16b, v5.16b, v19.16b
+	WORD	$0x3d8013e0	// str q0, [sp, #0x40]
+	WORD	$0x3dc03fe0	// ldr q0, [sp, #0xf0]
+	WORD	$0x4e000245	// tbl v5.16b, { v18.16b }, v0.16b
+	WORD	$0x3dc043e0	// ldr q0, [sp, #0x100]
+	WORD	$0x3dc17812	// ldr q18, [x0, #0x5e0]
+	WORD	$0x4e0000c6	// tbl v6.16b, { v6.16b }, v0.16b
+	WORD	$0xce051863	// eor3 v3.16b, v3.16b, v5.16b, v6.16b
+	WORD	$0xad4683e6	// ldp q6, q0, [sp, #0xd0]
+	WORD	$0x4e000084	// tbl v4.16b, { v4.16b }, v0.16b
+	WORD	$0x4e060225	// tbl v5.16b, { v17.16b }, v6.16b
+	WORD	$0x3dc0e806	// ldr q6, [x0, #0x3a0]
+	WORD	$0xce051063	// eor3 v3.16b, v3.16b, v5.16b, v4.16b
+	WORD	$0xad4583e5	// ldp q5, q0, [sp, #0xb0]
+	WORD	$0x4e000042	// tbl v2.16b, { v2.16b }, v0.16b
+	WORD	$0x4e050204	// tbl v4.16b, { v16.16b }, v5.16b
+	WORD	$0x3dc17010	// ldr q16, [x0, #0x5c0]
+	WORD	$0xce040862	// eor3 v2.16b, v3.16b, v4.16b, v2.16b
+	WORD	$0xad4483e4	// ldp q4, q0, [sp, #0x90]
+	WORD	$0x4e000021	// tbl v1.16b, { v1.16b }, v0.16b
+	WORD	$0x4e0400e3	// tbl v3.16b, { v7.16b }, v4.16b
+	WORD	$0xce030440	// eor3 v0.16b, v2.16b, v3.16b, v1.16b
+	WORD	$0x4e0f0322	// tbl v2.16b, { v25.16b }, v15.16b
+	WORD	$0x3d800fe0	// str q0, [sp, #0x30]
+	WORD	$0x3dc0efe0	// ldr q0, [sp, #0x3b0]
+	WORD	$0x4e0002e1	// tbl v1.16b, { v23.16b }, v0.16b
+	WORD	$0xad5c83e3	// ldp q3, q0, [sp, #0x390]
+	WORD	$0x6e211c41	// eor v1.16b, v2.16b, v1.16b
+	WORD	$0x4e000284	// tbl v4.16b, { v20.16b }, v0.16b
+	WORD	$0x4e0303e2	// tbl v2.16b, { v31.16b }, v3.16b
+	WORD	$0xad5b83e3	// ldp q3, q0, [sp, #0x370]
+	WORD	$0xce021021	// eor3 v1.16b, v1.16b, v2.16b, v4.16b
+	WORD	$0x4e000384	// tbl v4.16b, { v28.16b }, v0.16b
+	WORD	$0x4e0301c2	// tbl v2.16b, { v14.16b }, v3.16b
+	WORD	$0xad5a8fe0	// ldp q0, q3, [sp, #0x350]
+	WORD	$0xce021021	// eor3 v1.16b, v1.16b, v2.16b, v4.16b
+	WORD	$0x3dc0b804	// ldr q4, [x0, #0x2e0]
+	WORD	$0x4e030102	// tbl v2.16b, { v8.16b }, v3.16b
+	WORD	$0x3dc0e003	// ldr q3, [x0, #0x380]
+	WORD	$0x4e000085	// tbl v5.16b, { v4.16b }, v0.16b
+	WORD	$0xce021421	// eor3 v1.16b, v1.16b, v2.16b, v5.16b
+	WORD	$0xad598be0	// ldp q0, q2, [sp, #0x330]
+	WORD	$0x4e020065	// tbl v5.16b, { v3.16b }, v2.16b
+	WORD	$0x4e0000c7	// tbl v7.16b, { v6.16b }, v0.16b
+	WORD	$0xad5883e2	// ldp q2, q0, [sp, #0x310]
+	WORD	$0xce051c21	// eor3 v1.16b, v1.16b, v5.16b, v7.16b
+	WORD	$0x4e000127	// tbl v7.16b, { v9.16b }, v0.16b
+	WORD	$0x4e0203c5	// tbl v5.16b, { v30.16b }, v2.16b
+	WORD	$0xad5783e2	// ldp q2, q0, [sp, #0x2f0]
+	WORD	$0xce051c21	// eor3 v1.16b, v1.16b, v5.16b, v7.16b
+	WORD	$0x3dc14005	// ldr q5, [x0, #0x500]
+	WORD	$0x4e000371	// tbl v17.16b, { v27.16b }, v0.16b
+	WORD	$0x4e0200a7	// tbl v7.16b, { v5.16b }, v2.16b
+	WORD	$0xad5683e2	// ldp q2, q0, [sp, #0x2d0]
+	WORD	$0xce074421	// eor3 v1.16b, v1.16b, v7.16b, v17.16b
+	WORD	$0x3dc23807	// ldr q7, [x0, #0x8e0]
+	WORD	$0x4e000253	// tbl v19.16b, { v18.16b }, v0.16b
+	WORD	$0x4e020211	// tbl v17.16b, { v16.16b }, v2.16b
+	WORD	$0xad5583e2	// ldp q2, q0, [sp, #0x2b0]
+	WORD	$0xce114c21	// eor3 v1.16b, v1.16b, v17.16b, v19.16b
+	WORD	$0x3dc1a011	// ldr q17, [x0, #0x680]
+	WORD	$0x4e0002b6	// tbl v22.16b, { v21.16b }, v0.16b
+	WORD	$0x4e020233	// tbl v19.16b, { v17.16b }, v2.16b
+	WORD	$0xad5403e2	// ldp q2, q0, [sp, #0x280]
+	WORD	$0xce135821	// eor3 v1.16b, v1.16b, v19.16b, v22.16b
+	WORD	$0x3dc1d013	// ldr q19, [x0, #0x740]
+	WORD	$0x4e00014b	// tbl v11.16b, { v10.16b }, v0.16b
+	WORD	$0x4e020276	// tbl v22.16b, { v19.16b }, v2.16b
+	WORD	$0xad5303e2	// ldp q2, q0, [sp, #0x260]
+	WORD	$0xce162c21	// eor3 v1.16b, v1.16b, v22.16b, v11.16b
+	WORD	$0x3dc20016	// ldr q22, [x0, #0x800]
+	WORD	$0x4e00018d	// tbl v13.16b, { v12.16b }, v0.16b
+	WORD	$0x4e0202cb	// tbl v11.16b, { v22.16b }, v2.16b
+	WORD	$0xce0b3421	// eor3 v1.16b, v1.16b, v11.16b, v13.16b
+	WORD	$0x3dc2300b	// ldr q11, [x0, #0x8c0]
+	WORD	$0xad5203e2	// ldp q2, q0, [sp, #0x240]
+	WORD	$0x4e0000ef	// tbl v15.16b, { v7.16b }, v0.16b
+	WORD	$0xad5163e0	// ldp q0, q24, [sp, #0x220]
+	WORD	$0x4e02016d	// tbl v13.16b, { v11.16b }, v2.16b
+	WORD	$0xce0d3c21	// eor3 v1.16b, v1.16b, v13.16b, v15.16b
+	WORD	$0x3dc2600d	// ldr q13, [x0, #0x980]
+	WORD	$0x4e0001af	// tbl v15.16b, { v13.16b }, v0.16b
+	WORD	$0x3dc26800	// ldr q0, [x0, #0x9a0]
+	WORD	$0x4e180018	// tbl v24.16b, { v0.16b }, v24.16b
+	WORD	$0xce0f6022	// eor3 v2.16b, v1.16b, v15.16b, v24.16b
+	WORD	$0xad403fe1	// ldp q1, q15, [sp]
+	WORD	$0x4e0f0358	// tbl v24.16b, { v26.16b }, v15.16b
+	WORD	$0x4e0103ba	// tbl v26.16b, { v29.16b }, v1.16b
+	WORD	$0x3dc00ffd	// ldr q29, [sp, #0x30]
+	WORD	$0xce186bb8	// eor3 v24.16b, v29.16b, v24.16b, v26.16b
+	WORD	$0x3dc07bfa	// ldr q26, [sp, #0x1e0]
+	WORD	$0x3dc06bfd	// ldr q29, [sp, #0x1a0]
+	WORD	$0x4e1a02f7	// tbl v23.16b, { v23.16b }, v26.16b
+	WORD	$0x3dc087fa	// ldr q26, [sp, #0x210]
+	WORD	$0x4e1d0294	// tbl v20.16b, { v20.16b }, v29.16b
+	WORD	$0x4e1a0339	// tbl v25.16b, { v25.16b }, v26.16b
+	WORD	$0x3dc073fa	// ldr q26, [sp, #0x1c0]
+	WORD	$0x6e371f37	// eor v23.16b, v25.16b, v23.16b
+	WORD	$0x4e1a03fa	// tbl v26.16b, { v31.16b }, v26.16b
+	WORD	$0xce1a52f4	// eor3 v20.16b, v23.16b, v26.16b, v20.16b
+	WORD	$0xad4fdff9	// ldp q25, q23, [sp, #0x1f0]
+	WORD	$0x4e1701d7	// tbl v23.16b, { v14.16b }, v23.16b
+	WORD	$0x4e190399	// tbl v25.16b, { v28.16b }, v25.16b
+	WORD	$0xce176694	// eor3 v20.16b, v20.16b, v23.16b, v25.16b
+	WORD	$0x3dc06ff7	// ldr q23, [sp, #0x1b0]
+	WORD	$0x3dc067f9	// ldr q25, [sp, #0x190]
+	WORD	$0x4e170117	// tbl v23.16b, { v8.16b }, v23.16b
+	WORD	$0x4e190084	// tbl v4.16b, { v4.16b }, v25.16b
+	WORD	$0xce171284	// eor3 v4.16b, v20.16b, v23.16b, v4.16b
+	WORD	$0xad4ad3f7	// ldp q23, q20, [sp, #0x150]
+	WORD	$0x4e1400c6	// tbl v6.16b, { v6.16b }, v20.16b
+	WORD	$0x3dc29814	// ldr q20, [x0, #0xa60]
+	WORD	$0x4e170063	// tbl v3.16b, { v3.16b }, v23.16b
+	WORD	$0x3dc0abf7	// ldr q23, [sp, #0x2a0]
+	WORD	$0xce031883	// eor3 v3.16b, v4.16b, v3.16b, v6.16b
+	WORD	$0x3dc29004	// ldr q4, [x0, #0xa40]
+	WORD	$0x3dc023e6	// ldr q6, [sp, #0x80]
+	WORD	$0x4e170297	// tbl v23.16b, { v20.16b }, v23.16b
+	WORD	$0x4e060086	// tbl v6.16b, { v4.16b }, v6.16b
+	WORD	$0xce065c59	// eor3 v25.16b, v2.16b, v6.16b, v23.16b
+	WORD	$0x3dc077e6	// ldr q6, [sp, #0x1d0]
+	WORD	$0x3dc04bf7	// ldr q23, [sp, #0x120]
+	WORD	$0x4e0603c6	// tbl v6.16b, { v30.16b }, v6.16b
+	WORD	$0x4e170137	// tbl v23.16b, { v9.16b }, v23.16b
+	WORD	$0xce065c63	// eor3 v3.16b, v3.16b, v6.16b, v23.16b
+	WORD	$0xad4b9be2	// ldp q2, q6, [sp, #0x170]
+	WORD	$0x4e060366	// tbl v6.16b, { v27.16b }, v6.16b
+	WORD	$0x4e0200a5	// tbl v5.16b, { v5.16b }, v2.16b
+	WORD	$0x3dc00be2	// ldr q2, [sp, #0x20]
+	WORD	$0xce051863	// eor3 v3.16b, v3.16b, v5.16b, v6.16b
+	WORD	$0xad499be5	// ldp q5, q6, [sp, #0x130]
+	WORD	$0x4e060246	// tbl v6.16b, { v18.16b }, v6.16b
+	WORD	$0x4e050205	// tbl v5.16b, { v16.16b }, v5.16b
+	WORD	$0xce051863	// eor3 v3.16b, v3.16b, v5.16b, v6.16b
+	WORD	$0x3dc047e5	// ldr q5, [sp, #0x110]
+	WORD	$0x4e0202a6	// tbl v6.16b, { v21.16b }, v2.16b
+	WORD	$0x4e050225	// tbl v5.16b, { v17.16b }, v5.16b
+	WORD	$0xce051863	// eor3 v3.16b, v3.16b, v5.16b, v6.16b
+	WORD	$0xad479be5	// ldp q5, q6, [sp, #0xf0]
+	WORD	$0x4e060146	// tbl v6.16b, { v10.16b }, v6.16b
+	WORD	$0x4e050265	// tbl v5.16b, { v19.16b }, v5.16b
+	WORD	$0xce051863	// eor3 v3.16b, v3.16b, v5.16b, v6.16b
+	WORD	$0xad469be5	// ldp q5, q6, [sp, #0xd0]
+	WORD	$0x4e060186	// tbl v6.16b, { v12.16b }, v6.16b
+	WORD	$0x4e0502c5	// tbl v5.16b, { v22.16b }, v5.16b
+	WORD	$0xce051863	// eor3 v3.16b, v3.16b, v5.16b, v6.16b
+	WORD	$0xad459be5	// ldp q5, q6, [sp, #0xb0]
+	WORD	$0x4e0600e2	// tbl v2.16b, { v7.16b }, v6.16b
+	WORD	$0x4e050165	// tbl v5.16b, { v11.16b }, v5.16b
+	WORD	$0xce050862	// eor3 v2.16b, v3.16b, v5.16b, v2.16b
+	WORD	$0xad4497e3	// ldp q3, q5, [sp, #0x90]
+	WORD	$0x4e050000	// tbl v0.16b, { v0.16b }, v5.16b
+	WORD	$0x4e0301a3	// tbl v3.16b, { v13.16b }, v3.16b
+	WORD	$0xce030040	// eor3 v0.16b, v2.16b, v3.16b, v0.16b
+	WORD	$0x4e0f0082	// tbl v2.16b, { v4.16b }, v15.16b
+	WORD	$0x4e010283	// tbl v3.16b, { v20.16b }, v1.16b
+	WORD	$0xce020c00	// eor3 v0.16b, v0.16b, v2.16b, v3.16b
+	WORD	$0xad4287e2	// ldp q2, q1, [sp, #0x50]
+	WORD	$0xad000aa1	// stp q1, q2, [x21]
+	WORD	$0x3dc013e1	// ldr q1, [sp, #0x40]
+	WORD	$0x8b030055	// add x21, x2, x3
+	WORD	$0x91008042	// add x2, x2, #0x20
+	WORD	$0xad0062a1	// stp q1, q24, [x21]
+	WORD	$0x8b030295	// add x21, x20, x3
+	WORD	$0x91008294	// add x20, x20, #0x20
+	WORD	$0xad3f82b9	// stp q25, q0, [x21, #-0x10]
+	WORD	$0x54ffb681	// b.ne 0x6c <.text+0x6c>
+	WORD	$0x910f03ff	// add sp, sp, #0x3c0
+	WORD	$0x6d4323e9	// ldp d9, d8, [sp, #0x30]
+	WORD	$0x6d422beb	// ldp d11, d10, [sp, #0x20]
+	WORD	$0x6d4133ed	// ldp d13, d12, [sp, #0x10]
+	WORD	$0xa9454ff4	// ldp x20, x19, [sp, #0x50]
+	WORD	$0xa94457fd	// ldp x29, x21, [sp, #0x40]
+	WORD	$0x6cc63bef	// ldp d15, d14, [sp], #0x60
+	WORD	$0xd65f03c0	// ret
+
+// func mulNeon_14x3_mlir_u2l(matrix []byte, in [][]byte, out [][]byte, start int, n int)
+// The frame holds the 1088 bytes of stack the kernel reaches below the pointer it is
+// entered with. The glue moves the pointer up 1104 bytes before the call, so that
+// all of that stack is inside the frame, and 128 more is there for the register
+// save of the prologue and the alignment.
+TEXT ·mulNeon_14x3_mlir_u2l(SB), $2320-88
+	MOVD	matrix_base+0(FP), R0
+	MOVD	in_base+24(FP), R1
+	MOVD	out_base+48(FP), R2
+	MOVD	start+72(FP), R3
+	MOVD	n+80(FP), R4
+	ADD	$1104, RSP
+	CALL	·mulNeon_14x3_mlir_u2lKernel(SB)
+	SUB	$1104, RSP
+	RET
+
+// The machine code llc wrote for mulNeon_8x8_mlir_u1l of neon.mlir: 1600 bytes of code and 0
+// of constant pool, entered with the arguments in R0 to R4 of the Arm procedure call
+// standard, and 64 bytes of stack below the pointer it is entered with.
+TEXT ·mulNeon_8x8_mlir_u1lKernel(SB), NOSPLIT|NOFRAME, $0-0
+	WORD	$0xd344fc88	// lsr x8, x4, #4
+	WORD	$0xb40031c8	// cbz x8, 0x63c <.text+0x63c>
+	WORD	$0xfc1d0fea	// str d10, [sp, #-0x30]!
+	WORD	$0xa9024ff4	// stp x20, x19, [sp, #0x20]
+	WORD	$0xf940002a	// ldr x10, [x1]
+	WORD	$0xf9400c2b	// ldr x11, [x1, #0x18]
+	WORD	$0xf940182c	// ldr x12, [x1, #0x30]
+	WORD	$0x4f00e5e0	// movi v0.16b, #0xf
+	WORD	$0x6d0123e9	// stp d9, d8, [sp, #0x10]
+	WORD	$0xaa1f03e9	// mov x9, xzr
+	WORD	$0x8b03014a	// add x10, x10, x3
+	WORD	$0xf940242d	// ldr x13, [x1, #0x48]
+	WORD	$0xf940302e	// ldr x14, [x1, #0x60]
+	WORD	$0xf9403c2f	// ldr x15, [x1, #0x78]
+	WORD	$0xf9404830	// ldr x16, [x1, #0x90]
+	WORD	$0xf9405431	// ldr x17, [x1, #0xa8]
+	WORD	$0xf9400041	// ldr x1, [x2]
+	WORD	$0xf9400c44	// ldr x4, [x2, #0x18]
+	WORD	$0xf9401845	// ldr x5, [x2, #0x30]
+	WORD	$0xf9402446	// ldr x6, [x2, #0x48]
+	WORD	$0xf9403047	// ldr x7, [x2, #0x60]
+	WORD	$0xf9403c53	// ldr x19, [x2, #0x78]
+	WORD	$0xf9404854	// ldr x20, [x2, #0x90]
+	WORD	$0x8b03016b	// add x11, x11, x3
+	WORD	$0x8b03018c	// add x12, x12, x3
+	WORD	$0x8b0301ad	// add x13, x13, x3
+	WORD	$0x8b0301ce	// add x14, x14, x3
+	WORD	$0x8b0301ef	// add x15, x15, x3
+	WORD	$0x8b030210	// add x16, x16, x3
+	WORD	$0x8b030231	// add x17, x17, x3
+	WORD	$0x8b030021	// add x1, x1, x3
+	WORD	$0x8b030084	// add x4, x4, x3
+	WORD	$0x8b0300a5	// add x5, x5, x3
+	WORD	$0x8b0300c6	// add x6, x6, x3
+	WORD	$0x8b0300e7	// add x7, x7, x3
+	WORD	$0x8b030273	// add x19, x19, x3
+	WORD	$0x8b030294	// add x20, x20, x3
+	WORD	$0xf9405442	// ldr x2, [x2, #0xa8]
+	WORD	$0x8b030042	// add x2, x2, x3
+	WORD	$0xd503201f	// nop
+	WORD	$0xd37ced23	// lsl x3, x9, #4
+	WORD	$0x3dc00015	// ldr q21, [x0]
+	WORD	$0x3dc00816	// ldr q22, [x0, #0x20]
+	WORD	$0x3dc01017	// ldr q23, [x0, #0x40]
+	WORD	$0x91000529	// add x9, x9, #0x1
+	WORD	$0xeb09011f	// cmp x8, x9
+	WORD	$0x3ce36942	// ldr q2, [x10, x3]
+	WORD	$0x3dc03819	// ldr q25, [x0, #0xe0]
+	WORD	$0x3ce36964	// ldr q4, [x11, x3]
+	WORD	$0x6f0c0441	// ushr v1.16b, v2.16b, #0x4
+	WORD	$0x4e201c42	// and v2.16b, v2.16b, v0.16b
+	WORD	$0x6f0c0483	// ushr v3.16b, v4.16b, #0x4
+	WORD	$0x4e201c84	// and v4.16b, v4.16b, v0.16b
+	WORD	$0x3ce36986	// ldr q6, [x12, x3]
+	WORD	$0x6f0c04c5	// ushr v5.16b, v6.16b, #0x4
+	WORD	$0x4e201cc6	// and v6.16b, v6.16b, v0.16b
+	WORD	$0x3ce369b0	// ldr q16, [x13, x3]
+	WORD	$0x6f0c0607	// ushr v7.16b, v16.16b, #0x4
+	WORD	$0x4e201e10	// and v16.16b, v16.16b, v0.16b
+	WORD	$0x3ce369d2	// ldr q18, [x14, x3]
+	WORD	$0x6f0c0651	// ushr v17.16b, v18.16b, #0x4
+	WORD	$0x4e201e52	// and v18.16b, v18.16b, v0.16b
+	WORD	$0x3ce369f4	// ldr q20, [x15, x3]
+	WORD	$0x6f0c0693	// ushr v19.16b, v20.16b, #0x4
+	WORD	$0x4e201e94	// and v20.16b, v20.16b, v0.16b
+	WORD	$0x4e0202bc	// tbl v28.16b, { v21.16b }, v2.16b
+	WORD	$0x3dc01815	// ldr q21, [x0, #0x60]
+	WORD	$0x4e0102df	// tbl v31.16b, { v22.16b }, v1.16b
+	WORD	$0x3dc02016	// ldr q22, [x0, #0x80]
+	WORD	$0x4e0202fa	// tbl v26.16b, { v23.16b }, v2.16b
+	WORD	$0x6e3c1ffc	// eor v28.16b, v31.16b, v28.16b
+	WORD	$0x3dc0a81f	// ldr q31, [x0, #0x2a0]
+	WORD	$0x4e0102bb	// tbl v27.16b, { v21.16b }, v1.16b
+	WORD	$0x3dc02815	// ldr q21, [x0, #0xa0]
+	WORD	$0x4e0202d7	// tbl v23.16b, { v22.16b }, v2.16b
+	WORD	$0x3dc03016	// ldr q22, [x0, #0xc0]
+	WORD	$0x6e3a1f7a	// eor v26.16b, v27.16b, v26.16b
+	WORD	$0x3dc0b81b	// ldr q27, [x0, #0x2e0]
+	WORD	$0x4e0303ff	// tbl v31.16b, { v31.16b }, v3.16b
+	WORD	$0x4e0102b8	// tbl v24.16b, { v21.16b }, v1.16b
+	WORD	$0x4e0202d5	// tbl v21.16b, { v22.16b }, v2.16b
+	WORD	$0x4e010336	// tbl v22.16b, { v25.16b }, v1.16b
+	WORD	$0x3dc08019	// ldr q25, [x0, #0x200]
+	WORD	$0x6e371f17	// eor v23.16b, v24.16b, v23.16b
+	WORD	$0x4e03037b	// tbl v27.16b, { v27.16b }, v3.16b
+	WORD	$0x6e351ed5	// eor v21.16b, v22.16b, v21.16b
+	WORD	$0x3dc11816	// ldr q22, [x0, #0x460]
+	WORD	$0x3dc10818	// ldr q24, [x0, #0x420]
+	WORD	$0x4e040328	// tbl v8.16b, { v25.16b }, v4.16b
+	WORD	$0x3dc08819	// ldr q25, [x0, #0x220]
+	WORD	$0x4e0502d6	// tbl v22.16b, { v22.16b }, v5.16b
+	WORD	$0x4e050318	// tbl v24.16b, { v24.16b }, v5.16b
+	WORD	$0x4e030329	// tbl v9.16b, { v25.16b }, v3.16b
+	WORD	$0x3dc09019	// ldr q25, [x0, #0x240]
+	WORD	$0xce082788	// eor3 v8.16b, v28.16b, v8.16b, v9.16b
+	WORD	$0x3dc0b01c	// ldr q28, [x0, #0x2c0]
+	WORD	$0x4e04033d	// tbl v29.16b, { v25.16b }, v4.16b
+	WORD	$0x3dc09819	// ldr q25, [x0, #0x260]
+	WORD	$0x4e040389	// tbl v9.16b, { v28.16b }, v4.16b
+	WORD	$0x3dc0401c	// ldr q28, [x0, #0x100]
+	WORD	$0xce096eb5	// eor3 v21.16b, v21.16b, v9.16b, v27.16b
+	WORD	$0x3dc13809	// ldr q9, [x0, #0x4e0]
+	WORD	$0x3dc1201b	// ldr q27, [x0, #0x480]
+	WORD	$0x4e03033e	// tbl v30.16b, { v25.16b }, v3.16b
+	WORD	$0x3dc0a019	// ldr q25, [x0, #0x280]
+	WORD	$0xce1d7b5a	// eor3 v26.16b, v26.16b, v29.16b, v30.16b
+	WORD	$0x3dc1001d	// ldr q29, [x0, #0x400]
+	WORD	$0x3dc0481e	// ldr q30, [x0, #0x120]
+	WORD	$0x4e06037b	// tbl v27.16b, { v27.16b }, v6.16b
+	WORD	$0x4e040339	// tbl v25.16b, { v25.16b }, v4.16b
+	WORD	$0xce197ef7	// eor3 v23.16b, v23.16b, v25.16b, v31.16b
+	WORD	$0x3dc11019	// ldr q25, [x0, #0x440]
+	WORD	$0x3dc1281f	// ldr q31, [x0, #0x4a0]
+	WORD	$0x4e0603aa	// tbl v10.16b, { v29.16b }, v6.16b
+	WORD	$0x3dc0501d	// ldr q29, [x0, #0x140]
+	WORD	$0x4e0103de	// tbl v30.16b, { v30.16b }, v1.16b
+	WORD	$0xce0a6118	// eor3 v24.16b, v8.16b, v10.16b, v24.16b
+	WORD	$0x3dc13008	// ldr q8, [x0, #0x4c0]
+	WORD	$0x3dc3880a	// ldr q10, [x0, #0xe20]
+	WORD	$0x4e060339	// tbl v25.16b, { v25.16b }, v6.16b
+	WORD	$0x4e0503ff	// tbl v31.16b, { v31.16b }, v5.16b
+	WORD	$0xce195b56	// eor3 v22.16b, v26.16b, v25.16b, v22.16b
+	WORD	$0x4e05013a	// tbl v26.16b, { v9.16b }, v5.16b
+	WORD	$0x3dc18809	// ldr q9, [x0, #0x620]
+	WORD	$0x3dc18019	// ldr q25, [x0, #0x600]
+	WORD	$0xce1b7ef7	// eor3 v23.16b, v23.16b, v27.16b, v31.16b
+	WORD	$0x3dc1901b	// ldr q27, [x0, #0x640]
+	WORD	$0x4e060108	// tbl v8.16b, { v8.16b }, v6.16b
+	WORD	$0xce086ab5	// eor3 v21.16b, v21.16b, v8.16b, v26.16b
+	WORD	$0x3dc1a01a	// ldr q26, [x0, #0x680]
+	WORD	$0x4e07013f	// tbl v31.16b, { v9.16b }, v7.16b
+	WORD	$0x3dc19809	// ldr q9, [x0, #0x660]
+	WORD	$0x4e100339	// tbl v25.16b, { v25.16b }, v16.16b
+	WORD	$0x4e10037b	// tbl v27.16b, { v27.16b }, v16.16b
+	WORD	$0xce197f18	// eor3 v24.16b, v24.16b, v25.16b, v31.16b
+	WORD	$0x3dc1b019	// ldr q25, [x0, #0x6c0]
+	WORD	$0x3dc1b81f	// ldr q31, [x0, #0x6e0]
+	WORD	$0x4e10035a	// tbl v26.16b, { v26.16b }, v16.16b
+	WORD	$0x4e070128	// tbl v8.16b, { v9.16b }, v7.16b
+	WORD	$0x3dc1a809	// ldr q9, [x0, #0x6a0]
+	WORD	$0xce1b22d6	// eor3 v22.16b, v22.16b, v27.16b, v8.16b
+	WORD	$0x3dc20808	// ldr q8, [x0, #0x820]
+	WORD	$0x3dc2001b	// ldr q27, [x0, #0x800]
+	WORD	$0x4e100339	// tbl v25.16b, { v25.16b }, v16.16b
+	WORD	$0x4e0703ff	// tbl v31.16b, { v31.16b }, v7.16b
+	WORD	$0xce197ebf	// eor3 v31.16b, v21.16b, v25.16b, v31.16b
+	WORD	$0x3dc22015	// ldr q21, [x0, #0x880]
+	WORD	$0x4e070129	// tbl v9.16b, { v9.16b }, v7.16b
+	WORD	$0xce1a26f7	// eor3 v23.16b, v23.16b, v26.16b, v9.16b
+	WORD	$0x3dc2101a	// ldr q26, [x0, #0x840]
+	WORD	$0x3dc21809	// ldr q9, [x0, #0x860]
+	WORD	$0x4e110119	// tbl v25.16b, { v8.16b }, v17.16b
+	WORD	$0x3dc22808	// ldr q8, [x0, #0x8a0]
+	WORD	$0x4e12037b	// tbl v27.16b, { v27.16b }, v18.16b
+	WORD	$0xce1b6718	// eor3 v24.16b, v24.16b, v27.16b, v25.16b
+	WORD	$0x4e1202b5	// tbl v21.16b, { v21.16b }, v18.16b
+	WORD	$0x3dc28019	// ldr q25, [x0, #0xa00]
+	WORD	$0x4e12035a	// tbl v26.16b, { v26.16b }, v18.16b
+	WORD	$0x4e11013b	// tbl v27.16b, { v9.16b }, v17.16b
+	WORD	$0x3dc28809	// ldr q9, [x0, #0xa20]
+	WORD	$0xce1a6ed6	// eor3 v22.16b, v22.16b, v26.16b, v27.16b
+	WORD	$0x3dc2901a	// ldr q26, [x0, #0xa40]
+	WORD	$0x4e11011b	// tbl v27.16b, { v8.16b }, v17.16b
+	WORD	$0x3dc29808	// ldr q8, [x0, #0xa60]
+	WORD	$0x4e140339	// tbl v25.16b, { v25.16b }, v20.16b
+	WORD	$0xce156ef5	// eor3 v21.16b, v23.16b, v21.16b, v27.16b
+	WORD	$0x3dc2a017	// ldr q23, [x0, #0xa80]
+	WORD	$0x3dc2a81b	// ldr q27, [x0, #0xaa0]
+	WORD	$0x4e130129	// tbl v9.16b, { v9.16b }, v19.16b
+	WORD	$0x4e14035a	// tbl v26.16b, { v26.16b }, v20.16b
+	WORD	$0x4e130108	// tbl v8.16b, { v8.16b }, v19.16b
+	WORD	$0xce192718	// eor3 v24.16b, v24.16b, v25.16b, v9.16b
+	WORD	$0x3dc30019	// ldr q25, [x0, #0xc00]
+	WORD	$0x3dc30809	// ldr q9, [x0, #0xc20]
+	WORD	$0xce1a22da	// eor3 v26.16b, v22.16b, v26.16b, v8.16b
+	WORD	$0x4e1402f6	// tbl v22.16b, { v23.16b }, v20.16b
+	WORD	$0x4e13037b	// tbl v27.16b, { v27.16b }, v19.16b
+	WORD	$0x3dc31008	// ldr q8, [x0, #0xc40]
+	WORD	$0x3dc31817	// ldr q23, [x0, #0xc60]
+	WORD	$0xce166ebb	// eor3 v27.16b, v21.16b, v22.16b, v27.16b
+	WORD	$0x3ce36a16	// ldr q22, [x16, x3]
+	WORD	$0x6f0c06d5	// ushr v21.16b, v22.16b, #0x4
+	WORD	$0x4e201ed6	// and v22.16b, v22.16b, v0.16b
+	WORD	$0x4e160339	// tbl v25.16b, { v25.16b }, v22.16b
+	WORD	$0x4e150129	// tbl v9.16b, { v9.16b }, v21.16b
+	WORD	$0x4e160108	// tbl v8.16b, { v8.16b }, v22.16b
+	WORD	$0x4e1502f7	// tbl v23.16b, { v23.16b }, v21.16b
+	WORD	$0xce192718	// eor3 v24.16b, v24.16b, v25.16b, v9.16b
+	WORD	$0x3dc32019	// ldr q25, [x0, #0xc80]
+	WORD	$0x3dc32809	// ldr q9, [x0, #0xca0]
+	WORD	$0xce085f5a	// eor3 v26.16b, v26.16b, v8.16b, v23.16b
+	WORD	$0x3dc38008	// ldr q8, [x0, #0xe00]
+	WORD	$0x4e160337	// tbl v23.16b, { v25.16b }, v22.16b
+	WORD	$0x4e150139	// tbl v25.16b, { v9.16b }, v21.16b
+	WORD	$0xce17677b	// eor3 v27.16b, v27.16b, v23.16b, v25.16b
+	WORD	$0x3ce36a39	// ldr q25, [x17, x3]
+	WORD	$0x6f0c0737	// ushr v23.16b, v25.16b, #0x4
+	WORD	$0x4e201f39	// and v25.16b, v25.16b, v0.16b
+	WORD	$0x4e190108	// tbl v8.16b, { v8.16b }, v25.16b
+	WORD	$0x4e170149	// tbl v9.16b, { v10.16b }, v23.16b
+	WORD	$0x4e02038a	// tbl v10.16b, { v28.16b }, v2.16b
+	WORD	$0xce082718	// eor3 v24.16b, v24.16b, v8.16b, v9.16b
+	WORD	$0x3dc39008	// ldr q8, [x0, #0xe40]
+	WORD	$0x3dc39809	// ldr q9, [x0, #0xe60]
+	WORD	$0x6e2a1fde	// eor v30.16b, v30.16b, v10.16b
+	WORD	$0x4e190108	// tbl v8.16b, { v8.16b }, v25.16b
+	WORD	$0x4e170129	// tbl v9.16b, { v9.16b }, v23.16b
+	WORD	$0xce08275a	// eor3 v26.16b, v26.16b, v8.16b, v9.16b
+	WORD	$0x3dc3a008	// ldr q8, [x0, #0xe80]
+	WORD	$0x3dc3a809	// ldr q9, [x0, #0xea0]
+	WORD	$0x4e190108	// tbl v8.16b, { v8.16b }, v25.16b
+	WORD	$0x4e170129	// tbl v9.16b, { v9.16b }, v23.16b
+	WORD	$0xce08277b	// eor3 v27.16b, v27.16b, v8.16b, v9.16b
+	WORD	$0x3dc23008	// ldr q8, [x0, #0x8c0]
+	WORD	$0x3dc23809	// ldr q9, [x0, #0x8e0]
+	WORD	$0x4e12011c	// tbl v28.16b, { v8.16b }, v18.16b
+	WORD	$0x4e110128	// tbl v8.16b, { v9.16b }, v17.16b
+	WORD	$0x3dc0c809	// ldr q9, [x0, #0x320]
+	WORD	$0xce1c23fc	// eor3 v28.16b, v31.16b, v28.16b, v8.16b
+	WORD	$0x3dc2b01f	// ldr q31, [x0, #0xac0]
+	WORD	$0x3dc2b808	// ldr q8, [x0, #0xae0]
+	WORD	$0x4e030129	// tbl v9.16b, { v9.16b }, v3.16b
+	WORD	$0x4e1403ff	// tbl v31.16b, { v31.16b }, v20.16b
+	WORD	$0x4e130108	// tbl v8.16b, { v8.16b }, v19.16b
+	WORD	$0xce1f239c	// eor3 v28.16b, v28.16b, v31.16b, v8.16b
+	WORD	$0x3dc3301f	// ldr q31, [x0, #0xcc0]
+	WORD	$0x3dc33808	// ldr q8, [x0, #0xce0]
+	WORD	$0x4e1603ff	// tbl v31.16b, { v31.16b }, v22.16b
+	WORD	$0x4e150108	// tbl v8.16b, { v8.16b }, v21.16b
+	WORD	$0xce1f239c	// eor3 v28.16b, v28.16b, v31.16b, v8.16b
+	WORD	$0x3dc3b01f	// ldr q31, [x0, #0xec0]
+	WORD	$0x3dc3b808	// ldr q8, [x0, #0xee0]
+	WORD	$0x4e1903ff	// tbl v31.16b, { v31.16b }, v25.16b
+	WORD	$0x4e170108	// tbl v8.16b, { v8.16b }, v23.16b
+	WORD	$0xce1f239c	// eor3 v28.16b, v28.16b, v31.16b, v8.16b
+	WORD	$0x4e0203a8	// tbl v8.16b, { v29.16b }, v2.16b
+	WORD	$0x3dc0c01d	// ldr q29, [x0, #0x300]
+	WORD	$0x3dc0581f	// ldr q31, [x0, #0x160]
+	WORD	$0x4e0403bd	// tbl v29.16b, { v29.16b }, v4.16b
+	WORD	$0x4e0103ff	// tbl v31.16b, { v31.16b }, v1.16b
+	WORD	$0xce1d27dd	// eor3 v29.16b, v30.16b, v29.16b, v9.16b
+	WORD	$0x3dc1401e	// ldr q30, [x0, #0x500]
+	WORD	$0x3dc14809	// ldr q9, [x0, #0x520]
+	WORD	$0x6e281fff	// eor v31.16b, v31.16b, v8.16b
+	WORD	$0x3dc0d808	// ldr q8, [x0, #0x360]
+	WORD	$0x4e0603de	// tbl v30.16b, { v30.16b }, v6.16b
+	WORD	$0x4e050129	// tbl v9.16b, { v9.16b }, v5.16b
+	WORD	$0x4e030108	// tbl v8.16b, { v8.16b }, v3.16b
+	WORD	$0xce1e27bd	// eor3 v29.16b, v29.16b, v30.16b, v9.16b
+	WORD	$0x3dc1c01e	// ldr q30, [x0, #0x700]
+	WORD	$0x3dc1c809	// ldr q9, [x0, #0x720]
+	WORD	$0x4e1003de	// tbl v30.16b, { v30.16b }, v16.16b
+	WORD	$0x4e070129	// tbl v9.16b, { v9.16b }, v7.16b
+	WORD	$0xce1e27bd	// eor3 v29.16b, v29.16b, v30.16b, v9.16b
+	WORD	$0x3dc2401e	// ldr q30, [x0, #0x900]
+	WORD	$0x3dc24809	// ldr q9, [x0, #0x920]
+	WORD	$0x4e1203de	// tbl v30.16b, { v30.16b }, v18.16b
+	WORD	$0x4e110129	// tbl v9.16b, { v9.16b }, v17.16b
+	WORD	$0xce1e27bd	// eor3 v29.16b, v29.16b, v30.16b, v9.16b
+	WORD	$0x3dc2c01e	// ldr q30, [x0, #0xb00]
+	WORD	$0x3dc2c809	// ldr q9, [x0, #0xb20]
+	WORD	$0x4e1403de	// tbl v30.16b, { v30.16b }, v20.16b
+	WORD	$0x4e130129	// tbl v9.16b, { v9.16b }, v19.16b
+	WORD	$0xce1e27bd	// eor3 v29.16b, v29.16b, v30.16b, v9.16b
+	WORD	$0x3dc3401e	// ldr q30, [x0, #0xd00]
+	WORD	$0x3dc34809	// ldr q9, [x0, #0xd20]
+	WORD	$0x4e1603de	// tbl v30.16b, { v30.16b }, v22.16b
+	WORD	$0x4e150129	// tbl v9.16b, { v9.16b }, v21.16b
+	WORD	$0xce1e27bd	// eor3 v29.16b, v29.16b, v30.16b, v9.16b
+	WORD	$0x3dc3c01e	// ldr q30, [x0, #0xf00]
+	WORD	$0x3dc3c809	// ldr q9, [x0, #0xf20]
+	WORD	$0x4e1903de	// tbl v30.16b, { v30.16b }, v25.16b
+	WORD	$0x4e170129	// tbl v9.16b, { v9.16b }, v23.16b
+	WORD	$0xce1e27bd	// eor3 v29.16b, v29.16b, v30.16b, v9.16b
+	WORD	$0x3dc0d01e	// ldr q30, [x0, #0x340]
+	WORD	$0x3dc06009	// ldr q9, [x0, #0x180]
+	WORD	$0x4e0403de	// tbl v30.16b, { v30.16b }, v4.16b
+	WORD	$0xce1e23fe	// eor3 v30.16b, v31.16b, v30.16b, v8.16b
+	WORD	$0x3dc1501f	// ldr q31, [x0, #0x540]
+	WORD	$0x3dc15808	// ldr q8, [x0, #0x560]
+	WORD	$0x4e0603ff	// tbl v31.16b, { v31.16b }, v6.16b
+	WORD	$0x4e050108	// tbl v8.16b, { v8.16b }, v5.16b
+	WORD	$0xce1f23de	// eor3 v30.16b, v30.16b, v31.16b, v8.16b
+	WORD	$0x3dc1d01f	// ldr q31, [x0, #0x740]
+	WORD	$0x3dc1d808	// ldr q8, [x0, #0x760]
+	WORD	$0x4e1003ff	// tbl v31.16b, { v31.16b }, v16.16b
+	WORD	$0x4e070108	// tbl v8.16b, { v8.16b }, v7.16b
+	WORD	$0xce1f23de	// eor3 v30.16b, v30.16b, v31.16b, v8.16b
+	WORD	$0x3dc2501f	// ldr q31, [x0, #0x940]
+	WORD	$0x3dc25808	// ldr q8, [x0, #0x960]
+	WORD	$0x4e1203ff	// tbl v31.16b, { v31.16b }, v18.16b
+	WORD	$0x4e110108	// tbl v8.16b, { v8.16b }, v17.16b
+	WORD	$0xce1f23de	// eor3 v30.16b, v30.16b, v31.16b, v8.16b
+	WORD	$0x3dc2d01f	// ldr q31, [x0, #0xb40]
+	WORD	$0x3dc2d808	// ldr q8, [x0, #0xb60]
+	WORD	$0x4e1403ff	// tbl v31.16b, { v31.16b }, v20.16b
+	WORD	$0x4e130108	// tbl v8.16b, { v8.16b }, v19.16b
+	WORD	$0xce1f23de	// eor3 v30.16b, v30.16b, v31.16b, v8.16b
+	WORD	$0x3dc3501f	// ldr q31, [x0, #0xd40]
+	WORD	$0x3dc35808	// ldr q8, [x0, #0xd60]
+	WORD	$0x4e1603ff	// tbl v31.16b, { v31.16b }, v22.16b
+	WORD	$0x4e150108	// tbl v8.16b, { v8.16b }, v21.16b
+	WORD	$0xce1f23de	// eor3 v30.16b, v30.16b, v31.16b, v8.16b
+	WORD	$0x3dc3d01f	// ldr q31, [x0, #0xf40]
+	WORD	$0x3dc3d808	// ldr q8, [x0, #0xf60]
+	WORD	$0x4e1903ff	// tbl v31.16b, { v31.16b }, v25.16b
+	WORD	$0x4e170108	// tbl v8.16b, { v8.16b }, v23.16b
+	WORD	$0xce1f23de	// eor3 v30.16b, v30.16b, v31.16b, v8.16b
+	WORD	$0x3dc0681f	// ldr q31, [x0, #0x1a0]
+	WORD	$0x4e020128	// tbl v8.16b, { v9.16b }, v2.16b
+	WORD	$0x3dc0e009	// ldr q9, [x0, #0x380]
+	WORD	$0x4e0103ff	// tbl v31.16b, { v31.16b }, v1.16b
+	WORD	$0x4e040129	// tbl v9.16b, { v9.16b }, v4.16b
+	WORD	$0x6e281fff	// eor v31.16b, v31.16b, v8.16b
+	WORD	$0x3dc0e808	// ldr q8, [x0, #0x3a0]
+	WORD	$0x4e030108	// tbl v8.16b, { v8.16b }, v3.16b
+	WORD	$0xce0923ff	// eor3 v31.16b, v31.16b, v9.16b, v8.16b
+	WORD	$0x3dc16008	// ldr q8, [x0, #0x580]
+	WORD	$0x3dc16809	// ldr q9, [x0, #0x5a0]
+	WORD	$0x4e060108	// tbl v8.16b, { v8.16b }, v6.16b
+	WORD	$0x4e050129	// tbl v9.16b, { v9.16b }, v5.16b
+	WORD	$0xce0827ff	// eor3 v31.16b, v31.16b, v8.16b, v9.16b
+	WORD	$0x3dc1e008	// ldr q8, [x0, #0x780]
+	WORD	$0x3dc1e809	// ldr q9, [x0, #0x7a0]
+	WORD	$0x4e100108	// tbl v8.16b, { v8.16b }, v16.16b
+	WORD	$0x4e070129	// tbl v9.16b, { v9.16b }, v7.16b
+	WORD	$0xce0827ff	// eor3 v31.16b, v31.16b, v8.16b, v9.16b
+	WORD	$0x3dc26008	// ldr q8, [x0, #0x980]
+	WORD	$0x3dc26809	// ldr q9, [x0, #0x9a0]
+	WORD	$0x4e120108	// tbl v8.16b, { v8.16b }, v18.16b
+	WORD	$0x4e110129	// tbl v9.16b, { v9.16b }, v17.16b
+	WORD	$0xce0827ff	// eor3 v31.16b, v31.16b, v8.16b, v9.16b
+	WORD	$0x3dc2e008	// ldr q8, [x0, #0xb80]
+	WORD	$0x3dc2e809	// ldr q9, [x0, #0xba0]
+	WORD	$0x4e140108	// tbl v8.16b, { v8.16b }, v20.16b
+	WORD	$0x4e130129	// tbl v9.16b, { v9.16b }, v19.16b
+	WORD	$0xce0827ff	// eor3 v31.16b, v31.16b, v8.16b, v9.16b
+	WORD	$0x3dc36008	// ldr q8, [x0, #0xd80]
+	WORD	$0x3dc36809	// ldr q9, [x0, #0xda0]
+	WORD	$0x4e160108	// tbl v8.16b, { v8.16b }, v22.16b
+	WORD	$0x4e150129	// tbl v9.16b, { v9.16b }, v21.16b
+	WORD	$0xce0827ff	// eor3 v31.16b, v31.16b, v8.16b, v9.16b
+	WORD	$0x3dc3e008	// ldr q8, [x0, #0xf80]
+	WORD	$0x3dc3e809	// ldr q9, [x0, #0xfa0]
+	WORD	$0x4e190108	// tbl v8.16b, { v8.16b }, v25.16b
+	WORD	$0x4e170129	// tbl v9.16b, { v9.16b }, v23.16b
+	WORD	$0xce0827ff	// eor3 v31.16b, v31.16b, v8.16b, v9.16b
+	WORD	$0x3dc07008	// ldr q8, [x0, #0x1c0]
+	WORD	$0x4e020102	// tbl v2.16b, { v8.16b }, v2.16b
+	WORD	$0x3dc07808	// ldr q8, [x0, #0x1e0]
+	WORD	$0x4e010101	// tbl v1.16b, { v8.16b }, v1.16b
+	WORD	$0x3dc0f008	// ldr q8, [x0, #0x3c0]
+	WORD	$0x6e221c21	// eor v1.16b, v1.16b, v2.16b
+	WORD	$0x3dc17002	// ldr q2, [x0, #0x5c0]
+	WORD	$0x4e040104	// tbl v4.16b, { v8.16b }, v4.16b
+	WORD	$0x3dc0f808	// ldr q8, [x0, #0x3e0]
+	WORD	$0x4e060042	// tbl v2.16b, { v2.16b }, v6.16b
+	WORD	$0x4e030103	// tbl v3.16b, { v8.16b }, v3.16b
+	WORD	$0xce040c21	// eor3 v1.16b, v1.16b, v4.16b, v3.16b
+	WORD	$0x3dc17803	// ldr q3, [x0, #0x5e0]
+	WORD	$0x4e050063	// tbl v3.16b, { v3.16b }, v5.16b
+	WORD	$0xce020c21	// eor3 v1.16b, v1.16b, v2.16b, v3.16b
+	WORD	$0x3dc1f002	// ldr q2, [x0, #0x7c0]
+	WORD	$0x3dc1f803	// ldr q3, [x0, #0x7e0]
+	WORD	$0x4e100042	// tbl v2.16b, { v2.16b }, v16.16b
+	WORD	$0x4e070063	// tbl v3.16b, { v3.16b }, v7.16b
+	WORD	$0xce020c21	// eor3 v1.16b, v1.16b, v2.16b, v3.16b
+	WORD	$0x3dc27002	// ldr q2, [x0, #0x9c0]
+	WORD	$0x3dc27803	// ldr q3, [x0, #0x9e0]
+	WORD	$0x4e120042	// tbl v2.16b, { v2.16b }, v18.16b
+	WORD	$0x4e110063	// tbl v3.16b, { v3.16b }, v17.16b
+	WORD	$0xce020c21	// eor3 v1.16b, v1.16b, v2.16b, v3.16b
+	WORD	$0x3dc2f002	// ldr q2, [x0, #0xbc0]
+	WORD	$0x3dc2f803	// ldr q3, [x0, #0xbe0]
+	WORD	$0x4e140042	// tbl v2.16b, { v2.16b }, v20.16b
+	WORD	$0x4e130063	// tbl v3.16b, { v3.16b }, v19.16b
+	WORD	$0xce020c21	// eor3 v1.16b, v1.16b, v2.16b, v3.16b
+	WORD	$0x3dc37002	// ldr q2, [x0, #0xdc0]
+	WORD	$0x3dc37803	// ldr q3, [x0, #0xde0]
+	WORD	$0x4e160042	// tbl v2.16b, { v2.16b }, v22.16b
+	WORD	$0x4e150063	// tbl v3.16b, { v3.16b }, v21.16b
+	WORD	$0xce020c21	// eor3 v1.16b, v1.16b, v2.16b, v3.16b
+	WORD	$0x3dc3f002	// ldr q2, [x0, #0xfc0]
+	WORD	$0x3dc3f803	// ldr q3, [x0, #0xfe0]
+	WORD	$0x3ca36838	// str q24, [x1, x3]
+	WORD	$0x3ca3689a	// str q26, [x4, x3]
+	WORD	$0x3ca368bb	// str q27, [x5, x3]
+	WORD	$0x3ca368dc	// str q28, [x6, x3]
+	WORD	$0x3ca368fd	// str q29, [x7, x3]
+	WORD	$0x3ca36a7e	// str q30, [x19, x3]
+	WORD	$0x3ca36a9f	// str q31, [x20, x3]
+	WORD	$0x4e190042	// tbl v2.16b, { v2.16b }, v25.16b
+	WORD	$0x4e170063	// tbl v3.16b, { v3.16b }, v23.16b
+	WORD	$0xce020c21	// eor3 v1.16b, v1.16b, v2.16b, v3.16b
+	WORD	$0x3ca36841	// str q1, [x2, x3]
+	WORD	$0x54ffd3a1	// b.ne 0xa0 <.text+0xa0>
+	WORD	$0x6d4123e9	// ldp d9, d8, [sp, #0x10]
+	WORD	$0xa9424ff4	// ldp x20, x19, [sp, #0x20]
+	WORD	$0xfc4307ea	// ldr d10, [sp], #0x30
+	WORD	$0xd65f03c0	// ret
+
+// func mulNeon_8x8_mlir_u1l(matrix []byte, in [][]byte, out [][]byte, start int, n int)
+// The frame holds the 64 bytes of stack the kernel reaches below the pointer it is
+// entered with. The glue moves the pointer up 80 bytes before the call, so that
+// all of that stack is inside the frame, and 128 more is there for the register
+// save of the prologue and the alignment.
+TEXT ·mulNeon_8x8_mlir_u1l(SB), $272-88
+	MOVD	matrix_base+0(FP), R0
+	MOVD	in_base+24(FP), R1
+	MOVD	out_base+48(FP), R2
+	MOVD	start+72(FP), R3
+	MOVD	n+80(FP), R4
+	ADD	$80, RSP
+	CALL	·mulNeon_8x8_mlir_u1lKernel(SB)
+	SUB	$80, RSP
+	RET
+
+// The machine code llc wrote for mulNeon_8x8_mlir_u2l of neon.mlir: 3148 bytes of code and 0
+// of constant pool, entered with the arguments in R0 to R4 of the Arm procedure call
+// standard, and 832 bytes of stack below the pointer it is entered with.
+TEXT ·mulNeon_8x8_mlir_u2lKernel(SB), NOSPLIT|NOFRAME, $0-0
+	WORD	$0xd345fc88	// lsr x8, x4, #5
+	WORD	$0xb4006228	// cbz x8, 0xc48 <.text+0xc48>
+	WORD	$0x6dba3bef	// stp d15, d14, [sp, #-0x60]!
+	WORD	$0x6d0133ed	// stp d13, d12, [sp, #0x10]
+	WORD	$0x6d022beb	// stp d11, d10, [sp, #0x20]
+	WORD	$0x6d0323e9	// stp d9, d8, [sp, #0x30]
+	WORD	$0xf90023fd	// str x29, [sp, #0x40]
+	WORD	$0xa9054ff4	// stp x20, x19, [sp, #0x50]
+	WORD	$0xd10b43ff	// sub sp, sp, #0x2d0
+	WORD	$0xf9405453	// ldr x19, [x2, #0xa8]
+	WORD	$0xf9400029	// ldr x9, [x1]
+	WORD	$0xf9400c2a	// ldr x10, [x1, #0x18]
+	WORD	$0x91004273	// add x19, x19, #0x10
+	WORD	$0xf940182b	// ldr x11, [x1, #0x30]
+	WORD	$0xf940242c	// ldr x12, [x1, #0x48]
+	WORD	$0xf940302d	// ldr x13, [x1, #0x60]
+	WORD	$0xf9403c2e	// ldr x14, [x1, #0x78]
+	WORD	$0xf940482f	// ldr x15, [x1, #0x90]
+	WORD	$0xf9405430	// ldr x16, [x1, #0xa8]
+	WORD	$0xf9400051	// ldr x17, [x2]
+	WORD	$0xf9400c41	// ldr x1, [x2, #0x18]
+	WORD	$0xf9401844	// ldr x4, [x2, #0x30]
+	WORD	$0xf9402445	// ldr x5, [x2, #0x48]
+	WORD	$0xf9403046	// ldr x6, [x2, #0x60]
+	WORD	$0xf9403c47	// ldr x7, [x2, #0x78]
+	WORD	$0xf9404842	// ldr x2, [x2, #0x90]
+	WORD	$0x8b030134	// add x20, x9, x3
+	WORD	$0x4f00e5eb	// movi v11.16b, #0xf
+	WORD	$0x3dc00002	// ldr q2, [x0]
+	WORD	$0x3dc01015	// ldr q21, [x0, #0x40]
+	WORD	$0x3dc01817	// ldr q23, [x0, #0x60]
+	WORD	$0xf1000508	// subs x8, x8, #0x1
+	WORD	$0x91008129	// add x9, x9, #0x20
+	WORD	$0xad0457f7	// stp q23, q21, [sp, #0x80]
+	WORD	$0xad400680	// ldp q0, q1, [x20]
+	WORD	$0x8b030154	// add x20, x10, x3
+	WORD	$0x6f0c0425	// ushr v5.16b, v1.16b, #0x4
+	WORD	$0x4e2b1c26	// and v6.16b, v1.16b, v11.16b
+	WORD	$0x3dc2880c	// ldr q12, [x0, #0xa20]
+	WORD	$0x3dc3000f	// ldr q15, [x0, #0xc00]
+	WORD	$0x9100814a	// add x10, x10, #0x20
+	WORD	$0x6f0c0403	// ushr v3.16b, v0.16b, #0x4
+	WORD	$0x4e2b1c04	// and v4.16b, v0.16b, v11.16b
+	WORD	$0xad400680	// ldp q0, q1, [x20]
+	WORD	$0x8b030174	// add x20, x11, x3
+	WORD	$0x4e060058	// tbl v24.16b, { v2.16b }, v6.16b
+	WORD	$0xad149be5	// stp q5, q6, [sp, #0x290]
+	WORD	$0x9100816b	// add x11, x11, #0x20
+	WORD	$0x4e04005e	// tbl v30.16b, { v2.16b }, v4.16b
+	WORD	$0x3dc08802	// ldr q2, [x0, #0x220]
+	WORD	$0x4e0402b6	// tbl v22.16b, { v21.16b }, v4.16b
+	WORD	$0x4e0302f7	// tbl v23.16b, { v23.16b }, v3.16b
+	WORD	$0x3dc10815	// ldr q21, [x0, #0x420]
+	WORD	$0x6f0c0430	// ushr v16.16b, v1.16b, #0x4
+	WORD	$0x4e2b1c31	// and v17.16b, v1.16b, v11.16b
+	WORD	$0x6e361ef6	// eor v22.16b, v23.16b, v22.16b
+	WORD	$0x6f0c0407	// ushr v7.16b, v0.16b, #0x4
+	WORD	$0x4e2b1c12	// and v18.16b, v0.16b, v11.16b
+	WORD	$0xad400680	// ldp q0, q1, [x20]
+	WORD	$0x3d80a3f0	// str q16, [sp, #0x280]
+	WORD	$0x8b030194	// add x20, x12, x3
+	WORD	$0xad104bf1	// stp q17, q18, [sp, #0x200]
+	WORD	$0x9100818c	// add x12, x12, #0x20
+	WORD	$0x4e100046	// tbl v6.16b, { v2.16b }, v16.16b
+	WORD	$0xad159fe4	// stp q4, q7, [sp, #0x2b0]
+	WORD	$0x3dc09004	// ldr q4, [x0, #0x240]
+	WORD	$0x3dc11010	// ldr q16, [x0, #0x440]
+	WORD	$0x4e070049	// tbl v9.16b, { v2.16b }, v7.16b
+	WORD	$0x6f0c043d	// ushr v29.16b, v1.16b, #0x4
+	WORD	$0x4e2b1c39	// and v25.16b, v1.16b, v11.16b
+	WORD	$0x3dc08001	// ldr q1, [x0, #0x200]
+	WORD	$0x6f0c0414	// ushr v20.16b, v0.16b, #0x4
+	WORD	$0x4e2b1c13	// and v19.16b, v0.16b, v11.16b
+	WORD	$0x3dc00800	// ldr q0, [x0, #0x20]
+	WORD	$0xad1177e3	// stp q3, q29, [sp, #0x220]
+	WORD	$0x3d805ff3	// str q19, [sp, #0x170]
+	WORD	$0x4e120028	// tbl v8.16b, { v1.16b }, v18.16b
+	WORD	$0x4e11003c	// tbl v28.16b, { v1.16b }, v17.16b
+	WORD	$0x3dc11811	// ldr q17, [x0, #0x460]
+	WORD	$0x3d8047f4	// str q20, [sp, #0x110]
+	WORD	$0x4e03001f	// tbl v31.16b, { v0.16b }, v3.16b
+	WORD	$0x3dc09803	// ldr q3, [x0, #0x260]
+	WORD	$0x4e05001a	// tbl v26.16b, { v0.16b }, v5.16b
+	WORD	$0x3dc10000	// ldr q0, [x0, #0x400]
+	WORD	$0x4e120085	// tbl v5.16b, { v4.16b }, v18.16b
+	WORD	$0x3dc19012	// ldr q18, [x0, #0x640]
+	WORD	$0x6e3e1fe1	// eor v1.16b, v31.16b, v30.16b
+	WORD	$0x6e381f42	// eor v2.16b, v26.16b, v24.16b
+	WORD	$0x3dc1881e	// ldr q30, [x0, #0x620]
+	WORD	$0x4e1402ba	// tbl v26.16b, { v21.16b }, v20.16b
+	WORD	$0x4e1d02b5	// tbl v21.16b, { v21.16b }, v29.16b
+	WORD	$0xce1c1858	// eor3 v24.16b, v2.16b, v28.16b, v6.16b
+	WORD	$0x3dc2001c	// ldr q28, [x0, #0x800]
+	WORD	$0xad0243f1	// stp q17, q16, [sp, #0x40]
+	WORD	$0x4e07007b	// tbl v27.16b, { v3.16b }, v7.16b
+	WORD	$0xad0313e3	// stp q3, q4, [sp, #0x60]
+	WORD	$0x3dc18003	// ldr q3, [x0, #0x600]
+	WORD	$0xce082424	// eor3 v4.16b, v1.16b, v8.16b, v9.16b
+	WORD	$0x4eb31e61	// mov v1.16b, v19.16b
+	WORD	$0x4e13001f	// tbl v31.16b, { v0.16b }, v19.16b
+	WORD	$0x4e190000	// tbl v0.16b, { v0.16b }, v25.16b
+	WORD	$0x3dc19813	// ldr q19, [x0, #0x660]
+	WORD	$0x4eb91f29	// mov v9.16b, v25.16b
+	WORD	$0x3d800ff2	// str q18, [sp, #0x30]
+	WORD	$0xce056ed6	// eor3 v22.16b, v22.16b, v5.16b, v27.16b
+	WORD	$0xad406e97	// ldp q23, q27, [x20]
+	WORD	$0xce005700	// eor3 v0.16b, v24.16b, v0.16b, v21.16b
+	WORD	$0x4e010215	// tbl v21.16b, { v16.16b }, v1.16b
+	WORD	$0x4f00e5e1	// movi v1.16b, #0xf
+	WORD	$0xce1f6884	// eor3 v4.16b, v4.16b, v31.16b, v26.16b
+	WORD	$0x8b0301b4	// add x20, x13, x3
+	WORD	$0x3dc2081f	// ldr q31, [x0, #0x820]
+	WORD	$0x910081ad	// add x13, x13, #0x20
+	WORD	$0x6f0c0762	// ushr v2.16b, v27.16b, #0x4
+	WORD	$0x4e211f7a	// and v26.16b, v27.16b, v1.16b
+	WORD	$0x6f0c06e6	// ushr v6.16b, v23.16b, #0x4
+	WORD	$0x4e2b1ee7	// and v7.16b, v23.16b, v11.16b
+	WORD	$0x4e140237	// tbl v23.16b, { v17.16b }, v20.16b
+	WORD	$0x4e0203d8	// tbl v24.16b, { v30.16b }, v2.16b
+	WORD	$0xad070bf9	// stp q25, q2, [sp, #0xe0]
+	WORD	$0x3dc21011	// ldr q17, [x0, #0x840]
+	WORD	$0x3dc21819	// ldr q25, [x0, #0x860]
+	WORD	$0x3dc2800b	// ldr q11, [x0, #0xa00]
+	WORD	$0x3d8097fa	// str q26, [sp, #0x250]
+	WORD	$0xce155ed7	// eor3 v23.16b, v22.16b, v21.16b, v23.16b
+	WORD	$0x4e070075	// tbl v21.16b, { v3.16b }, v7.16b
+	WORD	$0x4e1a0063	// tbl v3.16b, { v3.16b }, v26.16b
+	WORD	$0x4e07025b	// tbl v27.16b, { v18.16b }, v7.16b
+	WORD	$0xad0a9fe6	// stp q6, q7, [sp, #0x150]
+	WORD	$0x4e0603d6	// tbl v22.16b, { v30.16b }, v6.16b
+	WORD	$0x3dc29007	// ldr q7, [x0, #0xa40]
+	WORD	$0xce036000	// eor3 v0.16b, v0.16b, v3.16b, v24.16b
+	WORD	$0x4e060263	// tbl v3.16b, { v19.16b }, v6.16b
+	WORD	$0xce155884	// eor3 v4.16b, v4.16b, v21.16b, v22.16b
+	WORD	$0x4f00e5f6	// movi v22.16b, #0xf
+	WORD	$0xce1b0efb	// eor3 v27.16b, v23.16b, v27.16b, v3.16b
+	WORD	$0xad406283	// ldp q3, q24, [x20]
+	WORD	$0x8b0301d4	// add x20, x14, x3
+	WORD	$0x910081ce	// add x14, x14, #0x20
+	WORD	$0x6f0c070a	// ushr v10.16b, v24.16b, #0x4
+	WORD	$0x4e211f1d	// and v29.16b, v24.16b, v1.16b
+	WORD	$0x6f0c0465	// ushr v5.16b, v3.16b, #0x4
+	WORD	$0x4e211c66	// and v6.16b, v3.16b, v1.16b
+	WORD	$0x4e060383	// tbl v3.16b, { v28.16b }, v6.16b
+	WORD	$0x4e0503f7	// tbl v23.16b, { v31.16b }, v5.16b
+	WORD	$0xad0997e6	// stp q6, q5, [sp, #0x130]
+	WORD	$0xad0d77ea	// stp q10, q29, [sp, #0x1a0]
+	WORD	$0xce035c88	// eor3 v8.16b, v4.16b, v3.16b, v23.16b
+	WORD	$0x4e1d0383	// tbl v3.16b, { v28.16b }, v29.16b
+	WORD	$0x4e0a03e4	// tbl v4.16b, { v31.16b }, v10.16b
+	WORD	$0x4e06023c	// tbl v28.16b, { v17.16b }, v6.16b
+	WORD	$0x4e05033f	// tbl v31.16b, { v25.16b }, v5.16b
+	WORD	$0x3dc29805	// ldr q5, [x0, #0xa60]
+	WORD	$0xce1c7f7f	// eor3 v31.16b, v27.16b, v28.16b, v31.16b
+	WORD	$0xad40729b	// ldp q27, q28, [x20]
+	WORD	$0xce031000	// eor3 v0.16b, v0.16b, v3.16b, v4.16b
+	WORD	$0x8b0301f4	// add x20, x15, x3
+	WORD	$0x910081ef	// add x15, x15, #0x20
+	WORD	$0x6f0c0792	// ushr v18.16b, v28.16b, #0x4
+	WORD	$0x4e361f98	// and v24.16b, v28.16b, v22.16b
+	WORD	$0x6f0c0763	// ushr v3.16b, v27.16b, #0x4
+	WORD	$0x4e361f64	// and v4.16b, v27.16b, v22.16b
+	WORD	$0x3d8043f2	// str q18, [sp, #0x100]
+	WORD	$0x4e04017b	// tbl v27.16b, { v11.16b }, v4.16b
+	WORD	$0x4e03018d	// tbl v13.16b, { v12.16b }, v3.16b
+	WORD	$0x4e18016b	// tbl v11.16b, { v11.16b }, v24.16b
+	WORD	$0x4e12018c	// tbl v12.16b, { v12.16b }, v18.16b
+	WORD	$0x4e0400e6	// tbl v6.16b, { v7.16b }, v4.16b
+	WORD	$0x3d8077e3	// str q3, [sp, #0x1d0]
+	WORD	$0x3d8037e4	// str q4, [sp, #0xd0]
+	WORD	$0x3dc31804	// ldr q4, [x0, #0xc60]
+	WORD	$0xce0b300c	// eor3 v12.16b, v0.16b, v11.16b, v12.16b
+	WORD	$0x4e0300ab	// tbl v11.16b, { v5.16b }, v3.16b
+	WORD	$0xce1b3508	// eor3 v8.16b, v8.16b, v27.16b, v13.16b
+	WORD	$0x3dc30800	// ldr q0, [x0, #0xc20]
+	WORD	$0x4e1200a5	// tbl v5.16b, { v5.16b }, v18.16b
+	WORD	$0xce062fed	// eor3 v13.16b, v31.16b, v6.16b, v11.16b
+	WORD	$0xad403a9f	// ldp q31, q14, [x20]
+	WORD	$0x8b030214	// add x20, x16, x3
+	WORD	$0x3dc083eb	// ldr q11, [sp, #0x200]
+	WORD	$0x91008210	// add x16, x16, #0x20
+	WORD	$0x6f0c05c6	// ushr v6.16b, v14.16b, #0x4
+	WORD	$0x4e361ddb	// and v27.16b, v14.16b, v22.16b
+	WORD	$0x6f0c07e3	// ushr v3.16b, v31.16b, #0x4
+	WORD	$0x4e1b01ee	// tbl v14.16b, { v15.16b }, v27.16b
+	WORD	$0x4e361ff4	// and v20.16b, v31.16b, v22.16b
+	WORD	$0x3d8093e6	// str q6, [sp, #0x240]
+	WORD	$0x3d804bfb	// str q27, [sp, #0x120]
+	WORD	$0x4e030010	// tbl v16.16b, { v0.16b }, v3.16b
+	WORD	$0x4e060000	// tbl v0.16b, { v0.16b }, v6.16b
+	WORD	$0x4e1401ff	// tbl v31.16b, { v15.16b }, v20.16b
+	WORD	$0x4e03008f	// tbl v15.16b, { v4.16b }, v3.16b
+	WORD	$0x3d8073e3	// str q3, [sp, #0x1c0]
+	WORD	$0xad1353f8	// stp q24, q20, [sp, #0x260]
+	WORD	$0x4e060084	// tbl v4.16b, { v4.16b }, v6.16b
+	WORD	$0x3dc02006	// ldr q6, [x0, #0x80]
+	WORD	$0xce0e0182	// eor3 v2.16b, v12.16b, v14.16b, v0.16b
+	WORD	$0x3dc3100c	// ldr q12, [x0, #0xc40]
+	WORD	$0x3dc38800	// ldr q0, [x0, #0xe20]
+	WORD	$0xce1f4110	// eor3 v16.16b, v8.16b, v31.16b, v16.16b
+	WORD	$0x3dc08fff	// ldr q31, [sp, #0x230]
+	WORD	$0x4e14018e	// tbl v14.16b, { v12.16b }, v20.16b
+	WORD	$0xce0e3da3	// eor3 v3.16b, v13.16b, v14.16b, v15.16b
+	WORD	$0xad40068e	// ldp q14, q1, [x20]
+	WORD	$0x3dc04fef	// ldr q15, [sp, #0x130]
+	WORD	$0x8b030234	// add x20, x17, x3
+	WORD	$0x91008231	// add x17, x17, #0x20
+	WORD	$0x6f0c05d7	// ushr v23.16b, v14.16b, #0x4
+	WORD	$0x4e361ddc	// and v28.16b, v14.16b, v22.16b
+	WORD	$0x3dc3800e	// ldr q14, [x0, #0xe00]
+	WORD	$0x4e361c36	// and v22.16b, v1.16b, v22.16b
+	WORD	$0x4e170015	// tbl v21.16b, { v0.16b }, v23.16b
+	WORD	$0x4e1c01d4	// tbl v20.16b, { v14.16b }, v28.16b
+	WORD	$0xce14561e	// eor3 v30.16b, v16.16b, v20.16b, v21.16b
+	WORD	$0x6f0c0430	// ushr v16.16b, v1.16b, #0x4
+	WORD	$0x4e1601c1	// tbl v1.16b, { v14.16b }, v22.16b
+	WORD	$0xad0c73f7	// stp q23, q28, [sp, #0x180]
+	WORD	$0x4e100000	// tbl v0.16b, { v0.16b }, v16.16b
+	WORD	$0xad0f43f6	// stp q22, q16, [sp, #0x1e0]
+	WORD	$0xce010040	// eor3 v0.16b, v2.16b, v1.16b, v0.16b
+	WORD	$0x3dc39801	// ldr q1, [x0, #0xe60]
+	WORD	$0xad05fbe0	// stp q0, q30, [sp, #0xb0]
+	WORD	$0x3dc39000	// ldr q0, [x0, #0xe40]
+	WORD	$0x3dc0a3fe	// ldr q30, [sp, #0x280]
+	WORD	$0x4e170035	// tbl v21.16b, { v1.16b }, v23.16b
+	WORD	$0x4e100021	// tbl v1.16b, { v1.16b }, v16.16b
+	WORD	$0x3dc02810	// ldr q16, [x0, #0xa0]
+	WORD	$0x4e1c0002	// tbl v2.16b, { v0.16b }, v28.16b
+	WORD	$0xad54dffc	// ldp q28, q23, [sp, #0x290]
+	WORD	$0x4e160000	// tbl v0.16b, { v0.16b }, v22.16b
+	WORD	$0xce025462	// eor3 v2.16b, v3.16b, v2.16b, v21.16b
+	WORD	$0x3d802be2	// str q2, [sp, #0xa0]
+	WORD	$0xad440be3	// ldp q3, q2, [sp, #0x80]
+	WORD	$0x4e170042	// tbl v2.16b, { v2.16b }, v23.16b
+	WORD	$0x4e1c0063	// tbl v3.16b, { v3.16b }, v28.16b
+	WORD	$0x6e221c62	// eor v2.16b, v3.16b, v2.16b
+	WORD	$0xad430ff4	// ldp q20, q3, [sp, #0x60]
+	WORD	$0x4e0b0063	// tbl v3.16b, { v3.16b }, v11.16b
+	WORD	$0x4e1e0295	// tbl v21.16b, { v20.16b }, v30.16b
+	WORD	$0xce035442	// eor3 v2.16b, v2.16b, v3.16b, v21.16b
+	WORD	$0xad420ff4	// ldp q20, q3, [sp, #0x40]
+	WORD	$0x4e090063	// tbl v3.16b, { v3.16b }, v9.16b
+	WORD	$0xad4b23e9	// ldp q9, q8, [sp, #0x160]
+	WORD	$0x4e1f0295	// tbl v21.16b, { v20.16b }, v31.16b
+	WORD	$0x3dc037f4	// ldr q20, [sp, #0xd0]
+	WORD	$0xce035442	// eor3 v2.16b, v2.16b, v3.16b, v21.16b
+	WORD	$0x3dc00fe3	// ldr q3, [sp, #0x30]
+	WORD	$0x4e1a0063	// tbl v3.16b, { v3.16b }, v26.16b
+	WORD	$0x3dc03ffa	// ldr q26, [sp, #0xf0]
+	WORD	$0x4e1a0273	// tbl v19.16b, { v19.16b }, v26.16b
+	WORD	$0xce034c42	// eor3 v2.16b, v2.16b, v3.16b, v19.16b
+	WORD	$0x4e1d0223	// tbl v3.16b, { v17.16b }, v29.16b
+	WORD	$0x4e0a0331	// tbl v17.16b, { v25.16b }, v10.16b
+	WORD	$0xad4a2bed	// ldp q13, q10, [sp, #0x140]
+	WORD	$0xce034442	// eor3 v2.16b, v2.16b, v3.16b, v17.16b
+	WORD	$0x4e1800e3	// tbl v3.16b, { v7.16b }, v24.16b
+	WORD	$0xce031442	// eor3 v2.16b, v2.16b, v3.16b, v5.16b
+	WORD	$0x4e1b0183	// tbl v3.16b, { v12.16b }, v27.16b
+	WORD	$0xce031042	// eor3 v2.16b, v2.16b, v3.16b, v4.16b
+	WORD	$0x3dc0a804	// ldr q4, [x0, #0x2a0]
+	WORD	$0xce000440	// eor3 v0.16b, v2.16b, v0.16b, v1.16b
+	WORD	$0x3d8027e0	// str q0, [sp, #0x90]
+	WORD	$0x3dc0afe0	// ldr q0, [sp, #0x2b0]
+	WORD	$0x4e0000c2	// tbl v2.16b, { v6.16b }, v0.16b
+	WORD	$0xad5083fd	// ldp q29, q0, [sp, #0x210]
+	WORD	$0x4e000203	// tbl v3.16b, { v16.16b }, v0.16b
+	WORD	$0x3dc0b3e0	// ldr q0, [sp, #0x2c0]
+	WORD	$0x6e221c62	// eor v2.16b, v3.16b, v2.16b
+	WORD	$0x3dc0a003	// ldr q3, [x0, #0x280]
+	WORD	$0x4e000087	// tbl v7.16b, { v4.16b }, v0.16b
+	WORD	$0x3dc047e0	// ldr q0, [sp, #0x110]
+	WORD	$0x4e1d0065	// tbl v5.16b, { v3.16b }, v29.16b
+	WORD	$0xce051c42	// eor3 v2.16b, v2.16b, v5.16b, v7.16b
+	WORD	$0x3dc12005	// ldr q5, [x0, #0x480]
+	WORD	$0x3dc12807	// ldr q7, [x0, #0x4a0]
+	WORD	$0x4e0800b1	// tbl v17.16b, { v5.16b }, v8.16b
+	WORD	$0x4e0000f2	// tbl v18.16b, { v7.16b }, v0.16b
+	WORD	$0xad4e03e1	// ldp q1, q0, [sp, #0x1c0]
+	WORD	$0xce114842	// eor3 v2.16b, v2.16b, v17.16b, v18.16b
+	WORD	$0x3dc1a011	// ldr q17, [x0, #0x680]
+	WORD	$0x3dc1a812	// ldr q18, [x0, #0x6a0]
+	WORD	$0x4e090233	// tbl v19.16b, { v17.16b }, v9.16b
+	WORD	$0x4e0a0255	// tbl v21.16b, { v18.16b }, v10.16b
+	WORD	$0xce135442	// eor3 v2.16b, v2.16b, v19.16b, v21.16b
+	WORD	$0x3dc22013	// ldr q19, [x0, #0x880]
+	WORD	$0x3dc22815	// ldr q21, [x0, #0x8a0]
+	WORD	$0x4e0f0279	// tbl v25.16b, { v19.16b }, v15.16b
+	WORD	$0x4e0d02ac	// tbl v12.16b, { v21.16b }, v13.16b
+	WORD	$0xce193042	// eor3 v2.16b, v2.16b, v25.16b, v12.16b
+	WORD	$0x3dc2a019	// ldr q25, [x0, #0xa80]
+	WORD	$0x3dc2a80c	// ldr q12, [x0, #0xaa0]
+	WORD	$0x4e14032e	// tbl v14.16b, { v25.16b }, v20.16b
+	WORD	$0x4e000196	// tbl v22.16b, { v12.16b }, v0.16b
+	WORD	$0x3dc09fe0	// ldr q0, [sp, #0x270]
+	WORD	$0xce0e5842	// eor3 v2.16b, v2.16b, v14.16b, v22.16b
+	WORD	$0x3dc32016	// ldr q22, [x0, #0xc80]
+	WORD	$0x3dc3280e	// ldr q14, [x0, #0xca0]
+	WORD	$0x4e0002c0	// tbl v0.16b, { v22.16b }, v0.16b
+	WORD	$0x4e0101d8	// tbl v24.16b, { v14.16b }, v1.16b
+	WORD	$0xce006041	// eor3 v1.16b, v2.16b, v0.16b, v24.16b
+	WORD	$0x3dc3a002	// ldr q2, [x0, #0xe80]
+	WORD	$0x3dc3a818	// ldr q24, [x0, #0xea0]
+	WORD	$0xad4c03fb	// ldp q27, q0, [sp, #0x180]
+	WORD	$0x4e000040	// tbl v0.16b, { v2.16b }, v0.16b
+	WORD	$0x4e1b031b	// tbl v27.16b, { v24.16b }, v27.16b
+	WORD	$0xce006c20	// eor3 v0.16b, v1.16b, v0.16b, v27.16b
+	WORD	$0x4e1c0201	// tbl v1.16b, { v16.16b }, v28.16b
+	WORD	$0x3dc08bfc	// ldr q28, [sp, #0x220]
+	WORD	$0x3dc047f0	// ldr q16, [sp, #0x110]
+	WORD	$0x3d8023e0	// str q0, [sp, #0x80]
+	WORD	$0x4e1700c0	// tbl v0.16b, { v6.16b }, v23.16b
+	WORD	$0x4eab1d77	// mov v23.16b, v11.16b
+	WORD	$0x6e201c20	// eor v0.16b, v1.16b, v0.16b
+	WORD	$0x4e0b0061	// tbl v1.16b, { v3.16b }, v11.16b
+	WORD	$0x4e1e0083	// tbl v3.16b, { v4.16b }, v30.16b
+	WORD	$0x3dc03bfe	// ldr q30, [sp, #0xe0]
+	WORD	$0x3dc097eb	// ldr q11, [sp, #0x250]
+	WORD	$0x3dc0b804	// ldr q4, [x0, #0x2e0]
+	WORD	$0xce010c00	// eor3 v0.16b, v0.16b, v1.16b, v3.16b
+	WORD	$0x4e1f00e3	// tbl v3.16b, { v7.16b }, v31.16b
+	WORD	$0x4e1e00a1	// tbl v1.16b, { v5.16b }, v30.16b
+	WORD	$0xce010c00	// eor3 v0.16b, v0.16b, v1.16b, v3.16b
+	WORD	$0x4e0b0221	// tbl v1.16b, { v17.16b }, v11.16b
+	WORD	$0x4e1a0243	// tbl v3.16b, { v18.16b }, v26.16b
+	WORD	$0xce010c00	// eor3 v0.16b, v0.16b, v1.16b, v3.16b
+	WORD	$0xad4d6be3	// ldp q3, q26, [sp, #0x1a0]
+	WORD	$0x4e1a0261	// tbl v1.16b, { v19.16b }, v26.16b
+	WORD	$0x4e0302a3	// tbl v3.16b, { v21.16b }, v3.16b
+	WORD	$0xce010c00	// eor3 v0.16b, v0.16b, v1.16b, v3.16b
+	WORD	$0x3dc09be1	// ldr q1, [sp, #0x260]
+	WORD	$0x3dc043e3	// ldr q3, [sp, #0x100]
+	WORD	$0x4e010321	// tbl v1.16b, { v25.16b }, v1.16b
+	WORD	$0x4e030183	// tbl v3.16b, { v12.16b }, v3.16b
+	WORD	$0xce010c00	// eor3 v0.16b, v0.16b, v1.16b, v3.16b
+	WORD	$0x3dc04be1	// ldr q1, [sp, #0x120]
+	WORD	$0x3dc093e3	// ldr q3, [sp, #0x240]
+	WORD	$0x4e0102c1	// tbl v1.16b, { v22.16b }, v1.16b
+	WORD	$0x4e0301c3	// tbl v3.16b, { v14.16b }, v3.16b
+	WORD	$0xce010c00	// eor3 v0.16b, v0.16b, v1.16b, v3.16b
+	WORD	$0x3dc07be1	// ldr q1, [sp, #0x1e0]
+	WORD	$0x4e010041	// tbl v1.16b, { v2.16b }, v1.16b
+	WORD	$0x3dc07fe2	// ldr q2, [sp, #0x1f0]
+	WORD	$0x4e020302	// tbl v2.16b, { v24.16b }, v2.16b
+	WORD	$0xce010800	// eor3 v0.16b, v0.16b, v1.16b, v2.16b
+	WORD	$0x3dc03801	// ldr q1, [x0, #0xe0]
+	WORD	$0xad559be2	// ldp q2, q6, [sp, #0x2b0]
+	WORD	$0x3d801fe0	// str q0, [sp, #0x70]
+	WORD	$0x3dc03000	// ldr q0, [x0, #0xc0]
+	WORD	$0x4e060086	// tbl v6.16b, { v4.16b }, v6.16b
+	WORD	$0x4e1c0023	// tbl v3.16b, { v1.16b }, v28.16b
+	WORD	$0x4e020002	// tbl v2.16b, { v0.16b }, v2.16b
+	WORD	$0x6e221c62	// eor v2.16b, v3.16b, v2.16b
+	WORD	$0x3dc0b003	// ldr q3, [x0, #0x2c0]
+	WORD	$0x4e1d0065	// tbl v5.16b, { v3.16b }, v29.16b
+	WORD	$0xce051842	// eor3 v2.16b, v2.16b, v5.16b, v6.16b
+	WORD	$0x3dc13005	// ldr q5, [x0, #0x4c0]
+	WORD	$0x3dc13806	// ldr q6, [x0, #0x4e0]
+	WORD	$0x4e0800a7	// tbl v7.16b, { v5.16b }, v8.16b
+	WORD	$0x4e1000d0	// tbl v16.16b, { v6.16b }, v16.16b
+	WORD	$0x3dc06be8	// ldr q8, [sp, #0x1a0]
+	WORD	$0xce074042	// eor3 v2.16b, v2.16b, v7.16b, v16.16b
+	WORD	$0x3dc1b007	// ldr q7, [x0, #0x6c0]
+	WORD	$0x3dc1b810	// ldr q16, [x0, #0x6e0]
+	WORD	$0x4e0900f1	// tbl v17.16b, { v7.16b }, v9.16b
+	WORD	$0x4e0a0212	// tbl v18.16b, { v16.16b }, v10.16b
+	WORD	$0xad4e77ea	// ldp q10, q29, [sp, #0x1c0]
+	WORD	$0xce114842	// eor3 v2.16b, v2.16b, v17.16b, v18.16b
+	WORD	$0x3dc23011	// ldr q17, [x0, #0x8c0]
+	WORD	$0x3dc23812	// ldr q18, [x0, #0x8e0]
+	WORD	$0x4e0f0233	// tbl v19.16b, { v17.16b }, v15.16b
+	WORD	$0x4e0d0255	// tbl v21.16b, { v18.16b }, v13.16b
+	WORD	$0x4eb41e8d	// mov v13.16b, v20.16b
+	WORD	$0xce135442	// eor3 v2.16b, v2.16b, v19.16b, v21.16b
+	WORD	$0x3dc2b013	// ldr q19, [x0, #0xac0]
+	WORD	$0x3dc2b815	// ldr q21, [x0, #0xae0]
+	WORD	$0x4e140276	// tbl v22.16b, { v19.16b }, v20.16b
+	WORD	$0x4e1d02b8	// tbl v24.16b, { v21.16b }, v29.16b
+	WORD	$0xad5353e9	// ldp q9, q20, [sp, #0x260]
+	WORD	$0xce166042	// eor3 v2.16b, v2.16b, v22.16b, v24.16b
+	WORD	$0x3dc33016	// ldr q22, [x0, #0xcc0]
+	WORD	$0x3dc33818	// ldr q24, [x0, #0xce0]
+	WORD	$0x4e1402d9	// tbl v25.16b, { v22.16b }, v20.16b
+	WORD	$0x4e0a031b	// tbl v27.16b, { v24.16b }, v10.16b
+	WORD	$0xad4c3ff4	// ldp q20, q15, [sp, #0x180]
+	WORD	$0xce196c42	// eor3 v2.16b, v2.16b, v25.16b, v27.16b
+	WORD	$0x3dc3b019	// ldr q25, [x0, #0xec0]
+	WORD	$0x3dc3b81b	// ldr q27, [x0, #0xee0]
+	WORD	$0x4e0f032c	// tbl v12.16b, { v25.16b }, v15.16b
+	WORD	$0x4e14036e	// tbl v14.16b, { v27.16b }, v20.16b
+	WORD	$0x4ebe1fd4	// mov v20.16b, v30.16b
+	WORD	$0xce0c3842	// eor3 v2.16b, v2.16b, v12.16b, v14.16b
+	WORD	$0x3d801be2	// str q2, [sp, #0x60]
+	WORD	$0x3dc0abe2	// ldr q2, [sp, #0x2a0]
+	WORD	$0x4e020000	// tbl v0.16b, { v0.16b }, v2.16b
+	WORD	$0x3dc0a7e2	// ldr q2, [sp, #0x290]
+	WORD	$0x4e020021	// tbl v1.16b, { v1.16b }, v2.16b
+	WORD	$0x6e201c20	// eor v0.16b, v1.16b, v0.16b
+	WORD	$0x4e170061	// tbl v1.16b, { v3.16b }, v23.16b
+	WORD	$0x3dc0a3f7	// ldr q23, [sp, #0x280]
+	WORD	$0x4e170082	// tbl v2.16b, { v4.16b }, v23.16b
+	WORD	$0x3dc0c804	// ldr q4, [x0, #0x320]
+	WORD	$0xce010800	// eor3 v0.16b, v0.16b, v1.16b, v2.16b
+	WORD	$0x4e1e00a1	// tbl v1.16b, { v5.16b }, v30.16b
+	WORD	$0x4e1f00c2	// tbl v2.16b, { v6.16b }, v31.16b
+	WORD	$0xad47fbff	// ldp q31, q30, [sp, #0xf0]
+	WORD	$0x3dc087e5	// ldr q5, [sp, #0x210]
+	WORD	$0xce010800	// eor3 v0.16b, v0.16b, v1.16b, v2.16b
+	WORD	$0x4e0b00e1	// tbl v1.16b, { v7.16b }, v11.16b
+	WORD	$0x3dc09feb	// ldr q11, [sp, #0x270]
+	WORD	$0x4e1f0202	// tbl v2.16b, { v16.16b }, v31.16b
+	WORD	$0xce010800	// eor3 v0.16b, v0.16b, v1.16b, v2.16b
+	WORD	$0x4e1a0221	// tbl v1.16b, { v17.16b }, v26.16b
+	WORD	$0x4e080242	// tbl v2.16b, { v18.16b }, v8.16b
+	WORD	$0xad4b1ff1	// ldp q17, q7, [sp, #0x160]
+	WORD	$0xce010800	// eor3 v0.16b, v0.16b, v1.16b, v2.16b
+	WORD	$0x4e090261	// tbl v1.16b, { v19.16b }, v9.16b
+	WORD	$0x4e1e02a2	// tbl v2.16b, { v21.16b }, v30.16b
+	WORD	$0xad494ffa	// ldp q26, q19, [sp, #0x120]
+	WORD	$0xce010800	// eor3 v0.16b, v0.16b, v1.16b, v2.16b
+	WORD	$0x3dc093e2	// ldr q2, [sp, #0x240]
+	WORD	$0xad4a4bf5	// ldp q21, q18, [sp, #0x140]
+	WORD	$0x4e1a02c1	// tbl v1.16b, { v22.16b }, v26.16b
+	WORD	$0x4e020302	// tbl v2.16b, { v24.16b }, v2.16b
+	WORD	$0xce010800	// eor3 v0.16b, v0.16b, v1.16b, v2.16b
+	WORD	$0xad4f0be1	// ldp q1, q2, [sp, #0x1e0]
+	WORD	$0x4e020362	// tbl v2.16b, { v27.16b }, v2.16b
+	WORD	$0x4e010321	// tbl v1.16b, { v25.16b }, v1.16b
+	WORD	$0xce010800	// eor3 v0.16b, v0.16b, v1.16b, v2.16b
+	WORD	$0x3dc04801	// ldr q1, [x0, #0x120]
+	WORD	$0xad559be2	// ldp q2, q6, [sp, #0x2b0]
+	WORD	$0x3d8017e0	// str q0, [sp, #0x50]
+	WORD	$0x3dc04000	// ldr q0, [x0, #0x100]
+	WORD	$0x4e060086	// tbl v6.16b, { v4.16b }, v6.16b
+	WORD	$0x4e1c0023	// tbl v3.16b, { v1.16b }, v28.16b
+	WORD	$0x3dc047fc	// ldr q28, [sp, #0x110]
+	WORD	$0x4e020002	// tbl v2.16b, { v0.16b }, v2.16b
+	WORD	$0x6e221c62	// eor v2.16b, v3.16b, v2.16b
+	WORD	$0x3dc0c003	// ldr q3, [x0, #0x300]
+	WORD	$0x4e050065	// tbl v5.16b, { v3.16b }, v5.16b
+	WORD	$0xce051842	// eor3 v2.16b, v2.16b, v5.16b, v6.16b
+	WORD	$0x3dc14005	// ldr q5, [x0, #0x500]
+	WORD	$0x3dc14806	// ldr q6, [x0, #0x520]
+	WORD	$0x4e0700a7	// tbl v7.16b, { v5.16b }, v7.16b
+	WORD	$0x4e1c00d0	// tbl v16.16b, { v6.16b }, v28.16b
+	WORD	$0xce074042	// eor3 v2.16b, v2.16b, v7.16b, v16.16b
+	WORD	$0x3dc1c007	// ldr q7, [x0, #0x700]
+	WORD	$0x3dc1c810	// ldr q16, [x0, #0x720]
+	WORD	$0x4e1100f1	// tbl v17.16b, { v7.16b }, v17.16b
+	WORD	$0x4e120212	// tbl v18.16b, { v16.16b }, v18.16b
+	WORD	$0xce114842	// eor3 v2.16b, v2.16b, v17.16b, v18.16b
+	WORD	$0x3dc24011	// ldr q17, [x0, #0x900]
+	WORD	$0x3dc24812	// ldr q18, [x0, #0x920]
+	WORD	$0x4e130233	// tbl v19.16b, { v17.16b }, v19.16b
+	WORD	$0x4e150255	// tbl v21.16b, { v18.16b }, v21.16b
+	WORD	$0xce135442	// eor3 v2.16b, v2.16b, v19.16b, v21.16b
+	WORD	$0x3dc2c013	// ldr q19, [x0, #0xb00]
+	WORD	$0x3dc2c815	// ldr q21, [x0, #0xb20]
+	WORD	$0x4e0d0276	// tbl v22.16b, { v19.16b }, v13.16b
+	WORD	$0x4e1d02b8	// tbl v24.16b, { v21.16b }, v29.16b
+	WORD	$0x3dc063ed	// ldr q13, [sp, #0x180]
+	WORD	$0xce166042	// eor3 v2.16b, v2.16b, v22.16b, v24.16b
+	WORD	$0x3dc34016	// ldr q22, [x0, #0xd00]
+	WORD	$0x3dc34818	// ldr q24, [x0, #0xd20]
+	WORD	$0x4e0b02d9	// tbl v25.16b, { v22.16b }, v11.16b
+	WORD	$0x4e0a031b	// tbl v27.16b, { v24.16b }, v10.16b
+	WORD	$0xce196c42	// eor3 v2.16b, v2.16b, v25.16b, v27.16b
+	WORD	$0x3dc3c019	// ldr q25, [x0, #0xf00]
+	WORD	$0x3dc3c81b	// ldr q27, [x0, #0xf20]
+	WORD	$0x4e0f032c	// tbl v12.16b, { v25.16b }, v15.16b
+	WORD	$0x4e0d036e	// tbl v14.16b, { v27.16b }, v13.16b
+	WORD	$0xce0c3842	// eor3 v2.16b, v2.16b, v12.16b, v14.16b
+	WORD	$0x3dc3d80c	// ldr q12, [x0, #0xf60]
+	WORD	$0x3d8013e2	// str q2, [sp, #0x40]
+	WORD	$0x3dc0abe2	// ldr q2, [sp, #0x2a0]
+	WORD	$0x4e0d018e	// tbl v14.16b, { v12.16b }, v13.16b
+	WORD	$0x4e020000	// tbl v0.16b, { v0.16b }, v2.16b
+	WORD	$0x3dc0a7e2	// ldr q2, [sp, #0x290]
+	WORD	$0x4e020021	// tbl v1.16b, { v1.16b }, v2.16b
+	WORD	$0x4e170082	// tbl v2.16b, { v4.16b }, v23.16b
+	WORD	$0x6e201c20	// eor v0.16b, v1.16b, v0.16b
+	WORD	$0x3dc083e1	// ldr q1, [sp, #0x200]
+	WORD	$0x4e010061	// tbl v1.16b, { v3.16b }, v1.16b
+	WORD	$0xce010800	// eor3 v0.16b, v0.16b, v1.16b, v2.16b
+	WORD	$0xad51abe2	// ldp q2, q10, [sp, #0x230]
+	WORD	$0x4e1400a1	// tbl v1.16b, { v5.16b }, v20.16b
+	WORD	$0x3dc0d805	// ldr q5, [x0, #0x360]
+	WORD	$0x4e0200c2	// tbl v2.16b, { v6.16b }, v2.16b
+	WORD	$0xce010800	// eor3 v0.16b, v0.16b, v1.16b, v2.16b
+	WORD	$0x3dc097e1	// ldr q1, [sp, #0x250]
+	WORD	$0x4e1f0202	// tbl v2.16b, { v16.16b }, v31.16b
+	WORD	$0x4e0100e1	// tbl v1.16b, { v7.16b }, v1.16b
+	WORD	$0x3dc15807	// ldr q7, [x0, #0x560]
+	WORD	$0xce010800	// eor3 v0.16b, v0.16b, v1.16b, v2.16b
+	WORD	$0x3dc06fe1	// ldr q1, [sp, #0x1b0]
+	WORD	$0x4e080242	// tbl v2.16b, { v18.16b }, v8.16b
+	WORD	$0x3dc04fe8	// ldr q8, [sp, #0x130]
+	WORD	$0x4e1c00f0	// tbl v16.16b, { v7.16b }, v28.16b
+	WORD	$0x4e010221	// tbl v1.16b, { v17.16b }, v1.16b
+	WORD	$0x3dc1d811	// ldr q17, [x0, #0x760]
+	WORD	$0xce010800	// eor3 v0.16b, v0.16b, v1.16b, v2.16b
+	WORD	$0x4e090261	// tbl v1.16b, { v19.16b }, v9.16b
+	WORD	$0x4e1e02a2	// tbl v2.16b, { v21.16b }, v30.16b
+	WORD	$0xad4b77e9	// ldp q9, q29, [sp, #0x160]
+	WORD	$0xad4a7bff	// ldp q31, q30, [sp, #0x140]
+	WORD	$0x3dc25813	// ldr q19, [x0, #0x960]
+	WORD	$0xce010800	// eor3 v0.16b, v0.16b, v1.16b, v2.16b
+	WORD	$0x4e1a02c1	// tbl v1.16b, { v22.16b }, v26.16b
+	WORD	$0x4e0a0302	// tbl v2.16b, { v24.16b }, v10.16b
+	WORD	$0xad50dffa	// ldp q26, q23, [sp, #0x210]
+	WORD	$0x3dc2d816	// ldr q22, [x0, #0xb60]
+	WORD	$0xce010800	// eor3 v0.16b, v0.16b, v1.16b, v2.16b
+	WORD	$0x4e1e0232	// tbl v18.16b, { v17.16b }, v30.16b
+	WORD	$0x4e1f0275	// tbl v21.16b, { v19.16b }, v31.16b
+	WORD	$0xad4f0bef	// ldp q15, q2, [sp, #0x1e0]
+	WORD	$0x4e020362	// tbl v2.16b, { v27.16b }, v2.16b
+	WORD	$0xad4e6ff4	// ldp q20, q27, [sp, #0x1c0]
+	WORD	$0x4e0f0321	// tbl v1.16b, { v25.16b }, v15.16b
+	WORD	$0x3dc35819	// ldr q25, [x0, #0xd60]
+	WORD	$0xce010800	// eor3 v0.16b, v0.16b, v1.16b, v2.16b
+	WORD	$0x3dc05801	// ldr q1, [x0, #0x160]
+	WORD	$0xad559be2	// ldp q2, q6, [sp, #0x2b0]
+	WORD	$0x4e1b02d8	// tbl v24.16b, { v22.16b }, v27.16b
+	WORD	$0x3d800fe0	// str q0, [sp, #0x30]
+	WORD	$0x3dc05000	// ldr q0, [x0, #0x140]
+	WORD	$0x4e0600a6	// tbl v6.16b, { v5.16b }, v6.16b
+	WORD	$0x4e14033b	// tbl v27.16b, { v25.16b }, v20.16b
+	WORD	$0x4e170023	// tbl v3.16b, { v1.16b }, v23.16b
+	WORD	$0x4e020002	// tbl v2.16b, { v0.16b }, v2.16b
+	WORD	$0x6e221c62	// eor v2.16b, v3.16b, v2.16b
+	WORD	$0x3dc0d003	// ldr q3, [x0, #0x340]
+	WORD	$0x4e1a0064	// tbl v4.16b, { v3.16b }, v26.16b
+	WORD	$0xce041842	// eor3 v2.16b, v2.16b, v4.16b, v6.16b
+	WORD	$0x3dc15006	// ldr q6, [x0, #0x540]
+	WORD	$0x4e1d00c4	// tbl v4.16b, { v6.16b }, v29.16b
+	WORD	$0xce044042	// eor3 v2.16b, v2.16b, v4.16b, v16.16b
+	WORD	$0x3dc1d010	// ldr q16, [x0, #0x740]
+	WORD	$0x4e090204	// tbl v4.16b, { v16.16b }, v9.16b
+	WORD	$0xce044842	// eor3 v2.16b, v2.16b, v4.16b, v18.16b
+	WORD	$0x3dc25012	// ldr q18, [x0, #0x940]
+	WORD	$0x4e080244	// tbl v4.16b, { v18.16b }, v8.16b
+	WORD	$0xce045442	// eor3 v2.16b, v2.16b, v4.16b, v21.16b
+	WORD	$0x3dc2d015	// ldr q21, [x0, #0xb40]
+	WORD	$0x3dc037e4	// ldr q4, [sp, #0xd0]
+	WORD	$0x4e0402a4	// tbl v4.16b, { v21.16b }, v4.16b
+	WORD	$0xce046042	// eor3 v2.16b, v2.16b, v4.16b, v24.16b
+	WORD	$0x3dc35018	// ldr q24, [x0, #0xd40]
+	WORD	$0x4e0b0304	// tbl v4.16b, { v24.16b }, v11.16b
+	WORD	$0xce046c42	// eor3 v2.16b, v2.16b, v4.16b, v27.16b
+	WORD	$0x3dc3d01b	// ldr q27, [x0, #0xf40]
+	WORD	$0x3dc067e4	// ldr q4, [sp, #0x190]
+	WORD	$0x4e040364	// tbl v4.16b, { v27.16b }, v4.16b
+	WORD	$0xce043842	// eor3 v2.16b, v2.16b, v4.16b, v14.16b
+	WORD	$0x3d800be2	// str q2, [sp, #0x20]
+	WORD	$0xad548bf4	// ldp q20, q2, [sp, #0x290]
+	WORD	$0x4e020000	// tbl v0.16b, { v0.16b }, v2.16b
+	WORD	$0x3dc0a3e2	// ldr q2, [sp, #0x280]
+	WORD	$0x4e140021	// tbl v1.16b, { v1.16b }, v20.16b
+	WORD	$0x6e201c20	// eor v0.16b, v1.16b, v0.16b
+	WORD	$0x3dc083e1	// ldr q1, [sp, #0x200]
+	WORD	$0x4e0200a2	// tbl v2.16b, { v5.16b }, v2.16b
+	WORD	$0x4e010061	// tbl v1.16b, { v3.16b }, v1.16b
+	WORD	$0x3dc06003	// ldr q3, [x0, #0x180]
+	WORD	$0xce010800	// eor3 v0.16b, v0.16b, v1.16b, v2.16b
+	WORD	$0xad4737e1	// ldp q1, q13, [sp, #0xe0]
+	WORD	$0x3dc08fe2	// ldr q2, [sp, #0x230]
+	WORD	$0x4e0100c1	// tbl v1.16b, { v6.16b }, v1.16b
+	WORD	$0x4e0200e2	// tbl v2.16b, { v7.16b }, v2.16b
+	WORD	$0x3dc0e806	// ldr q6, [x0, #0x3a0]
+	WORD	$0xce010800	// eor3 v0.16b, v0.16b, v1.16b, v2.16b
+	WORD	$0x3dc097e1	// ldr q1, [sp, #0x250]
+	WORD	$0x4e0d0222	// tbl v2.16b, { v17.16b }, v13.16b
+	WORD	$0x4e010201	// tbl v1.16b, { v16.16b }, v1.16b
+	WORD	$0xce010800	// eor3 v0.16b, v0.16b, v1.16b, v2.16b
+	WORD	$0xad4d2fe2	// ldp q2, q11, [sp, #0x1a0]
+	WORD	$0x4e0b0241	// tbl v1.16b, { v18.16b }, v11.16b
+	WORD	$0x4e020262	// tbl v2.16b, { v19.16b }, v2.16b
+	WORD	$0xce010800	// eor3 v0.16b, v0.16b, v1.16b, v2.16b
+	WORD	$0x3dc09be1	// ldr q1, [sp, #0x260]
+	WORD	$0x3dc043e2	// ldr q2, [sp, #0x100]
+	WORD	$0x4e0102a1	// tbl v1.16b, { v21.16b }, v1.16b
+	WORD	$0x4e0202c2	// tbl v2.16b, { v22.16b }, v2.16b
+	WORD	$0xce010800	// eor3 v0.16b, v0.16b, v1.16b, v2.16b
+	WORD	$0x3dc04be1	// ldr q1, [sp, #0x120]
+	WORD	$0x4e0a0322	// tbl v2.16b, { v25.16b }, v10.16b
+	WORD	$0x4e010301	// tbl v1.16b, { v24.16b }, v1.16b
+	WORD	$0xce010800	// eor3 v0.16b, v0.16b, v1.16b, v2.16b
+	WORD	$0x4e0f0361	// tbl v1.16b, { v27.16b }, v15.16b
+	WORD	$0x3dc07fef	// ldr q15, [sp, #0x1f0]
+	WORD	$0x4e0f0182	// tbl v2.16b, { v12.16b }, v15.16b
+	WORD	$0xce010800	// eor3 v0.16b, v0.16b, v1.16b, v2.16b
+	WORD	$0x3dc06801	// ldr q1, [x0, #0x1a0]
+	WORD	$0x3d8007e0	// str q0, [sp, #0x10]
+	WORD	$0xad5583ea	// ldp q10, q0, [sp, #0x2b0]
+	WORD	$0x4e170025	// tbl v5.16b, { v1.16b }, v23.16b
+	WORD	$0x4e0000d0	// tbl v16.16b, { v6.16b }, v0.16b
+	WORD	$0x3dc037f7	// ldr q23, [sp, #0xd0]
+	WORD	$0x3dc09fe0	// ldr q0, [sp, #0x270]
+	WORD	$0x4e140021	// tbl v1.16b, { v1.16b }, v20.16b
+	WORD	$0x3dc06bf4	// ldr q20, [sp, #0x1a0]
+	WORD	$0x4e0a0062	// tbl v2.16b, { v3.16b }, v10.16b
+	WORD	$0x6e221ca2	// eor v2.16b, v5.16b, v2.16b
+	WORD	$0x3dc0e005	// ldr q5, [x0, #0x380]
+	WORD	$0x4e1a00a7	// tbl v7.16b, { v5.16b }, v26.16b
+	WORD	$0xce074042	// eor3 v2.16b, v2.16b, v7.16b, v16.16b
+	WORD	$0x3dc16007	// ldr q7, [x0, #0x580]
+	WORD	$0x3dc16810	// ldr q16, [x0, #0x5a0]
+	WORD	$0x4e1d00f1	// tbl v17.16b, { v7.16b }, v29.16b
+	WORD	$0x4e1c0212	// tbl v18.16b, { v16.16b }, v28.16b
+	WORD	$0x3dc0abfc	// ldr q28, [sp, #0x2a0]
+	WORD	$0xce114842	// eor3 v2.16b, v2.16b, v17.16b, v18.16b
+	WORD	$0x3dc1e011	// ldr q17, [x0, #0x780]
+	WORD	$0x3dc1e812	// ldr q18, [x0, #0x7a0]
+	WORD	$0x4e090233	// tbl v19.16b, { v17.16b }, v9.16b
+	WORD	$0x4e1e0255	// tbl v21.16b, { v18.16b }, v30.16b
+	WORD	$0xad4e77fe	// ldp q30, q29, [sp, #0x1c0]
+	WORD	$0xad4c6be9	// ldp q9, q26, [sp, #0x180]
+	WORD	$0xce135442	// eor3 v2.16b, v2.16b, v19.16b, v21.16b
+	WORD	$0x3dc26013	// ldr q19, [x0, #0x980]
+	WORD	$0x3dc26815	// ldr q21, [x0, #0x9a0]
+	WORD	$0x4e080276	// tbl v22.16b, { v19.16b }, v8.16b
+	WORD	$0x4e1f02b8	// tbl v24.16b, { v21.16b }, v31.16b
+	WORD	$0x3dc03be8	// ldr q8, [sp, #0xe0]
+	WORD	$0x3dc04bff	// ldr q31, [sp, #0x120]
+	WORD	$0xce166042	// eor3 v2.16b, v2.16b, v22.16b, v24.16b
+	WORD	$0x3dc2e016	// ldr q22, [x0, #0xb80]
+	WORD	$0x3dc2e818	// ldr q24, [x0, #0xba0]
+	WORD	$0x4e1702d9	// tbl v25.16b, { v22.16b }, v23.16b
+	WORD	$0x4e1d031b	// tbl v27.16b, { v24.16b }, v29.16b
+	WORD	$0xce196c42	// eor3 v2.16b, v2.16b, v25.16b, v27.16b
+	WORD	$0x3dc36019	// ldr q25, [x0, #0xd80]
+	WORD	$0x3dc3681b	// ldr q27, [x0, #0xda0]
+	WORD	$0x4e00032c	// tbl v12.16b, { v25.16b }, v0.16b
+	WORD	$0x4e1e036e	// tbl v14.16b, { v27.16b }, v30.16b
+	WORD	$0xce0c3842	// eor3 v2.16b, v2.16b, v12.16b, v14.16b
+	WORD	$0x3dc3e00c	// ldr q12, [x0, #0xf80]
+	WORD	$0x3dc3e80e	// ldr q14, [x0, #0xfa0]
+	WORD	$0x4e1a0180	// tbl v0.16b, { v12.16b }, v26.16b
+	WORD	$0x4e0901c4	// tbl v4.16b, { v14.16b }, v9.16b
+	WORD	$0xce001040	// eor3 v0.16b, v2.16b, v0.16b, v4.16b
+	WORD	$0x3dc083e2	// ldr q2, [sp, #0x200]
+	WORD	$0x3dc07804	// ldr q4, [x0, #0x1e0]
+	WORD	$0x3d8003e0	// str q0, [sp]
+	WORD	$0x4e1c0060	// tbl v0.16b, { v3.16b }, v28.16b
+	WORD	$0x3dc0a3e3	// ldr q3, [sp, #0x280]
+	WORD	$0x6e201c20	// eor v0.16b, v1.16b, v0.16b
+	WORD	$0x4e0200a1	// tbl v1.16b, { v5.16b }, v2.16b
+	WORD	$0x4e0300c3	// tbl v3.16b, { v6.16b }, v3.16b
+	WORD	$0xce010c00	// eor3 v0.16b, v0.16b, v1.16b, v3.16b
+	WORD	$0x3dc08fe3	// ldr q3, [sp, #0x230]
+	WORD	$0x4e0800e1	// tbl v1.16b, { v7.16b }, v8.16b
+	WORD	$0xad5097e6	// ldp q6, q5, [sp, #0x210]
+	WORD	$0x3dc0f807	// ldr q7, [x0, #0x3e0]
+	WORD	$0x4e050085	// tbl v5.16b, { v4.16b }, v5.16b
+	WORD	$0x4e030203	// tbl v3.16b, { v16.16b }, v3.16b
+	WORD	$0x3dc0b3f0	// ldr q16, [sp, #0x2c0]
+	WORD	$0xce010c00	// eor3 v0.16b, v0.16b, v1.16b, v3.16b
+	WORD	$0x3dc097e1	// ldr q1, [sp, #0x250]
+	WORD	$0x4e0d0243	// tbl v3.16b, { v18.16b }, v13.16b
+	WORD	$0x3dc07bed	// ldr q13, [sp, #0x1e0]
+	WORD	$0x4e1000f0	// tbl v16.16b, { v7.16b }, v16.16b
+	WORD	$0x4e010221	// tbl v1.16b, { v17.16b }, v1.16b
+	WORD	$0x3dc17811	// ldr q17, [x0, #0x5e0]
+	WORD	$0xce010c00	// eor3 v0.16b, v0.16b, v1.16b, v3.16b
+	WORD	$0x4e0b0261	// tbl v1.16b, { v19.16b }, v11.16b
+	WORD	$0x4e1402a3	// tbl v3.16b, { v21.16b }, v20.16b
+	WORD	$0xad484beb	// ldp q11, q18, [sp, #0x100]
+	WORD	$0x3dc1f813	// ldr q19, [x0, #0x7e0]
+	WORD	$0xce010c00	// eor3 v0.16b, v0.16b, v1.16b, v3.16b
+	WORD	$0x3dc09be1	// ldr q1, [sp, #0x260]
+	WORD	$0x4e120232	// tbl v18.16b, { v17.16b }, v18.16b
+	WORD	$0x4e0b0303	// tbl v3.16b, { v24.16b }, v11.16b
+	WORD	$0x4e0102c1	// tbl v1.16b, { v22.16b }, v1.16b
+	WORD	$0x3dc27816	// ldr q22, [x0, #0x9e0]
+	WORD	$0xce010c00	// eor3 v0.16b, v0.16b, v1.16b, v3.16b
+	WORD	$0x3dc093e3	// ldr q3, [sp, #0x240]
+	WORD	$0x4e1f0321	// tbl v1.16b, { v25.16b }, v31.16b
+	WORD	$0x3dc2f819	// ldr q25, [x0, #0xbe0]
+	WORD	$0x4e030363	// tbl v3.16b, { v27.16b }, v3.16b
+	WORD	$0x4e1d033b	// tbl v27.16b, { v25.16b }, v29.16b
+	WORD	$0x3dc3781d	// ldr q29, [x0, #0xde0]
+	WORD	$0xce010c00	// eor3 v0.16b, v0.16b, v1.16b, v3.16b
+	WORD	$0x4e0d0181	// tbl v1.16b, { v12.16b }, v13.16b
+	WORD	$0x4e0f01c3	// tbl v3.16b, { v14.16b }, v15.16b
+	WORD	$0xce010c01	// eor3 v1.16b, v0.16b, v1.16b, v3.16b
+	WORD	$0x3dc07000	// ldr q0, [x0, #0x1c0]
+	WORD	$0x4e0a0003	// tbl v3.16b, { v0.16b }, v10.16b
+	WORD	$0x4e1c0000	// tbl v0.16b, { v0.16b }, v28.16b
+	WORD	$0x6e231ca3	// eor v3.16b, v5.16b, v3.16b
+	WORD	$0x3dc0f005	// ldr q5, [x0, #0x3c0]
+	WORD	$0x4e0600a6	// tbl v6.16b, { v5.16b }, v6.16b
+	WORD	$0x4e0200a5	// tbl v5.16b, { v5.16b }, v2.16b
+	WORD	$0x3dc0a3e2	// ldr q2, [sp, #0x280]
+	WORD	$0xce064063	// eor3 v3.16b, v3.16b, v6.16b, v16.16b
+	WORD	$0x3dc17006	// ldr q6, [x0, #0x5c0]
+	WORD	$0x3dc05ff0	// ldr q16, [sp, #0x170]
+	WORD	$0x4e0200e7	// tbl v7.16b, { v7.16b }, v2.16b
+	WORD	$0x3dc08fe2	// ldr q2, [sp, #0x230]
+	WORD	$0x4e1000d0	// tbl v16.16b, { v6.16b }, v16.16b
+	WORD	$0xce104863	// eor3 v3.16b, v3.16b, v16.16b, v18.16b
+	WORD	$0x3dc1f010	// ldr q16, [x0, #0x7c0]
+	WORD	$0xad4acbf5	// ldp q21, q18, [sp, #0x150]
+	WORD	$0x4e120212	// tbl v18.16b, { v16.16b }, v18.16b
+	WORD	$0x4e150275	// tbl v21.16b, { v19.16b }, v21.16b
+	WORD	$0xce125463	// eor3 v3.16b, v3.16b, v18.16b, v21.16b
+	WORD	$0x3dc27012	// ldr q18, [x0, #0x9c0]
+	WORD	$0xad49e3f5	// ldp q21, q24, [sp, #0x130]
+	WORD	$0x4e1802d8	// tbl v24.16b, { v22.16b }, v24.16b
+	WORD	$0x4e150255	// tbl v21.16b, { v18.16b }, v21.16b
+	WORD	$0xce156063	// eor3 v3.16b, v3.16b, v21.16b, v24.16b
+	WORD	$0x3dc2f015	// ldr q21, [x0, #0xbc0]
+	WORD	$0x4e1702b8	// tbl v24.16b, { v21.16b }, v23.16b
+	WORD	$0x3dc09ff7	// ldr q23, [sp, #0x270]
+	WORD	$0xce186c63	// eor3 v3.16b, v3.16b, v24.16b, v27.16b
+	WORD	$0x3dc37018	// ldr q24, [x0, #0xdc0]
+	WORD	$0x4e17031b	// tbl v27.16b, { v24.16b }, v23.16b
+	WORD	$0x4e1e03b7	// tbl v23.16b, { v29.16b }, v30.16b
+	WORD	$0x3dc3f81e	// ldr q30, [x0, #0xfe0]
+	WORD	$0xce1b5c63	// eor3 v3.16b, v3.16b, v27.16b, v23.16b
+	WORD	$0x3dc3f017	// ldr q23, [x0, #0xfc0]
+	WORD	$0x4e0903c9	// tbl v9.16b, { v30.16b }, v9.16b
+	WORD	$0x4e1a02fb	// tbl v27.16b, { v23.16b }, v26.16b
+	WORD	$0x3dc0a7fa	// ldr q26, [sp, #0x290]
+	WORD	$0xce1b2463	// eor3 v3.16b, v3.16b, v27.16b, v9.16b
+	WORD	$0x4e1a0084	// tbl v4.16b, { v4.16b }, v26.16b
+	WORD	$0x6e201c80	// eor v0.16b, v4.16b, v0.16b
+	WORD	$0x4e0800c4	// tbl v4.16b, { v6.16b }, v8.16b
+	WORD	$0xce051c00	// eor3 v0.16b, v0.16b, v5.16b, v7.16b
+	WORD	$0x4e020225	// tbl v5.16b, { v17.16b }, v2.16b
+	WORD	$0x3dc097e2	// ldr q2, [sp, #0x250]
+	WORD	$0xce041400	// eor3 v0.16b, v0.16b, v4.16b, v5.16b
+	WORD	$0x4e020204	// tbl v4.16b, { v16.16b }, v2.16b
+	WORD	$0x3dc03fe2	// ldr q2, [sp, #0xf0]
+	WORD	$0x4e020265	// tbl v5.16b, { v19.16b }, v2.16b
+	WORD	$0x3dc06fe2	// ldr q2, [sp, #0x1b0]
+	WORD	$0xce041400	// eor3 v0.16b, v0.16b, v4.16b, v5.16b
+	WORD	$0x4e1402c5	// tbl v5.16b, { v22.16b }, v20.16b
+	WORD	$0x4e020244	// tbl v4.16b, { v18.16b }, v2.16b
+	WORD	$0x3dc09be2	// ldr q2, [sp, #0x260]
+	WORD	$0xce041400	// eor3 v0.16b, v0.16b, v4.16b, v5.16b
+	WORD	$0x4e0b0325	// tbl v5.16b, { v25.16b }, v11.16b
+	WORD	$0x4e0202a4	// tbl v4.16b, { v21.16b }, v2.16b
+	WORD	$0x3dc093e2	// ldr q2, [sp, #0x240]
+	WORD	$0xce041400	// eor3 v0.16b, v0.16b, v4.16b, v5.16b
+	WORD	$0x4e1f0304	// tbl v4.16b, { v24.16b }, v31.16b
+	WORD	$0x4e0203a5	// tbl v5.16b, { v29.16b }, v2.16b
+	WORD	$0xce041400	// eor3 v0.16b, v0.16b, v4.16b, v5.16b
+	WORD	$0x4e0d02e4	// tbl v4.16b, { v23.16b }, v13.16b
+	WORD	$0x4e0f03c5	// tbl v5.16b, { v30.16b }, v15.16b
+	WORD	$0xce041400	// eor3 v0.16b, v0.16b, v4.16b, v5.16b
+	WORD	$0xad458be4	// ldp q4, q2, [sp, #0xb0]
+	WORD	$0xad001282	// stp q2, q4, [x20]
+	WORD	$0xad448be4	// ldp q4, q2, [sp, #0x90]
+	WORD	$0x8b030034	// add x20, x1, x3
+	WORD	$0x91008021	// add x1, x1, #0x20
+	WORD	$0xad001282	// stp q2, q4, [x20]
+	WORD	$0xad4393e2	// ldp q2, q4, [sp, #0x70]
+	WORD	$0x8b030094	// add x20, x4, x3
+	WORD	$0x91008084	// add x4, x4, #0x20
+	WORD	$0xad000a84	// stp q4, q2, [x20]
+	WORD	$0xad4293e2	// ldp q2, q4, [sp, #0x50]
+	WORD	$0x8b0300b4	// add x20, x5, x3
+	WORD	$0x910080a5	// add x5, x5, #0x20
+	WORD	$0xad000a84	// stp q4, q2, [x20]
+	WORD	$0xad4193e2	// ldp q2, q4, [sp, #0x30]
+	WORD	$0x8b0300d4	// add x20, x6, x3
+	WORD	$0x910080c6	// add x6, x6, #0x20
+	WORD	$0xad000a84	// stp q4, q2, [x20]
+	WORD	$0xad4093e2	// ldp q2, q4, [sp, #0x10]
+	WORD	$0x8b0300f4	// add x20, x7, x3
+	WORD	$0x910080e7	// add x7, x7, #0x20
+	WORD	$0xad000a84	// stp q4, q2, [x20]
+	WORD	$0x3dc003e2	// ldr q2, [sp]
+	WORD	$0x8b030054	// add x20, x2, x3
+	WORD	$0x91008042	// add x2, x2, #0x20
+	WORD	$0xad000682	// stp q2, q1, [x20]
+	WORD	$0x8b030274	// add x20, x19, x3
+	WORD	$0x91008273	// add x19, x19, #0x20
+	WORD	$0xad3f8283	// stp q3, q0, [x20, #-0x10]
+	WORD	$0x54ffa201	// b.ne 0x68 <.text+0x68>
+	WORD	$0x910b43ff	// add sp, sp, #0x2d0
+	WORD	$0x6d4323e9	// ldp d9, d8, [sp, #0x30]
+	WORD	$0x6d422beb	// ldp d11, d10, [sp, #0x20]
+	WORD	$0x6d4133ed	// ldp d13, d12, [sp, #0x10]
+	WORD	$0xa9454ff4	// ldp x20, x19, [sp, #0x50]
+	WORD	$0xf94023fd	// ldr x29, [sp, #0x40]
+	WORD	$0x6cc63bef	// ldp d15, d14, [sp], #0x60
+	WORD	$0xd65f03c0	// ret
+
+// func mulNeon_8x8_mlir_u2l(matrix []byte, in [][]byte, out [][]byte, start int, n int)
+// The frame holds the 832 bytes of stack the kernel reaches below the pointer it is
+// entered with. The glue moves the pointer up 848 bytes before the call, so that
+// all of that stack is inside the frame, and 128 more is there for the register
+// save of the prologue and the alignment.
+TEXT ·mulNeon_8x8_mlir_u2l(SB), $1808-88
+	MOVD	matrix_base+0(FP), R0
+	MOVD	in_base+24(FP), R1
+	MOVD	out_base+48(FP), R2
+	MOVD	start+72(FP), R3
+	MOVD	n+80(FP), R4
+	ADD	$848, RSP
+	CALL	·mulNeon_8x8_mlir_u2lKernel(SB)
+	SUB	$848, RSP
+	RET
+
+// The machine code llc wrote for mulNeon_1x4_mlir_u1h_xor of neon.mlir: 200 bytes of code and 0
+// of constant pool, entered with the arguments in R0 to R4 of the Arm procedure call
+// standard, and 0 bytes of stack below the pointer it is entered with.
+TEXT ·mulNeon_1x4_mlir_u1h_xorKernel(SB), NOSPLIT|NOFRAME, $0-0
+	WORD	$0xd344fc88	// lsr x8, x4, #4
+	WORD	$0xb4000608	// cbz x8, 0xc4 <.text+0xc4>
+	WORD	$0x3dc00000	// ldr q0, [x0]
+	WORD	$0x3dc00801	// ldr q1, [x0, #0x20]
+	WORD	$0x3dc01002	// ldr q2, [x0, #0x40]
+	WORD	$0x4f00e5f0	// movi v16.16b, #0xf
+	WORD	$0x3dc01803	// ldr q3, [x0, #0x60]
+	WORD	$0x3dc02004	// ldr q4, [x0, #0x80]
+	WORD	$0x3dc02805	// ldr q5, [x0, #0xa0]
+	WORD	$0x3dc03006	// ldr q6, [x0, #0xc0]
+	WORD	$0x3dc03807	// ldr q7, [x0, #0xe0]
+	WORD	$0xf9400029	// ldr x9, [x1]
+	WORD	$0x8b030129	// add x9, x9, x3
+	WORD	$0xf940004a	// ldr x10, [x2]
+	WORD	$0xf9400c4b	// ldr x11, [x2, #0x18]
+	WORD	$0xf940184c	// ldr x12, [x2, #0x30]
+	WORD	$0xf940244d	// ldr x13, [x2, #0x48]
+	WORD	$0x8b03014a	// add x10, x10, x3
+	WORD	$0x8b03016b	// add x11, x11, x3
+	WORD	$0x8b03018c	// add x12, x12, x3
+	WORD	$0x8b0301ad	// add x13, x13, x3
+	WORD	$0xd503201f	// nop
+	WORD	$0xd503201f	// nop
+	WORD	$0xd503201f	// nop
+	WORD	$0x3cc10531	// ldr q17, [x9], #0x10
+	WORD	$0x3dc00159	// ldr q25, [x10]
+	WORD	$0xf1000508	// subs x8, x8, #0x1
+	WORD	$0x6f0c0632	// ushr v18.16b, v17.16b, #0x4
+	WORD	$0x4e301e31	// and v17.16b, v17.16b, v16.16b
+	WORD	$0x4e110013	// tbl v19.16b, { v0.16b }, v17.16b
+	WORD	$0x4e120034	// tbl v20.16b, { v1.16b }, v18.16b
+	WORD	$0x4e110055	// tbl v21.16b, { v2.16b }, v17.16b
+	WORD	$0x4e120076	// tbl v22.16b, { v3.16b }, v18.16b
+	WORD	$0x4e110097	// tbl v23.16b, { v4.16b }, v17.16b
+	WORD	$0x4e1200b8	// tbl v24.16b, { v5.16b }, v18.16b
+	WORD	$0x4e1100d1	// tbl v17.16b, { v6.16b }, v17.16b
+	WORD	$0x4e1200f2	// tbl v18.16b, { v7.16b }, v18.16b
+	WORD	$0xce136693	// eor3 v19.16b, v20.16b, v19.16b, v25.16b
+	WORD	$0x3c810553	// str q19, [x10], #0x10
+	WORD	$0x3dc00173	// ldr q19, [x11]
+	WORD	$0xce154ed3	// eor3 v19.16b, v22.16b, v21.16b, v19.16b
+	WORD	$0x3c810573	// str q19, [x11], #0x10
+	WORD	$0x3dc00193	// ldr q19, [x12]
+	WORD	$0xce174f13	// eor3 v19.16b, v24.16b, v23.16b, v19.16b
+	WORD	$0x3c810593	// str q19, [x12], #0x10
+	WORD	$0x3dc001b3	// ldr q19, [x13]
+	WORD	$0xce114e51	// eor3 v17.16b, v18.16b, v17.16b, v19.16b
+	WORD	$0x3c8105b1	// str q17, [x13], #0x10
+	WORD	$0x54fffd01	// b.ne 0x60 <.text+0x60>
+	WORD	$0xd65f03c0	// ret
+
+// func mulNeon_1x4_mlir_u1h_xor(matrix []byte, in [][]byte, out [][]byte, start int, n int)
+// The frame holds the 0 bytes of stack the kernel reaches, plus 128 more for the
+// return address of the call, the register save of the prologue and the alignment.
+TEXT ·mulNeon_1x4_mlir_u1h_xor(SB), $128-88
+	MOVD	matrix_base+0(FP), R0
+	MOVD	in_base+24(FP), R1
+	MOVD	out_base+48(FP), R2
+	MOVD	start+72(FP), R3
+	MOVD	n+80(FP), R4
+	CALL	·mulNeon_1x4_mlir_u1h_xorKernel(SB)
+	RET
+
+// The machine code llc wrote for mulNeon_1x4_mlir_u1l_xor of neon.mlir: 200 bytes of code and 0
+// of constant pool, entered with the arguments in R0 to R4 of the Arm procedure call
+// standard, and 0 bytes of stack below the pointer it is entered with.
+TEXT ·mulNeon_1x4_mlir_u1l_xorKernel(SB), NOSPLIT|NOFRAME, $0-0
+	WORD	$0xd344fc88	// lsr x8, x4, #4
+	WORD	$0xb4000608	// cbz x8, 0xc4 <.text+0xc4>
+	WORD	$0xf9400029	// ldr x9, [x1]
+	WORD	$0xf940004a	// ldr x10, [x2]
+	WORD	$0xf9400c4b	// ldr x11, [x2, #0x18]
+	WORD	$0x4f00e5e0	// movi v0.16b, #0xf
+	WORD	$0x8b030129	// add x9, x9, x3
+	WORD	$0xf940184c	// ldr x12, [x2, #0x30]
+	WORD	$0xf940244d	// ldr x13, [x2, #0x48]
+	WORD	$0x8b03014a	// add x10, x10, x3
+	WORD	$0x8b03016b	// add x11, x11, x3
+	WORD	$0x8b03018c	// add x12, x12, x3
+	WORD	$0x8b0301ad	// add x13, x13, x3
+	WORD	$0xd503201f	// nop
+	WORD	$0xd503201f	// nop
+	WORD	$0xd503201f	// nop
+	WORD	$0x3cc10521	// ldr q1, [x9], #0x10
+	WORD	$0x3dc00002	// ldr q2, [x0]
+	WORD	$0x3dc00803	// ldr q3, [x0, #0x20]
+	WORD	$0xf1000508	// subs x8, x8, #0x1
+	WORD	$0x6f0c0424	// ushr v4.16b, v1.16b, #0x4
+	WORD	$0x3dc00152	// ldr q18, [x10]
+	WORD	$0x4e201c21	// and v1.16b, v1.16b, v0.16b
+	WORD	$0x3dc01005	// ldr q5, [x0, #0x40]
+	WORD	$0x3dc01806	// ldr q6, [x0, #0x60]
+	WORD	$0x3dc02007	// ldr q7, [x0, #0x80]
+	WORD	$0x3dc02810	// ldr q16, [x0, #0xa0]
+	WORD	$0x3dc03011	// ldr q17, [x0, #0xc0]
+	WORD	$0x4e010042	// tbl v2.16b, { v2.16b }, v1.16b
+	WORD	$0x4e040063	// tbl v3.16b, { v3.16b }, v4.16b
+	WORD	$0x4e0100a5	// tbl v5.16b, { v5.16b }, v1.16b
+	WORD	$0x4e0400c6	// tbl v6.16b, { v6.16b }, v4.16b
+	WORD	$0x4e0100e7	// tbl v7.16b, { v7.16b }, v1.16b
+	WORD	$0x4e040210	// tbl v16.16b, { v16.16b }, v4.16b
+	WORD	$0x4e010221	// tbl v1.16b, { v17.16b }, v1.16b
+	WORD	$0xce024862	// eor3 v2.16b, v3.16b, v2.16b, v18.16b
+	WORD	$0x3dc03803	// ldr q3, [x0, #0xe0]
+	WORD	$0x3c810542	// str q2, [x10], #0x10
+	WORD	$0x3dc00162	// ldr q2, [x11]
+	WORD	$0xce0508c2	// eor3 v2.16b, v6.16b, v5.16b, v2.16b
+	WORD	$0x3c810562	// str q2, [x11], #0x10
+	WORD	$0x3dc00182	// ldr q2, [x12]
+	WORD	$0xce070a02	// eor3 v2.16b, v16.16b, v7.16b, v2.16b
+	WORD	$0x3c810582	// str q2, [x12], #0x10
+	WORD	$0x4e040062	// tbl v2.16b, { v3.16b }, v4.16b
+	WORD	$0x3dc001a3	// ldr q3, [x13]
+	WORD	$0xce010c41	// eor3 v1.16b, v2.16b, v1.16b, v3.16b
+	WORD	$0x3c8105a1	// str q1, [x13], #0x10
+	WORD	$0x54fffc01	// b.ne 0x40 <.text+0x40>
+	WORD	$0xd65f03c0	// ret
+
+// func mulNeon_1x4_mlir_u1l_xor(matrix []byte, in [][]byte, out [][]byte, start int, n int)
+// The frame holds the 0 bytes of stack the kernel reaches, plus 128 more for the
+// return address of the call, the register save of the prologue and the alignment.
+TEXT ·mulNeon_1x4_mlir_u1l_xor(SB), $128-88
+	MOVD	matrix_base+0(FP), R0
+	MOVD	in_base+24(FP), R1
+	MOVD	out_base+48(FP), R2
+	MOVD	start+72(FP), R3
+	MOVD	n+80(FP), R4
+	CALL	·mulNeon_1x4_mlir_u1l_xorKernel(SB)
+	RET
+
+// The machine code llc wrote for mulNeon_1x4_mlir_u2h_xor of neon.mlir: 280 bytes of code and 0
+// of constant pool, entered with the arguments in R0 to R4 of the Arm procedure call
+// standard, and 48 bytes of stack below the pointer it is entered with.
+TEXT ·mulNeon_1x4_mlir_u2h_xorKernel(SB), NOSPLIT|NOFRAME, $0-0
+	WORD	$0xd345fc88	// lsr x8, x4, #5
+	WORD	$0xb4000888	// cbz x8, 0x114 <.text+0x114>
+	WORD	$0x6dbf23e9	// stp d9, d8, [sp, #-0x10]!
+	WORD	$0x3dc00000	// ldr q0, [x0]
+	WORD	$0x3dc00801	// ldr q1, [x0, #0x20]
+	WORD	$0x3dc01002	// ldr q2, [x0, #0x40]
+	WORD	$0x9100406e	// add x14, x3, #0x10
+	WORD	$0x4f00e5f0	// movi v16.16b, #0xf
+	WORD	$0x3dc01803	// ldr q3, [x0, #0x60]
+	WORD	$0x3dc02004	// ldr q4, [x0, #0x80]
+	WORD	$0x3dc02805	// ldr q5, [x0, #0xa0]
+	WORD	$0x3dc03006	// ldr q6, [x0, #0xc0]
+	WORD	$0x3dc03807	// ldr q7, [x0, #0xe0]
+	WORD	$0xf940002d	// ldr x13, [x1]
+	WORD	$0x8b0e01ad	// add x13, x13, x14
+	WORD	$0xf940004c	// ldr x12, [x2]
+	WORD	$0xf9400c4b	// ldr x11, [x2, #0x18]
+	WORD	$0xf940184a	// ldr x10, [x2, #0x30]
+	WORD	$0xf9402449	// ldr x9, [x2, #0x48]
+	WORD	$0x8b0e0129	// add x9, x9, x14
+	WORD	$0x8b0e014a	// add x10, x10, x14
+	WORD	$0x8b0e016b	// add x11, x11, x14
+	WORD	$0x8b0e018c	// add x12, x12, x14
+	WORD	$0xd503201f	// nop
+	WORD	$0xad7fc9b1	// ldp q17, q18, [x13, #-0x10]
+	WORD	$0xad7fa588	// ldp q8, q9, [x12, #-0x10]
+	WORD	$0xf1000508	// subs x8, x8, #0x1
+	WORD	$0x910081ad	// add x13, x13, #0x20
+	WORD	$0x6f0c0656	// ushr v22.16b, v18.16b, #0x4
+	WORD	$0x4e301e52	// and v18.16b, v18.16b, v16.16b
+	WORD	$0x6f0c0633	// ushr v19.16b, v17.16b, #0x4
+	WORD	$0x4e301e31	// and v17.16b, v17.16b, v16.16b
+	WORD	$0x4e120017	// tbl v23.16b, { v0.16b }, v18.16b
+	WORD	$0x4e160038	// tbl v24.16b, { v1.16b }, v22.16b
+	WORD	$0x4e12005b	// tbl v27.16b, { v2.16b }, v18.16b
+	WORD	$0x4e16007c	// tbl v28.16b, { v3.16b }, v22.16b
+	WORD	$0x4e12009f	// tbl v31.16b, { v4.16b }, v18.16b
+	WORD	$0x4e1200d2	// tbl v18.16b, { v6.16b }, v18.16b
+	WORD	$0x4e110014	// tbl v20.16b, { v0.16b }, v17.16b
+	WORD	$0x4e130035	// tbl v21.16b, { v1.16b }, v19.16b
+	WORD	$0xce172717	// eor3 v23.16b, v24.16b, v23.16b, v9.16b
+	WORD	$0x4e110059	// tbl v25.16b, { v2.16b }, v17.16b
+	WORD	$0x4e13007a	// tbl v26.16b, { v3.16b }, v19.16b
+	WORD	$0x4e11009d	// tbl v29.16b, { v4.16b }, v17.16b
+	WORD	$0x4e1300be	// tbl v30.16b, { v5.16b }, v19.16b
+	WORD	$0x4e1100d1	// tbl v17.16b, { v6.16b }, v17.16b
+	WORD	$0x4e1300f3	// tbl v19.16b, { v7.16b }, v19.16b
+	WORD	$0xce1422b4	// eor3 v20.16b, v21.16b, v20.16b, v8.16b
+	WORD	$0x4e1600b5	// tbl v21.16b, { v5.16b }, v22.16b
+	WORD	$0x4e1600f6	// tbl v22.16b, { v7.16b }, v22.16b
+	WORD	$0xad3fdd94	// stp q20, q23, [x12, #-0x10]
+	WORD	$0x9100818c	// add x12, x12, #0x20
+	WORD	$0xad7fdd74	// ldp q20, q23, [x11, #-0x10]
+	WORD	$0xce1b5f97	// eor3 v23.16b, v28.16b, v27.16b, v23.16b
+	WORD	$0xce195354	// eor3 v20.16b, v26.16b, v25.16b, v20.16b
+	WORD	$0xad3fdd74	// stp q20, q23, [x11, #-0x10]
+	WORD	$0x9100816b	// add x11, x11, #0x20
+	WORD	$0xad7fdd54	// ldp q20, q23, [x10, #-0x10]
+	WORD	$0xce1f5eb5	// eor3 v21.16b, v21.16b, v31.16b, v23.16b
+	WORD	$0xce1d53d4	// eor3 v20.16b, v30.16b, v29.16b, v20.16b
+	WORD	$0xad3fd554	// stp q20, q21, [x10, #-0x10]
+	WORD	$0x9100814a	// add x10, x10, #0x20
+	WORD	$0xad7fd534	// ldp q20, q21, [x9, #-0x10]
+	WORD	$0xce1256d2	// eor3 v18.16b, v22.16b, v18.16b, v21.16b
+	WORD	$0xce115271	// eor3 v17.16b, v19.16b, v17.16b, v20.16b
+	WORD	$0xad3fc931	// stp q17, q18, [x9, #-0x10]
+	WORD	$0x91008129	// add x9, x9, #0x20
+	WORD	$0x54fffaa1	// b.ne 0x60 <.text+0x60>
+	WORD	$0x6cc123e9	// ldp d9, d8, [sp], #0x10
+	WORD	$0xd65f03c0	// ret
+
+// func mulNeon_1x4_mlir_u2h_xor(matrix []byte, in [][]byte, out [][]byte, start int, n int)
+// The frame holds the 48 bytes of stack the kernel reaches below the pointer it is
+// entered with. The glue moves the pointer up 64 bytes before the call, so that
+// all of that stack is inside the frame, and 128 more is there for the register
+// save of the prologue and the alignment.
+TEXT ·mulNeon_1x4_mlir_u2h_xor(SB), $240-88
+	MOVD	matrix_base+0(FP), R0
+	MOVD	in_base+24(FP), R1
+	MOVD	out_base+48(FP), R2
+	MOVD	start+72(FP), R3
+	MOVD	n+80(FP), R4
+	ADD	$64, RSP
+	CALL	·mulNeon_1x4_mlir_u2h_xorKernel(SB)
+	SUB	$64, RSP
+	RET
+
+// The machine code llc wrote for mulNeon_1x4_mlir_u2l_xor of neon.mlir: 276 bytes of code and 0
+// of constant pool, entered with the arguments in R0 to R4 of the Arm procedure call
+// standard, and 0 bytes of stack below the pointer it is entered with.
+TEXT ·mulNeon_1x4_mlir_u2l_xorKernel(SB), NOSPLIT|NOFRAME, $0-0
+	WORD	$0xd345fc88	// lsr x8, x4, #5
+	WORD	$0xb4000868	// cbz x8, 0x110 <.text+0x110>
+	WORD	$0xf940002d	// ldr x13, [x1]
+	WORD	$0xf940004c	// ldr x12, [x2]
+	WORD	$0xf9400c4b	// ldr x11, [x2, #0x18]
+	WORD	$0x9100406e	// add x14, x3, #0x10
+	WORD	$0x4f00e5e0	// movi v0.16b, #0xf
+	WORD	$0x8b0e016b	// add x11, x11, x14
+	WORD	$0xf940184a	// ldr x10, [x2, #0x30]
+	WORD	$0xf9402449	// ldr x9, [x2, #0x48]
+	WORD	$0x8b0e0129	// add x9, x9, x14
+	WORD	$0x8b0e014a	// add x10, x10, x14
+	WORD	$0x8b0e018c	// add x12, x12, x14
+	WORD	$0x8b0e01ad	// add x13, x13, x14
+	WORD	$0xd503201f	// nop
+	WORD	$0xd503201f	// nop
+	WORD	$0xad7f89a1	// ldp q1, q2, [x13, #-0x10]
+	WORD	$0x3dc00003	// ldr q3, [x0]
+	WORD	$0xf1000508	// subs x8, x8, #0x1
+	WORD	$0x910081ad	// add x13, x13, #0x20
+	WORD	$0x6f0c0450	// ushr v16.16b, v2.16b, #0x4
+	WORD	$0x3dc00804	// ldr q4, [x0, #0x20]
+	WORD	$0x3dc01011	// ldr q17, [x0, #0x40]
+	WORD	$0x3dc01812	// ldr q18, [x0, #0x60]
+	WORD	$0x3dc02015	// ldr q21, [x0, #0x80]
+	WORD	$0x3dc02816	// ldr q22, [x0, #0xa0]
+	WORD	$0x3dc03019	// ldr q25, [x0, #0xc0]
+	WORD	$0x3dc0381a	// ldr q26, [x0, #0xe0]
+	WORD	$0x4e201c42	// and v2.16b, v2.16b, v0.16b
+	WORD	$0x6f0c0425	// ushr v5.16b, v1.16b, #0x4
+	WORD	$0x4e201c21	// and v1.16b, v1.16b, v0.16b
+	WORD	$0x4e010066	// tbl v6.16b, { v3.16b }, v1.16b
+	WORD	$0x4e050087	// tbl v7.16b, { v4.16b }, v5.16b
+	WORD	$0x4e020063	// tbl v3.16b, { v3.16b }, v2.16b
+	WORD	$0x4e100084	// tbl v4.16b, { v4.16b }, v16.16b
+	WORD	$0x4e010233	// tbl v19.16b, { v17.16b }, v1.16b
+	WORD	$0x4e050254	// tbl v20.16b, { v18.16b }, v5.16b
+	WORD	$0x4e020231	// tbl v17.16b, { v17.16b }, v2.16b
+	WORD	$0x4e100252	// tbl v18.16b, { v18.16b }, v16.16b
+	WORD	$0x4e0102b7	// tbl v23.16b, { v21.16b }, v1.16b
+	WORD	$0x4e0502d8	// tbl v24.16b, { v22.16b }, v5.16b
+	WORD	$0x4e0202b5	// tbl v21.16b, { v21.16b }, v2.16b
+	WORD	$0x4e1002d6	// tbl v22.16b, { v22.16b }, v16.16b
+	WORD	$0x4e010321	// tbl v1.16b, { v25.16b }, v1.16b
+	WORD	$0x4e050345	// tbl v5.16b, { v26.16b }, v5.16b
+	WORD	$0x4e020322	// tbl v2.16b, { v25.16b }, v2.16b
+	WORD	$0x4e100350	// tbl v16.16b, { v26.16b }, v16.16b
+	WORD	$0xad7fe999	// ldp q25, q26, [x12, #-0x10]
+	WORD	$0xce036883	// eor3 v3.16b, v4.16b, v3.16b, v26.16b
+	WORD	$0xce0664e6	// eor3 v6.16b, v7.16b, v6.16b, v25.16b
+	WORD	$0xad3f8d86	// stp q6, q3, [x12, #-0x10]
+	WORD	$0x9100818c	// add x12, x12, #0x20
+	WORD	$0xad7f9163	// ldp q3, q4, [x11, #-0x10]
+	WORD	$0xce111244	// eor3 v4.16b, v18.16b, v17.16b, v4.16b
+	WORD	$0xce130e83	// eor3 v3.16b, v20.16b, v19.16b, v3.16b
+	WORD	$0xad3f9163	// stp q3, q4, [x11, #-0x10]
+	WORD	$0x9100816b	// add x11, x11, #0x20
+	WORD	$0xad7f9143	// ldp q3, q4, [x10, #-0x10]
+	WORD	$0xce1512c4	// eor3 v4.16b, v22.16b, v21.16b, v4.16b
+	WORD	$0xce170f03	// eor3 v3.16b, v24.16b, v23.16b, v3.16b
+	WORD	$0xad3f9143	// stp q3, q4, [x10, #-0x10]
+	WORD	$0x9100814a	// add x10, x10, #0x20
+	WORD	$0xad7f9123	// ldp q3, q4, [x9, #-0x10]
+	WORD	$0xce021202	// eor3 v2.16b, v16.16b, v2.16b, v4.16b
+	WORD	$0xce010ca1	// eor3 v1.16b, v5.16b, v1.16b, v3.16b
+	WORD	$0xad3f8921	// stp q1, q2, [x9, #-0x10]
+	WORD	$0x91008129	// add x9, x9, #0x20
+	WORD	$0x54fff9a1	// b.ne 0x40 <.text+0x40>
+	WORD	$0xd65f03c0	// ret
+
+// func mulNeon_1x4_mlir_u2l_xor(matrix []byte, in [][]byte, out [][]byte, start int, n int)
+// The frame holds the 0 bytes of stack the kernel reaches, plus 128 more for the
+// return address of the call, the register save of the prologue and the alignment.
+TEXT ·mulNeon_1x4_mlir_u2l_xor(SB), $128-88
+	MOVD	matrix_base+0(FP), R0
+	MOVD	in_base+24(FP), R1
+	MOVD	out_base+48(FP), R2
+	MOVD	start+72(FP), R3
+	MOVD	n+80(FP), R4
+	CALL	·mulNeon_1x4_mlir_u2l_xorKernel(SB)
+	RET
+
+// The machine code llc wrote for mulNeon_12x1_mlir_u1h_xor of neon.mlir: 564 bytes of code and 0
+// of constant pool, entered with the arguments in R0 to R4 of the Arm procedure call
+// standard, and 72 bytes of stack below the pointer it is entered with.
+TEXT ·mulNeon_12x1_mlir_u1h_xorKernel(SB), NOSPLIT|NOFRAME, $0-0
+	WORD	$0xd344fc88	// lsr x8, x4, #4
+	WORD	$0xb4001168	// cbz x8, 0x230 <.text+0x230>
+	WORD	$0xfc1d0fec	// str d12, [sp, #-0x30]!
+	WORD	$0x3dc00000	// ldr q0, [x0]
+	WORD	$0x3dc00801	// ldr q1, [x0, #0x20]
+	WORD	$0x3dc01002	// ldr q2, [x0, #0x40]
+	WORD	$0xf90017f3	// str x19, [sp, #0x28]
+	WORD	$0x6d01a3e9	// stp d9, d8, [sp, #0x18]
+	WORD	$0x4f00e5e8	// movi v8.16b, #0xf
+	WORD	$0xaa1f03e9	// mov x9, xzr
+	WORD	$0x3dc01803	// ldr q3, [x0, #0x60]
+	WORD	$0x3dc02004	// ldr q4, [x0, #0x80]
+	WORD	$0x3dc02805	// ldr q5, [x0, #0xa0]
+	WORD	$0x6d00abeb	// stp d11, d10, [sp, #0x8]
+	WORD	$0x3dc03006	// ldr q6, [x0, #0xc0]
+	WORD	$0x3dc03807	// ldr q7, [x0, #0xe0]
+	WORD	$0x3dc04010	// ldr q16, [x0, #0x100]
+	WORD	$0x3dc04811	// ldr q17, [x0, #0x120]
+	WORD	$0x3dc05012	// ldr q18, [x0, #0x140]
+	WORD	$0x3dc05813	// ldr q19, [x0, #0x160]
+	WORD	$0x3dc06014	// ldr q20, [x0, #0x180]
+	WORD	$0x3dc06815	// ldr q21, [x0, #0x1a0]
+	WORD	$0x3dc07016	// ldr q22, [x0, #0x1c0]
+	WORD	$0x3dc07817	// ldr q23, [x0, #0x1e0]
+	WORD	$0x3dc08018	// ldr q24, [x0, #0x200]
+	WORD	$0x3dc08819	// ldr q25, [x0, #0x220]
+	WORD	$0x3dc0901a	// ldr q26, [x0, #0x240]
+	WORD	$0x3dc0981b	// ldr q27, [x0, #0x260]
+	WORD	$0x3dc0a01c	// ldr q28, [x0, #0x280]
+	WORD	$0x3dc0a81d	// ldr q29, [x0, #0x2a0]
+	WORD	$0x3dc0b01e	// ldr q30, [x0, #0x2c0]
+	WORD	$0x3dc0b81f	// ldr q31, [x0, #0x2e0]
+	WORD	$0xf940002a	// ldr x10, [x1]
+	WORD	$0x8b03014a	// add x10, x10, x3
+	WORD	$0xf9400c2b	// ldr x11, [x1, #0x18]
+	WORD	$0x8b03016b	// add x11, x11, x3
+	WORD	$0xf940182c	// ldr x12, [x1, #0x30]
+	WORD	$0x8b03018c	// add x12, x12, x3
+	WORD	$0xf940242d	// ldr x13, [x1, #0x48]
+	WORD	$0x8b0301ad	// add x13, x13, x3
+	WORD	$0xf940302e	// ldr x14, [x1, #0x60]
+	WORD	$0x8b0301ce	// add x14, x14, x3
+	WORD	$0xf9403c2f	// ldr x15, [x1, #0x78]
+	WORD	$0x8b0301ef	// add x15, x15, x3
+	WORD	$0xf9404830	// ldr x16, [x1, #0x90]
+	WORD	$0x8b030210	// add x16, x16, x3
+	WORD	$0xf9405431	// ldr x17, [x1, #0xa8]
+	WORD	$0x8b030231	// add x17, x17, x3
+	WORD	$0xf9406024	// ldr x4, [x1, #0xc0]
+	WORD	$0xf9406c25	// ldr x5, [x1, #0xd8]
+	WORD	$0xf9407826	// ldr x6, [x1, #0xf0]
+	WORD	$0xf9408427	// ldr x7, [x1, #0x108]
+	WORD	$0x8b030081	// add x1, x4, x3
+	WORD	$0x8b0300c4	// add x4, x6, x3
+	WORD	$0xf9400053	// ldr x19, [x2]
+	WORD	$0x8b0300a2	// add x2, x5, x3
+	WORD	$0x8b0300e5	// add x5, x7, x3
+	WORD	$0x8b030263	// add x3, x19, x3
+	WORD	$0xd37ced20	// lsl x0, x9, #4
+	WORD	$0x91000529	// add x9, x9, #0x1
+	WORD	$0x3ce06949	// ldr q9, [x10, x0]
+	WORD	$0x3ce0696b	// ldr q11, [x11, x0]
+	WORD	$0xeb09011f	// cmp x8, x9
+	WORD	$0x6f0c052a	// ushr v10.16b, v9.16b, #0x4
+	WORD	$0x4e281d29	// and v9.16b, v9.16b, v8.16b
+	WORD	$0x6f0c056c	// ushr v12.16b, v11.16b, #0x4
+	WORD	$0x4e281d6b	// and v11.16b, v11.16b, v8.16b
+	WORD	$0x4e090009	// tbl v9.16b, { v0.16b }, v9.16b
+	WORD	$0x4e0a002a	// tbl v10.16b, { v1.16b }, v10.16b
+	WORD	$0x4e0b004b	// tbl v11.16b, { v2.16b }, v11.16b
+	WORD	$0x4e0c006c	// tbl v12.16b, { v3.16b }, v12.16b
+	WORD	$0xce092d49	// eor3 v9.16b, v10.16b, v9.16b, v11.16b
+	WORD	$0x3ce0698a	// ldr q10, [x12, x0]
+	WORD	$0x6f0c054b	// ushr v11.16b, v10.16b, #0x4
+	WORD	$0x4e281d4a	// and v10.16b, v10.16b, v8.16b
+	WORD	$0x4e0a008a	// tbl v10.16b, { v4.16b }, v10.16b
+	WORD	$0x4e0b00ab	// tbl v11.16b, { v5.16b }, v11.16b
+	WORD	$0xce0c2929	// eor3 v9.16b, v9.16b, v12.16b, v10.16b
+	WORD	$0x3ce069aa	// ldr q10, [x13, x0]
+	WORD	$0x6f0c054c	// ushr v12.16b, v10.16b, #0x4
+	WORD	$0x4e281d4a	// and v10.16b, v10.16b, v8.16b
+	WORD	$0x4e0a00ca	// tbl v10.16b, { v6.16b }, v10.16b
+	WORD	$0x4e0c00ec	// tbl v12.16b, { v7.16b }, v12.16b
+	WORD	$0xce0b2929	// eor3 v9.16b, v9.16b, v11.16b, v10.16b
+	WORD	$0x3ce069ca	// ldr q10, [x14, x0]
+	WORD	$0x6f0c054b	// ushr v11.16b, v10.16b, #0x4
+	WORD	$0x4e281d4a	// and v10.16b, v10.16b, v8.16b
+	WORD	$0x4e0a020a	// tbl v10.16b, { v16.16b }, v10.16b
+	WORD	$0x4e0b022b	// tbl v11.16b, { v17.16b }, v11.16b
+	WORD	$0xce0c2929	// eor3 v9.16b, v9.16b, v12.16b, v10.16b
+	WORD	$0x3ce069ea	// ldr q10, [x15, x0]
+	WORD	$0x6f0c054c	// ushr v12.16b, v10.16b, #0x4
+	WORD	$0x4e281d4a	// and v10.16b, v10.16b, v8.16b
+	WORD	$0x4e0a024a	// tbl v10.16b, { v18.16b }, v10.16b
+	WORD	$0x4e0c026c	// tbl v12.16b, { v19.16b }, v12.16b
+	WORD	$0xce0b2929	// eor3 v9.16b, v9.16b, v11.16b, v10.16b
+	WORD	$0x3ce06a0a	// ldr q10, [x16, x0]
+	WORD	$0x6f0c054b	// ushr v11.16b, v10.16b, #0x4
+	WORD	$0x4e281d4a	// and v10.16b, v10.16b, v8.16b
+	WORD	$0x4e0a028a	// tbl v10.16b, { v20.16b }, v10.16b
+	WORD	$0x4e0b02ab	// tbl v11.16b, { v21.16b }, v11.16b
+	WORD	$0xce0c2929	// eor3 v9.16b, v9.16b, v12.16b, v10.16b
+	WORD	$0x3ce06a2a	// ldr q10, [x17, x0]
+	WORD	$0x6f0c054c	// ushr v12.16b, v10.16b, #0x4
+	WORD	$0x4e281d4a	// and v10.16b, v10.16b, v8.16b
+	WORD	$0x4e0a02ca	// tbl v10.16b, { v22.16b }, v10.16b
+	WORD	$0x4e0c02ec	// tbl v12.16b, { v23.16b }, v12.16b
+	WORD	$0xce0b2929	// eor3 v9.16b, v9.16b, v11.16b, v10.16b
+	WORD	$0x3ce0682a	// ldr q10, [x1, x0]
+	WORD	$0x6f0c054b	// ushr v11.16b, v10.16b, #0x4
+	WORD	$0x4e281d4a	// and v10.16b, v10.16b, v8.16b
+	WORD	$0x4e0a030a	// tbl v10.16b, { v24.16b }, v10.16b
+	WORD	$0x4e0b032b	// tbl v11.16b, { v25.16b }, v11.16b
+	WORD	$0xce0c2929	// eor3 v9.16b, v9.16b, v12.16b, v10.16b
+	WORD	$0x3ce0684a	// ldr q10, [x2, x0]
+	WORD	$0x6f0c054c	// ushr v12.16b, v10.16b, #0x4
+	WORD	$0x4e281d4a	// and v10.16b, v10.16b, v8.16b
+	WORD	$0x4e0a034a	// tbl v10.16b, { v26.16b }, v10.16b
+	WORD	$0x4e0c036c	// tbl v12.16b, { v27.16b }, v12.16b
+	WORD	$0xce0b2929	// eor3 v9.16b, v9.16b, v11.16b, v10.16b
+	WORD	$0x3ce0688a	// ldr q10, [x4, x0]
+	WORD	$0x6f0c054b	// ushr v11.16b, v10.16b, #0x4
+	WORD	$0x4e281d4a	// and v10.16b, v10.16b, v8.16b
+	WORD	$0x4e0a038a	// tbl v10.16b, { v28.16b }, v10.16b
+	WORD	$0x4e0b03ab	// tbl v11.16b, { v29.16b }, v11.16b
+	WORD	$0xce0c2929	// eor3 v9.16b, v9.16b, v12.16b, v10.16b
+	WORD	$0x3ce068aa	// ldr q10, [x5, x0]
+	WORD	$0x4e281d4c	// and v12.16b, v10.16b, v8.16b
+	WORD	$0x6f0c054a	// ushr v10.16b, v10.16b, #0x4
+	WORD	$0x4e0c03cc	// tbl v12.16b, { v30.16b }, v12.16b
+	WORD	$0x4e0a03ea	// tbl v10.16b, { v31.16b }, v10.16b
+	WORD	$0xce0b3129	// eor3 v9.16b, v9.16b, v11.16b, v12.16b
+	WORD	$0x3ce0686b	// ldr q11, [x3, x0]
+	WORD	$0xce0a2d29	// eor3 v9.16b, v9.16b, v10.16b, v11.16b
+	WORD	$0x3ca06869	// str q9, [x3, x0]
+	WORD	$0x54fff661	// b.ne 0xe8 <.text+0xe8>
+	WORD	$0x6d41a3e9	// ldp d9, d8, [sp, #0x18]
+	WORD	$0x6d40abeb	// ldp d11, d10, [sp, #0x8]
+	WORD	$0xf94017f3	// ldr x19, [sp, #0x28]
+	WORD	$0xfc4307ec	// ldr d12, [sp], #0x30
+	WORD	$0xd65f03c0	// ret
+
+// func mulNeon_12x1_mlir_u1h_xor(matrix []byte, in [][]byte, out [][]byte, start int, n int)
+// The frame holds the 72 bytes of stack the kernel reaches below the pointer it is
+// entered with. The glue moves the pointer up 96 bytes before the call, so that
+// all of that stack is inside the frame, and 128 more is there for the register
+// save of the prologue and the alignment.
+TEXT ·mulNeon_12x1_mlir_u1h_xor(SB), $304-88
+	MOVD	matrix_base+0(FP), R0
+	MOVD	in_base+24(FP), R1
+	MOVD	out_base+48(FP), R2
+	MOVD	start+72(FP), R3
+	MOVD	n+80(FP), R4
+	ADD	$96, RSP
+	CALL	·mulNeon_12x1_mlir_u1h_xorKernel(SB)
+	SUB	$96, RSP
+	RET
+
+// The machine code llc wrote for mulNeon_12x2_mlir_u1h_xor of neon.mlir: 1076 bytes of code and 0
+// of constant pool, entered with the arguments in R0 to R4 of the Arm procedure call
+// standard, and 800 bytes of stack below the pointer it is entered with.
+TEXT ·mulNeon_12x2_mlir_u1h_xorKernel(SB), NOSPLIT|NOFRAME, $0-0
+	WORD	$0xd344fc88	// lsr x8, x4, #4
+	WORD	$0xb4002168	// cbz x8, 0x430 <.text+0x430>
+	WORD	$0x6dba3bef	// stp d15, d14, [sp, #-0x60]!
+	WORD	$0x6d0133ed	// stp d13, d12, [sp, #0x10]
+	WORD	$0x6d022beb	// stp d11, d10, [sp, #0x20]
+	WORD	$0x6d0323e9	// stp d9, d8, [sp, #0x30]
+	WORD	$0xf90023fd	// str x29, [sp, #0x40]
+	WORD	$0xa9054ff4	// stp x20, x19, [sp, #0x50]
+	WORD	$0xd10a83ff	// sub sp, sp, #0x2a0
+	WORD	$0x3dc00001	// ldr q1, [x0]
+	WORD	$0x3dc00800	// ldr q0, [x0, #0x20]
+	WORD	$0x3dc15012	// ldr q18, [x0, #0x540]
+	WORD	$0x4f00e5f8	// movi v24.16b, #0xf
+	WORD	$0xaa1f03e9	// mov x9, xzr
+	WORD	$0xad1407e0	// stp q0, q1, [sp, #0x280]
+	WORD	$0x3dc01001	// ldr q1, [x0, #0x40]
+	WORD	$0x3dc01800	// ldr q0, [x0, #0x60]
+	WORD	$0x3dc15813	// ldr q19, [x0, #0x560]
+	WORD	$0x3dc16014	// ldr q20, [x0, #0x580]
+	WORD	$0x3dc16815	// ldr q21, [x0, #0x5a0]
+	WORD	$0x3dc17016	// ldr q22, [x0, #0x5c0]
+	WORD	$0x3dc17817	// ldr q23, [x0, #0x5e0]
+	WORD	$0xf940002a	// ldr x10, [x1]
+	WORD	$0xf9400c2b	// ldr x11, [x1, #0x18]
+	WORD	$0xf940182c	// ldr x12, [x1, #0x30]
+	WORD	$0xf940242d	// ldr x13, [x1, #0x48]
+	WORD	$0xf940302e	// ldr x14, [x1, #0x60]
+	WORD	$0xf9403c2f	// ldr x15, [x1, #0x78]
+	WORD	$0xf9404830	// ldr x16, [x1, #0x90]
+	WORD	$0xf9405431	// ldr x17, [x1, #0xa8]
+	WORD	$0xf9406024	// ldr x4, [x1, #0xc0]
+	WORD	$0xf9406c25	// ldr x5, [x1, #0xd8]
+	WORD	$0xf9407826	// ldr x6, [x1, #0xf0]
+	WORD	$0x8b03014a	// add x10, x10, x3
+	WORD	$0x8b03016b	// add x11, x11, x3
+	WORD	$0x8b03018c	// add x12, x12, x3
+	WORD	$0x8b0301ad	// add x13, x13, x3
+	WORD	$0x8b0301ce	// add x14, x14, x3
+	WORD	$0x8b0301ef	// add x15, x15, x3
+	WORD	$0x8b030210	// add x16, x16, x3
+	WORD	$0x8b030231	// add x17, x17, x3
+	WORD	$0xad1307e0	// stp q0, q1, [sp, #0x260]
+	WORD	$0x3dc02001	// ldr q1, [x0, #0x80]
+	WORD	$0x3dc02800	// ldr q0, [x0, #0xa0]
+	WORD	$0xf9408427	// ldr x7, [x1, #0x108]
+	WORD	$0xf9400053	// ldr x19, [x2]
+	WORD	$0xf9400c54	// ldr x20, [x2, #0x18]
+	WORD	$0x8b030081	// add x1, x4, x3
+	WORD	$0x8b0300a2	// add x2, x5, x3
+	WORD	$0x8b0300c4	// add x4, x6, x3
+	WORD	$0x8b0300e5	// add x5, x7, x3
+	WORD	$0x8b030266	// add x6, x19, x3
+	WORD	$0x8b030283	// add x3, x20, x3
+	WORD	$0xad1207e0	// stp q0, q1, [sp, #0x240]
+	WORD	$0x3dc03001	// ldr q1, [x0, #0xc0]
+	WORD	$0x3dc03800	// ldr q0, [x0, #0xe0]
+	WORD	$0xad1107e0	// stp q0, q1, [sp, #0x220]
+	WORD	$0x3dc04001	// ldr q1, [x0, #0x100]
+	WORD	$0x3dc04800	// ldr q0, [x0, #0x120]
+	WORD	$0xad1007e0	// stp q0, q1, [sp, #0x200]
+	WORD	$0x3dc05001	// ldr q1, [x0, #0x140]
+	WORD	$0x3dc05800	// ldr q0, [x0, #0x160]
+	WORD	$0xad0f07e0	// stp q0, q1, [sp, #0x1e0]
+	WORD	$0x3dc06001	// ldr q1, [x0, #0x180]
+	WORD	$0x3dc06800	// ldr q0, [x0, #0x1a0]
+	WORD	$0xad0e07e0	// stp q0, q1, [sp, #0x1c0]
+	WORD	$0x3dc07001	// ldr q1, [x0, #0x1c0]
+	WORD	$0x3dc07800	// ldr q0, [x0, #0x1e0]
+	WORD	$0xad0d07e0	// stp q0, q1, [sp, #0x1a0]
+	WORD	$0x3dc08001	// ldr q1, [x0, #0x200]
+	WORD	$0x3dc08800	// ldr q0, [x0, #0x220]
+	WORD	$0xad0c07e0	// stp q0, q1, [sp, #0x180]
+	WORD	$0x3dc09001	// ldr q1, [x0, #0x240]
+	WORD	$0x3dc09800	// ldr q0, [x0, #0x260]
+	WORD	$0xad0b07e0	// stp q0, q1, [sp, #0x160]
+	WORD	$0x3dc0a001	// ldr q1, [x0, #0x280]
+	WORD	$0x3dc0a800	// ldr q0, [x0, #0x2a0]
+	WORD	$0xad0a07e0	// stp q0, q1, [sp, #0x140]
+	WORD	$0x3dc0b001	// ldr q1, [x0, #0x2c0]
+	WORD	$0x3dc0b800	// ldr q0, [x0, #0x2e0]
+	WORD	$0xad0907e0	// stp q0, q1, [sp, #0x120]
+	WORD	$0x3dc0c001	// ldr q1, [x0, #0x300]
+	WORD	$0x3dc0c800	// ldr q0, [x0, #0x320]
+	WORD	$0xad0807e0	// stp q0, q1, [sp, #0x100]
+	WORD	$0x3dc0d001	// ldr q1, [x0, #0x340]
+	WORD	$0x3dc0d800	// ldr q0, [x0, #0x360]
+	WORD	$0xad0707e0	// stp q0, q1, [sp, #0xe0]
+	WORD	$0x3dc0e001	// ldr q1, [x0, #0x380]
+	WORD	$0x3dc0e800	// ldr q0, [x0, #0x3a0]
+	WORD	$0xad0607e0	// stp q0, q1, [sp, #0xc0]
+	WORD	$0x3dc0f001	// ldr q1, [x0, #0x3c0]
+	WORD	$0x3dc0f800	// ldr q0, [x0, #0x3e0]
+	WORD	$0xad0507e0	// stp q0, q1, [sp, #0xa0]
+	WORD	$0x3dc10001	// ldr q1, [x0, #0x400]
+	WORD	$0x3dc10800	// ldr q0, [x0, #0x420]
+	WORD	$0xad0407e0	// stp q0, q1, [sp, #0x80]
+	WORD	$0x3dc11001	// ldr q1, [x0, #0x440]
+	WORD	$0x3dc11800	// ldr q0, [x0, #0x460]
+	WORD	$0xad0307e0	// stp q0, q1, [sp, #0x60]
+	WORD	$0x3dc12001	// ldr q1, [x0, #0x480]
+	WORD	$0x3dc12800	// ldr q0, [x0, #0x4a0]
+	WORD	$0xad0207e0	// stp q0, q1, [sp, #0x40]
+	WORD	$0x3dc13001	// ldr q1, [x0, #0x4c0]
+	WORD	$0x3dc13800	// ldr q0, [x0, #0x4e0]
+	WORD	$0xad0107e0	// stp q0, q1, [sp, #0x20]
+	WORD	$0x3dc14001	// ldr q1, [x0, #0x500]
+	WORD	$0x3dc14800	// ldr q0, [x0, #0x520]
+	WORD	$0xad0007e0	// stp q0, q1, [sp]
+	WORD	$0xd503201f	// nop
+	WORD	$0xd503201f	// nop
+	WORD	$0xd503201f	// nop
+	WORD	$0xd503201f	// nop
+	WORD	$0xd37ced20	// lsl x0, x9, #4
+	WORD	$0xad4a1ff0	// ldp q16, q7, [sp, #0x140]
+	WORD	$0x91000529	// add x9, x9, #0x1
+	WORD	$0x3ce06940	// ldr q0, [x10, x0]
+	WORD	$0x3ce069a3	// ldr q3, [x13, x0]
+	WORD	$0x3ce069eb	// ldr q11, [x15, x0]
+	WORD	$0x3ce06a11	// ldr q17, [x16, x0]
+	WORD	$0xeb09011f	// cmp x8, x9
+	WORD	$0x6f0c041a	// ushr v26.16b, v0.16b, #0x4
+	WORD	$0x4e381c1b	// and v27.16b, v0.16b, v24.16b
+	WORD	$0xad5403e1	// ldp q1, q0, [sp, #0x280]
+	WORD	$0x6f0c047c	// ushr v28.16b, v3.16b, #0x4
+	WORD	$0x4e381c7f	// and v31.16b, v3.16b, v24.16b
+	WORD	$0xad4e17e3	// ldp q3, q5, [sp, #0x1c0]
+	WORD	$0x6f0c0569	// ushr v9.16b, v11.16b, #0x4
+	WORD	$0x4e381d6b	// and v11.16b, v11.16b, v24.16b
+	WORD	$0x4e0b00e7	// tbl v7.16b, { v7.16b }, v11.16b
+	WORD	$0x4e090210	// tbl v16.16b, { v16.16b }, v9.16b
+	WORD	$0x4e1b000d	// tbl v13.16b, { v0.16b }, v27.16b
+	WORD	$0x3ce06960	// ldr q0, [x11, x0]
+	WORD	$0x4e1f00a4	// tbl v4.16b, { v5.16b }, v31.16b
+	WORD	$0x3ce069c5	// ldr q5, [x14, x0]
+	WORD	$0x4e1a002e	// tbl v14.16b, { v1.16b }, v26.16b
+	WORD	$0x4e1c0063	// tbl v3.16b, { v3.16b }, v28.16b
+	WORD	$0x6f0c041e	// ushr v30.16b, v0.16b, #0x4
+	WORD	$0x4e381c08	// and v8.16b, v0.16b, v24.16b
+	WORD	$0xad5203e1	// ldp q1, q0, [sp, #0x240]
+	WORD	$0x6f0c04bd	// ushr v29.16b, v5.16b, #0x4
+	WORD	$0x4e381caa	// and v10.16b, v5.16b, v24.16b
+	WORD	$0xad4c17e6	// ldp q6, q5, [sp, #0x180]
+	WORD	$0x4e080000	// tbl v0.16b, { v0.16b }, v8.16b
+	WORD	$0x4e0a00a5	// tbl v5.16b, { v5.16b }, v10.16b
+	WORD	$0x4e1e002f	// tbl v15.16b, { v1.16b }, v30.16b
+	WORD	$0x3ce06981	// ldr q1, [x12, x0]
+	WORD	$0xce0d01c0	// eor3 v0.16b, v14.16b, v13.16b, v0.16b
+	WORD	$0x3dc047ee	// ldr q14, [sp, #0x110]
+	WORD	$0x4e1d00c6	// tbl v6.16b, { v6.16b }, v29.16b
+	WORD	$0x6f0c062d	// ushr v13.16b, v17.16b, #0x4
+	WORD	$0x4e381e31	// and v17.16b, v17.16b, v24.16b
+	WORD	$0x6f0c0439	// ushr v25.16b, v1.16b, #0x4
+	WORD	$0x4e381c2c	// and v12.16b, v1.16b, v24.16b
+	WORD	$0xad5007e2	// ldp q2, q1, [sp, #0x200]
+	WORD	$0x4e1101ce	// tbl v14.16b, { v14.16b }, v17.16b
+	WORD	$0x4e0c0021	// tbl v1.16b, { v1.16b }, v12.16b
+	WORD	$0xce0f0400	// eor3 v0.16b, v0.16b, v15.16b, v1.16b
+	WORD	$0x3ce06a2f	// ldr q15, [x17, x0]
+	WORD	$0x4e190042	// tbl v2.16b, { v2.16b }, v25.16b
+	WORD	$0x3dc043e1	// ldr q1, [sp, #0x100]
+	WORD	$0xce021000	// eor3 v0.16b, v0.16b, v2.16b, v4.16b
+	WORD	$0xce031400	// eor3 v0.16b, v0.16b, v3.16b, v5.16b
+	WORD	$0x3ce06825	// ldr q5, [x1, x0]
+	WORD	$0x6f0c05e2	// ushr v2.16b, v15.16b, #0x4
+	WORD	$0x4e381de4	// and v4.16b, v15.16b, v24.16b
+	WORD	$0xad463fe3	// ldp q3, q15, [sp, #0xc0]
+	WORD	$0xce061c00	// eor3 v0.16b, v0.16b, v6.16b, v7.16b
+	WORD	$0x4e0d0021	// tbl v1.16b, { v1.16b }, v13.16b
+	WORD	$0xce103800	// eor3 v0.16b, v0.16b, v16.16b, v14.16b
+	WORD	$0x3ce0684e	// ldr q14, [x2, x0]
+	WORD	$0xad441ff0	// ldp q16, q7, [sp, #0x80]
+	WORD	$0x6f0c04a6	// ushr v6.16b, v5.16b, #0x4
+	WORD	$0x4e381ca5	// and v5.16b, v5.16b, v24.16b
+	WORD	$0x4e020063	// tbl v3.16b, { v3.16b }, v2.16b
+	WORD	$0x4e0401ef	// tbl v15.16b, { v15.16b }, v4.16b
+	WORD	$0x4e0500e7	// tbl v7.16b, { v7.16b }, v5.16b
+	WORD	$0xce013c00	// eor3 v0.16b, v0.16b, v1.16b, v15.16b
+	WORD	$0x6f0c05c1	// ushr v1.16b, v14.16b, #0x4
+	WORD	$0x4e381dce	// and v14.16b, v14.16b, v24.16b
+	WORD	$0x4e060210	// tbl v16.16b, { v16.16b }, v6.16b
+	WORD	$0xce031c00	// eor3 v0.16b, v0.16b, v3.16b, v7.16b
+	WORD	$0x3ce06887	// ldr q7, [x4, x0]
+	WORD	$0xad423fe3	// ldp q3, q15, [sp, #0x40]
+	WORD	$0x4e0e01ef	// tbl v15.16b, { v15.16b }, v14.16b
+	WORD	$0xce103c00	// eor3 v0.16b, v0.16b, v16.16b, v15.16b
+	WORD	$0x3dc007ef	// ldr q15, [sp, #0x10]
+	WORD	$0x4e381cf0	// and v16.16b, v7.16b, v24.16b
+	WORD	$0x4e010063	// tbl v3.16b, { v3.16b }, v1.16b
+	WORD	$0x6f0c04e7	// ushr v7.16b, v7.16b, #0x4
+	WORD	$0x4e1001ef	// tbl v15.16b, { v15.16b }, v16.16b
+	WORD	$0xce033c00	// eor3 v0.16b, v0.16b, v3.16b, v15.16b
+	WORD	$0x3dc09fe3	// ldr q3, [sp, #0x270]
+	WORD	$0x4e1b0063	// tbl v3.16b, { v3.16b }, v27.16b
+	WORD	$0x3dc09bfb	// ldr q27, [sp, #0x260]
+	WORD	$0x4e1a037a	// tbl v26.16b, { v27.16b }, v26.16b
+	WORD	$0x3dc08ffb	// ldr q27, [sp, #0x230]
+	WORD	$0x4e08037b	// tbl v27.16b, { v27.16b }, v8.16b
+	WORD	$0x3dc08be8	// ldr q8, [sp, #0x220]
+	WORD	$0xce036f43	// eor3 v3.16b, v26.16b, v3.16b, v27.16b
+	WORD	$0x3ce068bb	// ldr q27, [x5, x0]
+	WORD	$0x3dc003fa	// ldr q26, [sp]
+	WORD	$0x4e1e011e	// tbl v30.16b, { v8.16b }, v30.16b
+	WORD	$0x3dc07fe8	// ldr q8, [sp, #0x1f0]
+	WORD	$0x4e07035a	// tbl v26.16b, { v26.16b }, v7.16b
+	WORD	$0x4e0c0108	// tbl v8.16b, { v8.16b }, v12.16b
+	WORD	$0xce1e2063	// eor3 v3.16b, v3.16b, v30.16b, v8.16b
+	WORD	$0x4e381f7e	// and v30.16b, v27.16b, v24.16b
+	WORD	$0x6f0c077b	// ushr v27.16b, v27.16b, #0x4
+	WORD	$0x4e1e0288	// tbl v8.16b, { v20.16b }, v30.16b
+	WORD	$0xce1a2000	// eor3 v0.16b, v0.16b, v26.16b, v8.16b
+	WORD	$0x3dc07bfa	// ldr q26, [sp, #0x1e0]
+	WORD	$0x4e190359	// tbl v25.16b, { v26.16b }, v25.16b
+	WORD	$0x3dc06ffa	// ldr q26, [sp, #0x1b0]
+	WORD	$0x4e1f035a	// tbl v26.16b, { v26.16b }, v31.16b
+	WORD	$0xce196863	// eor3 v3.16b, v3.16b, v25.16b, v26.16b
+	WORD	$0x3dc06bf9	// ldr q25, [sp, #0x1a0]
+	WORD	$0x3dc05ffa	// ldr q26, [sp, #0x170]
+	WORD	$0x4e1c0339	// tbl v25.16b, { v25.16b }, v28.16b
+	WORD	$0x4e0a035a	// tbl v26.16b, { v26.16b }, v10.16b
+	WORD	$0xce196863	// eor3 v3.16b, v3.16b, v25.16b, v26.16b
+	WORD	$0x3ce068da	// ldr q26, [x6, x0]
+	WORD	$0x4e1b02b9	// tbl v25.16b, { v21.16b }, v27.16b
+	WORD	$0xce196800	// eor3 v0.16b, v0.16b, v25.16b, v26.16b
+	WORD	$0x3dc05bf9	// ldr q25, [sp, #0x160]
+	WORD	$0x3dc04ffa	// ldr q26, [sp, #0x130]
+	WORD	$0x3ca068c0	// str q0, [x6, x0]
+	WORD	$0x3ce06860	// ldr q0, [x3, x0]
+	WORD	$0x4e1d0339	// tbl v25.16b, { v25.16b }, v29.16b
+	WORD	$0x4e0b035a	// tbl v26.16b, { v26.16b }, v11.16b
+	WORD	$0xce196863	// eor3 v3.16b, v3.16b, v25.16b, v26.16b
+	WORD	$0x3dc04bf9	// ldr q25, [sp, #0x120]
+	WORD	$0x3dc03ffa	// ldr q26, [sp, #0xf0]
+	WORD	$0x4e090339	// tbl v25.16b, { v25.16b }, v9.16b
+	WORD	$0x4e110351	// tbl v17.16b, { v26.16b }, v17.16b
+	WORD	$0xce194463	// eor3 v3.16b, v3.16b, v25.16b, v17.16b
+	WORD	$0x3dc03bf1	// ldr q17, [sp, #0xe0]
+	WORD	$0x3dc02ff9	// ldr q25, [sp, #0xb0]
+	WORD	$0x4e0d0231	// tbl v17.16b, { v17.16b }, v13.16b
+	WORD	$0x4e040324	// tbl v4.16b, { v25.16b }, v4.16b
+	WORD	$0xce111063	// eor3 v3.16b, v3.16b, v17.16b, v4.16b
+	WORD	$0x3dc02be4	// ldr q4, [sp, #0xa0]
+	WORD	$0x4e020082	// tbl v2.16b, { v4.16b }, v2.16b
+	WORD	$0x3dc01fe4	// ldr q4, [sp, #0x70]
+	WORD	$0x4e050084	// tbl v4.16b, { v4.16b }, v5.16b
+	WORD	$0xce021062	// eor3 v2.16b, v3.16b, v2.16b, v4.16b
+	WORD	$0x3dc01be3	// ldr q3, [sp, #0x60]
+	WORD	$0x3dc00fe4	// ldr q4, [sp, #0x30]
+	WORD	$0x4e060063	// tbl v3.16b, { v3.16b }, v6.16b
+	WORD	$0x4e0e0084	// tbl v4.16b, { v4.16b }, v14.16b
+	WORD	$0xce031042	// eor3 v2.16b, v2.16b, v3.16b, v4.16b
+	WORD	$0x3dc00be3	// ldr q3, [sp, #0x20]
+	WORD	$0x4e010061	// tbl v1.16b, { v3.16b }, v1.16b
+	WORD	$0x4e100243	// tbl v3.16b, { v18.16b }, v16.16b
+	WORD	$0xce010c41	// eor3 v1.16b, v2.16b, v1.16b, v3.16b
+	WORD	$0x4e070262	// tbl v2.16b, { v19.16b }, v7.16b
+	WORD	$0x4e1e02c3	// tbl v3.16b, { v22.16b }, v30.16b
+	WORD	$0xce020c21	// eor3 v1.16b, v1.16b, v2.16b, v3.16b
+	WORD	$0x4e1b02e2	// tbl v2.16b, { v23.16b }, v27.16b
+	WORD	$0xce020020	// eor3 v0.16b, v1.16b, v2.16b, v0.16b
+	WORD	$0x3ca06860	// str q0, [x3, x0]
+	WORD	$0x54ffed81	// b.ne 0x1c0 <.text+0x1c0>
+	WORD	$0x910a83ff	// add sp, sp, #0x2a0
+	WORD	$0x6d4323e9	// ldp d9, d8, [sp, #0x30]
+	WORD	$0x6d422beb	// ldp d11, d10, [sp, #0x20]
+	WORD	$0x6d4133ed	// ldp d13, d12, [sp, #0x10]
+	WORD	$0xa9454ff4	// ldp x20, x19, [sp, #0x50]
+	WORD	$0xf94023fd	// ldr x29, [sp, #0x40]
+	WORD	$0x6cc63bef	// ldp d15, d14, [sp], #0x60
+	WORD	$0xd65f03c0	// ret
+
+// func mulNeon_12x2_mlir_u1h_xor(matrix []byte, in [][]byte, out [][]byte, start int, n int)
+// The frame holds the 800 bytes of stack the kernel reaches below the pointer it is
+// entered with. The glue moves the pointer up 816 bytes before the call, so that
+// all of that stack is inside the frame, and 128 more is there for the register
+// save of the prologue and the alignment.
+TEXT ·mulNeon_12x2_mlir_u1h_xor(SB), $1744-88
+	MOVD	matrix_base+0(FP), R0
+	MOVD	in_base+24(FP), R1
+	MOVD	out_base+48(FP), R2
+	MOVD	start+72(FP), R3
+	MOVD	n+80(FP), R4
+	ADD	$816, RSP
+	CALL	·mulNeon_12x2_mlir_u1h_xorKernel(SB)
+	SUB	$816, RSP
+	RET
+
+// The machine code llc wrote for mulNeon_12x3_mlir_u1l_xor of neon.mlir: 1152 bytes of code and 0
+// of constant pool, entered with the arguments in R0 to R4 of the Arm procedure call
+// standard, and 240 bytes of stack below the pointer it is entered with.
+TEXT ·mulNeon_12x3_mlir_u1l_xorKernel(SB), NOSPLIT|NOFRAME, $0-0
+	WORD	$0xd344fc88	// lsr x8, x4, #4
+	WORD	$0xb40023c8	// cbz x8, 0x47c <.text+0x47c>
+	WORD	$0xd10343ff	// sub sp, sp, #0xd0
+	WORD	$0xf90063f3	// str x19, [sp, #0xc0]
+	WORD	$0xf940002a	// ldr x10, [x1]
+	WORD	$0xf9400c2b	// ldr x11, [x1, #0x18]
+	WORD	$0xf940182c	// ldr x12, [x1, #0x30]
+	WORD	$0x6d083bef	// stp d15, d14, [sp, #0x80]
+	WORD	$0xaa1f03e9	// mov x9, xzr
+	WORD	$0x8b03014a	// add x10, x10, x3
+	WORD	$0xf940242d	// ldr x13, [x1, #0x48]
+	WORD	$0xf940302e	// ldr x14, [x1, #0x60]
+	WORD	$0xf9403c2f	// ldr x15, [x1, #0x78]
+	WORD	$0xf9404830	// ldr x16, [x1, #0x90]
+	WORD	$0xf9405431	// ldr x17, [x1, #0xa8]
+	WORD	$0xf9406024	// ldr x4, [x1, #0xc0]
+	WORD	$0xf9406c25	// ldr x5, [x1, #0xd8]
+	WORD	$0xf9407826	// ldr x6, [x1, #0xf0]
+	WORD	$0xf9408421	// ldr x1, [x1, #0x108]
+	WORD	$0xf9400047	// ldr x7, [x2]
+	WORD	$0xf9400c53	// ldr x19, [x2, #0x18]
+	WORD	$0xf9401842	// ldr x2, [x2, #0x30]
+	WORD	$0x8b03016b	// add x11, x11, x3
+	WORD	$0x8b03018c	// add x12, x12, x3
+	WORD	$0x8b0301ad	// add x13, x13, x3
+	WORD	$0x8b0301ce	// add x14, x14, x3
+	WORD	$0x8b0301ef	// add x15, x15, x3
+	WORD	$0x8b030210	// add x16, x16, x3
+	WORD	$0x8b030231	// add x17, x17, x3
+	WORD	$0x8b030084	// add x4, x4, x3
+	WORD	$0x8b0300a5	// add x5, x5, x3
+	WORD	$0x8b0300c6	// add x6, x6, x3
+	WORD	$0x8b030021	// add x1, x1, x3
+	WORD	$0x8b0300e7	// add x7, x7, x3
+	WORD	$0x8b030273	// add x19, x19, x3
+	WORD	$0x8b030042	// add x2, x2, x3
+	WORD	$0x6d0933ed	// stp d13, d12, [sp, #0x90]
+	WORD	$0x6d0a2beb	// stp d11, d10, [sp, #0xa0]
+	WORD	$0x6d0b23e9	// stp d9, d8, [sp, #0xb0]
+	WORD	$0xd503201f	// nop
+	WORD	$0xd37ced23	// lsl x3, x9, #4
+	WORD	$0x3dc00002	// ldr q2, [x0]
+	WORD	$0x3dc00803	// ldr q3, [x0, #0x20]
+	WORD	$0x4f00e5f6	// movi v22.16b, #0xf
+	WORD	$0x3dc03005	// ldr q5, [x0, #0xc0]
+	WORD	$0x91000529	// add x9, x9, #0x1
+	WORD	$0xeb09011f	// cmp x8, x9
+	WORD	$0x3ce36940	// ldr q0, [x10, x3]
+	WORD	$0x3dc09811	// ldr q17, [x0, #0x260]
+	WORD	$0x3dc0c80b	// ldr q11, [x0, #0x320]
+	WORD	$0x6f0c0404	// ushr v4.16b, v0.16b, #0x4
+	WORD	$0x4e361c00	// and v0.16b, v0.16b, v22.16b
+	WORD	$0x3dc0f00e	// ldr q14, [x0, #0x3c0]
+	WORD	$0x3dc09010	// ldr q16, [x0, #0x240]
+	WORD	$0x3dc12815	// ldr q21, [x0, #0x4a0]
+	WORD	$0x3dc0a01d	// ldr q29, [x0, #0x280]
+	WORD	$0x4e00005a	// tbl v26.16b, { v2.16b }, v0.16b
+	WORD	$0x3dc01002	// ldr q2, [x0, #0x40]
+	WORD	$0x4e04007b	// tbl v27.16b, { v3.16b }, v4.16b
+	WORD	$0x3dc01803	// ldr q3, [x0, #0x60]
+	WORD	$0x4e000052	// tbl v18.16b, { v2.16b }, v0.16b
+	WORD	$0x3dc02002	// ldr q2, [x0, #0x80]
+	WORD	$0x4e040074	// tbl v20.16b, { v3.16b }, v4.16b
+	WORD	$0x3dc02803	// ldr q3, [x0, #0xa0]
+	WORD	$0x4e000046	// tbl v6.16b, { v2.16b }, v0.16b
+	WORD	$0x3ce36960	// ldr q0, [x11, x3]
+	WORD	$0x4e040061	// tbl v1.16b, { v3.16b }, v4.16b
+	WORD	$0x3dc03803	// ldr q3, [x0, #0xe0]
+	WORD	$0x3dc04804	// ldr q4, [x0, #0x120]
+	WORD	$0xad031be1	// stp q1, q6, [sp, #0x60]
+	WORD	$0x6f0c0406	// ushr v6.16b, v0.16b, #0x4
+	WORD	$0x4e361c00	// and v0.16b, v0.16b, v22.16b
+	WORD	$0x4e06007e	// tbl v30.16b, { v3.16b }, v6.16b
+	WORD	$0x3dc04003	// ldr q3, [x0, #0x100]
+	WORD	$0x4e0000bf	// tbl v31.16b, { v5.16b }, v0.16b
+	WORD	$0x3dc05805	// ldr q5, [x0, #0x160]
+	WORD	$0x4e060084	// tbl v4.16b, { v4.16b }, v6.16b
+	WORD	$0x4e000062	// tbl v2.16b, { v3.16b }, v0.16b
+	WORD	$0x3dc05003	// ldr q3, [x0, #0x140]
+	WORD	$0x4e000061	// tbl v1.16b, { v3.16b }, v0.16b
+	WORD	$0x4e0600a0	// tbl v0.16b, { v5.16b }, v6.16b
+	WORD	$0x3dc06005	// ldr q5, [x0, #0x180]
+	WORD	$0x3dc06806	// ldr q6, [x0, #0x1a0]
+	WORD	$0xad0203e1	// stp q1, q0, [sp, #0x40]
+	WORD	$0x3ce36980	// ldr q0, [x12, x3]
+	WORD	$0x6f0c0407	// ushr v7.16b, v0.16b, #0x4
+	WORD	$0x4e361c00	// and v0.16b, v0.16b, v22.16b
+	WORD	$0x4e0000a9	// tbl v9.16b, { v5.16b }, v0.16b
+	WORD	$0x3dc07005	// ldr q5, [x0, #0x1c0]
+	WORD	$0x4e0700c8	// tbl v8.16b, { v6.16b }, v7.16b
+	WORD	$0x3dc07806	// ldr q6, [x0, #0x1e0]
+	WORD	$0x4e0000b8	// tbl v24.16b, { v5.16b }, v0.16b
+	WORD	$0x3dc08005	// ldr q5, [x0, #0x200]
+	WORD	$0x4e0700d7	// tbl v23.16b, { v6.16b }, v7.16b
+	WORD	$0x3dc08806	// ldr q6, [x0, #0x220]
+	WORD	$0x4e0000a3	// tbl v3.16b, { v5.16b }, v0.16b
+	WORD	$0x3ce369a0	// ldr q0, [x13, x3]
+	WORD	$0x4e0700c1	// tbl v1.16b, { v6.16b }, v7.16b
+	WORD	$0x3dc1a805	// ldr q5, [x0, #0x6a0]
+	WORD	$0xad010fe1	// stp q1, q3, [sp, #0x20]
+	WORD	$0x6f0c0419	// ushr v25.16b, v0.16b, #0x4
+	WORD	$0x4e361c1c	// and v28.16b, v0.16b, v22.16b
+	WORD	$0x3ce369c0	// ldr q0, [x14, x3]
+	WORD	$0x4e19022c	// tbl v12.16b, { v17.16b }, v25.16b
+	WORD	$0x4e1c020a	// tbl v10.16b, { v16.16b }, v28.16b
+	WORD	$0x3dc0c010	// ldr q16, [x0, #0x300]
+	WORD	$0x4e1c03bd	// tbl v29.16b, { v29.16b }, v28.16b
+	WORD	$0x6f0c0401	// ushr v1.16b, v0.16b, #0x4
+	WORD	$0x4e361c13	// and v19.16b, v0.16b, v22.16b
+	WORD	$0x3ce369e0	// ldr q0, [x15, x3]
+	WORD	$0x4e01016b	// tbl v11.16b, { v11.16b }, v1.16b
+	WORD	$0x4ea11c31	// mov v17.16b, v1.16b
+	WORD	$0x3dc0f801	// ldr q1, [x0, #0x3e0]
+	WORD	$0x4e13020d	// tbl v13.16b, { v16.16b }, v19.16b
+	WORD	$0x6f0c0406	// ushr v6.16b, v0.16b, #0x4
+	WORD	$0x4e361c07	// and v7.16b, v0.16b, v22.16b
+	WORD	$0x3ce36a00	// ldr q0, [x16, x3]
+	WORD	$0x4e0701cf	// tbl v15.16b, { v14.16b }, v7.16b
+	WORD	$0x4e06002e	// tbl v14.16b, { v1.16b }, v6.16b
+	WORD	$0xce1a7f61	// eor3 v1.16b, v27.16b, v26.16b, v31.16b
+	WORD	$0x3dc1201f	// ldr q31, [x0, #0x480]
+	WORD	$0xce1e2421	// eor3 v1.16b, v1.16b, v30.16b, v9.16b
+	WORD	$0x3dc15809	// ldr q9, [x0, #0x560]
+	WORD	$0x4e361c1b	// and v27.16b, v0.16b, v22.16b
+	WORD	$0x6f0c0403	// ushr v3.16b, v0.16b, #0x4
+	WORD	$0xce082821	// eor3 v1.16b, v1.16b, v8.16b, v10.16b
+	WORD	$0x3dc15008	// ldr q8, [x0, #0x540]
+	WORD	$0x4e1b03e0	// tbl v0.16b, { v31.16b }, v27.16b
+	WORD	$0x3ce36a3f	// ldr q31, [x17, x3]
+	WORD	$0xce0c3421	// eor3 v1.16b, v1.16b, v12.16b, v13.16b
+	WORD	$0x4e0302b5	// tbl v21.16b, { v21.16b }, v3.16b
+	WORD	$0x3dc1880d	// ldr q13, [x0, #0x620]
+	WORD	$0xce0b3c21	// eor3 v1.16b, v1.16b, v11.16b, v15.16b
+	WORD	$0x3dc1800b	// ldr q11, [x0, #0x600]
+	WORD	$0x3dc1a00f	// ldr q15, [x0, #0x680]
+	WORD	$0xce0e0020	// eor3 v0.16b, v1.16b, v14.16b, v0.16b
+	WORD	$0x3dc1b80e	// ldr q14, [x0, #0x6e0]
+	WORD	$0x6f0c07fe	// ushr v30.16b, v31.16b, #0x4
+	WORD	$0x4e361fff	// and v31.16b, v31.16b, v22.16b
+	WORD	$0x4e1e012c	// tbl v12.16b, { v9.16b }, v30.16b
+	WORD	$0x3ce36889	// ldr q9, [x4, x3]
+	WORD	$0x4e1f010a	// tbl v10.16b, { v8.16b }, v31.16b
+	WORD	$0xce152800	// eor3 v0.16b, v0.16b, v21.16b, v10.16b
+	WORD	$0x3dc1b015	// ldr q21, [x0, #0x6c0]
+	WORD	$0x6f0c0528	// ushr v8.16b, v9.16b, #0x4
+	WORD	$0x4e361d29	// and v9.16b, v9.16b, v22.16b
+	WORD	$0x4e090161	// tbl v1.16b, { v11.16b }, v9.16b
+	WORD	$0x3ce368ab	// ldr q11, [x5, x3]
+	WORD	$0x4e0801ad	// tbl v13.16b, { v13.16b }, v8.16b
+	WORD	$0xce0c0400	// eor3 v0.16b, v0.16b, v12.16b, v1.16b
+	WORD	$0x6f0c056a	// ushr v10.16b, v11.16b, #0x4
+	WORD	$0x4e361d6b	// and v11.16b, v11.16b, v22.16b
+	WORD	$0x4e0b02a1	// tbl v1.16b, { v21.16b }, v11.16b
+	WORD	$0x3ce368d5	// ldr q21, [x6, x3]
+	WORD	$0xce0d0400	// eor3 v0.16b, v0.16b, v13.16b, v1.16b
+	WORD	$0x3dc1e001	// ldr q1, [x0, #0x780]
+	WORD	$0x4e0a01cd	// tbl v13.16b, { v14.16b }, v10.16b
+	WORD	$0x3dc0d00e	// ldr q14, [x0, #0x340]
+	WORD	$0x4e361eac	// and v12.16b, v21.16b, v22.16b
+	WORD	$0x6f0c06ba	// ushr v26.16b, v21.16b, #0x4
+	WORD	$0x3dc21015	// ldr q21, [x0, #0x840]
+	WORD	$0x4e0c0021	// tbl v1.16b, { v1.16b }, v12.16b
+	WORD	$0xce0d0401	// eor3 v1.16b, v0.16b, v13.16b, v1.16b
+	WORD	$0x3dc0a800	// ldr q0, [x0, #0x2a0]
+	WORD	$0x4e19000d	// tbl v13.16b, { v0.16b }, v25.16b
+	WORD	$0x3dc0b000	// ldr q0, [x0, #0x2c0]
+	WORD	$0x4e1c001c	// tbl v28.16b, { v0.16b }, v28.16b
+	WORD	$0x3dc0b800	// ldr q0, [x0, #0x2e0]
+	WORD	$0x4e190019	// tbl v25.16b, { v0.16b }, v25.16b
+	WORD	$0xce120a80	// eor3 v0.16b, v20.16b, v18.16b, v2.16b
+	WORD	$0x3ce36834	// ldr q20, [x1, x3]
+	WORD	$0x3dc1e802	// ldr q2, [x0, #0x7a0]
+	WORD	$0xce046004	// eor3 v4.16b, v0.16b, v4.16b, v24.16b
+	WORD	$0x3dc11800	// ldr q0, [x0, #0x460]
+	WORD	$0x3dc0e018	// ldr q24, [x0, #0x380]
+	WORD	$0xce177484	// eor3 v4.16b, v4.16b, v23.16b, v29.16b
+	WORD	$0x3dc21817	// ldr q23, [x0, #0x860]
+	WORD	$0x3ce368fd	// ldr q29, [x7, x3]
+	WORD	$0x4e361e92	// and v18.16b, v20.16b, v22.16b
+	WORD	$0x4e1a0042	// tbl v2.16b, { v2.16b }, v26.16b
+	WORD	$0x6f0c0694	// ushr v20.16b, v20.16b, #0x4
+	WORD	$0x3dc1d016	// ldr q22, [x0, #0x740]
+	WORD	$0x4e1202b5	// tbl v21.16b, { v21.16b }, v18.16b
+	WORD	$0xce025421	// eor3 v1.16b, v1.16b, v2.16b, v21.16b
+	WORD	$0x4e1402f7	// tbl v23.16b, { v23.16b }, v20.16b
+	WORD	$0x3dc0d802	// ldr q2, [x0, #0x360]
+	WORD	$0x4e1301d5	// tbl v21.16b, { v14.16b }, v19.16b
+	WORD	$0x4e130313	// tbl v19.16b, { v24.16b }, v19.16b
+	WORD	$0x3dc17018	// ldr q24, [x0, #0x5c0]
+	WORD	$0x3dc1780e	// ldr q14, [x0, #0x5e0]
+	WORD	$0xce177430	// eor3 v16.16b, v1.16b, v23.16b, v29.16b
+	WORD	$0x3dc1001d	// ldr q29, [x0, #0x400]
+	WORD	$0xce0d5484	// eor3 v4.16b, v4.16b, v13.16b, v21.16b
+	WORD	$0x3dc10815	// ldr q21, [x0, #0x420]
+	WORD	$0x3dc0e801	// ldr q1, [x0, #0x3a0]
+	WORD	$0x4ea31c77	// mov v23.16b, v3.16b
+	WORD	$0x3dc1100d	// ldr q13, [x0, #0x440]
+	WORD	$0x4e110042	// tbl v2.16b, { v2.16b }, v17.16b
+	WORD	$0x4e0703bd	// tbl v29.16b, { v29.16b }, v7.16b
+	WORD	$0x4e0602b5	// tbl v21.16b, { v21.16b }, v6.16b
+	WORD	$0xad0007e0	// stp q0, q1, [sp]
+	WORD	$0xad4303e1	// ldp q1, q0, [sp, #0x60]
+	WORD	$0xce027482	// eor3 v2.16b, v4.16b, v2.16b, v29.16b
+	WORD	$0x3dc1301d	// ldr q29, [x0, #0x4c0]
+	WORD	$0x4ea61cc4	// mov v4.16b, v6.16b
+	WORD	$0x3dc1d806	// ldr q6, [x0, #0x760]
+	WORD	$0x4e1b03bd	// tbl v29.16b, { v29.16b }, v27.16b
+	WORD	$0xce157442	// eor3 v2.16b, v2.16b, v21.16b, v29.16b
+	WORD	$0x3dc13815	// ldr q21, [x0, #0x4e0]
+	WORD	$0x3dc1601d	// ldr q29, [x0, #0x580]
+	WORD	$0x4e0302b5	// tbl v21.16b, { v21.16b }, v3.16b
+	WORD	$0x4e1f03bd	// tbl v29.16b, { v29.16b }, v31.16b
+	WORD	$0x3dc013e3	// ldr q3, [sp, #0x40]
+	WORD	$0xce157442	// eor3 v2.16b, v2.16b, v21.16b, v29.16b
+	WORD	$0x3dc16815	// ldr q21, [x0, #0x5a0]
+	WORD	$0x3dc1901d	// ldr q29, [x0, #0x640]
+	WORD	$0xce000c23	// eor3 v3.16b, v1.16b, v0.16b, v3.16b
+	WORD	$0x3dc017e0	// ldr q0, [sp, #0x50]
+	WORD	$0x3dc00fe1	// ldr q1, [sp, #0x30]
+	WORD	$0x4e1e02b5	// tbl v21.16b, { v21.16b }, v30.16b
+	WORD	$0x4e0903bd	// tbl v29.16b, { v29.16b }, v9.16b
+	WORD	$0xce157442	// eor3 v2.16b, v2.16b, v21.16b, v29.16b
+	WORD	$0x3dc19815	// ldr q21, [x0, #0x660]
+	WORD	$0x3dc1c01d	// ldr q29, [x0, #0x700]
+	WORD	$0xce000463	// eor3 v3.16b, v3.16b, v0.16b, v1.16b
+	WORD	$0x3dc00be0	// ldr q0, [sp, #0x20]
+	WORD	$0x3dc23801	// ldr q1, [x0, #0x8e0]
+	WORD	$0x4e0802b5	// tbl v21.16b, { v21.16b }, v8.16b
+	WORD	$0x4e0b03bd	// tbl v29.16b, { v29.16b }, v11.16b
+	WORD	$0xce157442	// eor3 v2.16b, v2.16b, v21.16b, v29.16b
+	WORD	$0x3dc1c815	// ldr q21, [x0, #0x720]
+	WORD	$0x3dc1f01d	// ldr q29, [x0, #0x7c0]
+	WORD	$0xce007063	// eor3 v3.16b, v3.16b, v0.16b, v28.16b
+	WORD	$0x3dc2001c	// ldr q28, [x0, #0x800]
+	WORD	$0x3dc23000	// ldr q0, [x0, #0x8c0]
+	WORD	$0x4e140021	// tbl v1.16b, { v1.16b }, v20.16b
+	WORD	$0xce194c63	// eor3 v3.16b, v3.16b, v25.16b, v19.16b
+	WORD	$0x3dc22819	// ldr q25, [x0, #0x8a0]
+	WORD	$0x3dc20813	// ldr q19, [x0, #0x820]
+	WORD	$0x4e0a02b5	// tbl v21.16b, { v21.16b }, v10.16b
+	WORD	$0x4e0c03bd	// tbl v29.16b, { v29.16b }, v12.16b
+	WORD	$0x4e120000	// tbl v0.16b, { v0.16b }, v18.16b
+	WORD	$0xce157442	// eor3 v2.16b, v2.16b, v21.16b, v29.16b
+	WORD	$0x3dc1f815	// ldr q21, [x0, #0x7e0]
+	WORD	$0x3dc2201d	// ldr q29, [x0, #0x880]
+	WORD	$0x4e1a02b5	// tbl v21.16b, { v21.16b }, v26.16b
+	WORD	$0x4e1203bd	// tbl v29.16b, { v29.16b }, v18.16b
+	WORD	$0xce157442	// eor3 v2.16b, v2.16b, v21.16b, v29.16b
+	WORD	$0x3dc14015	// ldr q21, [x0, #0x500]
+	WORD	$0x3dc1481d	// ldr q29, [x0, #0x520]
+	WORD	$0x3ca368f0	// str q16, [x7, x3]
+	WORD	$0x4e140330	// tbl v16.16b, { v25.16b }, v20.16b
+	WORD	$0x3ce36a79	// ldr q25, [x19, x3]
+	WORD	$0xce106442	// eor3 v2.16b, v2.16b, v16.16b, v25.16b
+	WORD	$0x3dc007f0	// ldr q16, [sp, #0x10]
+	WORD	$0x3ca36a62	// str q2, [x19, x3]
+	WORD	$0x3ce36842	// ldr q2, [x2, x3]
+	WORD	$0x4e110210	// tbl v16.16b, { v16.16b }, v17.16b
+	WORD	$0x4e0701b1	// tbl v17.16b, { v13.16b }, v7.16b
+	WORD	$0x3dc003e7	// ldr q7, [sp]
+	WORD	$0xce104463	// eor3 v3.16b, v3.16b, v16.16b, v17.16b
+	WORD	$0x4e1b02b0	// tbl v16.16b, { v21.16b }, v27.16b
+	WORD	$0x4e0400e4	// tbl v4.16b, { v7.16b }, v4.16b
+	WORD	$0xce044063	// eor3 v3.16b, v3.16b, v4.16b, v16.16b
+	WORD	$0x4e1703a4	// tbl v4.16b, { v29.16b }, v23.16b
+	WORD	$0x4e1f0310	// tbl v16.16b, { v24.16b }, v31.16b
+	WORD	$0xce044063	// eor3 v3.16b, v3.16b, v4.16b, v16.16b
+	WORD	$0x4e1e01c4	// tbl v4.16b, { v14.16b }, v30.16b
+	WORD	$0x4e0901f0	// tbl v16.16b, { v15.16b }, v9.16b
+	WORD	$0xce044063	// eor3 v3.16b, v3.16b, v4.16b, v16.16b
+	WORD	$0x4e0800a4	// tbl v4.16b, { v5.16b }, v8.16b
+	WORD	$0x4e0b02c5	// tbl v5.16b, { v22.16b }, v11.16b
+	WORD	$0xce041463	// eor3 v3.16b, v3.16b, v4.16b, v5.16b
+	WORD	$0x4e0a00c4	// tbl v4.16b, { v6.16b }, v10.16b
+	WORD	$0x4e0c0385	// tbl v5.16b, { v28.16b }, v12.16b
+	WORD	$0xce041463	// eor3 v3.16b, v3.16b, v4.16b, v5.16b
+	WORD	$0x4e1a0264	// tbl v4.16b, { v19.16b }, v26.16b
+	WORD	$0xce040060	// eor3 v0.16b, v3.16b, v4.16b, v0.16b
+	WORD	$0xce010800	// eor3 v0.16b, v0.16b, v1.16b, v2.16b
+	WORD	$0x3ca36840	// str q0, [x2, x3]
+	WORD	$0x54ffe201	// b.ne 0xa0 <.text+0xa0>
+	WORD	$0x6d4b23e9	// ldp d9, d8, [sp, #0xb0]
+	WORD	$0x6d4a2beb	// ldp d11, d10, [sp, #0xa0]
+	WORD	$0x6d4933ed	// ldp d13, d12, [sp, #0x90]
+	WORD	$0x6d483bef	// ldp d15, d14, [sp, #0x80]
+	WORD	$0xf94063f3	// ldr x19, [sp, #0xc0]
+	WORD	$0x910343ff	// add sp, sp, #0xd0
+	WORD	$0xd65f03c0	// ret
+
+// func mulNeon_12x3_mlir_u1l_xor(matrix []byte, in [][]byte, out [][]byte, start int, n int)
+// The frame holds the 240 bytes of stack the kernel reaches below the pointer it is
+// entered with. The glue moves the pointer up 256 bytes before the call, so that
+// all of that stack is inside the frame, and 128 more is there for the register
+// save of the prologue and the alignment.
+TEXT ·mulNeon_12x3_mlir_u1l_xor(SB), $624-88
+	MOVD	matrix_base+0(FP), R0
+	MOVD	in_base+24(FP), R1
+	MOVD	out_base+48(FP), R2
+	MOVD	start+72(FP), R3
+	MOVD	n+80(FP), R4
+	ADD	$256, RSP
+	CALL	·mulNeon_12x3_mlir_u1l_xorKernel(SB)
+	SUB	$256, RSP
+	RET

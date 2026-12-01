@@ -26,18 +26,41 @@ var gf256Avx2CPU = cpuid.CPU.Supports(cpuid.AVX2)
 // they are preferred, so a row whose cbit field is set comes before the generic row of the
 // same shape and serves the calls it is allowed to serve first.
 var gf256Table = []gf256KernelEntry{
-	{name: "mulGFNI_4x4_64_mlir_u1h", inputs: 4, outputs: 4, bytes: 64, kernel: mulGFNI_4x4_64_mlir_u1h},
+	{name: "mulGFNI_4x4_64_mlir_u1h", inputs: 4, outputs: 4, bytes: 64, kernel: mulGFNI_4x4_64_mlir_u1h,
+		tail: mulGFNI_4x4_64_tail_h},
 	{name: "mulGFNI_7x4_64_cbit_u2", inputs: 7, outputs: 4, bytes: 128, cbit: true, kernel: mulGFNI_7x4_64_cbit_u2},
 	{name: "mulGFNI_9x4_64_cbit_u2", inputs: 9, outputs: 4, bytes: 128, cbit: true, kernel: mulGFNI_9x4_64_cbit_u2},
 	{name: "mulGFNI_10x4_64_cbit_u2", inputs: 10, outputs: 4, bytes: 128, cbit: true, kernel: mulGFNI_10x4_64_cbit_u2},
 	{name: "mulGFNI_10x4_64_mlir_u2l", inputs: 10, outputs: 4, bytes: 128, kernel: mulGFNI_10x4_64_mlir_u2l},
-	{name: "mulGFNI_11x4_64_cbit_u2", inputs: 11, outputs: 4, bytes: 128, cbit: true, kernel: mulGFNI_11x4_64_cbit_u2},
-	{name: "mulGFNI_11x4_64_mlir_u2l", inputs: 11, outputs: 4, bytes: 128, kernel: mulGFNI_11x4_64_mlir_u2l},
-	{name: "mulGFNI_12x4_64_cbit145_u2", inputs: 12, outputs: 4, bytes: 128, cbit: true, kernel: mulGFNI_12x4_64_cbit145_u2},
-	{name: "mulGFNI_12x4_64_mlir_u2l", inputs: 12, outputs: 4, bytes: 128, kernel: mulGFNI_12x4_64_mlir_u2l},
+	{name: "mulGFNI_11x4_64_cbit_u2", inputs: 11, outputs: 4, bytes: 128, cbit: true, kernel: mulGFNI_11x4_64_cbit_u2,
+		tail: mulGFNI_11x4_64_cbit_tail},
+	{name: "mulGFNI_11x4_64_mlir_u2l", inputs: 11, outputs: 4, bytes: 128, kernel: mulGFNI_11x4_64_mlir_u2l,
+		tail: mulGFNI_11x4_64_tail_l},
+	{name: "mulGFNI_12x4_64_cbit145_u2", inputs: 12, outputs: 4, bytes: 128, cbit: true, kernel: mulGFNI_12x4_64_cbit145_u2,
+		tail: mulGFNI_12x4_64_cbit145_tail},
+	{name: "mulGFNI_12x4_64_mlir_u2l", inputs: 12, outputs: 4, bytes: 128, kernel: mulGFNI_12x4_64_mlir_u2l,
+		tail: mulGFNI_12x4_64_tail_l},
 	{name: "mulGFNI_12x3_64_mlir_u2l", inputs: 12, outputs: 3, bytes: 128, kernel: mulGFNI_12x3_64_mlir_u2l},
 	{name: "mulGFNI_12x2_64_mlir_u2h", inputs: 12, outputs: 2, bytes: 128, kernel: mulGFNI_12x2_64_mlir_u2h},
 	{name: "mulGFNI_12x1_64_mlir_u2h", inputs: 12, outputs: 1, bytes: 128, kernel: mulGFNI_12x1_64_mlir_u2h},
+	// The sets with two and three parity shards above ten data shards run two kernels of the code
+	// generation and build their matrix per group today, so they pay for twenty inputs. The widest
+	// iteration of the generated kernel of the shape covers them in one call. The kernels of 13x2
+	// and 14x2 are generated and measure 1.19 and 1.14 at the kernel level, but their encode is not
+	// more than a tenth faster on the Xeon, so those shapes have no row.
+	{name: "mulGFNI_11x2_64_mlir_u2h", inputs: 11, outputs: 2, bytes: 128, kernel: mulGFNI_11x2_64_mlir_u2h},
+	{name: "mulGFNI_11x3_64_mlir_u2l", inputs: 11, outputs: 3, bytes: 128, kernel: mulGFNI_11x3_64_mlir_u2l},
+	{name: "mulGFNI_13x3_64_mlir_u2h", inputs: 13, outputs: 3, bytes: 128, kernel: mulGFNI_13x3_64_mlir_u2h},
+	{name: "mulGFNI_11x1_64_mlir_u2h", inputs: 11, outputs: 1, bytes: 128, kernel: mulGFNI_11x1_64_mlir_u2h},
+	// The calls that accumulate into their outputs instead of clearing them: EncodeIdx, which adds
+	// the parity of one data shard at a time, and DecodeIdx, which rebuilds one to three shards of
+	// a server of 12 data shards from the twelve that survived. Both reach the kernels of the code
+	// generation, which take ten inputs at the most, so the twelve of a rebuild run two of them and
+	// each of those XORs into every output, where one kernel of the add form reads an output once.
+	{name: "mulGFNI_1x4_64_mlir_u1h_xor", inputs: 1, outputs: 4, bytes: 64, add: true, kernel: mulGFNI_1x4_64_mlir_u1h_xor},
+	{name: "mulGFNI_12x1_64_mlir_u2h_xor", inputs: 12, outputs: 1, bytes: 128, add: true, kernel: mulGFNI_12x1_64_mlir_u2h_xor},
+	{name: "mulGFNI_12x2_64_mlir_u2h_xor", inputs: 12, outputs: 2, bytes: 128, add: true, kernel: mulGFNI_12x2_64_mlir_u2h_xor},
+	{name: "mulGFNI_12x3_64_mlir_u2l_xor", inputs: 12, outputs: 3, bytes: 128, add: true, kernel: mulGFNI_12x3_64_mlir_u2l_xor},
 }
 
 // gf256Avx2Table is the table of the encoders whose widest instruction set is AVX2. Its kernels
@@ -102,7 +125,10 @@ func (r *reedSolomon) gf256Rows() []gf256KernelEntry {
 }
 
 // gf256Call runs kernel k over n bytes from start. A kernel that is not tied to a matrix takes
-// the coefficients the same way galMulSlicesGFNI does, so any rows of the shape serve it.
+// the coefficients the same way galMulSlicesGFNI does, so any rows of the shape serve it. The
+// kernel reads the blocks of its own iteration count out of n and leaves the rest of the range to
+// the masked kernel of the row, which is handed the bytes that are left below the last whole
+// iteration. The matrix is built once for both.
 func (r *reedSolomon) gf256Call(k *gf256KernelEntry, matrixRows, inputs, outputs [][]byte, start, n int) {
 	var matrix []uint64
 	if !k.cbit {
@@ -110,6 +136,11 @@ func (r *reedSolomon) gf256Call(k *gf256KernelEntry, matrixRows, inputs, outputs
 		matrix = genGFNIMatrix(matrixRows, len(inputs), 0, len(outputs), tmp[:])
 	}
 	k.kernel(matrix, inputs, outputs, start, n)
+	if k.tail != nil {
+		if whole := n & (maxInt - (k.bytes - 1)); whole != n {
+			k.tail(matrix, inputs, outputs, start+whole, n-whole)
+		}
+	}
 }
 
 // gf256Rows4 returns the four rows as the parity rows of a matrix.

@@ -19,6 +19,10 @@ var cbitKernelCalls = []call{
 	cbitCall("cbit_u1", 64, mulGFNI_12x4_64_cbit_u1),
 	cbitCall("cbit_u2", 128, mulGFNI_12x4_64_cbit_u2),
 	cbitCall("cbit145_u2", 128, mulGFNI_12x4_64_cbit145_u2),
+	// The masked kernel of the row of 12x4, which takes the bytes below the last whole
+	// iteration of the kernels above. Its iteration is one data vector, so it is checked
+	// over the whole range like a kernel of U=1.
+	cbitCall("cbit145_tail", 1, mulGFNI_12x4_64_cbit145_tail),
 }
 
 // cbitShapeCalls are the AVX-512 GFNI kernels of the coefficient-bit family of the other shapes,
@@ -30,7 +34,9 @@ var cbitShapeCalls = map[int][]call{
 	8:  {cbitCall("cbit_u2", 128, mulGFNI_8x4_64_cbit_u2)},
 	9:  {cbitCall("cbit_u2", 128, mulGFNI_9x4_64_cbit_u2)},
 	10: {cbitCall("cbit_u2", 128, mulGFNI_10x4_64_cbit_u2)},
-	11: {cbitCall("cbit_u2", 128, mulGFNI_11x4_64_cbit_u2)},
+	// The tail of 11x4 is the masked kernel of the row beside the kernel of the table.
+	11: {cbitCall("cbit_u2", 128, mulGFNI_11x4_64_cbit_u2),
+		cbitCall("cbit_tail", 1, mulGFNI_11x4_64_cbit_tail)},
 }
 
 // cbitShapeCoef returns the coefficient table of the generated file for the shape of inputs data
