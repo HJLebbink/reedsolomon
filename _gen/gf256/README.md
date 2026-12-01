@@ -89,6 +89,27 @@ The kernel does one multiply per input and output and XORs each product into the
 output. For 12 inputs and 4 outputs that is 48 multiplies per data vector. The kernel shares nothing
 between them.
 
+`vgf2p8affineqb` knows no reduction polynomial. The matrix carries it. The package uses the
+polynomial x^8 + x^4 + x^3 + x^2 + 1, written 0x11D. A multiply by 2 shifts a byte left by one bit.
+When bit 7 drops out, the multiply XORs 0x1D into the byte, which flips bits 0, 2, 3 and 4. These
+four bits are the taps of the polynomial.
+
+A multiply by a fixed coefficient c is linear in the bits of a byte. An 8x8 bit matrix can
+therefore do it. The product of c and 2^b gives the output bits that input bit b flips.
+`gf2p811dMulMatrices` in `galois.go` holds the 256 matrices, and `gfAffine` in `xtask/cbit.go`
+builds the same ones. The matrix of 2 is `0x8001828488102040`. Counted from the high byte, byte k
+lists the input bits of output bit k:
+
+    matrix byte:   80   01   82   84   88   10   20   40
+    output bit:     0    1    2    3    4    5    6    7
+    input bits:     7    0   1,7  2,7  3,7   4    5    6
+
+Input bit 7 reaches output bits 0, 2, 3 and 4, which are the taps. The other entries are the shift
+by one bit.
+
+GFNI also has `vgf2p8mulb`, which multiplies two bytes directly. Its polynomial is fixed to the AES
+polynomial 0x11B, so the kernels do not use it.
+
 ### Coefficient-bit kernels
 
 A coefficient-bit kernel knows one matrix. The tool reads the bits of the coefficients and writes
@@ -127,9 +148,9 @@ The generator removes the work that the outputs repeat:
   same. The multiply under such a step is then one instruction for all of them.
 
 For the 12+4 matrix with beta 2, this leaves 66 XORs and 20 multiplies per data vector. The table
-kernel of the same shape needs 48 multiplies. LLVM folds chains of XORs into three-input XORs, which
-are `vpternlogq` on AVX-512 and `eor3` on NEON. The NEON kernels for the cores without SHA3 keep
-two-input XORs.
+kernel of the same shape needs 48 multiplies. LLVM folds chains of binary XORs, which combine two
+values, into ternary XORs, which combine three. A ternary XOR is `vpternlogq` on AVX-512 and `eor3`
+on NEON. The NEON kernels for the cores without SHA3 keep binary XORs.
 
 ### Is the network minimal?
 
@@ -146,7 +167,7 @@ No. The tool gives no proof of a lower bound, and the greedy builder does not re
   tool can promise the fewest XORs for every matrix.
 
 A smaller network is also not always faster code. Register pressure, scheduling and the folding into
-three-input XORs decide the time. `xtask bench` and `xtask search` stay the final judge, not the
+ternary XORs decide the time. `xtask bench` and `xtask search` stay the final judge, not the
 counts.
 
 ## The XOR network of a shape
@@ -165,7 +186,7 @@ and one line per signal:
 
     shape 12x4                  the counts of inputs and outputs of the network
     beta 145 145 145 145        the field element that folds the levels of each output
-    g0 = xor in0 in2            an XOR gate of two or three operands
+    g0 = xor in0 in2            a binary or a ternary XOR
     g1 = xor g0 in8 in11
     h0_7 = g1                   the Horner value of output 0 and level 7
     m0_7 = mul h0_7             that value multiplied by the beta of output 0
@@ -174,7 +195,7 @@ and one line per signal:
     out0 = h0_0                 the signal of an output of the shape
 
 - An operand is `zero`, or `in<j>` for input register j, or a name that a line above defined.
-- A gate names two or three operands, because the target XORs three registers in one instruction. A
+- A gate is a binary or a ternary XOR, because some targets do a ternary XOR in one instruction. A
   line of one name copies a signal another line already wrote, which is how two outputs say that one
   gate or one multiply serves them both.
 - `m<i>_<k>` is the multiply by the beta of output i of the Horner value `h<i>_<k>`, so the constant
@@ -277,7 +298,7 @@ time, so that the saving of each kind is visible. For 12x4 with beta 2, the rows
 every row builds its own sums, 78 when identical rows are built once, and 43 with Paar's pair
 elimination. With the Horner XORs, the whole network takes 176, 101 and 66 XORs. The full level
 draws the committed network of the shape when `nets` holds one, so `-beta 145` shows the network
-with its gates of three operands. The command writes into the current directory unless `-dir` names
+with its ternary XORs. The command writes into the current directory unless `-dir` names
 another one. Render a document with Graphviz:
 
     go run ./gf256/xtask graph -dir /tmp/graphs

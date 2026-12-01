@@ -16,8 +16,9 @@ They also add a new method: the coefficient-bit kernel.
 - A coefficient-bit kernel has one fixed matrix built into its code.
 - GFNI is a set of Intel instructions that multiply bytes in GF(2^8), the byte arithmetic of
   Reed-Solomon codes.
-- NEON and SVE are vector instruction sets of Arm cores. SHA3 is an Arm extension that adds `eor3`,
-  an XOR of three registers.
+- NEON and SVE are vector instruction sets of Arm cores. SHA3 is an Arm extension that adds `eor3`.
+- A binary XOR combines two values: `a XOR b`. A ternary XOR combines three: `a XOR b XOR c`.
+  `vpternlogq` on AVX-512 and `eor3` on Arm cores with SHA3 do a ternary XOR in one instruction.
 - MLIR is an intermediate language of the LLVM compiler project.
 
 ## What is the same
@@ -66,9 +67,10 @@ shapes than the avo kernels. Each shape they cover gets the variant that measure
 - **Coefficient loads.** An avo kernel loads as many coefficients into registers as fit before the
   loop. It loads the rest inside the loop. An MLIR kernel loads all of them before the loop or all
   of them inside it, chosen per shape.
-- **Three-input XOR.** Some avo kernels on amd64 use `vpternlogd`. The avo kernels on arm64 use
+- **Ternary XOR.** Some avo kernels on amd64 use `vpternlogd`. The avo kernels on arm64 use
   none. In the MLIR kernels, LLVM forms `vpternlogq` on AVX-512. On Arm cores with SHA3, it forms
-  `eor3`.
+  `eor3`. AVX2 and Arm cores without SHA3 have no such instruction. Their MLIR kernels keep
+  binary XORs.
 - **Last bytes of a call.** The avo kernels leave the bytes after the last whole loop pass to the
   Go byte loop. On AVX-512 GFNI, the MLIR shapes 4x4, 11x4 and 12x4 have a masked kernel that
   writes those bytes. The other MLIR kernels leave them to the Go byte loop.
@@ -90,7 +92,8 @@ shapes than the avo kernels. Each shape they cover gets the variant that measure
   - AVX-512 without GFNI: the avo set runs its AVX2 table kernels. The MLIR set has a
     coefficient-bit kernel for 12x4.
   - AVX2 only: the avo set runs its AVX2 table kernels. The MLIR set has a coefficient-bit kernel
-    for 12x4.
+    for 12x4, with beta 2. It has no AVX2 table kernels, because the nibble lookup of a table
+    kernel runs on one execution port of these CPUs.
   - GFNI on 256-bit registers only: the avo set runs its 256-bit GFNI table kernels. The MLIR set
     has kernels for 4x4, 10x4 and 12x4.
   - Arm cores without SHA3: the avo set runs the same NEON kernels as on other cores. The MLIR set
@@ -105,7 +108,7 @@ set has no kernel of this kind.
 The generator builds such a kernel in four steps:
 
 1. It writes each coefficient as 8 bits, in a basis made of the powers of one fixed byte value,
-   called beta.
+   called beta. The subsection [What beta does](#what-beta-does) explains this.
 2. For each output and each bit k, the kernel XORs together the inputs whose coefficient has bit k
    set. That gives 8 sums per output, y[0] to y[7].
 3. Horner's rule, the usual way to evaluate a polynomial, joins the 8 sums with 7 multiplies by
@@ -118,8 +121,37 @@ The generator builds such a kernel in four steps:
 out = y[0]  XOR  beta * (y[1]  XOR  beta * (y[2]  XOR  ...  XOR  beta * y[7]))
 ```
 
-A multiply by beta 2 doubles each byte. A CPU without GFNI doubles with a few plain integer
-instructions. A CPU with GFNI multiplies by any beta with one `vgf2p8affineqb`.
+### What beta does
+
+Beta is the byte value that each Horner step multiplies by. It decides two things: which inputs go
+into each sum, and what each multiply costs.
+
+**Beta decides the sums.** The eight powers 1, beta, beta^2 up to beta^7 form the basis. Any byte c
+is the XOR of some of these powers. Eight bits, `a_0` to `a_7`, say which powers take part:
+
+```
+c = a_0 * 1  XOR  a_1 * beta  XOR  a_2 * beta^2  XOR  ...  XOR  a_7 * beta^7
+```
+
+With beta 2, the eight powers are 1, 2, 4 up to 128. The bits are then the plain binary digits of c.
+For example, 3 is 1 XOR 2. A multiply of x by 3 is therefore `x XOR 2 * x`. A different beta gives
+each coefficient different bits. The bits decide which inputs go into each sum y[k]. The sums then
+decide how many XORs the outputs can share.
+
+Not every byte can be beta. Its eight powers must be independent: no XOR of one or more of them
+gives zero. Each coefficient then has exactly one set of bits. 240 of the 256 bytes pass this test.
+
+**Beta decides the cost of a multiply.** A multiply by beta 2 doubles each byte. A CPU without GFNI
+doubles with three or four plain instructions. They add each byte to itself and XOR 0x1D into the
+bytes whose top bit was set. A CPU with GFNI multiplies by any beta with one `vgf2p8affineqb`. A CPU
+without GFNI can therefore run only kernels of beta 2.
+
+**The generator picks beta per shape.** A study scored each beta by the operations of the network
+that the greedy builder (steps 2 to 4 above) makes for it. `cbitShapes` in `xtask/cbit.go` lists
+the betas with the best score. The score is no proof that a beta is best. A smaller network for
+another beta could beat it. Some shapes give each output a beta of its own. 12x4 has two kernels:
+one of beta 2 for every target, and one of beta 145 for AVX-512 GFNI. On AVX-512 GFNI, the
+dispatch runs the beta-145 kernel, because it measured fastest.
 
 The counts below are per data vector of a 12x4 kernel:
 
@@ -129,9 +161,39 @@ The counts below are per data vector of a 12x4 kernel:
 | Coefficient-bit, beta 2   | 20         | 66        | no           | all six targets           |
 | Coefficient-bit, beta 145 | 20         | 39        | no           | AVX-512 GFNI              |
 
-In the beta-145 kernel, 25 of the 39 XOR gates take three operands. The greedy builder needs 63 XOR
-gates for the same outputs. `xtask search net` found the network of 39 gates. `nets/12x4-145.txt`
-holds it.
+The rows of beta 2 count binary XORs. The beta-145 network comes from the search below, and 25 of
+its 39 XORs are ternary.
+
+### How the search finds smaller networks
+
+The greedy builder makes the network of every shape. `xtask search net` looks for a network with
+fewer gates. It writes what it finds to `nets/`, which holds one file so far: `nets/12x4-145.txt`.
+
+The search differs from the greedy builder in three ways:
+
+- **One problem for all values.** The greedy builder first builds the 8 sums of each output, and
+  Horner's rule then joins them. The search writes every Horner value of every output as one XOR of
+  inputs and multiply results. One gate can then serve values of different levels and outputs.
+- **Ternary XORs.** One instruction does a ternary XOR. The search therefore adds binary and ternary
+  XORs. The greedy builder adds binary XORs only.
+- **Many tries.** The search runs its own greedy method 200 times. After the first run, it now and
+  then takes a gate that is not the best, so the runs differ. After each run, it removes 1 to 4
+  gates at random and builds the network again, 24 times. It keeps the network with the fewest
+  gates.
+
+A seed fixes every random choice, so the same seed writes the same file on every machine. The
+search writes a file only when its network has fewer gates than the greedy one. `xtask lower`
+checks the network against the encode matrix before it builds a kernel from it.
+
+The search saves instructions, not XOR work. A ternary XOR does the work of two binary XORs. Counted
+that way, the 39 gates hold 64 binary XORs, and the greedy network of beta 145 holds 63. Each
+ternary XOR is still one instruction.
+[Measured speed](#measured-speed) gives the effect on a Xeon.
+
+The search is a heuristic too. It proves no lower bound, and no network of the package is proven
+minimal.
+
+### When the package runs it
 
 The package runs a coefficient-bit kernel only when two conditions hold:
 
@@ -143,7 +205,7 @@ Every other call of the shape takes the table kernel.
 ## Measured speed
 
 On a Xeon, the MLIR kernels encode 12x4 1.6 times as fast as the avo kernels. On a Cortex-X925 they
-are 2.4 times as fast. The commit messages that added each kernel set record these numbers. Compare
+are 2.4 times as fast. Each row comes from the measurement made when its kernels were added. Compare
 the two numbers within a row: each row comes from its own measurement. Shards are 87,382 bytes
 where the row says so.
 
@@ -151,13 +213,14 @@ where the row says so.
 | ----------------- | -------------- | ---------- | ----------- | ------- |
 | Xeon w5-2455X     | 12x4, 87,382 B | 63,651     | 101,158     | 1.59    |
 | Xeon, AVX-512 off | 12x4           | 46,759     | 51,354      | 1.10    |
+| Xeon, AVX2 only   | 12x4           | 21,379     | 34,478      | 1.61    |
 | Cortex-X925       | 12x4, 87,382 B | 12,112     | 29,347      | 2.42    |
 | Cortex-X925       | 2x2            | 11,870     | 70,980      | 5.98    |
 
 Two measurements compare MLIR kernels with each other:
 
-- On the Xeon, the beta-145 coefficient-bit kernel encodes 12x4 at 113,445 MB/s. The beta-2 kernel
-  reaches 96,434 MB/s.
+- On the Xeon, the searched network takes the beta-145 kernel from 96,434 to 113,445 MB/s for 12x4.
+  Before, that kernel used the network of the greedy builder.
 - With GFNI off, the AVX-512 coefficient-bit kernel encodes 12x4 at 43,229 MB/s. The AVX2
   coefficient-bit kernel reaches 33,822 MB/s.
 
