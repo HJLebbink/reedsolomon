@@ -499,6 +499,46 @@ func cbitCoords(beta byte) [256]byte {
 // or above it number the inputs of the shape and then the operations of the network.
 const zeroSignal = -1
 
+// cbitLevel tells how much work the builder shares between rows and outputs. The graph command
+// draws one network at each level, so that a reader sees what each kind of sharing saves.
+//
+//   - cbitNone shares nothing. Every row and every Horner step is built again for the output that
+//     asks for it, even when another output asks for the same work.
+//   - cbitNaive builds identical rows once, as plain chains of XORs, and shares the Horner steps
+//     of a common prefix. It leaves out Paar's pair elimination.
+//   - cbitFull is the greedy network of the generator: the shared rows and Horner steps, and
+//     Paar's pair elimination on top. Most of the saved XORs come from the pair elimination.
+type cbitLevel int
+
+const (
+	cbitNone cbitLevel = iota
+	cbitNaive
+	cbitFull
+)
+
+// String returns the name that the user types after -reuse.
+func (l cbitLevel) String() string {
+	switch l {
+	case cbitNone:
+		return "none"
+	case cbitNaive:
+		return "naive"
+	case cbitFull:
+		return "full"
+	}
+	return fmt.Sprintf("level%d", int(l))
+}
+
+// parseCbitLevel returns the level with that name, and whether such a level exists.
+func parseCbitLevel(name string) (cbitLevel, bool) {
+	for _, l := range []cbitLevel{cbitNone, cbitNaive, cbitFull} {
+		if l.String() == name {
+			return l, true
+		}
+	}
+	return cbitFull, false
+}
+
 // cbitOp is one operation of the network: the XOR of two or three signals, or the affine transform
 // of one signal by the bit matrix of the beta of an output. Three operands is the widest an
 // instruction of the target is, so a network of a committed file never holds a wider gate.
@@ -542,6 +582,10 @@ type cbitNet struct {
 	ops  []cbitOp
 	seen map[cbitKey]int
 
+	// fresh makes every use of an operation build a new one. Only the none level sets it, and the
+	// zero value shares, which is what every other builder of the package needs.
+	fresh bool
+
 	// y[i][k] is the signal of the XOR sum of the inputs whose coefficient in output i has
 	// coordinate bit k set, and id[i][k] numbers the distinct set of input registers of that sum,
 	// at -1 for the set that holds none.
@@ -579,6 +623,13 @@ type cbitNet struct {
 // itself is zero, so neither asks for an instruction; a multiply of nothing is zero, and a multiply
 // keeps the operand it multiplies in both slots of its key.
 func (n *cbitNet) cbitOf(a, b int, mul bool, cst byte) int {
+	return n.cbitShare(a, b, mul, cst, true)
+}
+
+// cbitShare is cbitOf with the sharing made explicit. The network reuses an operation it already
+// holds only when share is true and the network itself shares. The naive level builds the chains
+// of its rows with share false, so that every row keeps a chain of its own.
+func (n *cbitNet) cbitShare(a, b int, mul bool, cst byte, share bool) int {
 	if mul {
 		if a == zeroSignal {
 			return zeroSignal
@@ -598,13 +649,18 @@ func (n *cbitNet) cbitOf(a, b int, mul bool, cst byte) int {
 			a, b = b, a
 		}
 	}
+	share = share && !n.fresh
 	key := cbitKey{a: a, b: b, mul: mul, cst: cst}
-	if s, ok := n.seen[key]; ok {
-		return s
+	if share {
+		if s, ok := n.seen[key]; ok {
+			return s
+		}
 	}
 	n.ops = append(n.ops, cbitOp{src: [3]int{a, b, 0}, mul: mul, cst: cst})
 	s := n.inputs + len(n.ops) - 1
-	n.seen[key] = s
+	if share {
+		n.seen[key] = s
+	}
 	return s
 }
 
@@ -661,14 +717,22 @@ func (n *cbitNet) xorOf(a, b int) int { return n.cbitOf(a, b, false, 0) }
 func (n *cbitNet) mulOf(a int, c byte) int { return n.cbitOf(a, 0, true, c) }
 
 // buildCbitNet returns the network of the shape with the parity rows coef, whose row i, column j is
-// the coefficient of input j of output i, folded with the beta of every output.
+// the coefficient of input j of output i, folded with the beta of every output. It shares all the
+// work the builder knows how to share.
 func buildCbitNet(coef [][]byte, beta []byte) *cbitNet {
+	return buildCbitNetLevel(coef, beta, cbitFull)
+}
+
+// buildCbitNetLevel returns the network of the shape at one sharing level. The three levels
+// compute the same matrix and differ only in the number of operations.
+func buildCbitNetLevel(coef [][]byte, beta []byte, level cbitLevel) *cbitNet {
 	n := &cbitNet{
 		inputs:  len(coef[0]),
 		outputs: len(coef),
 		coef:    coef,
 		beta:    beta,
 		seen:    map[cbitKey]int{},
+		fresh:   level == cbitNone,
 	}
 	n.y = make([][]int, n.outputs)
 	n.id = make([][]int, n.outputs)
@@ -681,8 +745,8 @@ func buildCbitNet(coef [][]byte, beta []byte) *cbitNet {
 	}
 
 	// The rows of every output: the inputs whose coefficient holds the coordinate bit of the level,
-	// in the basis of the beta of the output, with the sets that several rows have in common kept
-	// once. An output takes the beta that gives its rows the fewest ones.
+	// in the basis of the beta of the output. Above the none level, the sets that several rows have
+	// in common are kept once. An output takes the beta that gives its rows the fewest ones.
 	ids := map[string]int{}
 	var sets [][]int
 	for i := range n.outputs {
@@ -701,9 +765,11 @@ func buildCbitNet(coef [][]byte, beta []byte) *cbitNet {
 			}
 			key := intsKey(set)
 			id, ok := ids[key]
-			if !ok {
+			if !ok || level == cbitNone {
 				id = len(sets)
-				ids[key] = id
+				if level != cbitNone {
+					ids[key] = id
+				}
 				sets = append(sets, set)
 			}
 			n.id[i][k] = id
@@ -711,16 +777,19 @@ func buildCbitNet(coef [][]byte, beta []byte) *cbitNet {
 	}
 	n.distinct = len(sets)
 
-	// The sums of the distinct rows: first the pairs that several of them hold turn into signals
-	// of their own, then the chains that finish what each row still holds.
+	// The sums of the distinct rows. At the full level, the pairs that several of them hold first
+	// turn into signals of their own. Then the chains finish what each row still holds.
 	rows := make([][]int, len(sets))
 	for i, set := range sets {
 		rows[i] = append([]int{}, set...)
 	}
-	held := n.paar(rows)
+	held := rows
+	if level == cbitFull {
+		held = n.paar(rows)
+	}
 	tops := make([]int, len(held))
 	for i := range held {
-		tops[i] = n.tree(held[i])
+		tops[i] = n.tree(held[i], level == cbitFull)
 	}
 	for i := range n.outputs {
 		for k := range 8 {
@@ -833,17 +902,18 @@ func (n *cbitNet) paar(rows [][]int) [][]int {
 }
 
 // tree sums the signals one row holds left to right with two-input XORs and returns the signal of
-// the row: zero for the row that holds nothing, and the signal itself for the row of one.
-func (n *cbitNet) tree(r []int) int {
+// the row: zero for the row that holds nothing, and the signal itself for the row of one. With
+// share false the chain is built again, and no chain of another row supplies a part of it.
+func (n *cbitNet) tree(r []int, share bool) int {
 	switch len(r) {
 	case 0:
 		return zeroSignal
 	case 1:
 		return r[0]
 	}
-	cur := n.xorOf(r[0], r[1])
+	cur := n.cbitShare(r[0], r[1], false, 0, share)
 	for _, s := range r[2:] {
-		cur = n.xorOf(cur, s)
+		cur = n.cbitShare(cur, s, false, 0, share)
 	}
 	return cur
 }

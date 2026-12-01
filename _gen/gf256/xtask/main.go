@@ -64,6 +64,7 @@ var commands = []command{
 	&testCmd{},
 	&benchCmd{},
 	&searchCmd{},
+	&graphCmd{},
 }
 
 // part is one part of a command: what the user types after the name of the command, with the flags

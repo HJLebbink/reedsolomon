@@ -23,6 +23,21 @@ changes or regenerates the kernels needs the LLVM tools.
 | `nets/`              | the XOR network a shape keeps instead of building greedily          |
 | `tuned.json`         | the fastest variant per shape that `xtask search` measured          |
 
+## What a kernel computes
+
+A kernel takes I input slices, O output slices, a start offset and a length. For each output i it
+computes
+
+    out[i] = c[0][i] * in[0]  XOR  c[1][i] * in[1]  XOR  ...  XOR  c[I-1][i] * in[I-1]
+
+Here `c[j][i]` is the coefficient of input j in output i, and `*` is the GF(2^8) multiply of the
+bytes at one position. A table kernel reads the coefficients from an array that the caller builds. A
+coefficient-bit kernel has one matrix built into its code and reads no array.
+
+A kernel keeps the outputs of one block in vector registers, joins the products into them with XOR,
+and stores the block once. It writes whole iterations only. The call leaves the remaining bytes to
+the masked kernel of the row where the row has one, and to the byte loop of the package otherwise.
+
 ## Kernel families
 
 | Family          | Names                                                             | Coefficients                                        |
@@ -41,18 +56,74 @@ The parts of a name:
 - The name of a kernel that XORs its result into its outputs ends in `_xor` beside the knobs. One
   without it overwrites them.
 
-A table kernel multiplies each input by each coefficient. On AVX-512 that is one `vgf2p8affineqb`
-per input and output. On NEON it is two `tbl` lookups, one for the low and one for the high 4 bits
-of each byte.
+### Table kernels
 
-A coefficient-bit kernel writes each output as the sum over k of 2^k times y(k). Here y(k) is the
-XOR of the inputs whose coefficient has bit k set. The tool shares XORs between the rows with a
-greedy XOR network, and it sums the terms with Horner's rule. For the 12+4 matrix this takes 66 XORs
-and 20 multiplies by 2 per vector. A multiply by 2 is one GFNI instruction where the CPU has GFNI.
-Where it has none, the target writes it plainly: a vector added to itself, with the reduction
-polynomial 0x1d XORed into the bytes whose top bit was set. On AVX-512 that is a `vpaddb`, a
-`vpmovb2m` of the sign bits into a mask register and a masked `vpxorq`. On AVX2 and NEON it is a
-shift, a mask and an XOR.
+A table kernel reads the matrix of the call, so one kernel serves any matrix. Each coefficient comes
+in the form that the target multiplies with:
+
+- GFNI: one 64-bit word holds the 8x8 bit matrix of the coefficient. `vgf2p8affineqb` applies that
+  matrix to every byte of a vector, and the result is the multiply by the coefficient.
+- NEON: 64 bytes hold two 16-byte tables, one for the low and one for the high 4 bits of a byte. Two
+  `tbl` lookups and an XOR give the product, because the multiply splits over the two halves of the
+  byte.
+
+The kernel does one multiply per input and output and XORs each product into the accumulator of its
+output. For 12 inputs and 4 outputs that is 48 multiplies per data vector. The kernel shares nothing
+between them.
+
+### Coefficient-bit kernels
+
+A coefficient-bit kernel knows one matrix. The tool reads the bits of the coefficients and writes
+the work into the code, so the kernel reads no coefficient while it runs.
+
+Every output folds the bits with a field element of its own, called beta. The coordinates of a
+coefficient c in the basis 1, beta, beta^2, ..., beta^7 are eight bits a*k with
+c = a_0 + a_1 * beta + ... + a*7 * beta^7. One output is then
+
+    out = y[0]  XOR  beta * y[1]  XOR  beta^2 * y[2]  XOR  ...  XOR  beta^7 * y[7]
+
+where y[k] is the XOR of the inputs whose coefficient has bit k set. Horner's rule folds the eight
+sums into steps that only multiply by beta:
+
+    h[7] = y[7]
+    h[k] = y[k]  XOR  beta * h[k+1]     for k = 6 down to 0
+    out  = h[0]
+
+Where beta is 2, the multiply is a doubling of every byte. Where the CPU has GFNI, a multiply by any
+beta is one affine transform. A CPU without GFNI runs only the kernels of beta 2, and its target
+writes the doubling plainly: a vector added to itself, with the reduction polynomial 0x1d XORed
+into the bytes whose top bit was set. On AVX-512 that is a `vpaddb`, a `vpmovb2m` of the sign bits
+into a mask register and a masked `vpxorq`. On AVX2 and NEON it is a shift, a mask and an XOR.
+
+The generator removes the work that the outputs repeat:
+
+- Rows that ask for the same set of inputs build that XOR sum once.
+- Paar's greedy pair elimination finds a pair of signals that at least two rows hold, makes its XOR
+  a signal of its own, and lets every row that holds the pair use it.
+- Two outputs share a Horner step when their beta and their rows from that level upward are the
+  same. The multiply under such a step is then one instruction for all of them.
+
+For the 12+4 matrix with beta 2, this leaves 66 XORs and 20 multiplies per data vector. The table
+kernel of the same shape needs 48 multiplies. LLVM folds chains of XORs into three-input XORs, which
+are `vpternlogq` on AVX-512 and `eor3` on NEON.
+
+### Is the network minimal?
+
+No. The tool gives no proof of a lower bound, and the greedy builder does not reach one.
+
+- An exhaustive search over every set of rows on 4 inputs finds 6256 of 32767 sets for which the
+  greedy builder needs more XORs than the least possible number. `TestCbitGreedyAgainstExhaustive`
+  repeats that search. For the rows bc, abc, bd, abd and acd the least number is 5, with bc = b^c,
+  abc = a^bc, bd = b^d, abd = a^bd and acd = abc^bd. The greedy builder uses 7, because it never
+  XORs two whole rows.
+- The same gap shows at full size. For 12x4 with beta 145, the greedy builder needs 63 XOR gates. The
+  network that `xtask search net` found takes 39, and `nets/12x4-145.txt` holds it.
+- The general problem is to find the shortest linear program over GF(2). It is NP-hard, so no fast
+  tool can promise the fewest XORs for every matrix.
+
+A smaller network is also not always faster code. Register pressure, scheduling and the folding into
+three-input XORs decide the time. `xtask bench` and `xtask search` stay the final judge, not the
+counts.
 
 ## The XOR network of a shape
 
@@ -157,6 +228,18 @@ of a command.
 | `test`   | runs gofmt, go vet for amd64 and arm64, go test with and without assembly, `lower -check` |
 | `bench`  | times this tree against a base tree in alternating runs, optionally pinned to one core    |
 | `search` | finds the fastest variant per shape (`gen`, `net`, `pick`, `clean`) and records it        |
+| `graph`  | draws the network of a shape as Graphviz documents at three sharing levels                |
+
+`xtask graph` draws the coefficient-bit network three times and takes away one kind of sharing at a
+time, so that the saving of each kind is visible. For 12x4 with beta 2, the rows take 148 XORs when
+every row builds its own sums, 78 when identical rows are built once, and 43 with Paar's pair
+elimination. With the Horner XORs, the whole network takes 176, 101 and 66 XORs. The full level
+draws the committed network of the shape when `nets` holds one, so `-beta 145` shows the network
+with its gates of three operands. The command writes into the current directory unless `-dir` names
+another one. Render a document with Graphviz:
+
+    go run ./gf256/xtask graph -dir /tmp/graphs
+    dot -Tsvg /tmp/graphs/cbit-12x4-2-full.dot -o cbit-12x4-2-full.svg
 
 ## Adding a shape
 

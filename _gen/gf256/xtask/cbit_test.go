@@ -424,7 +424,7 @@ func TestCbitPaarOnAllRows(t *testing.T) {
 	}
 	held := n.paar(rows)
 	for i := range held {
-		n.tree(held[i])
+		n.tree(held[i], true)
 	}
 	all := len(n.ops)
 	distinctNet := cbitNetTwo(cbitWidest)
@@ -457,46 +457,96 @@ func TestCbitNetwork(t *testing.T) {
 			n := buildCbitNet(coef, beta)
 			t.Logf("counts: ones=%d distinct=%d xors=%d muls=%d horners=%d",
 				n.ones, n.distinct, n.xors, n.muls, n.horners)
-			for round := range 2000 {
-				in := make([]uint64, s.inputs)
-				for j := range in {
-					in[j] = r.Uint64()
-				}
-				if round%3 == 0 {
-					// A few words of few bits, so that a dropped or doubled term of one level shows.
-					for j := range in {
-						in[j] &= 0x1010101010101010 >> (round % 8)
-					}
-				}
-				val := n.evalWord(in)
+			checkCbitNetWords(t, r, n, coef, beta, s.inputs)
+		})
+	}
+}
 
-				// The XOR sums of the rows, which every output of the level reads.
-				for i := range cbitOutputs {
-					for k := range 8 {
-						want := cbitSetWord(in, cbitRowSet(coef, beta, i, k, s.inputs))
-						got := n.valueAt(val, n.y[i][k])
-						if got != want {
-							t.Fatalf("round %d: y[%d][%d]: got %#016x, want %#016x, inputs %#016x",
-								round, i, k, got, want, in)
-						}
-					}
-				}
+// checkCbitNetWords runs the network on random words and compares every row sum and every output
+// with the naive sums. It also folds the eight rows of an output again with the beta of that
+// output, without the operations of the network, to check the rule itself.
+func checkCbitNetWords(t *testing.T, r *rand.Rand, n *cbitNet, coef [][]byte, beta []byte, inputs int) {
+	t.Helper()
+	for round := range 2000 {
+		in := make([]uint64, inputs)
+		for j := range in {
+			in[j] = r.Uint64()
+		}
+		if round%3 == 0 {
+			// A few words of few bits, so that a dropped or doubled term of one level shows.
+			for j := range in {
+				in[j] &= 0x1010101010101010 >> (round % 8)
+			}
+		}
+		val := n.evalWord(in)
 
-				// The rule itself, run over those sums without the operations of the network.
-				for i := range cbitOutputs {
-					var h uint64
-					for k := 7; k >= 0; k-- {
-						h = gfMulWord(beta[i], h) ^ n.valueAt(val, n.y[i][k])
-					}
-					want := n.naiveWord(in, i)
-					if h != want {
-						t.Fatalf("round %d: Horner of output %d: got %#016x, want %#016x, inputs %#016x",
-							round, i, h, want, in)
-					}
-					if got := n.valueAt(val, n.out[i]); got != want {
-						t.Fatalf("round %d, output %d: got %#016x, want %#016x, inputs %#016x",
-							round, i, got, want, in)
-					}
+		// The XOR sums of the rows, which every output of the level reads.
+		for i := range cbitOutputs {
+			for k := range 8 {
+				want := cbitSetWord(in, cbitRowSet(coef, beta, i, k, inputs))
+				got := n.valueAt(val, n.y[i][k])
+				if got != want {
+					t.Fatalf("round %d: y[%d][%d]: got %#016x, want %#016x, inputs %#016x",
+						round, i, k, got, want, in)
+				}
+			}
+		}
+
+		// The rule itself, run over those sums without the operations of the network.
+		for i := range cbitOutputs {
+			var h uint64
+			for k := 7; k >= 0; k-- {
+				h = gfMulWord(beta[i], h) ^ n.valueAt(val, n.y[i][k])
+			}
+			want := n.naiveWord(in, i)
+			if h != want {
+				t.Fatalf("round %d: Horner of output %d: got %#016x, want %#016x, inputs %#016x",
+					round, i, h, want, in)
+			}
+			if got := n.valueAt(val, n.out[i]); got != want {
+				t.Fatalf("round %d, output %d: got %#016x, want %#016x, inputs %#016x",
+					round, i, got, want, in)
+			}
+		}
+	}
+}
+
+// TestCbitLevels builds each shape at every sharing level. Every level has to compute the matrix,
+// and no level may need more XORs than the level below it. The counts of the 12x4 network with beta
+// 2 are the numbers that the README and the graph command quote: 148, 78 and 43 XORs for the rows,
+// and 176, 101 and 66 for the whole network.
+func TestCbitLevels(t *testing.T) {
+	r := rand.New(rand.NewPCG(0x5eed, 2))
+	two := [cbitOutputs]byte{2, 2, 2, 2}
+	for _, s := range []cbitShape{
+		{inputs: 4, betas: two},
+		{inputs: 8, betas: two},
+		{inputs: 12, betas: two},
+		{inputs: 12, betas: [cbitOutputs]byte{145, 145, 145, 145}},
+	} {
+		t.Run(fmt.Sprintf("%dx%d-%s", s.inputs, cbitOutputs, s.betasLine()), func(t *testing.T) {
+			coef := gfEncodeMatrix(s.inputs, cbitOutputs)
+			beta := make([]byte, cbitOutputs)
+			copy(beta, s.betas[:])
+			var xors, totals []int
+			for _, level := range []cbitLevel{cbitNone, cbitNaive, cbitFull} {
+				n := buildCbitNetLevel(coef, beta, level)
+				t.Logf("level %s: ones=%d distinct=%d xors=%d muls=%d horners=%d",
+					level, n.ones, n.distinct, n.xors, n.muls, n.horners)
+				checkCbitNetWords(t, r, n, coef, beta, s.inputs)
+				if len(xors) > 0 && n.xors > xors[len(xors)-1] {
+					t.Errorf("level %s needs %d XORs for the rows, more than the %d of the level below it",
+						level, n.xors, xors[len(xors)-1])
+				}
+				xors = append(xors, n.xors)
+				totals = append(totals, n.xor2+n.xor3)
+			}
+			if s.inputs == 12 && s.powersOf2() {
+				if want := []int{148, 78, 43}; !slices.Equal(xors, want) {
+					t.Errorf("row XORs at the levels none, naive and full: got %v, want %v", xors, want)
+				}
+				if want := []int{176, 101, 66}; !slices.Equal(totals, want) {
+					t.Errorf("XORs of the whole network at the levels none, naive and full: got %v, want %v", totals, want)
 				}
 			}
 		})
@@ -777,4 +827,95 @@ func gfDouble(a byte) byte {
 // out of it and comes back as the reduction polynomial, which reaches no other byte of the word.
 func gfDoubleWord(w uint64) uint64 {
 	return (w<<1)&0xfefefefefefefefe ^ ((w&0x8080808080808080)>>7)*0x1d
+}
+
+// TestCbitGreedyAgainstExhaustive counts the sets of rows on 4 inputs for which the greedy builder
+// needs more XORs than the least possible number. A vector of the 4 inputs is a bit mask, so a row
+// is one of the 15 nonzero masks and a set of rows is a subset of them. The least number comes from
+// a breadth first search over the sets of vectors that a program of two-input XORs has computed. The
+// README quotes both the count and the example.
+func TestCbitGreedyAgainstExhaustive(t *testing.T) {
+	const inputs, vectors = 4, 15
+
+	// The state is the set of vectors computed so far, as a mask with bit v for the vector v. The
+	// inputs cost nothing, and one XOR of two computed vectors adds one more.
+	var start uint16
+	for j := range inputs {
+		start |= 1 << (1 << j)
+	}
+	dist := map[uint16]int{start: 0}
+	queue := []uint16{start}
+	for len(queue) > 0 {
+		s := queue[0]
+		queue = queue[1:]
+		for x := 1; x <= vectors; x++ {
+			for y := x + 1; y <= vectors; y++ {
+				if s&(1<<x) == 0 || s&(1<<y) == 0 || s&(1<<(x^y)) != 0 {
+					continue
+				}
+				next := s | 1<<(x^y)
+				if _, seen := dist[next]; !seen {
+					dist[next] = dist[s] + 1
+					queue = append(queue, next)
+				}
+			}
+		}
+	}
+
+	// A set of rows is a mask with bit v-1 for the row of vector v.
+	least := func(set int) int {
+		best := -1
+		for s, d := range dist {
+			if int(s>>1)&set == set && (best < 0 || d < best) {
+				best = d
+			}
+		}
+		return best
+	}
+	greedy := func(set int) int {
+		var rows [][]int
+		for v := 1; v <= vectors; v++ {
+			if set&(1<<(v-1)) == 0 {
+				continue
+			}
+			var row []int
+			for j := range inputs {
+				if v&(1<<j) != 0 {
+					row = append(row, j)
+				}
+			}
+			rows = append(rows, row)
+		}
+		n := &cbitNet{inputs: inputs, seen: map[cbitKey]int{}}
+		held := n.paar(rows)
+		for i := range held {
+			n.tree(held[i], true)
+		}
+		return len(n.ops)
+	}
+
+	worse := 0
+	for set := 1; set < 1<<vectors; set++ {
+		g, l := greedy(set), least(set)
+		if g < l {
+			t.Fatalf("set %#x: the greedy builder uses %d XORs, below the least possible %d", set, g, l)
+		}
+		if g > l {
+			worse++
+		}
+	}
+	t.Logf("the greedy builder uses more XORs than the least possible for %d of %d sets of rows", worse, 1<<vectors-1)
+	if want := 6256; worse != want {
+		t.Errorf("greedy is worse for %d sets, want %d, which the README quotes", worse, want)
+	}
+
+	// The rows bc, abc, bd, abd and acd, with a as bit 0 and d as bit 3.
+	var example int
+	for _, v := range []int{0b0110, 0b0111, 0b1010, 0b1011, 0b1101} {
+		example |= 1 << (v - 1)
+	}
+	if got := least(example); got != 5 {
+		t.Errorf("the example needs %d XORs, the README says 5", got)
+	}
+	t.Logf("the example rows: greedy %d XORs, least %d", greedy(example), least(example))
 }
