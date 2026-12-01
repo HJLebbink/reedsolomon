@@ -68,3 +68,42 @@ func mulNeon_12x4_cbit_u2(matrix []byte, in [][]byte, out [][]byte, start int, n
 //
 //go:noescape
 func mulNeon_12x4_cbit_u4(matrix []byte, in [][]byte, out [][]byte, start int, n int)
+
+// mulNeonNoSHA3_12x4_cbit_u1 takes 12 inputs and produces 4 outputs of the
+// default encode matrix of the shape, 16 bytes at a time, with a shift, a mask
+// and an XOR. The coefficients are those of cbitMatrix12x4, written as the bits
+// of the eight Horner levels of each output: the XOR sum of the inputs of one
+// bit goes through a shift for the top bit, a mask of the reduction and an XOR,
+// and the levels fold into one another by XOR, which is 20 multiplies by 2 and
+// 66 XORs per data vector instead of 48 multiplies by a coefficient. No kernel
+// of the family reads matrix, which is there because every kernel of the package
+// takes it. The bytes of out from start+(n>>4)<<4 on are left as they were.
+//
+//go:noescape
+func mulNeonNoSHA3_12x4_cbit_u1(matrix []byte, in [][]byte, out [][]byte, start int, n int)
+
+// mulNeonNoSHA3_12x4_cbit_u2 takes 12 inputs and produces 4 outputs of the
+// default encode matrix of the shape, 32 bytes at a time, with a shift, a mask
+// and an XOR. The coefficients are those of cbitMatrix12x4, written as the bits
+// of the eight Horner levels of each output: the XOR sum of the inputs of one
+// bit goes through a shift for the top bit, a mask of the reduction and an XOR,
+// and the levels fold into one another by XOR, which is 20 multiplies by 2 and
+// 66 XORs per data vector instead of 48 multiplies by a coefficient. No kernel
+// of the family reads matrix, which is there because every kernel of the package
+// takes it. The bytes of out from start+(n>>5)<<5 on are left as they were.
+//
+//go:noescape
+func mulNeonNoSHA3_12x4_cbit_u2(matrix []byte, in [][]byte, out [][]byte, start int, n int)
+
+// mulNeonNoSHA3_12x4_cbit_u4 takes 12 inputs and produces 4 outputs of the
+// default encode matrix of the shape, 64 bytes at a time, with a shift, a mask
+// and an XOR. The coefficients are those of cbitMatrix12x4, written as the bits
+// of the eight Horner levels of each output: the XOR sum of the inputs of one
+// bit goes through a shift for the top bit, a mask of the reduction and an XOR,
+// and the levels fold into one another by XOR, which is 20 multiplies by 2 and
+// 66 XORs per data vector instead of 48 multiplies by a coefficient. No kernel
+// of the family reads matrix, which is there because every kernel of the package
+// takes it. The bytes of out from start+(n>>6)<<6 on are left as they were.
+//
+//go:noescape
+func mulNeonNoSHA3_12x4_cbit_u4(matrix []byte, in [][]byte, out [][]byte, start int, n int)

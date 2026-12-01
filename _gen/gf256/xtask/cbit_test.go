@@ -698,6 +698,8 @@ func TestCbitKernelName(t *testing.T) {
 		"mulAvx2_12x4_cbit_u1":       true, "mulAvx2_12x4_cbit_u2": true, "mulAvx2_12x4_cbit_u4": true,
 		"mulAvx512BW_12x4_cbit_u1": true, "mulAvx512BW_12x4_cbit_u2": true, "mulAvx512BW_12x4_cbit_u4": true,
 		"mulNeon_12x4_cbit_u1": true, "mulNeon_12x4_cbit_u2": true, "mulNeon_12x4_cbit_u4": true,
+		"mulNeonNoSHA3_12x4_cbit_u1": true, "mulNeonNoSHA3_12x4_cbit_u2": true,
+		"mulNeonNoSHA3_12x4_cbit_u4": true,
 	}
 	for _, f := range cbitFamilies {
 		for _, s := range cbitShapes {

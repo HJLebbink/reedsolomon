@@ -22,6 +22,7 @@ changes or regenerates the kernels needs the LLVM tools.
 | `xtask/`             | the developer tool that lowers, tests, times and searches           |
 | `nets/`              | the XOR network a shape keeps instead of building greedily          |
 | `tuned.json`         | the fastest variant per shape that `xtask search` measured          |
+| `COMPARISON.md`      | how these kernels compare with the avo kernels of the package       |
 
 ## What a kernel computes
 
@@ -40,19 +41,36 @@ the masked kernel of the row where the row has one, and to the byte loop of the 
 
 ## Kernel families
 
-| Family          | Names                                                             | Coefficients                                        |
-| --------------- | ----------------------------------------------------------------- | --------------------------------------------------- |
-| Table           | `mulGFNI_<I>x<O>_64_mlir_u<U><P>`, `mulNeon_<I>x<O>_mlir_u<U><P>` | any matrix, passed in each call                     |
-| Coefficient-bit | `mulGFNI_12x4_64_cbit_u<U>`, `mulNeon_12x4_cbit_u<U>`             | the default 12+4 parity matrix, built into the code |
-| Coefficient-bit | `mulAvx512BW_12x4_cbit_u<U>`, `mulAvx2_12x4_cbit_u<U>`            | the same matrix, for the CPUs that have no GFNI     |
+There are two families. A table kernel takes any matrix, which the caller passes in each call. A
+coefficient-bit kernel computes only the default parity matrix of its shape, which is built into its
+code. Each target writes these kernels:
+
+| Target               | Table kernels                        | Coefficient-bit kernels         | Coefficient-bit shapes |
+| -------------------- | ------------------------------------ | ------------------------------- | ---------------------- |
+| AVX-512 with GFNI    | `mulGFNI_<I>x<O>_64_mlir_u<U><P>`    | `mulGFNI_<I>x4_64_cbit<B>_u<U>` | 5x4 to 12x4            |
+| 256-bit GFNI         | `mulGFNI256_<I>x<O>_32_mlir_u<U><P>` | `mulGFNI256_<I>x4_32_cbit_u<U>` | 10x4 and 12x4          |
+| AVX-512 without GFNI | none                                 | `mulAvx512BW_12x4_cbit_u<U>`    | 12x4                   |
+| AVX2                 | none                                 | `mulAvx2_12x4_cbit_u<U>`        | 12x4                   |
+| NEON with SHA3       | `mulNeon_<I>x<O>_mlir_u<U><P>`       | `mulNeon_12x4_cbit_u<U>`        | 12x4                   |
+| NEON without SHA3    | `mulNeonNoSHA3_<I>x<O>_mlir_u<U><P>` | `mulNeonNoSHA3_12x4_cbit_u<U>`  | 12x4                   |
+
+One arm64 binary holds the kernels of both NEON targets. The dispatch gives each core the table it
+can run.
+
+The AVX-512 GFNI target also writes masked kernels. A masked kernel takes the bytes after the last
+whole loop iteration and touches no byte past the end of the range. Their names are
+`mulGFNI_<I>x<O>_64_tail_<P>` and `mulGFNI_<I>x4_64_cbit<B>_tail`.
 
 The parts of a name:
 
 - `<I>` and `<O>` are the counts of inputs and outputs.
-- `<U>` is the count of data vectors per input in one loop iteration. A vector is 64 bytes on
-  AVX-512, 32 bytes on AVX2 and 16 bytes on NEON.
+- `64` and `32` in a GFNI name are the size of a vector in bytes.
+- `<U>` is the count of data vectors per input in one loop iteration: 1, 2 or 4. A vector is 64
+  bytes on AVX-512, 32 bytes on 256-bit GFNI and AVX2, and 16 bytes on NEON.
 - `<P>` is `h` when the kernel loads the coefficients once before the loop, and `l` when it loads
   them inside the loop.
+- `<B>` is empty, except for `145` in the second 12x4 kernel. That kernel folds its outputs with
+  beta 145 instead of 2; see the coefficient-bit kernels below.
 - The name of a kernel that XORs its result into its outputs ends in `_xor` beside the knobs. One
   without it overwrites them.
 
@@ -77,8 +95,8 @@ A coefficient-bit kernel knows one matrix. The tool reads the bits of the coeffi
 the work into the code, so the kernel reads no coefficient while it runs.
 
 Every output folds the bits with a field element of its own, called beta. The coordinates of a
-coefficient c in the basis 1, beta, beta^2, ..., beta^7 are eight bits a*k with
-c = a_0 + a_1 * beta + ... + a*7 * beta^7. One output is then
+coefficient c in the basis 1, beta, beta^2, ..., beta^7 are the eight bits `a_k` with
+`c = a_0 + a_1 * beta + ... + a_7 * beta^7`. One output is then
 
     out = y[0]  XOR  beta * y[1]  XOR  beta^2 * y[2]  XOR  ...  XOR  beta^7 * y[7]
 
@@ -95,6 +113,11 @@ writes the doubling plainly: a vector added to itself, with the reduction polyno
 into the bytes whose top bit was set. On AVX-512 that is a `vpaddb`, a `vpmovb2m` of the sign bits
 into a mask register and a masked `vpxorq`. On AVX2 and NEON it is a shift, a mask and an XOR.
 
+The generator gives each shape the betas that need the fewest operations for its matrix.
+`cbitShapes` in `xtask/cbit.go` lists them, and some shapes give each output a beta of its own.
+12x4 has two versions. The one with beta 2 is built for every target. The one with beta 145 is built
+for AVX-512 GFNI only, and the dispatch runs it there.
+
 The generator removes the work that the outputs repeat:
 
 - Rows that ask for the same set of inputs build that XOR sum once.
@@ -105,7 +128,8 @@ The generator removes the work that the outputs repeat:
 
 For the 12+4 matrix with beta 2, this leaves 66 XORs and 20 multiplies per data vector. The table
 kernel of the same shape needs 48 multiplies. LLVM folds chains of XORs into three-input XORs, which
-are `vpternlogq` on AVX-512 and `eor3` on NEON.
+are `vpternlogq` on AVX-512 and `eor3` on NEON. The NEON kernels for the cores without SHA3 keep
+two-input XORs.
 
 ### Is the network minimal?
 
@@ -165,12 +189,21 @@ per data vector, where the greedy pass needs 63 XOR gates for the same outputs.
 ## How the package uses them
 
 The tables in `galois_gf256_dispatch_amd64.go` and `galois_gf256_dispatch_arm64.go` name the kernel
-each shape runs. On amd64 there are three tables: the one of AVX-512 with GFNI, the one of AVX-512
-without GFNI and the one of AVX2. An encoder runs the table of the widest set its CPU has and its
-options leave on, so the tables never compete. A call runs a generated kernel when all of these hold:
+each shape runs. An encoder runs the first table of this list whose features its CPU has and its
+options leave on, so the tables never compete:
 
-- The CPU has AVX-512 F, BW, DQ and VL with GFNI, or AVX-512 F, BW and VL with neither form of GFNI,
-  or AVX2 with neither form of GFNI (amd64); on arm64 it has Advanced SIMD with SHA3.
+| Table                | Architecture | Features                                          |
+| -------------------- | ------------ | ------------------------------------------------- |
+| `gf256Table`         | amd64        | AVX-512 F, BW, DQ and VL with GFNI                |
+| `gf256Gfni256Table`  | amd64        | AVX2 with GFNI, and AVX-512 GFNI off              |
+| `gf256Avx512BWTable` | amd64        | AVX-512 F, BW and VL, and neither form of GFNI on |
+| `gf256Avx2Table`     | amd64        | AVX2, and neither form of GFNI on                 |
+| `gf256Table`         | arm64        | Advanced SIMD with SHA3                           |
+| `gf256NoSHA3Table`   | arm64        | Advanced SIMD without SHA3                        |
+
+A call runs a generated kernel when all of these hold:
+
+- The CPU has the features of one of the tables.
 - The options of the encoder leave those features on.
 - The call overwrites its outputs, or it accumulates into them. The generator writes both forms:
   the plain one overwrites, and the one whose name ends in `_xor` reads an output where it writes
@@ -180,17 +213,17 @@ options leave on, so the tables never compete. A call runs a generated kernel wh
 
 A coefficient-bit row applies only when the parity matrix of the encoder is the default matrix, and
 the call passes the parity rows of the encoder itself. Other calls of the shape take the table row.
-The bytes after the last whole loop iteration go the way the package otherwise goes.
+A row with a masked kernel also writes the bytes after its last whole loop iteration. A row without
+one leaves those bytes to the rest of the package.
 
 ## How LLVM output enters the Go package
 
 The Go assembler cannot read LLVM output, so `xtask lower` writes the machine code itself:
 
 1. `mlir-opt` lowers the kernel to the LLVM dialect. `mlir-translate`, `opt -O3` and `llc` then
-   compile it for the CPU model of the target: `sapphirerapids` for the kernels of GFNI,
-   `skylake-avx512` for those of AVX-512 without GFNI, `haswell` for those of AVX2, and `cortex-x925`
-   on arm64. `llc` is also told which feature flags the target may use, so that a kernel cannot
-   reach an instruction its dispatch gate does not promise.
+   compile it for the CPU model of the target, which the table below lists. `llc` is also told which
+   feature flags the target may use, so that a kernel cannot reach an instruction its dispatch gate
+   does not promise.
 2. `llvm-mc` assembles the code and its constant pool together, so the code reaches the pool without
    a relocation.
 3. The tool writes the bytes as `QUAD`, `LONG`, `WORD` and `BYTE` lines in a `NOSPLIT|NOFRAME`
@@ -198,6 +231,15 @@ The Go assembler cannot read LLVM output, so `xtask lower` writes the machine co
 4. A glue function with the Go signature loads the arguments into the registers of the C calling
    convention and calls the bytes. Its frame holds the deepest stack use of the kernel plus 128
    bytes, so Go grows the goroutine stack before the kernel runs.
+
+| Target               | CPU model        |
+| -------------------- | ---------------- |
+| AVX-512 with GFNI    | `sapphirerapids` |
+| 256-bit GFNI         | `alderlake`      |
+| AVX-512 without GFNI | `skylake-avx512` |
+| AVX2                 | `haswell`        |
+| NEON with SHA3       | `cortex-x925`    |
+| NEON without SHA3    | `neoverse-n1`    |
 
 The tool stops with an error when a kernel:
 
@@ -243,18 +285,45 @@ another one. Render a document with Graphviz:
 
 ## Adding a shape
 
-1. Add the shape and its variants to the kernel table in `xtask/lower.go`.
+1. Add the shape to the generator:
+   - A table kernel goes in `kernelShapes` of `xtask/lower.go`, and its `_xor` form in `addShapes`.
+     `kernelKnobs` and `addKernelKnobs` pin its variants, and `tailRows` asks for a masked kernel.
+   - A coefficient-bit kernel goes in `cbitShapes` of `xtask/cbit.go`. Its expected counts go in
+     `cbitStudyCounts` and `cbitLoopMuls` of `xtask/cbit_test.go`.
 2. Run `xtask lower`, then `xtask test`.
 3. Time the variants with `BenchmarkGF256Kernel`, and add the fastest as a row of the dispatch
    table.
 
 ## Limits
 
-- The dispatch tables hold 12x4, 10x4 and 4x4 on amd64, and 12x4 and 4x4 on arm64. Other shapes use
-  the kernels of the package.
-- Calls that add to their outputs run a kernel of the `_xor` family only where the table holds a row
-  of that form of their shape; the rest go the way the package otherwise goes.
-- The coefficient-bit kernels compute only the default 12+4 parity matrix.
-- `lower` does not read `tuned.json`. The dispatch rows are set by hand.
-- There is no SVE target. The AVX2 and AVX-512BW targets cover the coefficient-bit family only, and
-  their tables hold the one row of 12x4, since a kernel of that family computes one fixed matrix.
+A call runs a generated kernel only when the table of its CPU holds a row of its shape and form.
+Every other call goes the way the package otherwise goes. A shape is written as inputs x outputs. A
+range such as 10x4 to 12x4 means 10x4, 11x4 and 12x4.
+
+| Table                | Architecture | Table kernels                                       | Coefficient-bit kernels | `_xor` kernels    |
+| -------------------- | ------------ | --------------------------------------------------- | ----------------------- | ----------------- |
+| `gf256Table`         | amd64        | 4x4, 10x4 to 12x4, 11x1 to 11x3, 12x1 to 12x3, 13x3 | 7x4, 9x4 to 12x4        | 1x4, 12x1 to 12x3 |
+| `gf256Gfni256Table`  | amd64        | 4x4, 10x4, 12x4                                     | 10x4, 12x4              | none              |
+| `gf256Avx512BWTable` | amd64        | none                                                | 12x4                    | none              |
+| `gf256Avx2Table`     | amd64        | none                                                | 12x4                    | none              |
+| `gf256Table`         | arm64        | the shapes in the list below                        | 12x4                    | 1x4, 12x1 to 12x3 |
+| `gf256NoSHA3Table`   | arm64        | the same shapes as `gf256Table` of arm64            | 12x4                    | 1x4, 12x1 to 12x3 |
+
+The table kernels of both arm64 tables cover these shapes:
+
+- 1 output: 4 to 12 inputs.
+- 2 or 3 outputs: 2 to 14 inputs.
+- 4 outputs: 4 to 9, 11 and 12 inputs. 10x4 has no row.
+- 8 outputs: 8 inputs.
+
+The other limits:
+
+- A coefficient-bit kernel computes only the default parity matrix of its own shape. A call with
+  another matrix takes the table kernel of the shape.
+- In `gf256Table` of amd64, 7x4 and 9x4 have only a coefficient-bit kernel. A call of those shapes
+  with another matrix runs the older kernels of the package.
+- The AVX-512 target without GFNI and the AVX2 target build coefficient-bit kernels only. Their
+  tables therefore serve the default 12x4 matrix and no other.
+- Only `gf256Table` of amd64 has masked kernels, in its rows of 4x4, 11x4 and 12x4.
+- `lower` does not read `tuned.json`. A developer sets the dispatch rows by hand.
+- There is no SVE target.

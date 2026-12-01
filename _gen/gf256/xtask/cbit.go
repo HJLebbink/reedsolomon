@@ -143,14 +143,15 @@ func (s cbitShape) unit() string {
 }
 
 // vectors returns the settings of the U knob of the shape for the target, which is the empty list
-// when the target generates no kernel of the shape.
+// when the target generates no kernel of the shape. Both NEON targets read the same list, because
+// they lower the same kernels.
 func (s cbitShape) vectors(f *cbitFamily) []int {
 	switch f.t {
 	case gfni512:
 		return s.uGFNI
 	case gfni256:
 		return s.uGFNI256
-	case neon:
+	case neon, neonNoSHA3:
 		return s.uNEON
 	case avx2:
 		return s.uAVX2
@@ -230,7 +231,7 @@ type cbitFamily struct {
 // the table kernels use with the matrix of a coefficient, each on the registers of its target. The
 // NEON and AVX2 targets do a multiply by 2 as a shift, a mask and an XOR, which needs no table at
 // all and therefore knows no other beta. The two GFNI targets and the AVX2 one share one pair of
-// files of the amd64 architecture.
+// files of the amd64 architecture. The two NEON targets share the pair of files of arm64.
 var cbitFamilies = []*cbitFamily{
 	{
 		t:    gfni512,
@@ -253,6 +254,16 @@ var cbitFamilies = []*cbitFamily{
 	},
 	{
 		t:         neon,
+		mul2:      "@mul2",
+		phrase:    "with a shift, a mask and an XOR",
+		step:      "a shift for the top bit, a mask of the reduction and an XOR",
+		mulNoun:   "multiplies by 2",
+		tableNoun: "multiplies by a coefficient",
+	},
+	// The NEON family of the cores without SHA3 does the same multiplies. It joins its sums with
+	// plain XORs, because those cores have no three-way XOR.
+	{
+		t:         neonNoSHA3,
 		mul2:      "@mul2",
 		phrase:    "with a shift, a mask and an XOR",
 		step:      "a shift for the top bit, a mask of the reduction and an XOR",

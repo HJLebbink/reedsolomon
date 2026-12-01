@@ -97,6 +97,9 @@ type target struct {
 	// vectorRegs is the count of vector registers a kernel of the target may hold values in,
 	// which says how many coefficients the block loop can keep before it starts to spill.
 	vectorRegs int
+	// shapesOf is the target whose shapes and knobs this target lowers, when it has none of its
+	// own.
+	shapesOf *target
 }
 
 // gfni512 is the AVX-512 GFNI target: one data vector holds 64 bytes, and one coefficient is one
@@ -250,6 +253,24 @@ var neon = &target{
 	coefBytes:  32,
 	vectorRegs: 32,
 }
+
+// neonNoSHA3 is the NEON target of the Arm cores that have no SHA3, such as the Neoverse N1. It
+// lowers the kernels of neon with SHA3 off, so every sum is a plain eor instead of an eor3. llvm-mc
+// gets no SHA3 either, so a kernel that holds an eor3 fails to assemble. The kernels carry their own
+// prefix, so that one binary holds both NEON families.
+var neonNoSHA3 = func() *target {
+	t := *neon
+	t.name = "neonnosha3"
+	t.prefix = "mulNeonNoSHA3"
+	t.mcpu = "neoverse-n1"
+	t.attrs = []string{
+		"+neon", "-sve", "-sve2", "-sme", "-sha3",
+		"+reserve-x18", "+reserve-x26", "+reserve-x27", "+reserve-x28",
+	}
+	t.mc = []string{"+neon"}
+	t.shapesOf = neon
+	return &t
+}()
 
 // kernel is one MLIR kernel: the Go function of its glue, the target, shape and knobs its body is
 // written with, and the Go declaration of the glue. The glue loads kernelArgs.
@@ -465,9 +486,9 @@ func wrap(text string, width int) []string {
 }
 
 // kernelTargets are the targets the table of kernels holds kernels for, in the order the files of
-// their targets are written. The two amd64 ones are of one architecture, so the lower command
-// writes the kernels of both into the one pair of files that names that architecture.
-var kernelTargets = []*target{gfni512, gfni256, neon}
+// their targets are written. The lower command writes the kernels of all targets of one
+// architecture into the one pair of files that names that architecture.
+var kernelTargets = []*target{gfni512, gfni256, neon, neonNoSHA3}
 
 // kernelShapes are the shapes the kernel table holds for each target: the counts of inputs and
 // outputs of the sets a storage server with 4 parity shards runs, which is 4 to 12 drives, of the
@@ -645,8 +666,12 @@ var kernels = tableKernels()
 func tableKernels() []*kernel {
 	var ks []*kernel
 	for _, t := range kernelTargets {
-		ks = append(ks, formKernels(t, kernelShapes[t], kernelKnobs[t], false)...)
-		ks = append(ks, formKernels(t, addShapes[t], addKernelKnobs[t], true)...)
+		s := t
+		if t.shapesOf != nil {
+			s = t.shapesOf
+		}
+		ks = append(ks, formKernels(t, kernelShapes[s], kernelKnobs[s], false)...)
+		ks = append(ks, formKernels(t, addShapes[s], addKernelKnobs[s], true)...)
 	}
 	return ks
 }

@@ -111,6 +111,8 @@ var searchModels = map[string][]searchModel{
 		{mcpu: "cortex-x925", short: "x925"},
 		{mcpu: "cortex-a725", short: "a725"},
 		{mcpu: "neoverse-v2", short: "nv2"},
+		// The core the NEON kernels without SHA3 are lowered for.
+		{mcpu: "neoverse-n1", short: "n1"},
 	},
 }
 

@@ -50,24 +50,35 @@ func implsOf(knobs []searchKnob) []string {
 // what they are named, both in the table and in the assembly.
 func TestEnumerate(t *testing.T) {
 	variants := enumerate(searchTargets("arm64"), []shapeDim{searchShape4x4}, searchModels["arm64"][:1])
-	want := []string{
-		"neon_u1h_x925", "neon_u1l_x925",
-		"neon_u2h_x925", "neon_u2l_x925",
-		"neon_u4h_x925", "neon_u4l_x925",
+	// Both NEON targets of the architecture. The second has no SHA3, and its kernels carry their
+	// own prefix.
+	want := []struct{ name, kernel string }{
+		{"neon_u1h_x925", "mulNeon_4x4_mlir_u1h_x925"},
+		{"neon_u1l_x925", "mulNeon_4x4_mlir_u1l_x925"},
+		{"neon_u2h_x925", "mulNeon_4x4_mlir_u2h_x925"},
+		{"neon_u2l_x925", "mulNeon_4x4_mlir_u2l_x925"},
+		{"neon_u4h_x925", "mulNeon_4x4_mlir_u4h_x925"},
+		{"neon_u4l_x925", "mulNeon_4x4_mlir_u4l_x925"},
+		{"neonnosha3_u1h_x925", "mulNeonNoSHA3_4x4_mlir_u1h_x925"},
+		{"neonnosha3_u1l_x925", "mulNeonNoSHA3_4x4_mlir_u1l_x925"},
+		{"neonnosha3_u2h_x925", "mulNeonNoSHA3_4x4_mlir_u2h_x925"},
+		{"neonnosha3_u2l_x925", "mulNeonNoSHA3_4x4_mlir_u2l_x925"},
+		{"neonnosha3_u4h_x925", "mulNeonNoSHA3_4x4_mlir_u4h_x925"},
+		{"neonnosha3_u4l_x925", "mulNeonNoSHA3_4x4_mlir_u4l_x925"},
 	}
 	if len(variants) != len(want) {
 		t.Fatalf("the grid holds %d variants, want %d", len(variants), len(want))
 	}
-	for i, name := range want {
+	for i, w := range want {
 		v := variants[i]
-		if v.name != name {
-			t.Errorf("variant %d: named %s, want %s", i, v.name, name)
+		if v.name != w.name {
+			t.Errorf("variant %d: named %s, want %s", i, v.name, w.name)
 		}
-		if want := "mulNeon_4x4_mlir_" + strings.TrimPrefix(name, "neon_"); v.k.name != want {
-			t.Errorf("variant %s: the kernel of the assembly is %s, want %s", name, v.k.name, want)
+		if v.k.name != w.kernel {
+			t.Errorf("variant %s: the kernel of the assembly is %s, want %s", w.name, v.k.name, w.kernel)
 		}
 		if v.k.mcpu != "cortex-x925" || v.model.mcpu != "cortex-x925" {
-			t.Errorf("variant %s: lowered with %s and modeled as %s", name, v.k.mcpu, v.model.mcpu)
+			t.Errorf("variant %s: lowered with %s and modeled as %s", w.name, v.k.mcpu, v.model.mcpu)
 		}
 	}
 	if variants[0].k.bytes() != 16 || variants[4].k.bytes() != 64 {

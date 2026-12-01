@@ -245,6 +245,10 @@ type gf256DiffFamily struct {
 	tables  func() []gf256KernelEntry
 	// foreign names the kernels of the machine that no call of this family may reach.
 	foreign []string
+	// gate, when set, makes the encoders of the test run the tables of the family. A family of
+	// the cores without a CPU feature uses it to run on a core that has the feature. The gate is
+	// restored when the test ends.
+	gate func(t testing.TB)
 }
 
 // gf256DiffCount wraps every kernel of every dispatch table of the machine with a counter and returns
@@ -399,11 +403,15 @@ func (c gf256DiffEncodeCase) run(t *testing.T) {
 	}
 }
 
-// gf256DiffSkipFamily skips a test of a kernel family the CPU cannot run.
+// gf256DiffSkipFamily skips a test of a kernel family the CPU cannot run, and sets the gate of the
+// family when it has one.
 func gf256DiffSkipFamily(t *testing.T, fam gf256DiffFamily) {
 	t.Helper()
 	if fam.present != nil && !fam.present() {
 		t.Skipf("the CPU runs no kernels of the %s family", fam.name)
+	}
+	if fam.gate != nil {
+		fam.gate(t)
 	}
 }
 
