@@ -368,7 +368,7 @@ type benchRun struct {
 // it. A benchmark that reports no MB/s is not returned, because the table times MB/s.
 func parseBenchOutput(out string) []benchRun {
 	var runs []benchRun
-	for _, line := range strings.Split(strings.ReplaceAll(out, "\r\n", "\n"), "\n") {
+	for _, line := range splitLines(out) {
 		fields := strings.Fields(line)
 		if len(fields) == 0 || !strings.HasPrefix(fields[0], "Benchmark") {
 			continue

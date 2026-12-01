@@ -97,12 +97,6 @@ var gf256Table = []gf256KernelEntry{
 	{name: "mulNeon_12x3_mlir_u1l_xor", inputs: 12, outputs: 3, bytes: 16, add: true, kernel: mulNeon_12x3_mlir_u1l_xor},
 }
 
-// gf256Usable reports whether the CPU has the features the kernels of the table are built
-// with, and the options of the encoder leave them enabled.
-func (r *reedSolomon) gf256Usable() bool {
-	return gf256CPU && r.o.useNEON
-}
-
 // gf256PadInputs returns the input headers a kernel of the arm64 code generation reads: the
 // given ones, with the headers up to codeGenPadInputs pointing at the first. genCodeGenMatrix
 // leaves the coefficients of those padding entries zero, so they add nothing to the sums.
@@ -134,17 +128,11 @@ func (r *reedSolomon) gf256Call(k *gf256KernelEntry, matrixRows, inputs, outputs
 	k.kernel(matrix, gf256PadInputs(inputs), outputs, start, n)
 }
 
-// gf256Rows returns the table the encoder runs.
+// gf256Rows returns the table the encoder runs, or nil when the CPU lacks the features the kernels
+// are built with or the options of the encoder turn them off.
 func (r *reedSolomon) gf256Rows() []gf256KernelEntry {
-	return gf256Table
-}
-
-// gf256CbitTable returns the parity rows of the default encode matrix of inputs data shards and
-// outputs parity shards, which the coefficient-bit kernels of that shape hold, or nil for a shape
-// without such kernels.
-func gf256CbitTable(inputs, outputs int) [][]byte {
-	if inputs != 12 || outputs != 4 {
-		return nil
+	if gf256CPU && r.o.useNEON {
+		return gf256Table
 	}
-	return [][]byte{cbitMatrix12x4[0][:], cbitMatrix12x4[1][:], cbitMatrix12x4[2][:], cbitMatrix12x4[3][:]}
+	return nil
 }

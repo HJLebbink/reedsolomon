@@ -7,6 +7,7 @@ import (
 	"os"
 	"path/filepath"
 	"reflect"
+	"slices"
 	"strconv"
 	"strings"
 	"testing"
@@ -23,15 +24,15 @@ var (
 // before the block loop has the reads inside it alone.
 func TestSearchKnobs(t *testing.T) {
 	got := searchKnobs(neon, 4, 4)
-	if want := []string{"u1h", "u1l", "u2h", "u2l", "u4h", "u4l"}; !equalStrings(implsOf(got), want) {
+	if want := []string{"u1h", "u1l", "u2h", "u2l", "u4h", "u4l"}; !slices.Equal(implsOf(got), want) {
 		t.Errorf("neon 4x4: got %v, want %v", implsOf(got), want)
 	}
 	got = searchKnobs(neon, 12, 4)
-	if want := []string{"u1l", "u2l", "u4l"}; !equalStrings(implsOf(got), want) {
+	if want := []string{"u1l", "u2l", "u4l"}; !slices.Equal(implsOf(got), want) {
 		t.Errorf("neon 12x4: got %v, want %v", implsOf(got), want)
 	}
 	got = searchKnobs(gfni512, 12, 4)
-	if want := []string{"u1h", "u1l", "u2h", "u2l"}; !equalStrings(implsOf(got), want) {
+	if want := []string{"u1h", "u1l", "u2h", "u2l"}; !slices.Equal(implsOf(got), want) {
 		t.Errorf("gfni512 12x4: got %v, want %v", implsOf(got), want)
 	}
 }
@@ -44,9 +45,6 @@ func implsOf(knobs []searchKnob) []string {
 	}
 	return out
 }
-
-// equalStrings reports whether two lists of strings are the same, in order.
-func equalStrings(got, want []string) bool { return reflect.DeepEqual(got, want) }
 
 // TestEnumerate checks the variants one grid of the search holds: how many of them, in what order, and
 // what they are named, both in the table and in the assembly.
@@ -139,7 +137,7 @@ func TestKeepVariants(t *testing.T) {
 	// within it and two of them do not.
 	vs := newVariants(12.0, 10.0, 10.5, 11.5)
 	keepVariants(vs, searchMargin, 8)
-	if kept := keptNames(vs); !equalStrings(kept, []string{"v1", "v2"}) {
+	if kept := keptNames(vs); !slices.Equal(kept, []string{"v1", "v2"}) {
 		t.Errorf("kept: %v, want v1 and v2", kept)
 	}
 	if !strings.HasPrefix(vs[0].drop, "20 percent over") {
@@ -153,7 +151,7 @@ func TestKeepVariants(t *testing.T) {
 	// written and the rest say how many of the shape ran faster.
 	vs = newVariants(10.9, 10.5, 10.0, 10.7)
 	keepVariants(vs, searchMargin, 3)
-	if kept := keptNames(vs); !equalStrings(kept, []string{"v1", "v2", "v3"}) {
+	if kept := keptNames(vs); !slices.Equal(kept, []string{"v1", "v2", "v3"}) {
 		t.Errorf("kept: %v, want the three fastest of them", kept)
 	}
 	if !strings.Contains(vs[0].drop, "within the margin") || !strings.Contains(vs[0].drop, "3 variants") {
@@ -165,7 +163,7 @@ func TestKeepVariants(t *testing.T) {
 	vs = newVariants(10.0, 10.0)
 	vs[0].name, vs[1].name = "zzz", "aaa"
 	keepVariants(vs, searchMargin, 1)
-	if kept := keptNames(vs); !equalStrings(kept, []string{"aaa"}) {
+	if kept := keptNames(vs); !slices.Equal(kept, []string{"aaa"}) {
 		t.Errorf("a tie kept %v, want the one of that pair that sorts first", kept)
 	}
 
@@ -173,7 +171,7 @@ func TestKeepVariants(t *testing.T) {
 	vs = newVariants(1.0, 10.0)
 	vs[0].drop, vs[0].cycles = "llvm-mca: no instructions", 0
 	keepVariants(vs, searchMargin, 8)
-	if kept := keptNames(vs); !equalStrings(kept, []string{"v1"}) {
+	if kept := keptNames(vs); !slices.Equal(kept, []string{"v1"}) {
 		t.Errorf("kept where one of them failed the model: %v", kept)
 	}
 	if vs[0].drop != "llvm-mca: no instructions" {
@@ -184,7 +182,7 @@ func TestKeepVariants(t *testing.T) {
 	// for it.
 	vs = newVariants(0, 10.0)
 	keepVariants(vs, searchMargin, 8)
-	if kept := keptNames(vs); !equalStrings(kept, []string{"v1"}) {
+	if kept := keptNames(vs); !slices.Equal(kept, []string{"v1"}) {
 		t.Errorf("kept where one of them has no cycles: %v", kept)
 	}
 	if vs[0].drop == "" {
@@ -663,8 +661,8 @@ func TestParseVariant(t *testing.T) {
 // the two kernels of the package that do it together.
 func TestSearchTestFile(t *testing.T) {
 	amd := []*variant{
-		{shape: searchShape4x4, name: "gfni512_u1h_spr", k: newModelKernel(gfni512, 4, 4, 1, true, "spr")},
-		{shape: searchShape12x4, name: "gfni512_u2l_znver4", k: newModelKernel(gfni512, 12, 4, 2, false, "znver4")},
+		{shape: searchShape4x4, name: "gfni512_u1h_spr", k: newFormKernel(gfni512, 4, 4, 1, true, "spr", false)},
+		{shape: searchShape12x4, name: "gfni512_u2l_znver4", k: newFormKernel(gfni512, 12, 4, 2, false, "znver4", false)},
 	}
 	text, err := searchTestFile("amd64", amd)
 	if err != nil {
@@ -696,8 +694,8 @@ func TestSearchTestFile(t *testing.T) {
 	}
 
 	arm := []*variant{
-		{shape: searchShape4x4, name: "neon_u2l_nv2", k: newModelKernel(neon, 4, 4, 2, false, "nv2")},
-		{shape: searchShape12x4, name: "neon_u2l_nv2", k: newModelKernel(neon, 12, 4, 2, false, "nv2")},
+		{shape: searchShape4x4, name: "neon_u2l_nv2", k: newFormKernel(neon, 4, 4, 2, false, "nv2", false)},
+		{shape: searchShape12x4, name: "neon_u2l_nv2", k: newFormKernel(neon, 12, 4, 2, false, "nv2", false)},
 	}
 	text, err = searchTestFile("arm64", arm)
 	if err != nil {

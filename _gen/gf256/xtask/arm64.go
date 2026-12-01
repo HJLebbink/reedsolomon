@@ -9,7 +9,7 @@ package main
 import (
 	"fmt"
 	"regexp"
-	"slices"
+	"strconv"
 	"strings"
 )
 
@@ -77,12 +77,7 @@ const stackAccess = 16
 // it is entered with, the way maxStackAmd64 does for x86-64. Every access of the stack is read as
 // stackAccess bytes wide, because a store of one data vector reaches past the address it names.
 func maxStackARM64(code string) (int, error) {
-	depth, max := 0, 0
-	reach := func(n int) {
-		if n > max {
-			max = n
-		}
-	}
+	var f stackFollow
 	// signed reads the amount of an immediate whose first group may have caught a minus.
 	signed := func(m []string) (int, error) {
 		n, err := num(m[2])
@@ -104,8 +99,8 @@ func maxStackARM64(code string) (int, error) {
 			if err != nil {
 				return 0, fmt.Errorf("bad pre-index write: %s", l)
 			}
-			depth -= n
-			reach(depth + widthOf(low))
+			f.depth -= n
+			f.reach(f.depth + widthOf(low))
 			continue
 		}
 		if m := rePostIndex.FindStringSubmatch(low); m != nil {
@@ -113,32 +108,14 @@ func maxStackARM64(code string) (int, error) {
 			if err != nil {
 				return 0, fmt.Errorf("bad post-index read: %s", l)
 			}
-			depth -= n
-			if depth < 0 {
-				depth = 0
-			}
-			reach(depth + widthOf(low))
+			f.depth = max(f.depth-n, 0)
+			f.reach(f.depth + widthOf(low))
 			continue
 		}
 		// The instruction may move the pointer itself, and then works the stack that is left
 		// below it.
-		if n, ok, err := immediate(reSubSp, ln); err != nil {
+		if err := f.move(ln, reSubSp, reAddSp, reBl); err != nil {
 			return 0, err
-		} else if ok {
-			depth += n
-		}
-		if n, ok, err := immediate(reAddSp, ln); err != nil {
-			return 0, err
-		} else if ok {
-			depth -= n
-		}
-		if depth < 0 {
-			depth = 0
-		}
-		reach(depth)
-		if reBl.MatchString(low) {
-			// A call leaves the address it returns to below the pointer.
-			reach(depth + 8)
 		}
 		// The accesses the instruction makes of its own stack. A displacement names an address
 		// above the pointer, so the deepest byte of an access of it is that address.
@@ -151,10 +128,10 @@ func maxStackARM64(code string) (int, error) {
 				}
 				n = v
 			}
-			reach(depth - n + widthOf(low))
+			f.reach(f.depth - n + widthOf(low))
 		}
 	}
-	return max, nil
+	return f.deepest, nil
 }
 
 // widthOf returns the number of bytes an instruction of the stack reaches above the address it
@@ -165,16 +142,6 @@ func widthOf(low string) int {
 	}
 	return stackAccess
 }
-
-// goReservedARM64 are the numbers of the general registers the Go runtime keeps to itself on arm64:
-// R18 is the platform register, R26 to R28 belong to the runtime, with R28 holding g, and R29 and
-// R30 are the frame pointer and the link register. A kernel may change one of them only by putting
-// it back before it returns.
-var goReservedARM64 = []string{"18", "26", "27", "28", "29", "30"}
-
-// calleeSavedARM64 are the numbers of the registers of the Arm procedure call standard that a kernel
-// may only change by putting them back before it returns.
-var calleeSavedARM64 = []string{"19", "20", "21", "22", "23", "24", "25", "26", "27", "28"}
 
 // reWritesG matches the register of the Go runtime that a signal handler reads, in any of the
 // forms objdump writes a general register in.
@@ -227,19 +194,26 @@ func checkAAPCS(insns []insn) error {
 }
 
 // keptARM64 reports whether the number is one of the registers a kernel may only change by putting
-// it back: those of the Go runtime and those the Arm procedure call standard saves.
+// it back, R18 to R30. R18 is the platform register, R19 to R28 are the registers the Arm procedure
+// call standard saves, and R26 to R28 also belong to the Go runtime, with R28 holding g. R29 and R30
+// are the frame pointer and the link register.
 func keptARM64(n string) bool {
-	return slices.Contains(goReservedARM64, n) || slices.Contains(calleeSavedARM64, n)
+	v, err := strconv.Atoi(n)
+	return err == nil && v >= 18 && v <= 30
 }
 
 // mentionsARM64 reports whether the text of an instruction names general register n. The x and the
-// w are the two widths objdump writes a general register in, and the word boundary keeps x1 from
-// reading x18.
+// w are the two widths objdump writes a general register in, and the character behind the number
+// keeps x1 from reading x18.
 func mentionsARM64(text, n string) bool {
-	return strings.Contains(text, "x"+n+" ") || strings.Contains(text, "x"+n+",") ||
-		strings.Contains(text, "x"+n+"]") || strings.Contains(text, "x"+n+"!") ||
-		strings.Contains(text, "w"+n+" ") || strings.Contains(text, "w"+n+",") ||
-		strings.Contains(text, "w"+n+"]") || strings.Contains(text, "w"+n+"!")
+	for _, width := range []string{"x", "w"} {
+		for _, end := range []string{" ", ",", "]", "!"} {
+			if strings.Contains(text, width+n+end) {
+				return true
+			}
+		}
+	}
+	return false
 }
 
 // writtenARM64 returns the registers an instruction of a kernel writes. That is its first operand,

@@ -36,7 +36,7 @@ func dotCounts(t *testing.T, doc string) (nodes map[string]bool, edges [][2]stri
 // become one node that has as many incoming edges as it has operands, every output one node with
 // one incoming edge, and no edge may name a node that the document does not define.
 func TestCbitDot(t *testing.T) {
-	nets, err := cbitNetsDir()
+	nets, err := toolDir(cbitNetsDirName)
 	if err != nil {
 		t.Fatal(err)
 	}

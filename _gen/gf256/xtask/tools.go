@@ -88,3 +88,20 @@ func buildPipeline() string {
 	)
 	return "builtin.module(" + strings.Join(steps, ",") + ")"
 }
+
+// splitLines splits text into its lines, whether they end in LF or in the CRLF of a Windows
+// checkout or a Windows tool. The empty element after a final newline stays.
+func splitLines(text string) []string {
+	return strings.Split(strings.ReplaceAll(text, "\r\n", "\n"), "\n")
+}
+
+// splitList splits a comma separated list of a command line into its trimmed, non-empty items.
+func splitList(list string) []string {
+	var items []string
+	for _, item := range strings.Split(list, ",") {
+		if item = strings.TrimSpace(item); item != "" {
+			items = append(items, item)
+		}
+	}
+	return items
+}

@@ -33,12 +33,12 @@ var dispatchShapes = []struct{ data, parity int }{
 // iteration of the narrowest kernel of the table and one byte around it, the same around the
 // iteration of the widest one, the size a storage server runs for a 1 MiB block, and the sizes
 // of the brief of the sets with 2 and 3 parity shards.
-var dispatchSizes = []int{16, 63, 64, 65, 1024, 4096, 4095, 87360, 87361, 87382, 1 << 20}
+var dispatchSizes = []int{16, 63, 64, 65, 1024, 4096, 4095, serverShardSize, serverShardSize + 1, storageShardSize, 1 << 20}
 
 // dispatchCauchySizes are the shard sizes TestGF256DispatchCauchyMatrix encodes: sizes around
 // one iteration of the 4x4 kernel, a size of several iterations of the 12x4 kernels, and the size
 // a storage server runs.
-var dispatchCauchySizes = []int{32, 33, 128, 87360}
+var dispatchCauchySizes = []int{32, 33, 128, serverShardSize}
 
 // skipUnlessDispatch skips a test of the dispatch table on a CPU that cannot run the kernels it
 // holds.
@@ -56,7 +56,7 @@ func skipUnlessDispatch(t testing.TB) {
 // them with NEON off or with a range narrower than one iteration of the kernel.
 func TestGF256DispatchChosen(t *testing.T) {
 	skipUnlessDispatch(t)
-	const size = 87360
+	const size = serverShardSize
 	testGF256Chosen(t, []gf256ChosenCase{
 		{name: "12x4-default", data: 12, size: size, fixed: true, kernel: "mulNeon_12x4_cbit_u1"},
 		{name: "12x4-cauchy", data: 12, size: size, opts: []Option{WithCauchyMatrix()}, kernel: "mulNeon_12x4_mlir_u1l"},

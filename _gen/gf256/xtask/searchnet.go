@@ -662,9 +662,8 @@ func (g *cbitGreedy) prune() {
 // beside the network of the greedy pass of the generator, which is what a kernel of the shape is
 // built from when the search found nothing cheaper.
 func searchCbitNet(s cbitShape, rounds int, seed uint64) (found, greedy *cbitNet, err error) {
-	coef := gfEncodeMatrix(s.inputs, cbitOutputs)
-	betas := make([]byte, cbitOutputs)
-	copy(betas, s.betas[:])
+	coef := s.coef()
+	betas := s.betaSlice()
 	greedy = buildCbitNet(coef, betas)
 	j := newCbitJob(coef, betas)
 	rnd := newCbitRand(seed)
@@ -984,9 +983,8 @@ func (c *searchNetCmd) searchOne(x *xtask, s cbitShape) (string, int, int, error
 	if err != nil {
 		return name, now, was, err
 	}
-	coef := gfEncodeMatrix(s.inputs, cbitOutputs)
-	betas := make([]byte, cbitOutputs)
-	copy(betas, s.betas[:])
+	coef := s.coef()
+	betas := s.betaSlice()
 	back, err := cbitNetFromFile(nf, coef, betas)
 	if err != nil {
 		return name, now, was, err
@@ -1006,12 +1004,7 @@ func (c *searchNetCmd) searchOne(x *xtask, s cbitShape) (string, int, int, error
 // shape of the family when the list is empty. A name is the count of inputs and outputs, with the
 // beta of the outputs behind a slash to tell two shapes of the same counts apart.
 func cbitShapesNamed(list string) ([]cbitShape, error) {
-	var wanted []string
-	for _, w := range strings.Split(list, ",") {
-		if w = strings.TrimSpace(w); w != "" {
-			wanted = append(wanted, w)
-		}
-	}
+	wanted := splitList(list)
 	if len(wanted) == 0 {
 		return append([]cbitShape{}, cbitShapes...), nil
 	}

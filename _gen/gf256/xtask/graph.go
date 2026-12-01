@@ -91,7 +91,7 @@ func (c *graphCmd) run(x *xtask, args []string) error {
 
 	// A directory of networks that cannot be found leaves every shape to the greedy network, and
 	// the line of each document says which network it holds.
-	nets, err := cbitNetsDir()
+	nets, err := toolDir(cbitNetsDirName)
 	if err != nil {
 		nets = ""
 	}
@@ -162,11 +162,7 @@ func cbitBasisError(beta byte) (err error) {
 // graphLevels reads the -reuse list.
 func graphLevels(list string) ([]cbitLevel, error) {
 	var levels []cbitLevel
-	for _, name := range strings.Split(list, ",") {
-		name = strings.TrimSpace(name)
-		if name == "" {
-			continue
-		}
+	for _, name := range splitList(list) {
 		l, ok := parseCbitLevel(name)
 		if !ok {
 			return nil, fmt.Errorf("unknown sharing level %s, want none, naive or full", strconv.Quote(name))
@@ -184,8 +180,8 @@ func graphLevels(list string) ([]cbitLevel, error) {
 // exist to show what the greedy builder saves.
 func graphNet(s cbitShape, level cbitLevel, nets string) (*cbitNet, string, error) {
 	if level != cbitFull {
-		betas := append([]byte{}, s.betas[:]...)
-		return buildCbitNetLevel(gfEncodeMatrix(s.inputs, cbitOutputs), betas, level), "greedy builder", nil
+		betas := s.betaSlice()
+		return buildCbitNetLevel(s.coef(), betas, level), "greedy builder", nil
 	}
 	n, fromFile, err := cbitNetOfShape(nets, s)
 	if err != nil {

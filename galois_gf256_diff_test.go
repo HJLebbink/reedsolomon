@@ -7,6 +7,7 @@ package reedsolomon
 import (
 	"bytes"
 	"fmt"
+	"maps"
 	"math/rand/v2"
 	"slices"
 	"sync"
@@ -88,24 +89,15 @@ func TestGF256DiffReference(t *testing.T) {
 // call may write.
 const gf256DiffGuard = 64
 
-// gf256DiffPatternByte is the byte a buffer of these tests holds at k before a call. It depends on
-// the position alone, so a byte a call wrote outside its shard stands out.
-func gf256DiffPatternByte(k int) byte {
-	v := uint32(k) * 0x9e3779b9
-	v ^= v >> 15
-	return byte(v >> 11)
-}
-
 // gf256DiffSpan returns a buffer and the shard of size bytes inside it. The base of the buffer is
 // aligned to 64 bytes, which the allocator does not promise, so that the shard starts at the address
-// residue offset modulo 64. Every byte outside the shard holds gf256DiffPatternByte.
+// residue offset modulo 64. The buffer holds the pattern of gf256FillPattern for shard 0, so a byte
+// a call wrote outside its shard stands out.
 func gf256DiffSpan(size, offset int) (buf, shard []byte) {
 	raw := make([]byte, 2*gf256DiffGuard+offset+size+64)
 	shift := -int(uintptr(unsafe.Pointer(unsafe.SliceData(raw)))) & 63
 	buf = raw[shift : shift+2*gf256DiffGuard+offset+size]
-	for k := range buf {
-		buf[k] = gf256DiffPatternByte(k)
-	}
+	gf256FillPattern(buf, 0)
 	return buf, buf[gf256DiffGuard+offset : gf256DiffGuard+offset+size]
 }
 
@@ -142,24 +134,13 @@ func gf256DiffContents(size, data int, seed uint64) [][]byte {
 	return out
 }
 
-// gf256DiffFirstDiff returns the index of the first byte where got and want differ, or -1.
-func gf256DiffFirstDiff(got, want []byte) int {
-	limit := min(len(got), len(want))
-	for k := range limit {
-		if got[k] != want[k] {
-			return k
-		}
-	}
-	return -1
-}
-
 // gf256DiffCheckBytes fails t when got is not want, naming the shard and the byte the two part at.
 func gf256DiffCheckBytes(t *testing.T, where, what string, i int, got, want []byte) {
 	t.Helper()
 	if len(got) != len(want) {
 		t.Fatalf("%s: %s %d holds %d bytes, want %d", where, what, i, len(got), len(want))
 	}
-	if k := gf256DiffFirstDiff(got, want); k >= 0 {
+	if k := firstDiffIndex(got, want); k >= 0 {
 		t.Fatalf("%s: %s %d differs from the product of the test at byte %d of %d: got %#02x, want %#02x",
 			where, what, i, k, len(want), got[k], want[k])
 	}
@@ -172,7 +153,7 @@ func gf256DiffCheckShard(t *testing.T, where string, i int, buf, shard []byte, s
 	lo, hi := gf256DiffGuard+offset, gf256DiffGuard+offset+size
 	for _, r := range [2][2]int{{0, lo}, {hi, len(buf)}} {
 		for k := r[0]; k < r[1]; k++ {
-			if want := gf256DiffPatternByte(k); buf[k] != want {
+			if want := gf256PatternByte(k, 0); buf[k] != want {
 				t.Fatalf("%s: shard %d: the call wrote byte %d of the guard region of %d bytes around the shard: got %#02x, want %#02x",
 					where, i, k, gf256DiffGuard, buf[k], want)
 			}
@@ -201,7 +182,7 @@ var gf256DiffShapes = func() (out []gf256DiffShape) {
 // gf256DiffSizes are the shard sizes of the sweeps: the bytes below, at and around one loop iteration
 // of the kernels of the tables, the same around two of those iterations and around a page, and the
 // size a storage server runs.
-var gf256DiffSizes = []int{0, 1, 15, 16, 17, 63, 64, 65, 127, 128, 129, 255, 256, 257, 4095, 4096, 4097, 87382}
+var gf256DiffSizes = []int{0, 1, 15, 16, 17, 63, 64, 65, 127, 128, 129, 255, 256, 257, 4095, 4096, 4097, storageShardSize}
 
 // gf256DiffAllOffsets are the address residues modulo 64 a shard is placed at.
 var gf256DiffAllOffsets = func() (out []int) {
@@ -240,14 +221,19 @@ type gf256DiffWorker struct {
 	opts func(shardSize int) []Option
 }
 
-// gf256DiffWorkers are the goroutine settings of the sweeps: one goroutine, the count a storage
-// server asks for, and a count that cuts a shard into many ranges, which is where a kernel call that
-// starts in the middle of a shard comes from.
-var gf256DiffWorkers = []gf256DiffWorker{
-	{name: "g1", opts: func(int) []Option { return []Option{WithMaxGoroutines(1)} }},
-	{name: "auto", opts: func(n int) []Option { return []Option{WithAutoGoroutines(n)} }},
-	{name: "split", opts: func(int) []Option { return []Option{WithMaxGoroutines(8), WithMinSplitSize(64)} }},
-}
+// gf256DiffWorkers are the goroutine settings of the sweeps: those of gf256Workers, which are one
+// goroutine and the count a storage server asks for, and a count that cuts a shard into many
+// ranges, which is where a kernel call that starts in the middle of a shard comes from.
+var gf256DiffWorkers = func() []gf256DiffWorker {
+	var out []gf256DiffWorker
+	for _, w := range gf256Workers {
+		out = append(out, gf256DiffWorker{name: w.name, opts: func(n int) []Option { return []Option{w.option(n)} }})
+	}
+	return append(out, gf256DiffWorker{
+		name: "split",
+		opts: func(int) []Option { return []Option{WithMaxGoroutines(8), WithMinSplitSize(64)} },
+	})
+}()
 
 // gf256DiffFamily is one kernel family of a machine: the options that leave the encoders of the family
 // as the widest they run, the dispatch tables its calls reach, and the names of the tables of the
@@ -268,16 +254,7 @@ func gf256DiffCount(t *testing.T) map[string]*atomic.Int32 {
 	t.Helper()
 	counts := make(map[string]*atomic.Int32)
 	for _, table := range gf256DiffAllTables() {
-		for i := range table {
-			var calls atomic.Int32
-			inner := table[i].kernel
-			table[i].kernel = func(matrix []gf256Matrix, in, out [][]byte, start, n int) {
-				calls.Add(1)
-				inner(matrix, in, out, start, n)
-			}
-			counts[table[i].name] = &calls
-			t.Cleanup(func() { table[i].kernel = inner })
-		}
+		maps.Copy(counts, gf256CountTable(t, table))
 	}
 	return counts
 }
@@ -310,18 +287,6 @@ func gf256DiffNamesOf(table []gf256KernelEntry) []string {
 	return names
 }
 
-// gf256DiffCalls returns the names of the counters that a call added since the counters read before,
-// which is how the test of one call ignores what the calls before it counted.
-func gf256DiffCalls(counts map[string]*atomic.Int32, before map[string]int32, names []string) []string {
-	var ran []string
-	for _, name := range names {
-		if c := counts[name]; c != nil && c.Load()-before[name] != 0 {
-			ran = append(ran, name)
-		}
-	}
-	return ran
-}
-
 // gf256DiffReconWorkers are the goroutine settings of the rebuild sweep. The short run takes the count
 // a storage server asks for, the setting a rebuild reaches on its own.
 func gf256DiffReconWorkers() []gf256DiffWorker {
@@ -352,7 +317,7 @@ func gf256DiffRowsAreDefault(rows [][]byte, data, parity int, fam gf256DiffFamil
 
 // gf256DiffEncodeCase is one encode of these tests: a shape of encoder, a shard size, the address
 // residues and the goroutine settings of the call, the bytes of its data shards and the parity the
-// product of the file holds for them.
+// reference holds for them.
 type gf256DiffEncodeCase struct {
 	data, parity int
 	size         int
@@ -374,7 +339,7 @@ type gf256DiffEncodeCase struct {
 }
 
 // run encodes the case at every address residue and goroutine setting of it. The parity must be the
-// product of the file byte for byte, the data shards and the guard regions must be as they were, and
+// reference byte for byte, the data shards and the guard regions must be as they were, and
 // none of the kernels the case rules out may run.
 func (c gf256DiffEncodeCase) run(t *testing.T) {
 	counts := gf256DiffCount(t)
@@ -445,7 +410,7 @@ func gf256DiffSkipFamily(t *testing.T, fam gf256DiffFamily) {
 // TestGF256DiffEncodeShapes encodes every shape of an encoder from 1x1 to 16x8 that the package
 // accepts, at the sizes of the sweep and an address residue of its own, with one goroutine, the count
 // a storage server asks for and a count that cuts the shard into ranges, and compares the parity with
-// the product of the file over the parity rows of the encoder. Every row of a dispatch table of the
+// gf256DiffProduct over the parity rows of the encoder. Every row of a dispatch table of the
 // machine is a shape of this sweep, because the tables hold no shape that 1x1 to 16x8 leaves out.
 func TestGF256DiffEncodeShapes(t *testing.T) {
 	for _, fam := range gf256DiffFamilies() {
@@ -507,8 +472,8 @@ func gf256DiffRows(t *testing.T, data, parity int, fam gf256DiffFamily, opts ...
 }
 
 // TestGF256DiffEncodeOffsets places the shard of every shape of a dispatch table of the machine at
-// every address residue modulo 64 of every size of the sweep, and compares the parity with the product
-// of the file. A kernel reads a whole loop iteration at a time from where the call starts, so the
+// every address residue modulo 64 of every size of the sweep, and compares the parity with the
+// reference. A kernel reads a whole loop iteration at a time from where the call starts, so the
 // residue of the address and the bytes after the last whole iteration are what a table row gets wrong.
 func TestGF256DiffEncodeOffsets(t *testing.T) {
 	for _, fam := range gf256DiffFamilies() {
@@ -569,7 +534,7 @@ func TestGF256DiffEncodePrefilledOutputs(t *testing.T) {
 			}
 			for _, sh := range []gf256DiffShape{{data: 12, parity: 4}, {data: 10, parity: 4}, {data: 5, parity: 3}, {data: 4, parity: 4}, {data: 1, parity: 1}} {
 				rows := gf256DiffRows(t, sh.data, sh.parity, fam)
-				for _, size := range []int{1, 17, 64, 65, 129, 4097, 87382} {
+				for _, size := range []int{1, 17, 64, 65, 129, 4097, storageShardSize} {
 					for _, fill := range fills {
 						t.Run(fmt.Sprintf("%dx%d/%d/%s", sh.data, sh.parity, size, fill.name), func(t *testing.T) {
 							contents := gf256DiffContents(size, sh.data, uint64(size)*0xc4ceb9fe1a85ec53+uint64(sh.data))
@@ -603,8 +568,8 @@ func TestGF256DiffEncodeSharedInputs(t *testing.T) {
 			gf256DiffSkipFamily(t, fam)
 			for _, sh := range []gf256DiffShape{{data: 12, parity: 4}, {data: 10, parity: 4}, {data: 5, parity: 4}, {data: 4, parity: 4}, {data: 12, parity: 1}, {data: 3, parity: 2}} {
 				rows := gf256DiffRows(t, sh.data, sh.parity, fam)
-				for _, size := range []int{1, 65, 4097, 87382} {
-					if testing.Short() && size == 87382 {
+				for _, size := range []int{1, 65, 4097, storageShardSize} {
+					if testing.Short() && size == storageShardSize {
 						continue
 					}
 					for _, overlap := range []bool{false, true} {
@@ -668,7 +633,7 @@ func TestGF256DiffEncodeSharedInputs(t *testing.T) {
 
 // TestGF256DiffEncodeMatrices encodes the shapes of the coefficient-bit family with the coding matrices
 // of the package, whose rows are not the rows those kernels hold, and compares the parity with the
-// product of the file over the rows of the encoder. A coefficient-bit row of the shape may not serve
+// gf256DiffProduct over the rows of the encoder. A coefficient-bit row of the shape may not serve
 // such a call.
 func TestGF256DiffEncodeMatrices(t *testing.T) {
 	for _, fam := range gf256DiffFamilies() {
@@ -763,7 +728,7 @@ func gf256DiffCustomRows(data, parity int) [][]byte {
 	for i := range rows {
 		rows[i] = make([]byte, data)
 		for j := range rows[i] {
-			rows[i][j] = gf256DiffMul(byte(i*7+3), byte(j*5+1))
+			rows[i][j] = galMultiply(byte(i*7+3), byte(j*5+1))
 		}
 	}
 	return rows
@@ -814,7 +779,7 @@ func gf256DiffPatterns(total, maxLost int, strideFor func(level int) int) [][]in
 
 // gf256DiffReconSizes are the shard sizes of the rebuild sweep, the bytes a storage server runs and
 // one byte away from a multiple of 64.
-var gf256DiffReconSizes = []int{87360, 87382}
+var gf256DiffReconSizes = []int{serverShardSize, storageShardSize}
 
 // TestGF256DiffReconstruct encodes a shard set once and rebuilds it with Reconstruct and with
 // ReconstructData, for every lost set of the sweep and every goroutine setting, at the sizes of the
@@ -859,8 +824,14 @@ func gf256DiffReconstructOf(t *testing.T, fam gf256DiffFamily, sh gf256DiffRecon
 	if sh.sample {
 		patterns = gf256DiffSampledPatterns(sh.data+sh.parity, sh.parity, uint64(size)*0x9e3779b9+uint64(sh.data))
 	}
+	// The kernels that must stay idle during a rebuild are the only ones watched.
 	counts := gf256DiffCount(t)
-	cbit := append(gf256DiffCbitNames(fam), fam.foreign...)
+	watched := make(map[string]*atomic.Int32)
+	for _, name := range append(gf256DiffCbitNames(fam), fam.foreign...) {
+		if c := counts[name]; c != nil {
+			watched[name] = c
+		}
+	}
 	// The buffers of the set are built once and refilled for every lost set.
 	bufs := make([][]byte, len(full))
 	for i := range bufs {
@@ -902,17 +873,14 @@ func gf256DiffReconstructOf(t *testing.T, fam gf256DiffFamily, sh gf256DiffRecon
 					}
 					// The encode of the sweep ran the kernels it is allowed to run, so the
 					// counters are read here and the call of this case is what they add to.
-					before := make(map[string]int32, len(counts))
-					for name, calls := range counts {
-						before[name] = calls.Load()
-					}
+					before := gf256CountSnapshot(watched)
 					var err error
 					if dataOnly {
 						err = e.ReconstructData(shards)
 					} else {
 						err = e.Reconstruct(shards)
 					}
-					if ran := gf256DiffCalls(counts, before, cbit); len(ran) != 0 {
+					if ran := gf256RanKernels(watched, before); len(ran) != 0 {
 						t.Fatalf("%s: the kernels %v of a matrix they hold inside themselves, or of another family, ran during the rebuild, want none", where, ran)
 					}
 					if err != nil {
@@ -988,7 +956,7 @@ func gf256DiffSampledPatterns(total, maxUsable int, seed uint64) [][]int {
 }
 
 // TestGF256DiffEncodeConcurrent encodes from 8 goroutines on one encoder, each goroutine on a shard set
-// of its own, and compares every parity with the product of the file. Run it under the race detector,
+// of its own, and compares every parity with gf256DiffProduct. Run it under the race detector,
 // which is also where a kernel that shares state between the goroutines of a call shows up.
 func TestGF256DiffEncodeConcurrent(t *testing.T) {
 	const goroutines = 8
@@ -996,7 +964,7 @@ func TestGF256DiffEncodeConcurrent(t *testing.T) {
 		t.Run(fam.name, func(t *testing.T) {
 			gf256DiffSkipFamily(t, fam)
 			for _, sh := range []gf256DiffShape{{data: 12, parity: 4}, {data: 10, parity: 4}, {data: 5, parity: 3}, {data: 4, parity: 4}, {data: 16, parity: 8}} {
-				for _, size := range []int{65, 4097, 87382} {
+				for _, size := range []int{65, 4097, storageShardSize} {
 					t.Run(fmt.Sprintf("%dx%d/%d", sh.data, sh.parity, size), func(t *testing.T) {
 						for _, w := range gf256DiffWorkers {
 							opts := append(w.opts(size), fam.opts...)
@@ -1103,7 +1071,7 @@ func gf256DiffFuzzBytes(seed [4]int, payload int) []byte {
 }
 
 // FuzzGF256Encode encodes the shape, the shard size and the address residue of the fuzz input and
-// compares the parity with the product of this file, with the guard regions of every shard checked
+// compares the parity with gf256DiffProduct, with the guard regions of every shard checked
 // afterwards.
 //
 // The first byte of the input is the count of data shards, the second the count of parity shards, the

@@ -39,39 +39,10 @@ var cbitShapeCalls = map[int][]call{
 		cbitCall("cbit_tail", 1, mulGFNI_11x4_64_cbit_tail)},
 }
 
-// cbitShapeCoef returns the coefficient table of the generated file for the shape of inputs data
-// shards as the rows a call is prepped with.
-func cbitShapeCoef(inputs int) [][]byte {
-	var rows [4][]byte
-	switch inputs {
-	case 5:
-		rows = [4][]byte{cbitMatrix5x4[0][:], cbitMatrix5x4[1][:], cbitMatrix5x4[2][:], cbitMatrix5x4[3][:]}
-	case 6:
-		rows = [4][]byte{cbitMatrix6x4[0][:], cbitMatrix6x4[1][:], cbitMatrix6x4[2][:], cbitMatrix6x4[3][:]}
-	case 7:
-		rows = [4][]byte{cbitMatrix7x4[0][:], cbitMatrix7x4[1][:], cbitMatrix7x4[2][:], cbitMatrix7x4[3][:]}
-	case 8:
-		rows = [4][]byte{cbitMatrix8x4[0][:], cbitMatrix8x4[1][:], cbitMatrix8x4[2][:], cbitMatrix8x4[3][:]}
-	case 9:
-		rows = [4][]byte{cbitMatrix9x4[0][:], cbitMatrix9x4[1][:], cbitMatrix9x4[2][:], cbitMatrix9x4[3][:]}
-	case 10:
-		rows = [4][]byte{cbitMatrix10x4[0][:], cbitMatrix10x4[1][:], cbitMatrix10x4[2][:], cbitMatrix10x4[3][:]}
-	case 11:
-		rows = [4][]byte{cbitMatrix11x4[0][:], cbitMatrix11x4[1][:], cbitMatrix11x4[2][:], cbitMatrix11x4[3][:]}
-	default:
-		panic(fmt.Sprintf("no coefficient table of %d inputs", inputs))
-	}
-	coef := make([][]byte, len(rows))
-	for i := range rows {
-		coef[i] = slices.Clone(rows[i])
-	}
-	return coef
-}
-
 // cbitShapes returns the shapes of 5 to 11 data shards and 4 parity shards with the kernels of the
 // coefficient-bit family beside the kernels the shape has otherwise: the kernels of the table and
 // the kernels of the package that do the same multiply. The coefficients of the family are those
-// of cbitShapeCoef, so the generic kernels of a shape are prepped with them too.
+// of cbitCoefOf, so the generic kernels of a shape are prepped with them too.
 func cbitShapes() []shape {
 	var out []shape
 	for _, s := range testShapes() {
@@ -90,7 +61,7 @@ func cbitShapes() []shape {
 func TestGF256CbitShapes(t *testing.T) {
 	skipUnlessKernels(t)
 	for _, s := range cbitShapes() {
-		t.Run(s.name, func(t *testing.T) { checkShape(t, s, cbitShapeCoef(s.inputs)) })
+		t.Run(s.name, func(t *testing.T) { checkShape(t, s, cbitCoefOf(s.inputs)) })
 	}
 }
 
@@ -105,7 +76,7 @@ func TestGF256CbitShapeMatrix(t *testing.T) {
 				t.Fatal(err)
 			}
 			r := e.(*reedSolomon)
-			for i, row := range cbitShapeCoef(inputs) {
+			for i, row := range cbitCoefOf(inputs) {
 				if !slices.Equal(row, r.parity[i]) {
 					t.Errorf("parity row %d: table %x, encoder %x", i, row, r.parity[i])
 				}
@@ -119,7 +90,7 @@ func TestGF256CbitShapeMatrix(t *testing.T) {
 func BenchmarkGF256CbitShapes(b *testing.B) {
 	skipUnlessKernels(b)
 	for _, s := range cbitShapes() {
-		b.Run(s.name, func(b *testing.B) { benchShape(b, s, cbitShapeCoef(s.inputs)) })
+		b.Run(s.name, func(b *testing.B) { benchShape(b, s, cbitCoefOf(s.inputs)) })
 	}
 }
 
@@ -259,38 +230,12 @@ func TestGF256CbitAVX2Kernel(t *testing.T) {
 	checkShape(t, cbitAvx2Shape, cbitCoef())
 }
 
-// TestGF256CbitAVX2Encode encodes random shards of 87360 bytes with New(12, 4) and compares the
-// parity the encoder writes with what a kernel of the AVX2 family writes from the same data
-// shards, over the bytes the widest kernel of that family covers.
+// TestGF256CbitAVX2Encode encodes random shards of serverShardSize bytes with New(12, 4) and
+// compares the parity the encoder writes with what a kernel of the AVX2 family writes from the
+// same data shards, over the bytes the widest kernel of that family covers.
 func TestGF256CbitAVX2Encode(t *testing.T) {
 	skipUnlessAvx2Kernels(t)
-	e, err := New(cbitIn, cbitOut)
-	if err != nil {
-		t.Fatal(err)
-	}
-	const size = 87360
-	shards := gf256RandomShards(t, cbitIn, cbitOut, size, size)
-	if err := e.Encode(shards); err != nil {
-		t.Fatal(err)
-	}
-	block := 0
-	for _, c := range cbitAvx2KernelCalls {
-		block = max(block, c.bytes)
-	}
-	n := size &^ (block - 1)
-	for _, impl := range cbitAvx2Shape.calls {
-		t.Run(impl.name, func(t *testing.T) {
-			out := make([][]byte, cbitOut)
-			for i := range out {
-				out[i] = make([]byte, size)
-				gf256FillPattern(out[i], i)
-			}
-			impl.prep(cbitCoef())(shards[:cbitIn], out, 0, n)
-			for i := range out {
-				checkWritten(t, i, out[i], shards[cbitIn+i][:n], 0)
-			}
-		})
-	}
+	checkCbitEncode(t, cbitAvx2Shape.calls)
 }
 
 // cbitGfni256Shape is the 12x4 encode multiply of the default matrix as the 256-bit GFNI kernels
@@ -319,38 +264,12 @@ func TestGF256CbitGFNI256Kernel(t *testing.T) {
 	checkShape(t, cbitGfni256Shape, cbitCoef())
 }
 
-// TestGF256CbitGFNI256Encode encodes random shards of 87360 bytes with New(12, 4) and compares the
-// parity the encoder writes with what a kernel of the 256-bit GFNI family writes from the same data
-// shards, over the bytes the widest kernel of that family covers.
+// TestGF256CbitGFNI256Encode encodes random shards of serverShardSize bytes with New(12, 4) and
+// compares the parity the encoder writes with what a kernel of the 256-bit GFNI family writes from
+// the same data shards, over the bytes the widest kernel of that family covers.
 func TestGF256CbitGFNI256Encode(t *testing.T) {
 	skipUnlessGfni256Kernels(t)
-	e, err := New(cbitIn, cbitOut)
-	if err != nil {
-		t.Fatal(err)
-	}
-	const size = 87360
-	shards := gf256RandomShards(t, cbitIn, cbitOut, size, size)
-	if err := e.Encode(shards); err != nil {
-		t.Fatal(err)
-	}
-	block := 0
-	for _, c := range cbitGfni256KernelCalls {
-		block = max(block, c.bytes)
-	}
-	n := size &^ (block - 1)
-	for _, impl := range cbitGfni256Shape.calls {
-		t.Run(impl.name, func(t *testing.T) {
-			out := make([][]byte, cbitOut)
-			for i := range out {
-				out[i] = make([]byte, size)
-				gf256FillPattern(out[i], i)
-			}
-			impl.prep(cbitCoef())(shards[:cbitIn], out, 0, n)
-			for i := range out {
-				checkWritten(t, i, out[i], shards[cbitIn+i][:n], 0)
-			}
-		})
-	}
+	checkCbitEncode(t, cbitGfni256Shape.calls)
 }
 
 // skipUnlessAvx512BWKernels skips a test of the AVX-512 kernels of the coefficient-bit family of a
@@ -373,38 +292,12 @@ func TestGF256CbitAVX512BWKernel(t *testing.T) {
 	checkShape(t, cbitAvx512BWShape, cbitCoef())
 }
 
-// TestGF256CbitAVX512BWEncode encodes random shards of 87360 bytes with New(12, 4) and compares
-// the parity the encoder writes with what a kernel of the AVX-512 family of a CPU without GFNI
-// writes from the same data shards, over the bytes the widest kernel of that family covers.
+// TestGF256CbitAVX512BWEncode encodes random shards of serverShardSize bytes with New(12, 4) and
+// compares the parity the encoder writes with what a kernel of the AVX-512 family of a CPU without
+// GFNI writes from the same data shards, over the bytes the widest kernel of that family covers.
 func TestGF256CbitAVX512BWEncode(t *testing.T) {
 	skipUnlessAvx512BWKernels(t)
-	e, err := New(cbitIn, cbitOut)
-	if err != nil {
-		t.Fatal(err)
-	}
-	const size = 87360
-	shards := gf256RandomShards(t, cbitIn, cbitOut, size, size)
-	if err := e.Encode(shards); err != nil {
-		t.Fatal(err)
-	}
-	block := 0
-	for _, c := range cbitAvx512BWKernelCalls {
-		block = max(block, c.bytes)
-	}
-	n := size &^ (block - 1)
-	for _, impl := range cbitAvx512BWShape.calls {
-		t.Run(impl.name, func(t *testing.T) {
-			out := make([][]byte, cbitOut)
-			for i := range out {
-				out[i] = make([]byte, size)
-				gf256FillPattern(out[i], i)
-			}
-			impl.prep(cbitCoef())(shards[:cbitIn], out, 0, n)
-			for i := range out {
-				checkWritten(t, i, out[i], shards[cbitIn+i][:n], 0)
-			}
-		})
-	}
+	checkCbitEncode(t, cbitAvx512BWShape.calls)
 }
 
 // BenchmarkGF256CbitAVX512BW times the 12x4 encode multiply of the default matrix as an AVX-512

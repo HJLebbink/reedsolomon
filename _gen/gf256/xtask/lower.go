@@ -217,6 +217,7 @@ var avx512bw = &target{
 	coefShape:  "64 x i8",
 	vectors:    []int{1, 2, 4},
 	coefBytes:  64,
+	vectorRegs: 32,
 }
 
 // neon is the NEON target: one data vector holds 16 bytes, and one coefficient is the pair of its
@@ -312,28 +313,19 @@ func (k *kernel) shift() int {
 // and the coefficients read before the block loop, u2l for two of them and the reads inside it,
 // and _xor beside them for the kernel that XORs its result into its outputs.
 func (k *kernel) impl() string {
-	h := "l"
-	if k.hoist {
-		h = "h"
-	}
+	impl := searchKnob{vectors: k.vectors, hoist: k.hoist}.impl()
 	if k.add {
-		return fmt.Sprintf("u%d%s_xor", k.vectors, h)
+		impl += "_xor"
 	}
-	return fmt.Sprintf("u%d%s", k.vectors, h)
-}
-
-// newModelKernel returns the kernel of the target and the shape with the settings of the two knobs
-// and of the scheduling model model: opt and llc are given that model, and its name stands in the
-// name of the kernel beside the knobs, so that two kernels that differ only in the model they were
-// lowered with can live in one package. The empty model is the one of the target, whose kernel
-// carries nothing for it.
-func newModelKernel(t *target, inputs, outputs, vectors int, hoist bool, model string) *kernel {
-	return newFormKernel(t, inputs, outputs, vectors, hoist, model, false)
+	return impl
 }
 
 // newFormKernel returns the kernel of the target and the shape with the settings of the two knobs,
-// of the scheduling model model and of the form: at add false the kernel overwrites its outputs,
-// at true it XORs its result into them, which its name tells with _xor beside the knobs.
+// of the scheduling model model and of the form. The model is the one opt and llc are given, and
+// its name stands in the name of the kernel beside the knobs, so that two kernels that differ only
+// in the model they were lowered with can live in one package. The empty model is the one of the
+// target, whose kernel carries nothing for it. At add false the kernel overwrites its outputs, at
+// true it XORs its result into them, which its name tells with _xor beside the knobs.
 func newFormKernel(t *target, inputs, outputs, vectors int, hoist bool, model string, add bool) *kernel {
 	k := &kernel{
 		target:  t,
@@ -404,10 +396,6 @@ const docWidth = 78
 // the bytes of an iteration and the place the coefficients are read in all come from the knobs, so
 // one text covers every kernel of the table.
 func docText(k *kernel) string {
-	where := "inside the block loop"
-	if k.hoist {
-		where = "before the block loop"
-	}
 	form := ""
 	if k.add {
 		form = " It reads an output where it writes it and XORs its result into the bytes that stood there."
@@ -415,29 +403,43 @@ func docText(k *kernel) string {
 	return fmt.Sprintf("%s takes %d inputs and produces %d outputs of a GF(2^8) matrix multiply, "+
 		"%d bytes at a time, %s. "+
 		fmt.Sprintf(k.target.matrix, k.outputs)+" "+
-		"The %d coefficients of the shape are read %s."+form+" "+
-		"The bytes of out from start+(n>>%d)<<%d on are left as they were.",
+		"The %d coefficients of the shape are read %s."+form+" %s",
 		k.name, k.inputs, k.outputs, k.bytes(), k.target.phrase,
-		k.inputs*k.outputs, where, k.shift(), k.shift())
+		k.inputs*k.outputs, k.coefPlace(), k.leftText())
 }
 
 // tailDocText returns the comment of the Go declaration of the glue of a masked kernel k. Every
 // byte of the range it is given is written, and no byte outside it is read or written, so the text
 // of a masked kernel says what its masks reach instead of the bytes an iteration leaves.
 func tailDocText(k *kernel) string {
-	where := "inside the block loop"
-	if k.hoist {
-		where = "before the block loop"
-	}
 	return fmt.Sprintf("%s takes %d inputs and produces %d outputs of the GF(2^8) matrix multiply "+
-		"of the bytes a call leaves below one whole iteration of the kernel of the shape, %d bytes at "+
-		"a time, %s. "+
+		"of %s, %d bytes at a time, %s. "+
 		fmt.Sprintf(k.target.matrix, k.outputs)+" "+
-		"The %d coefficients of the shape are read %s. "+
-		"Every data vector is loaded and stored through a mask built from n, so the kernel reads and "+
-		"writes no byte at or above start+n.",
-		k.name, k.inputs, k.outputs, k.bytes(), k.target.phrase,
-		k.inputs*k.outputs, where)
+		"The %d coefficients of the shape are read %s. %s",
+		k.name, k.inputs, k.outputs, tailBytesText, k.bytes(), k.target.phrase,
+		k.inputs*k.outputs, k.coefPlace(), maskedLeftText)
+}
+
+// tailBytesText names the bytes a masked kernel works on, in the comments of the kernels of both
+// families.
+const tailBytesText = "the bytes a call leaves below one whole iteration of the kernel of the shape"
+
+// maskedLeftText says what a masked kernel leaves alone.
+const maskedLeftText = "Every data vector is loaded and stored through a mask built from n, so the kernel " +
+	"reads and writes no byte at or above start+n."
+
+// coefPlace names the place of the block loop where the body of k reads its coefficients.
+func (k *kernel) coefPlace() string {
+	if k.hoist {
+		return "before the block loop"
+	}
+	return "inside the block loop"
+}
+
+// leftText says which bytes of out a kernel that is not masked leaves as they were.
+func (k *kernel) leftText() string {
+	return fmt.Sprintf("The bytes of out from start+(n>>%d)<<%d on are left as they were.",
+		k.shift(), k.shift())
 }
 
 // wrap splits the words of text into lines of at most width columns, breaking between words.
@@ -677,13 +679,48 @@ func (t *target) files() []string {
 	return genFiles("galois_gf256", t.goarch)
 }
 
-// tableArch is the pair of generated files of one architecture of the kernel table and the buffers
-// the kernels of every target of that architecture are appended to. The AVX-512 and the 256-bit
-// GFNI targets hold kernels of the same shapes on the same architecture, so their kernels are
-// written into one pair of files beside each other.
-type tableArch struct {
+// genPair is the pair of generated files of one architecture and the buffers the kernels of every
+// target of that architecture are appended to. Targets of one architecture that write the same pair
+// put their kernels beside each other, such as the AVX-512 and the 256-bit GFNI targets, which hold
+// kernels of the same shapes.
+type genPair struct {
 	files   []string
 	s, decl bytes.Buffer
+}
+
+// genPairs are the pairs of generated files a run writes, in the order the run first asked for them.
+type genPairs struct {
+	byFile map[string]*genPair
+	order  []*genPair
+}
+
+// pair returns the pair named by files. A pair the run has not asked for yet starts with the head of
+// a generated file in each buffer, and fresh is true for it.
+func (g *genPairs) pair(files []string) (p *genPair, fresh bool) {
+	if p, ok := g.byFile[files[0]]; ok {
+		return p, false
+	}
+	p = &genPair{files: files}
+	p.s.WriteString(fileHead(generator, buildLine) + asmHead)
+	p.decl.WriteString(fileHead(generator, buildLine) + goHead)
+	if g.byFile == nil {
+		g.byFile = map[string]*genPair{}
+	}
+	g.byFile[files[0]] = p
+	g.order = append(g.order, p)
+	return p, true
+}
+
+// write writes every pair into dir and returns the names of the files, in the order of the pairs.
+func (g *genPairs) write(dir string) ([]string, error) {
+	var names []string
+	for _, p := range g.order {
+		if err := writePair(dir, p.files, &p.s, &p.decl); err != nil {
+			return nil, err
+		}
+		names = append(names, p.files...)
+	}
+	return names, nil
 }
 
 // genFiles returns the pair of generated files of stem for goarch: the assembly of the kernels and
@@ -788,24 +825,16 @@ func (p *kernelPaths) resolve() error {
 	if p.llvm != "" && !isDir(p.llvm) {
 		return fmt.Errorf("the LLVM directory %s is no directory", p.llvm)
 	}
-	root, rootErr := packageRoot()
-	if p.out == "" {
-		if rootErr != nil {
-			return rootErr
-		}
-		p.out = root
+	if err := defaultRoot(&p.out); err != nil {
+		return err
 	}
 	if p.mlir == "" {
-		// The MLIR sources belong to the tool, and the directory the command runs from, which
-		// is _gen, holds them. A call from elsewhere falls back to _gen of the package.
-		candidate := filepath.Join("gf256", "mlir")
-		if !isDir(candidate) {
-			if rootErr != nil {
-				return fmt.Errorf("%s: no MLIR sources, name their directory with -mlir: %w", candidate, rootErr)
-			}
-			candidate = filepath.Join(root, "_gen", "gf256", "mlir")
+		dir, err := toolDir("mlir")
+		if err != nil {
+			return fmt.Errorf("%s: no MLIR sources, name their directory with -mlir: %w",
+				filepath.Join("gf256", "mlir"), err)
 		}
-		p.mlir = candidate
+		p.mlir = dir
 	}
 	if !isDir(p.mlir) {
 		return fmt.Errorf("the MLIR directory %s is no directory", p.mlir)
@@ -813,7 +842,7 @@ func (p *kernelPaths) resolve() error {
 	if p.nets == "" {
 		// The networks belong to the tool, like the MLIR sources do. The directory may be
 		// missing altogether, which leaves every shape to the greedy pass.
-		nets, err := cbitNetsDir()
+		nets, err := toolDir(cbitNetsDirName)
 		if err != nil {
 			return err
 		}
@@ -826,6 +855,20 @@ func (p *kernelPaths) resolve() error {
 func isDir(name string) bool {
 	info, err := os.Stat(name)
 	return err == nil && info.IsDir()
+}
+
+// toolDir returns the path of name in the gf256 directory of the tool, which holds the MLIR sources
+// and the committed networks. An empty name gives the directory itself. The tool runs from _gen,
+// which holds that directory, and a call from elsewhere falls back to _gen of the package.
+func toolDir(name string) (string, error) {
+	if candidate := filepath.Join("gf256", name); isDir(candidate) {
+		return candidate, nil
+	}
+	root, err := packageRoot()
+	if err != nil {
+		return "", err
+	}
+	return filepath.Join(root, "_gen", "gf256", name), nil
 }
 
 // defaultRoot fills in an empty out with the package root.
@@ -940,19 +983,9 @@ func (c *lowerCmd) lower(x *xtask, dir string) ([]string, error) {
 	defer os.RemoveAll(tmp)
 
 	d := &lowering{llvm: llvm{dir: c.llvm}, mlir: c.mlir, tmp: tmp}
-	var names []string
-	var order [][]string
-	pairs := map[string]*tableArch{}
+	var pairs genPairs
 	for _, t := range kernelTargets {
-		files := t.files()
-		a, ok := pairs[files[0]]
-		if !ok {
-			a = &tableArch{files: files}
-			a.s.WriteString(fileHead(generator, buildLine) + asmHead)
-			a.decl.WriteString(fileHead(generator, buildLine) + goHead)
-			pairs[files[0]] = a
-			order = append(order, files)
-		}
+		a, _ := pairs.pair(t.files())
 		for _, k := range kernels {
 			if k.target != t {
 				continue
@@ -968,12 +1001,9 @@ func (c *lowerCmd) lower(x *xtask, dir string) ([]string, error) {
 			}
 		}
 	}
-	for _, files := range order {
-		a := pairs[files[0]]
-		if err := writePair(dir, a.files, &a.s, &a.decl); err != nil {
-			return nil, err
-		}
-		names = append(names, a.files...)
+	names, err := pairs.write(dir)
+	if err != nil {
+		return nil, err
 	}
 	// The coefficient-bit kernels follow, into files of their own.
 	cnames, err := lowerCbit(d, x, dir, c.nets, c.check)

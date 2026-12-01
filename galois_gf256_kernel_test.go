@@ -8,6 +8,7 @@ import (
 	"bytes"
 	"fmt"
 	"math/rand/v2"
+	"slices"
 	"strconv"
 	"testing"
 )
@@ -76,9 +77,9 @@ type shape struct {
 // The shard sizes and the offsets in the shard every implementation is checked at, and the shard
 // sizes it is timed at. The short sizes reach the tail a kernel leaves to its caller.
 var (
-	kernelTestSizes  = []int{0, 64, 128, 4096, 87360}
+	kernelTestSizes  = []int{0, 64, 128, 4096, serverShardSize}
 	kernelTestStarts = []int{0, 128}
-	kernelBenchSizes = []int{4096, 87360}
+	kernelBenchSizes = []int{4096, serverShardSize}
 )
 
 // TestGF256Kernel runs every kernel of the table on the same random coefficients and inputs, with
@@ -225,12 +226,26 @@ func gf256Reference(coef, in [][]byte, start, n int) [][]byte {
 	return out
 }
 
+// gf256PatternByte is the byte gf256FillPattern writes at position k of a shard.
+func gf256PatternByte(k, shard int) byte {
+	return byte(k*7 + shard + 1)
+}
+
 // gf256FillPattern writes a pattern that depends on the shard and the byte position, so that a byte
 // a kernel left alone stands out.
 func gf256FillPattern(b []byte, shard int) {
 	for k := range b {
-		b[k] = byte(k*7 + shard + 1)
+		b[k] = gf256PatternByte(k, shard)
 	}
+}
+
+// cloneShards returns a copy of every shard of shards. A nil shard stays nil.
+func cloneShards(shards [][]byte) [][]byte {
+	out := make([][]byte, len(shards))
+	for i := range shards {
+		out[i] = bytes.Clone(shards[i])
+	}
+	return out
 }
 
 // gf256RandomShards returns shards of size with random data shards and the pattern of
@@ -263,7 +278,7 @@ func checkWritten(t *testing.T, i int, out, want []byte, start int) {
 		if k >= start && k < start+len(want) {
 			continue
 		}
-		if pattern := byte(k*7 + i + 1); b != pattern {
+		if pattern := gf256PatternByte(k, i); b != pattern {
 			t.Fatalf("output %d: byte %d outside the written range changed: got %02x, want %02x",
 				i, k, b, pattern)
 		}
@@ -276,7 +291,7 @@ func checkWritten(t *testing.T, i int, out, want []byte, start int) {
 func checkXorWritten(t *testing.T, i int, out, want []byte, start int) {
 	t.Helper()
 	for k, b := range out {
-		pattern := byte(k*7 + i + 1)
+		pattern := gf256PatternByte(k, i)
 		if k >= start && k < start+len(want) {
 			pattern ^= want[k-start]
 		}
@@ -287,16 +302,24 @@ func checkXorWritten(t *testing.T, i int, out, want []byte, start int) {
 	}
 }
 
-// firstDiff returns the bytes of got around the first byte that differs from want.
-func firstDiff(got, want []byte) []byte {
-	limit := min(len(got), len(want))
-	for i := range limit {
+// firstDiffIndex returns the index of the first byte where got and want differ within their common
+// length, or -1.
+func firstDiffIndex(got, want []byte) int {
+	for i := range min(len(got), len(want)) {
 		if got[i] != want[i] {
-			l, h := max(i-8, 0), min(i+8, limit)
-			return got[l:h]
+			return i
 		}
 	}
-	return got
+	return -1
+}
+
+// firstDiff returns the bytes of got around the first byte that differs from want.
+func firstDiff(got, want []byte) []byte {
+	i := firstDiffIndex(got, want)
+	if i < 0 {
+		return got
+	}
+	return got[max(i-8, 0):min(i+8, min(len(got), len(want)))]
 }
 
 // The shape of the coefficient-bit family: the parity rows of the matrix New(12, 4) builds, which
@@ -306,14 +329,22 @@ const (
 	cbitOut = 4
 )
 
-// cbitCoef returns the coefficient table of the generated file as the rows a call is prepped with.
-func cbitCoef() [][]byte {
-	coef := make([][]byte, cbitOut)
-	for i := range coef {
-		coef[i] = append([]byte(nil), cbitMatrix12x4[i][:]...)
+// cbitCoefOf returns a copy of the coefficient table of the generated file for the shape of inputs
+// data shards, as the rows a call is prepped with.
+func cbitCoefOf(inputs int) [][]byte {
+	rows := gf256CbitTable(inputs, cbitOut)
+	if rows == nil {
+		panic(fmt.Sprintf("no coefficient table of %d inputs", inputs))
+	}
+	coef := make([][]byte, len(rows))
+	for i := range rows {
+		coef[i] = slices.Clone(rows[i])
 	}
 	return coef
 }
+
+// cbitCoef returns the coefficient table of the coefficient-bit shape of the tests.
+func cbitCoef() [][]byte { return cbitCoefOf(cbitIn) }
 
 // TestGF256CbitMatrix checks the coefficient table the generated Go file carries against the parity
 // rows of the encoder of the shape, which is what the kernels of the family were built for.
@@ -345,27 +376,35 @@ func TestGF256CbitKernel(t *testing.T) {
 	checkShape(t, cbitShape, cbitCoef())
 }
 
-// TestGF256CbitEncode encodes random shards of 87360 bytes with New(12, 4) and compares the parity
-// the encoder writes with what a kernel of the coefficient-bit family writes from the same data
-// shards, over the bytes the widest kernel of the family covers.
+// TestGF256CbitEncode encodes random shards of serverShardSize bytes with New(12, 4) and compares
+// the parity the encoder writes with what a kernel of the coefficient-bit family writes from the
+// same data shards, over the bytes the widest kernel of the family covers.
 func TestGF256CbitEncode(t *testing.T) {
 	skipUnlessKernels(t)
+	checkCbitEncode(t, cbitKernelCalls)
+}
+
+// checkCbitEncode encodes random shards of serverShardSize bytes with New(12, 4) and compares the
+// parity the encoder writes with what every call of calls writes from the same data shards. The
+// calls cover the bytes of the widest of them, and the widest is one of the coefficient-bit kernels
+// of the family under test.
+func checkCbitEncode(t *testing.T, calls []call) {
+	t.Helper()
 	e, err := New(cbitIn, cbitOut)
 	if err != nil {
 		t.Fatal(err)
 	}
-	const size = 87360
+	const size = serverShardSize
 	shards := gf256RandomShards(t, cbitIn, cbitOut, size, size)
 	if err := e.Encode(shards); err != nil {
 		t.Fatal(err)
 	}
-
 	block := 0
-	for _, c := range cbitKernelCalls {
+	for _, c := range calls {
 		block = max(block, c.bytes)
 	}
 	n := size &^ (block - 1)
-	for _, impl := range cbitKernelCalls {
+	for _, impl := range calls {
 		t.Run(impl.name, func(t *testing.T) {
 			out := make([][]byte, cbitOut)
 			for i := range out {

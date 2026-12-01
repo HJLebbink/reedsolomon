@@ -33,7 +33,6 @@
 package main
 
 import (
-	"bytes"
 	"fmt"
 	"slices"
 	"sort"
@@ -108,7 +107,14 @@ func (s cbitShape) singleBeta() (byte, bool) {
 	return s.betas[0], true
 }
 
-// betas returns the beta of every output as one line of the comment of a kernel.
+// coef returns the coefficients of the shape: the parity rows of its default encode matrix.
+func (s cbitShape) coef() [][]byte { return gfEncodeMatrix(s.inputs, cbitOutputs) }
+
+// betaSlice returns a copy of the betas of the outputs as a slice, which the builders of a network
+// take and may keep.
+func (s cbitShape) betaSlice() []byte { return slices.Clone(s.betas[:]) }
+
+// betasLine returns the beta of every output as one line of the comment of a kernel.
 func (s cbitShape) betasLine() string {
 	parts := make([]string, len(s.betas))
 	for i, b := range s.betas {
@@ -192,10 +198,7 @@ func (s cbitShape) name(f *cbitFamily, vectors int, tail bool) string {
 		// tell its name apart from the name of the kernel whose tail it writes.
 		tag, knobs = tag+"_tail", ""
 	}
-	if f.t.namedWidth {
-		return fmt.Sprintf("%s_%dx%d_%d_%s%s", f.t.prefix, s.inputs, cbitOutputs, f.t.width, tag, knobs)
-	}
-	return fmt.Sprintf("%s_%dx%d_%s%s", f.t.prefix, s.inputs, cbitOutputs, tag, knobs)
+	return f.t.kernelName(s.inputs, cbitOutputs, tag+knobs)
 }
 
 // cbitStem is the start of the names of the generated files of the coefficient-bit kernels, one
@@ -948,24 +951,18 @@ func cbitKernel(f *cbitFamily, s cbitShape, vectors int, tail bool, n *cbitNet) 
 // ones the network was built for, so the text names the counts of the network in place of the
 // matrix the kernel does not read.
 func cbitDocText(k *kernel, n *cbitNet, f *cbitFamily, s cbitShape) string {
-	what := fmt.Sprintf("takes %d inputs and produces %d outputs of the default encode matrix of the "+
-		"shape", k.inputs, k.outputs)
-	left := fmt.Sprintf("The bytes of out from start+(n>>%d)<<%d on are left as they were.",
-		k.shift(), k.shift())
+	of, left := "the shape", k.leftText()
 	if k.masked {
-		what = fmt.Sprintf("takes %d inputs and produces %d outputs of the default encode matrix of "+
-			"the bytes a call leaves below one whole iteration of the kernel of the shape",
-			k.inputs, k.outputs)
-		left = "Every data vector is loaded and stored through a mask built from n, so the kernel " +
-			"reads and writes no byte at or above start+n."
+		of, left = tailBytesText, maskedLeftText
 	}
-	return fmt.Sprintf("%s %s, %d bytes at a time, %s. The coefficients are "+
+	return fmt.Sprintf("%s takes %d inputs and produces %d outputs of the default encode matrix of %s, "+
+		"%d bytes at a time, %s. The coefficients are "+
 		"those of cbitMatrix%dx%d, written as the %s of each output: the XOR sum of the inputs of one "+
 		"%s goes through %s, and the levels fold "+
 		"into one another by XOR, which is %d %s and %d XORs per data vector instead "+
 		"of %d %s. No kernel of the family reads matrix, which is there because every "+
 		"kernel of the package takes it. %s",
-		k.name, what, k.bytes(), f.phrase, k.inputs, k.outputs, s.levels(), s.unit(),
+		k.name, k.inputs, k.outputs, of, k.bytes(), f.phrase, k.inputs, k.outputs, s.levels(), s.unit(),
 		f.stepText(s), n.muls, f.mulNoun, n.xors+n.horners, k.inputs*k.outputs, f.tableNoun, left)
 }
 
@@ -995,7 +992,8 @@ func cbitTable(coef [][]byte) string {
 
 // cbitTables returns the coefficient tables of the architecture: one for every shape that a
 // target of that architecture writes a kernel for, once, ahead of the declarations of the kernels
-// that were built for it.
+// that were built for it. The function gf256CbitTable follows the tables, so that the package finds
+// the table of a shape without a list of its own.
 func cbitTables(goarch string) string {
 	var tables []string
 	var done []int
@@ -1006,12 +1004,32 @@ func cbitTables(goarch string) string {
 		for _, f := range cbitFamilies {
 			if f.t.goarch == goarch && len(sh.vectors(f)) > 0 {
 				done = append(done, sh.inputs)
-				tables = append(tables, cbitTable(gfEncodeMatrix(sh.inputs, cbitOutputs)))
+				tables = append(tables, cbitTable(sh.coef()))
 				break
 			}
 		}
 	}
+	tables = append(tables, cbitLookup(done))
 	return strings.Join(tables, "\n")
+}
+
+// cbitLookup returns the Go function that gives the parity rows of the shapes with a table.
+func cbitLookup(inputs []int) string {
+	var b strings.Builder
+	b.WriteString("// gf256CbitTable returns the parity rows of the default encode matrix of inputs data shards and\n")
+	b.WriteString("// outputs parity shards, which the coefficient-bit kernels of that shape hold, or nil for a shape\n")
+	b.WriteString("// without such kernels.\n")
+	b.WriteString("func gf256CbitTable(inputs, outputs int) [][]byte {\n")
+	fmt.Fprintf(&b, "\tif outputs != %d {\n\t\treturn nil\n\t}\n\tswitch inputs {\n", cbitOutputs)
+	for _, n := range inputs {
+		rows := make([]string, cbitOutputs)
+		for i := range rows {
+			rows[i] = fmt.Sprintf("cbitMatrix%dx%d[%d][:]", n, cbitOutputs, i)
+		}
+		fmt.Fprintf(&b, "\tcase %d:\n\t\treturn [][]byte{%s}\n", n, strings.Join(rows, ", "))
+	}
+	b.WriteString("\t}\n\treturn nil\n}\n")
+	return b.String()
 }
 
 // cbitBody returns the MLIR of the coefficient-bit kernel of the network on the target f: the
@@ -1259,15 +1277,6 @@ func (e *cbitEmit) signal(s int, b *strings.Builder, off string) string {
 	return name
 }
 
-// cbitArch is the pair of generated files of one architecture of the family and the buffers the
-// kernels of every target of that architecture are appended to. The GFNI and AVX2 targets of amd64
-// hold kernels of the same shapes on the same architecture, so their kernels are written into one
-// pair of files beside each other.
-type cbitArch struct {
-	files   []string
-	s, decl bytes.Buffer
-}
-
 // lowerCbit writes the generated files of the coefficient-bit family into dir and returns their
 // names. It runs after the kernels of the table, with the lowering steps of those kernels, and it
 // writes one pair of files per architecture of the family, holding the kernels of every target of
@@ -1295,16 +1304,11 @@ func lowerCbit(d *lowering, x *xtask, dir, netsDir string, check bool) ([]string
 		}
 	}
 
-	archs := map[string]*cbitArch{}
-	var order []string
+	var pairs genPairs
 	for _, f := range cbitFamilies {
-		a, ok := archs[f.t.goarch]
-		if !ok {
-			a = &cbitArch{files: genFiles(cbitStem, f.t.goarch)}
-			a.s.WriteString(fileHead(generator, buildLine) + asmHead)
-			a.decl.WriteString(fileHead(generator, buildLine) + goHead + "\n" + cbitTables(f.t.goarch))
-			archs[f.t.goarch] = a
-			order = append(order, f.t.goarch)
+		a, fresh := pairs.pair(genFiles(cbitStem, f.t.goarch))
+		if fresh {
+			a.decl.WriteString("\n" + cbitTables(f.t.goarch))
 		}
 		for i, sh := range cbitShapes {
 			n := nets[i]
@@ -1321,13 +1325,5 @@ func lowerCbit(d *lowering, x *xtask, dir, netsDir string, check bool) ([]string
 		}
 	}
 
-	var names []string
-	for _, goarch := range order {
-		a := archs[goarch]
-		if err := writePair(dir, a.files, &a.s, &a.decl); err != nil {
-			return nil, err
-		}
-		names = append(names, a.files...)
-	}
-	return names, nil
+	return pairs.write(dir)
 }

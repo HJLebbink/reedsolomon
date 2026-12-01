@@ -6,6 +6,7 @@ package reedsolomon
 
 import (
 	"bytes"
+	"fmt"
 	"math/rand/v2"
 	"testing"
 )
@@ -394,25 +395,6 @@ func skipUnlessKernels(t testing.TB) {
 	}
 }
 
-// tailRows are the masked kernels of the dispatch table: the kernel of the bytes a call leaves below
-// its last whole iteration. iteration is the bytes one iteration of the kernel the masked one stands
-// in for covers, so the remainders the dispatch can hand the masked kernel are those below it, and
-// cbit tells the kernels that hold the coefficients of the default matrix of the shape and read no
-// matrix of their own.
-var tailRows = []struct {
-	name      string
-	inputs    int
-	iteration int
-	cbit      bool
-	fn        kernel
-}{
-	{name: "4x4/tail_h", inputs: 4, iteration: 64, fn: mulGFNI_4x4_64_tail_h},
-	{name: "11x4/tail_l", inputs: 11, iteration: 128, fn: mulGFNI_11x4_64_tail_l},
-	{name: "12x4/tail_l", inputs: 12, iteration: 128, fn: mulGFNI_12x4_64_tail_l},
-	{name: "11x4/cbit_tail", inputs: 11, iteration: 128, cbit: true, fn: mulGFNI_11x4_64_cbit_tail},
-	{name: "12x4/cbit145_tail", inputs: 12, iteration: 128, cbit: true, fn: mulGFNI_12x4_64_cbit145_tail},
-}
-
 // tailBeyond is the count of bytes written past the end of a masked call to find out whether the
 // call reached them: more than the widest data vector of an iteration, so that a masked access that
 // let a whole vector through is caught.
@@ -428,32 +410,34 @@ const tailBeyond = 128
 // end of the call would answer the two runs differently, and one of the two would miss the reference.
 func TestGF256TailBytes(t *testing.T) {
 	skipUnlessKernels(t)
-	for _, row := range tailRows {
-		t.Run(row.name, func(t *testing.T) {
+	for _, row := range gf256Table {
+		if row.tail == nil {
+			continue
+		}
+		t.Run(fmt.Sprintf("%dx%d/%s", row.inputs, row.outputs, row.name), func(t *testing.T) {
 			r := rand.New(rand.NewPCG(uint64(row.inputs)*0x9e3779b1, 0x5eed))
-			coef := gf256CbitTable(row.inputs, cbitOut)
+			coef := gf256CbitTable(row.inputs, row.outputs)
 			var matrix []uint64
 			if !row.cbit {
-				coef = randomCoef(r, shape{inputs: row.inputs, outputs: cbitOut})
-				matrix = genGFNIMatrix(coef, row.inputs, 0, cbitOut, make([]uint64, row.inputs*cbitOut))
+				coef = randomCoef(r, shape{inputs: row.inputs, outputs: row.outputs})
+				matrix = genGFNIMatrix(coef, row.inputs, 0, row.outputs, make([]uint64, row.inputs*row.outputs))
 			}
 			for _, start := range kernelTestStarts {
-				seed := randomInputs(r, row.inputs, start+row.iteration+tailBeyond+1)
-				for n := 1; n <= row.iteration+1; n++ {
+				seed := randomInputs(r, row.inputs, start+row.bytes+tailBeyond+1)
+				for n := 1; n <= row.bytes+1; n++ {
 					for _, beyond := range []byte{0x00, 0xff} {
-						in := make([][]byte, row.inputs)
+						in := cloneShards(seed)
 						for j := range in {
-							in[j] = bytes.Clone(seed[j])
 							for k := range in[j][start+n:] {
 								in[j][start+n+k] = beyond
 							}
 						}
-						out := make([][]byte, cbitOut)
+						out := make([][]byte, row.outputs)
 						for i := range out {
 							out[i] = make([]byte, start+n+tailBeyond)
 							gf256FillPattern(out[i], i)
 						}
-						row.fn(matrix, in, out, start, n)
+						row.tail(matrix, in, out, start, n)
 						want := gf256Reference(coef, in, start, n)
 						for i := range out {
 							if got := out[i][start : start+n]; !bytes.Equal(got, want[i]) {
@@ -464,7 +448,7 @@ func TestGF256TailBytes(t *testing.T) {
 								if k >= start && k < start+n {
 									continue
 								}
-								if pattern := byte(k*7 + i + 1); b != pattern {
+								if pattern := gf256PatternByte(k, i); b != pattern {
 									t.Fatalf("%d bytes at %d: output %d: byte %d outside the written range changed: got %02x, want %02x",
 										n, start, i, k, b, pattern)
 								}

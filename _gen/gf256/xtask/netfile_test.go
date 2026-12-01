@@ -10,6 +10,7 @@ import (
 	"math/bits"
 	"os"
 	"path/filepath"
+	"slices"
 	"strings"
 	"testing"
 )
@@ -33,9 +34,8 @@ func cbitTestShape(t *testing.T) cbitShape {
 func TestCbitNetRoundTrip(t *testing.T) {
 	for _, s := range cbitShapes {
 		t.Run(cbitNetFileName(s), func(t *testing.T) {
-			coef := gfEncodeMatrix(s.inputs, cbitOutputs)
-			betas := make([]byte, cbitOutputs)
-			copy(betas, s.betas[:])
+			coef := s.coef()
+			betas := s.betaSlice()
 			want := buildCbitNet(coef, betas)
 			text := cbitNetText(s, want)
 			nf, err := parseCbitNetText(cbitNetFileName(s), text)
@@ -74,9 +74,8 @@ func TestCbitNetRoundTrip(t *testing.T) {
 // by an output, so every one of these changes has to make itself felt in an output.
 func TestCbitNetRejectsWrongXor(t *testing.T) {
 	s := cbitTestShape(t)
-	coef := gfEncodeMatrix(s.inputs, cbitOutputs)
-	betas := make([]byte, cbitOutputs)
-	copy(betas, s.betas[:])
+	coef := s.coef()
+	betas := s.betaSlice()
 	base := buildCbitNet(coef, betas)
 	text := cbitNetText(s, base)
 	nf, err := parseCbitNetText(cbitNetFileName(s), text)
@@ -128,7 +127,7 @@ func TestCbitNetRejectsWrongXor(t *testing.T) {
 		t.Error("the check accepts a file that holds no Horner value h0_3")
 	}
 	unknown := cloneCbitNetFile(nf)
-	unknown.entries[0].rhs = append(cloneStrings(unknown.entries[0].rhs), "nosuchsignal")
+	unknown.entries[0].rhs = append(slices.Clone(unknown.entries[0].rhs), "nosuchsignal")
 	if err := checkCbitNetOf(unknown, coef, betas); err == nil {
 		t.Error("the check accepts a gate that reads a signal no line defined")
 	}
@@ -169,16 +168,13 @@ func cloneCbitNetFile(nf *cbitNetFile) *cbitNetFile {
 	for _, e := range nf.entries {
 		out.entries = append(out.entries, cbitNetEntry{
 			name: e.name,
-			rhs:  cloneStrings(e.rhs),
+			rhs:  slices.Clone(e.rhs),
 			mul:  e.mul,
 			line: e.line,
 		})
 	}
 	return out
 }
-
-// cloneStrings copies a list of names.
-func cloneStrings(s []string) []string { return append([]string{}, s...) }
 
 // TestCbitNetFileOfDirectory checks that a shape reads its network from the file of the directory and
 // falls back to the greedy pass when the directory holds no file of it.
@@ -195,9 +191,8 @@ func TestCbitNetFileOfDirectory(t *testing.T) {
 	if n.path != "" {
 		t.Errorf("the network of the greedy pass names the file %q", n.path)
 	}
-	coef := gfEncodeMatrix(s.inputs, cbitOutputs)
-	betas := make([]byte, cbitOutputs)
-	copy(betas, s.betas[:])
+	coef := s.coef()
+	betas := s.betaSlice()
 	text := cbitNetText(s, buildCbitNet(coef, betas))
 	path := cbitNetPath(dir, s)
 	if path != filepath.Join(dir, "12x4-145.txt") {
@@ -371,9 +366,8 @@ out3 = h3_0
 func TestCbitNetJobStructure(t *testing.T) {
 	for _, s := range cbitShapes {
 		t.Run(cbitNetFileName(s), func(t *testing.T) {
-			coef := gfEncodeMatrix(s.inputs, cbitOutputs)
-			betas := make([]byte, cbitOutputs)
-			copy(betas, s.betas[:])
+			coef := s.coef()
+			betas := s.betaSlice()
 			j := newCbitJob(coef, betas)
 			coord := make([][256]byte, cbitOutputs)
 			for i := range cbitOutputs {

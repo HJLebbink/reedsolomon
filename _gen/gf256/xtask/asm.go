@@ -320,37 +320,17 @@ var (
 // The pointer is followed as the code runs: pushes and pops and sub and add of the pointer move
 // it, and every access that names it reaches as deep as the address it reads.
 func maxStackAmd64(code string) (int, error) {
-	depth, max := 0, 0
-	reach := func(n int) {
-		if n > max {
-			max = n
-		}
-	}
+	var f stackFollow
 	for _, ln := range asmLines(code) {
 		l, low := ln.text, ln.low
 		if rePush.MatchString(low) {
-			depth += 8
+			f.depth += 8
 		}
 		if rePop.MatchString(low) {
-			depth -= 8
+			f.depth -= 8
 		}
-		if n, ok, err := immediate(reSubRsp, ln); err != nil {
+		if err := f.move(ln, reSubRsp, reAddRsp, reCall); err != nil {
 			return 0, err
-		} else if ok {
-			depth += n
-		}
-		if n, ok, err := immediate(reAddRsp, ln); err != nil {
-			return 0, err
-		} else if ok {
-			depth -= n
-		}
-		if depth < 0 {
-			depth = 0
-		}
-		reach(depth)
-		if reCall.MatchString(low) {
-			// A call leaves the address it returns to below the pointer.
-			reach(depth + 8)
 		}
 		// The accesses the instruction makes of its own stack.
 		for _, m := range reRspDisp.FindAllStringSubmatch(low, -1) {
@@ -365,10 +345,42 @@ func maxStackAmd64(code string) (int, error) {
 					n = -n
 				}
 			}
-			reach(depth - n)
+			f.reach(f.depth - n)
 		}
 	}
-	return max, nil
+	return f.deepest, nil
+}
+
+// stackFollow follows the stack pointer through the code of a kernel: how far below its value at the
+// entry it is now, and how far below it the kernel has reached.
+type stackFollow struct {
+	depth, deepest int
+}
+
+// reach records that the kernel touches the byte n below the pointer it was entered with.
+func (f *stackFollow) reach(n int) { f.deepest = max(f.deepest, n) }
+
+// move follows an instruction that moves the pointer: sub and add are the patterns of the two
+// forms that change it by an immediate, and call the pattern of a call. The pointer never rises
+// above its value at the entry.
+func (f *stackFollow) move(ln asmLine, sub, add, call *regexp.Regexp) error {
+	if n, ok, err := immediate(sub, ln); err != nil {
+		return err
+	} else if ok {
+		f.depth += n
+	}
+	if n, ok, err := immediate(add, ln); err != nil {
+		return err
+	} else if ok {
+		f.depth -= n
+	}
+	f.depth = max(f.depth, 0)
+	f.reach(f.depth)
+	if call.MatchString(ln.low) {
+		// A call leaves the address it returns to below the pointer.
+		f.reach(f.depth + 8)
+	}
+	return nil
 }
 
 // asmLine is one instruction line of a listing: its text without the label in front of it, and the

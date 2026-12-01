@@ -79,20 +79,6 @@ func cbitZeroSignals(k int) []int {
 	return sigs
 }
 
-// cbitNetsDir returns the directory the commands look in for committed networks. The tool runs from
-// _gen, which holds the directory beside the tool it is run as, and a call from elsewhere falls
-// back to _gen of the package.
-func cbitNetsDir() (string, error) {
-	if candidate := filepath.Join("gf256", cbitNetsDirName); isDir(candidate) {
-		return candidate, nil
-	}
-	root, err := packageRoot()
-	if err != nil {
-		return "", err
-	}
-	return filepath.Join(root, "_gen", "gf256", cbitNetsDirName), nil
-}
-
 // cbitNetPath returns the file a shape reads its network from, which is the empty string when no
 // directory of networks is known.
 func cbitNetPath(dir string, s cbitShape) string {
@@ -141,7 +127,7 @@ func parseCbitNetText(name, text string) (*cbitNetFile, error) {
 	}
 	header := 0
 	defined := map[string]bool{}
-	for i, raw := range strings.Split(strings.ReplaceAll(string(text), "\r\n", "\n"), "\n") {
+	for i, raw := range splitLines(string(text)) {
 		no, line := i+1, strings.TrimSpace(raw)
 		if line == "" || strings.HasPrefix(line, "#") {
 			continue
@@ -612,8 +598,7 @@ func loadCbitNet(dir string, s cbitShape, coef [][]byte) (*cbitNet, bool, error)
 	if err != nil {
 		return nil, true, err
 	}
-	betas := make([]byte, cbitOutputs)
-	copy(betas, s.betas[:])
+	betas := s.betaSlice()
 	n, err := cbitNetFromFile(nf, coef, betas)
 	if err != nil {
 		return nil, true, fmt.Errorf("%s: %w", filepath.Base(path), err)
@@ -628,13 +613,12 @@ func loadCbitNet(dir string, s cbitShape, coef [][]byte) (*cbitNet, bool, error)
 // cbitNetOfShape returns the network a kernel of the shape is generated from: the committed file
 // when the directory of networks holds one for the shape, the greedy pass otherwise.
 func cbitNetOfShape(dir string, s cbitShape) (*cbitNet, bool, error) {
-	coef := gfEncodeMatrix(s.inputs, cbitOutputs)
+	coef := s.coef()
 	n, fromFile, err := loadCbitNet(dir, s, coef)
 	if err != nil || fromFile {
 		return n, fromFile, err
 	}
-	betas := make([]byte, cbitOutputs)
-	copy(betas, s.betas[:])
+	betas := s.betaSlice()
 	n = buildCbitNet(coef, betas)
 	n.countLive()
 	return n, false, nil

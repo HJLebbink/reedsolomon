@@ -54,30 +54,38 @@ func TestAllocAlignedLayout(t *testing.T) {
 				if shards > 1 && eachAligned >= 16<<10 && eachAligned&(pageSize-1) == 0 {
 					stride += shardPad
 				}
-				res := AllocAligned(shards, each)
-				if len(res) != shards {
-					t.Fatalf("got %d shards, want %d", len(res), shards)
-				}
-				for i := range res {
-					if len(res[i]) != each {
-						t.Errorf("shard %d: len = %d, want %d", i, len(res[i]), each)
-					}
-					if cap(res[i]) != eachAligned {
-						t.Errorf("shard %d: cap = %d, want %d", i, cap(res[i]), eachAligned)
-					}
-					if cap(res[i]) > stride {
-						t.Errorf("shard %d: capacity %d reaches past the %d byte distance to the next shard", i, cap(res[i]), stride)
-					}
-					if got := shardStart(res[i]) % alignStart; got != 0 {
-						t.Errorf("shard %d: start address is %d off a %d byte boundary", i, got, alignStart)
-					}
-					if i > 0 {
-						if got := shardStart(res[i]) - shardStart(res[i-1]); int(got) != stride {
-							t.Errorf("shard %d: starts %d bytes after shard %d, want %d", i, got, i-1, stride)
-						}
-					}
-				}
+				checkAllocLayout(t, AllocAligned(shards, each), shards, each, stride)
 			})
+		}
+	}
+}
+
+// checkAllocLayout checks a block of shards of each bytes: the count of shards, their lengths, the
+// capacity of a shard, which is each rounded up to 64 bytes, the alignment of every shard start, and
+// the stride, which is the distance between two shard starts and the least a capacity may reach.
+func checkAllocLayout(t *testing.T, res [][]byte, shards, each, stride int) {
+	t.Helper()
+	eachAligned := ((each + 63) / 64) * 64
+	if len(res) != shards {
+		t.Fatalf("got %d shards, want %d", len(res), shards)
+	}
+	for i := range res {
+		if len(res[i]) != each {
+			t.Errorf("shard %d: len = %d, want %d", i, len(res[i]), each)
+		}
+		if cap(res[i]) != eachAligned {
+			t.Errorf("shard %d: cap = %d, want %d", i, cap(res[i]), eachAligned)
+		}
+		if cap(res[i]) > stride {
+			t.Errorf("shard %d: capacity %d reaches past the %d byte distance to the next shard", i, cap(res[i]), stride)
+		}
+		if got := shardStart(res[i]) % alignStart; got != 0 {
+			t.Errorf("shard %d: start address is %d off a %d byte boundary", i, got, alignStart)
+		}
+		if i > 0 {
+			if got := shardStart(res[i]) - shardStart(res[i-1]); int(got) != stride {
+				t.Errorf("shard %d: starts %d bytes after shard %d, want %d", i, got, i-1, stride)
+			}
 		}
 	}
 }
@@ -89,28 +97,8 @@ func TestAllocAlignedGapLayout(t *testing.T) {
 	for _, each := range []int{64, 16384, 65536, storageShardSize, 256 << 10} {
 		for _, gap := range []int{0, 64, 128, 4096, shardPad} {
 			t.Run(fmt.Sprintf("%dx%d/gap%d", shards, each, gap), func(t *testing.T) {
-				res := allocAlignedGap(shards, each, gap)
 				eachAligned := ((each + 63) / 64) * 64
-				stride := eachAligned + gap
-				if len(res) != shards {
-					t.Fatalf("got %d shards, want %d", len(res), shards)
-				}
-				for i := range res {
-					if len(res[i]) != each {
-						t.Errorf("shard %d: len = %d, want %d", i, len(res[i]), each)
-					}
-					if cap(res[i]) != eachAligned {
-						t.Errorf("shard %d: cap = %d, want %d", i, cap(res[i]), eachAligned)
-					}
-					if got := shardStart(res[i]) % alignStart; got != 0 {
-						t.Errorf("shard %d: start address is %d off a %d byte boundary", i, got, alignStart)
-					}
-					if i > 0 {
-						if got := shardStart(res[i]) - shardStart(res[i-1]); int(got) != stride {
-							t.Errorf("shard %d: starts %d bytes after shard %d, want %d", i, got, i-1, stride)
-						}
-					}
-				}
+				checkAllocLayout(t, allocAlignedGap(shards, each, gap), shards, each, eachAligned+gap)
 			})
 		}
 	}

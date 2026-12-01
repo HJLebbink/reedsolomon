@@ -16,6 +16,20 @@ var cbitMatrix12x4 = [4][12]byte{
 	{0x8c, 0x96, 0xb4, 0xaf, 0xd8, 0xc4, 0xe8, 0xf5, 0x14, 0x12, 0x1c, 0x1b},
 }
 
+// gf256CbitTable returns the parity rows of the default encode matrix of inputs data shards and
+// outputs parity shards, which the coefficient-bit kernels of that shape hold, or nil for a shape
+// without such kernels.
+func gf256CbitTable(inputs, outputs int) [][]byte {
+	if outputs != 4 {
+		return nil
+	}
+	switch inputs {
+	case 12:
+		return [][]byte{cbitMatrix12x4[0][:], cbitMatrix12x4[1][:], cbitMatrix12x4[2][:], cbitMatrix12x4[3][:]}
+	}
+	return nil
+}
+
 // mulNeon_12x4_cbit_u1 takes 12 inputs and produces 4 outputs of the default
 // encode matrix of the shape, 16 bytes at a time, with a shift, a mask and an
 // XOR. The coefficients are those of cbitMatrix12x4, written as the bits of the

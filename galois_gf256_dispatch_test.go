@@ -22,12 +22,20 @@ import (
 // with galMultiply over the parity rows of the encoder. The sizes below the bytes one iteration of
 // a kernel covers are part of the test too: they must go the way the package otherwise goes.
 func TestGF256DispatchEncode(t *testing.T) {
+	testGF256Encode(t)
+}
+
+// testGF256Encode is the body of the encode tests of the dispatch. It encodes every shape of the
+// table at every size of the table with the options opts, with one goroutine and with the
+// goroutines a storage server asks for, and compares the parity with galMultiply over the parity
+// rows of the encoder.
+func testGF256Encode(t *testing.T, opts ...Option) {
 	for _, sh := range dispatchShapes {
 		for _, size := range dispatchSizes {
 			t.Run(fmt.Sprintf("%dx%d/%d", sh.data, sh.parity, size), func(t *testing.T) {
 				// The rows and the data shards are the same for both goroutine settings, so the
 				// reference of the shape is built once.
-				base, err := New(sh.data, sh.parity)
+				base, err := New(sh.data, sh.parity, opts...)
 				if err != nil {
 					t.Fatal(err)
 				}
@@ -38,7 +46,7 @@ func TestGF256DispatchEncode(t *testing.T) {
 						for i := sh.data; i < len(shards); i++ {
 							gf256FillPattern(shards[i], i)
 						}
-						e, err := New(sh.data, sh.parity, w.option(size))
+						e, err := New(sh.data, sh.parity, append([]Option{w.option(size)}, opts...)...)
 						if err != nil {
 							t.Fatal(err)
 						}
@@ -64,24 +72,48 @@ func gf256CheckShards(t *testing.T, label string, got, want [][]byte) {
 	}
 }
 
-// gf256CountKernels wraps every kernel of the dispatch table with a counter and returns the
-// counters by kernel name, so that a test sees which kernel of the table a call reached. The
-// table is restored when the test ends.
-func gf256CountKernels(t *testing.T) map[string]*atomic.Int32 {
+// gf256CountTable wraps every kernel of table with a counter and returns the counters by kernel
+// name, so that a test sees which kernel of the table a call reached. The wrapper replaces the
+// kernel in the backing array of table, and the kernel goes back when the test ends.
+func gf256CountTable(t *testing.T, table []gf256KernelEntry) map[string]*atomic.Int32 {
 	t.Helper()
-	counts := make(map[string]*atomic.Int32, len(gf256Table))
-	for i := range gf256Table {
+	counts := make(map[string]*atomic.Int32, len(table))
+	for i := range table {
 		var calls atomic.Int32
-		inner := gf256Table[i].kernel
-		gf256Table[i].kernel = func(matrix []gf256Matrix, in, out [][]byte, start, n int) {
+		inner := table[i].kernel
+		table[i].kernel = func(matrix []gf256Matrix, in, out [][]byte, start, n int) {
 			calls.Add(1)
 			inner(matrix, in, out, start, n)
 		}
-		counts[gf256Table[i].name] = &calls
+		counts[table[i].name] = &calls
 		// The row goes back on the table by index, which the counters do not change.
-		t.Cleanup(func() { gf256Table[i].kernel = inner })
+		t.Cleanup(func() { table[i].kernel = inner })
 	}
 	return counts
+}
+
+// gf256CountSnapshot returns the calls every counter holds now, which gf256RanKernels takes as the
+// point to count from.
+func gf256CountSnapshot(counts map[string]*atomic.Int32) map[string]int32 {
+	snapshot := make(map[string]int32, len(counts))
+	for name, calls := range counts {
+		snapshot[name] = calls.Load()
+	}
+	return snapshot
+}
+
+// gf256RanKernels returns the sorted names of the kernels whose counter moved since before, a
+// result of gf256CountSnapshot. A nil before counts from zero. This is how the test of one call
+// ignores what the calls before it counted.
+func gf256RanKernels(counts map[string]*atomic.Int32, before map[string]int32) []string {
+	var ran []string
+	for name, calls := range counts {
+		if calls.Load() != before[name] {
+			ran = append(ran, name)
+		}
+	}
+	slices.Sort(ran)
+	return ran
 }
 
 // gf256ChosenCase is one encoder of TestGF256DispatchChosen: the data shards of an encoder of the
@@ -121,7 +153,7 @@ func testGF256Chosen(t *testing.T, cases []gf256ChosenCase, offName string, off 
 				if got := e.(*reedSolomon).gf256Fixed; got != tt.fixed {
 					t.Errorf("New recorded the parity rows as fixed = %v, want %v", got, tt.fixed)
 				}
-				counts := gf256CountKernels(t)
+				counts := gf256CountTable(t, gf256Table)
 				shards := gf256RandomShards(t, tt.data, parity, tt.size, uint64(len(tt.name))*31+uint64(len(w.name)))
 				if err := e.Encode(shards); err != nil {
 					t.Fatal(err)
@@ -145,12 +177,12 @@ func testGF256Chosen(t *testing.T, cases []gf256ChosenCase, offName string, off 
 	}
 
 	t.Run(offName, func(t *testing.T) {
-		counts := gf256CountKernels(t)
+		counts := gf256CountTable(t, gf256Table)
 		e, err := New(12, 4, WithMaxGoroutines(1), off)
 		if err != nil {
 			t.Fatal(err)
 		}
-		shards := gf256RandomShards(t, 12, 4, 87360, 7)
+		shards := gf256RandomShards(t, 12, 4, serverShardSize, 7)
 		if err := e.Encode(shards); err != nil {
 			t.Fatal(err)
 		}
@@ -162,24 +194,49 @@ func testGF256Chosen(t *testing.T, cases []gf256ChosenCase, offName string, off 
 	})
 }
 
-// gf256RowName returns the name of the row of the table for inputs by outputs whose cbit field is
-// cbit and whose add field is add, and fails t when the table has no such row or holds two of them.
-func gf256RowName(t *testing.T, inputs, outputs int, cbit, add bool) string {
-	t.Helper()
-	name := ""
-	for _, k := range gf256Table {
-		if k.inputs != inputs || k.outputs != outputs || k.cbit != cbit || k.add != add {
-			continue
+// gf256MatchingRows returns the rows of table for inputs by outputs whose cbit field is cbit and
+// whose add field is add, in the order of the table.
+func gf256MatchingRows(table []gf256KernelEntry, inputs, outputs int, cbit, add bool) []*gf256KernelEntry {
+	var rows []*gf256KernelEntry
+	for i := range table {
+		k := &table[i]
+		if k.inputs == inputs && k.outputs == outputs && k.cbit == cbit && k.add == add {
+			rows = append(rows, k)
 		}
-		if name != "" {
-			t.Fatalf("the table holds two %dx%d rows with cbit %v and add %v", inputs, outputs, cbit, add)
-		}
-		name = k.name
 	}
-	if name == "" {
+	return rows
+}
+
+// gf256FindRow returns the first row of table for inputs by outputs whose cbit field is cbit and
+// whose add field is add, or nil when the table holds none.
+func gf256FindRow(table []gf256KernelEntry, inputs, outputs int, cbit, add bool) *gf256KernelEntry {
+	if rows := gf256MatchingRows(table, inputs, outputs, cbit, add); len(rows) > 0 {
+		return rows[0]
+	}
+	return nil
+}
+
+// gf256MustRow returns the row of table for inputs by outputs whose cbit field is cbit and whose
+// add field is add, and fails t when the table has no such row or holds two of them.
+func gf256MustRow(t testing.TB, table []gf256KernelEntry, inputs, outputs int, cbit, add bool) *gf256KernelEntry {
+	t.Helper()
+	rows := gf256MatchingRows(table, inputs, outputs, cbit, add)
+	if len(rows) == 0 {
 		t.Fatalf("the table holds no %dx%d row with cbit %v and add %v", inputs, outputs, cbit, add)
 	}
-	return name
+	if len(rows) > 1 {
+		t.Fatalf("the table holds two %dx%d rows with cbit %v and add %v", inputs, outputs, cbit, add)
+	}
+	return rows[0]
+}
+
+// gf256RowNames returns the name of row in a slice, and nil for no row. It is the list of kernels
+// a call must reach when the table may hold a row for it.
+func gf256RowNames(row *gf256KernelEntry) []string {
+	if row == nil {
+		return nil
+	}
+	return []string{row.name}
 }
 
 // TestGF256DispatchCauchyMatrix encodes 12x4 built with WithCauchyMatrix, whose rows are not those
@@ -187,8 +244,8 @@ func gf256RowName(t *testing.T, inputs, outputs int, cbit, add bool) string {
 // proves that the kernel tied to one matrix does not serve them.
 func TestGF256DispatchCauchyMatrix(t *testing.T) {
 	skipUnlessDispatch(t)
-	cbitKernel := gf256RowName(t, 12, 4, true, false)
-	genericKernel := gf256RowName(t, 12, 4, false, false)
+	cbitKernel := gf256MustRow(t, gf256Table, 12, 4, true, false).name
+	genericKernel := gf256MustRow(t, gf256Table, 12, 4, false, false).name
 	for _, size := range dispatchCauchySizes {
 		for _, w := range gf256Workers {
 			t.Run(strconv.Itoa(size)+"/"+w.name, func(t *testing.T) {
@@ -198,7 +255,7 @@ func TestGF256DispatchCauchyMatrix(t *testing.T) {
 				}
 				shards := gf256RandomShards(t, 12, 4, size, uint64(size)*3+1)
 				want := gf256Reference(base.(*reedSolomon).parity, shards[:12], 0, size)
-				counts := gf256CountKernels(t)
+				counts := gf256CountTable(t, gf256Table)
 				e, err := New(12, 4, w.option(size), WithCauchyMatrix())
 				if err != nil {
 					t.Fatal(err)
@@ -223,19 +280,7 @@ func TestGF256DispatchCauchyMatrix(t *testing.T) {
 
 // dispatchParitySizes are the shard sizes of the rows of the sets with 2 and 3 parity shards and of
 // the row of 8x8: the 1 KiB shard and the one a storage server runs.
-var dispatchParitySizes = []int{1024, 87382}
-
-// gf256RowNameOf returns the name of the generic row of the table of inputs by outputs that
-// overwrites its outputs, or the empty string when the table of the architecture holds none of the
-// shape.
-func gf256RowNameOf(inputs, outputs int) string {
-	for _, k := range gf256Table {
-		if k.inputs == inputs && k.outputs == outputs && !k.cbit && !k.add {
-			return k.name
-		}
-	}
-	return ""
-}
+var dispatchParitySizes = []int{1024, storageShardSize}
 
 // TestGF256DispatchParityRows encodes every shape of the dispatch table whose parity is not the 4
 // of the shapes the table started with, at both sizes of dispatchParitySizes, once with the default
@@ -249,7 +294,9 @@ func TestGF256DispatchParityRows(t *testing.T) {
 		if sh.parity == 4 {
 			continue
 		}
-		row := gf256RowNameOf(sh.data, sh.parity)
+		// A generic row serves any coefficients, so it is the one kernel that must run, where
+		// the table of the architecture holds a row of the shape.
+		want := gf256RowNames(gf256FindRow(gf256Table, sh.data, sh.parity, false, false))
 		for _, size := range dispatchParitySizes {
 			for _, m := range []struct {
 				name string
@@ -265,15 +312,10 @@ func TestGF256DispatchParityRows(t *testing.T) {
 					t.Fatal(err)
 				}
 				r := base.(*reedSolomon)
-				// A generic row serves any coefficients.
-				var want []string
-				if row != "" {
-					want = []string{row}
-				}
 				for _, w := range gf256Workers {
 					t.Run(fmt.Sprintf("%dx%d/%d/%s/%s", sh.data, sh.parity, size, m.name, w.name), func(t *testing.T) {
 						shards := gf256RandomShards(t, sh.data, sh.parity, size, uint64(size)*8+uint64(sh.data))
-						counts := gf256CountKernels(t)
+						counts := gf256CountTable(t, gf256Table)
 						e, err := New(sh.data, sh.parity, append([]Option{w.option(size)}, m.opts...)...)
 						if err != nil {
 							t.Fatal(err)
@@ -288,17 +330,7 @@ func TestGF256DispatchParityRows(t *testing.T) {
 						if err := e.Encode(shards); err != nil {
 							t.Fatal(err)
 						}
-						ran := make([]string, 0, len(counts))
-						for name, calls := range counts {
-							if calls.Load() != 0 {
-								ran = append(ran, name)
-							}
-						}
-						slices.Sort(ran)
-						if len(ran) == 0 {
-							ran = nil
-						}
-						if !slices.Equal(ran, want) {
+						if ran := gf256RanKernels(counts, nil); !slices.Equal(ran, want) {
 							t.Errorf("kernels that ran for %dx%d encode of %d bytes with the %s matrix: got %v, want %v",
 								sh.data, sh.parity, size, m.name, ran, want)
 						}
@@ -316,7 +348,7 @@ func TestGF256DispatchParityRows(t *testing.T) {
 // the rows of the encoder.
 func TestGF256DispatchUpdateReconstruct(t *testing.T) {
 	const (
-		data, parity, size = 12, 4, 87360
+		data, parity, size = 12, 4, serverShardSize
 	)
 	base, err := New(data, parity)
 	if err != nil {
@@ -368,10 +400,7 @@ func TestGF256DispatchUpdateReconstruct(t *testing.T) {
 						t.Fatal(err)
 					}
 					// The encoded set is the one Reconstruct has to give back.
-					want := make([][]byte, len(shards))
-					for i := range shards {
-						want[i] = bytes.Clone(shards[i])
-					}
+					want := cloneShards(shards)
 					for _, l := range ls.lost {
 						shards[l] = nil
 					}
@@ -410,7 +439,7 @@ type gf256ReconCase struct {
 // equal the originals.
 func TestGF256DispatchReconstructChosen(t *testing.T) {
 	skipUnlessDispatch(t)
-	const parity, size, data = 4, 87360, 12
+	const parity, size, data = 4, serverShardSize, 12
 	cases := []gf256ReconCase{
 		{name: "data1", data: data, lost: []int{3}, outputs: []int{1}},
 		{name: "data2", data: data, lost: []int{3, 7}, outputs: []int{2}},
@@ -433,18 +462,15 @@ func TestGF256DispatchReconstructChosen(t *testing.T) {
 				if err := e.Encode(shards); err != nil {
 					t.Fatal(err)
 				}
-				want := make([][]byte, len(shards))
-				for i := range shards {
-					want[i] = bytes.Clone(shards[i])
-				}
+				want := cloneShards(shards)
 				for _, l := range tt.lost {
 					shards[l] = nil
 				}
 				expect := make(map[string]bool)
 				for _, o := range tt.outputs {
-					expect[gf256RowName(t, tt.data, o, false, false)] = true
+					expect[gf256MustRow(t, gf256Table, tt.data, o, false, false).name] = true
 				}
-				counts := gf256CountKernels(t)
+				counts := gf256CountTable(t, gf256Table)
 				if err := e.Reconstruct(shards); err != nil {
 					t.Fatal(err)
 				}

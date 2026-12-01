@@ -72,9 +72,8 @@ func cbitTestBetas() []byte {
 
 // cbitNetOf returns the network the generator builds for a shape of the table.
 func cbitNetOf(s cbitShape) *cbitNet {
-	betas := make([]byte, cbitOutputs)
-	copy(betas, s.betas[:])
-	return buildCbitNet(gfEncodeMatrix(s.inputs, cbitOutputs), betas)
+	betas := s.betaSlice()
+	return buildCbitNet(s.coef(), betas)
 }
 
 // cbitNetTwo returns the network of the shape with every output folding its levels with 2, which is
@@ -451,9 +450,8 @@ func TestCbitNetwork(t *testing.T) {
 	}, cbitShapes...)
 	for _, s := range cases {
 		t.Run(fmt.Sprintf("%dx%d-%s", s.inputs, cbitOutputs, s.betasLine()), func(t *testing.T) {
-			coef := gfEncodeMatrix(s.inputs, cbitOutputs)
-			beta := make([]byte, cbitOutputs)
-			copy(beta, s.betas[:])
+			coef := s.coef()
+			beta := s.betaSlice()
 			n := buildCbitNet(coef, beta)
 			t.Logf("counts: ones=%d distinct=%d xors=%d muls=%d horners=%d",
 				n.ones, n.distinct, n.xors, n.muls, n.horners)
@@ -525,9 +523,8 @@ func TestCbitLevels(t *testing.T) {
 		{inputs: 12, betas: [cbitOutputs]byte{145, 145, 145, 145}},
 	} {
 		t.Run(fmt.Sprintf("%dx%d-%s", s.inputs, cbitOutputs, s.betasLine()), func(t *testing.T) {
-			coef := gfEncodeMatrix(s.inputs, cbitOutputs)
-			beta := make([]byte, cbitOutputs)
-			copy(beta, s.betas[:])
+			coef := s.coef()
+			beta := s.betaSlice()
 			var xors, totals []int
 			for _, level := range []cbitLevel{cbitNone, cbitNaive, cbitFull} {
 				n := buildCbitNetLevel(coef, beta, level)

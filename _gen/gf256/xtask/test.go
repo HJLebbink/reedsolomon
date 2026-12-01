@@ -165,7 +165,7 @@ func (s step) run(x *xtask) (string, error) {
 // ends a package with, and an empty string when the step wrote no such line.
 func lastDone(out string) string {
 	line := ""
-	for _, l := range strings.Split(strings.ReplaceAll(out, "\r\n", "\n"), "\n") {
+	for _, l := range splitLines(out) {
 		if l = strings.TrimSpace(l); strings.HasPrefix(l, "ok") {
 			line = strings.Join(strings.Fields(l), " ")
 		}

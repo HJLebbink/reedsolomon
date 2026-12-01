@@ -86,6 +86,34 @@ var cbitMatrix12x4 = [4][12]byte{
 	{0x8c, 0x96, 0xb4, 0xaf, 0xd8, 0xc4, 0xe8, 0xf5, 0x14, 0x12, 0x1c, 0x1b},
 }
 
+// gf256CbitTable returns the parity rows of the default encode matrix of inputs data shards and
+// outputs parity shards, which the coefficient-bit kernels of that shape hold, or nil for a shape
+// without such kernels.
+func gf256CbitTable(inputs, outputs int) [][]byte {
+	if outputs != 4 {
+		return nil
+	}
+	switch inputs {
+	case 5:
+		return [][]byte{cbitMatrix5x4[0][:], cbitMatrix5x4[1][:], cbitMatrix5x4[2][:], cbitMatrix5x4[3][:]}
+	case 6:
+		return [][]byte{cbitMatrix6x4[0][:], cbitMatrix6x4[1][:], cbitMatrix6x4[2][:], cbitMatrix6x4[3][:]}
+	case 7:
+		return [][]byte{cbitMatrix7x4[0][:], cbitMatrix7x4[1][:], cbitMatrix7x4[2][:], cbitMatrix7x4[3][:]}
+	case 8:
+		return [][]byte{cbitMatrix8x4[0][:], cbitMatrix8x4[1][:], cbitMatrix8x4[2][:], cbitMatrix8x4[3][:]}
+	case 9:
+		return [][]byte{cbitMatrix9x4[0][:], cbitMatrix9x4[1][:], cbitMatrix9x4[2][:], cbitMatrix9x4[3][:]}
+	case 10:
+		return [][]byte{cbitMatrix10x4[0][:], cbitMatrix10x4[1][:], cbitMatrix10x4[2][:], cbitMatrix10x4[3][:]}
+	case 11:
+		return [][]byte{cbitMatrix11x4[0][:], cbitMatrix11x4[1][:], cbitMatrix11x4[2][:], cbitMatrix11x4[3][:]}
+	case 12:
+		return [][]byte{cbitMatrix12x4[0][:], cbitMatrix12x4[1][:], cbitMatrix12x4[2][:], cbitMatrix12x4[3][:]}
+	}
+	return nil
+}
+
 // mulGFNI_5x4_64_cbit_u2 takes 5 inputs and produces 4 outputs of the default
 // encode matrix of the shape, 128 bytes at a time, with the AVX-512 GFNI affine
 // transform. The coefficients are those of cbitMatrix5x4, written as the

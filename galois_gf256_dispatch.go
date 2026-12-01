@@ -44,7 +44,7 @@ type gf256KernelEntry struct {
 // gf256Setup records in the encoder the choice of the table that depends on its matrix
 // alone, so that a call only reads it back. New calls it.
 func gf256Setup(r *reedSolomon) {
-	if r.gf256Usable() {
+	if r.gf256Rows() != nil {
 		r.gf256Fixed = gf256FixedParity(r.parity, r.dataShards, r.parityShards)
 	}
 }
@@ -82,18 +82,19 @@ func gf256KernelFor(table []gf256KernelEntry, inputs, outputs int, rows [][]byte
 // and a call that accumulates into them runs one that XORs its result into the bytes that
 // stood there.
 func (r *reedSolomon) gf256Run(matrixRows, inputs, outputs [][]byte, start, stop int, clear bool) (next int, ok bool) {
-	if !r.gf256Usable() {
+	rows := r.gf256Rows()
+	if rows == nil {
 		return start, false
 	}
 	// A cbit row computes the default matrix of its own shape, so the call has to span the whole
 	// shape of the encoder as well as pass its parity rows.
 	fixed := r.gf256Fixed && len(inputs) == r.dataShards && len(outputs) == r.parityShards &&
 		gf256AreParity(matrixRows, r.parity)
-	k := gf256KernelFor(r.gf256Rows(), len(inputs), len(outputs), matrixRows, fixed, clear)
+	k := gf256KernelFor(rows, len(inputs), len(outputs), matrixRows, fixed, clear)
 	if k == nil || stop-start < k.bytes {
 		return start, false
 	}
-	n := (stop - start) & (maxInt - (k.bytes - 1))
+	n := (stop - start) &^ (k.bytes - 1)
 	if k.tail != nil {
 		// The masked kernel takes the bytes the kernel of the row leaves below its last whole
 		// iteration, so the call covers the whole range and the byte loop is skipped.

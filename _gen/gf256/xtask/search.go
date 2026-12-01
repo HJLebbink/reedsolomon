@@ -148,9 +148,6 @@ func searchTargets(goarch string) []*target {
 	return ts
 }
 
-// vectorRegisters is the number of vector registers of a target that names none.
-const vectorRegisters = 32
-
 // searchKnob is one setting of the two knobs of the body.
 type searchKnob struct {
 	vectors int
@@ -160,7 +157,11 @@ type searchKnob struct {
 // impl returns the two knobs as a variant names them: u2l for two data vectors of one input per
 // iteration and the coefficients read inside the block loop.
 func (k searchKnob) impl() string {
-	return (&kernel{vectors: k.vectors, hoist: k.hoist}).impl()
+	h := "l"
+	if k.hoist {
+		h = "h"
+	}
+	return fmt.Sprintf("u%d%s", k.vectors, h)
 }
 
 // searchKnobs returns the settings of the two knobs the target allows for a shape, U ascending and
@@ -170,12 +171,8 @@ func (k searchKnob) impl() string {
 // spilling them, so it reads them inside the loop only.
 func searchKnobs(t *target, inputs, outputs int) []searchKnob {
 	hoists := []bool{true, false}
-	regs := t.vectorRegs
-	if regs == 0 {
-		regs = vectorRegisters
-	}
 	coefRegs := (t.coefBytes + t.width - 1) / t.width
-	if inputs*outputs*coefRegs > 2*regs {
+	if inputs*outputs*coefRegs > 2*t.vectorRegs {
 		hoists = []bool{false}
 	}
 	var knobs []searchKnob
@@ -198,24 +195,16 @@ func (s shapeDim) String() string { return fmt.Sprintf("%dx%d", s.inputs, s.outp
 
 // parseShapes reads the -shapes list of the gen part, the shapes to search, as 4x4,12x4.
 func parseShapes(list string) ([]shapeDim, error) {
-	if strings.TrimSpace(list) == "" {
+	names := splitList(list)
+	if len(names) == 0 {
 		return nil, fmt.Errorf("-shapes names no shape")
 	}
 	var shapes []shapeDim
-	for _, name := range strings.Split(list, ",") {
-		name = strings.TrimSpace(name)
-		i, o, ok := strings.Cut(name, "x")
+	for _, name := range names {
+		inputs, outputs, ok := parseShapeName(name)
 		if !ok {
 			return nil, fmt.Errorf("-shapes wants inputs and outputs of the multiply, as %s, not %s",
 				defaultSearchShapes, strconv.Quote(name))
-		}
-		inputs, err := strconv.Atoi(strings.TrimSpace(i))
-		if err != nil {
-			return nil, fmt.Errorf("-shapes: %s holds no number of inputs", strconv.Quote(name))
-		}
-		outputs, err := strconv.Atoi(strings.TrimSpace(o))
-		if err != nil {
-			return nil, fmt.Errorf("-shapes: %s holds no number of outputs", strconv.Quote(name))
 		}
 		switch {
 		case inputs < 1 || outputs < 1:
@@ -266,7 +255,7 @@ func enumerate(targets []*target, shapes []shapeDim, models []searchModel) []*va
 			for _, m := range models {
 				for _, kn := range searchKnobs(t, sh.inputs, sh.outputs) {
 					v := &variant{
-						k:     newModelKernel(t, sh.inputs, sh.outputs, kn.vectors, kn.hoist, m.short),
+						k:     newFormKernel(t, sh.inputs, sh.outputs, kn.vectors, kn.hoist, m.short, false),
 						model: m,
 						shape: sh,
 						name:  fmt.Sprintf("%s_%s_%s", t.name, kn.impl(), m.short),
@@ -579,7 +568,7 @@ func cyclesText(v float64) string {
 // and the prologue that reads the slice headers and the coefficients runs once for the whole call,
 // so it is the loop alone whose throughput the search compares.
 func blockLoop(listing, name string) (string, int, error) {
-	lines := strings.Split(strings.ReplaceAll(listing, "\r\n", "\n"), "\n")
+	lines := splitLines(listing)
 	at := -1
 	for i, l := range lines {
 		if strings.TrimRight(l, " \t") == name+":" {
@@ -703,7 +692,7 @@ func (l llvm) mcaCycles(loop string, t *target, mcaCPU string, iterations int) (
 // of cycles of the run over the number of iterations it modeled them for.
 func mcaSummary(out string, iterations int) (float64, error) {
 	total, runs := 0.0, 0
-	for _, line := range strings.Split(strings.ReplaceAll(out, "\r\n", "\n"), "\n") {
+	for _, line := range splitLines(out) {
 		name, value, ok := strings.Cut(strings.TrimSpace(line), ":")
 		if !ok {
 			continue
@@ -748,22 +737,19 @@ func searchFileHead() string {
 // writeSearchFiles writes the generated files of an architecture into dir and returns their names.
 func writeSearchFiles(goarch, dir string, kept []*variant) ([]string, error) {
 	names := searchFileNames(goarch)
-	out := []string{
-		searchFileHead() + asmHead,
-		searchFileHead() + goHead,
-	}
+	var s, decl bytes.Buffer
+	s.WriteString(searchFileHead() + asmHead)
+	decl.WriteString(searchFileHead() + goHead)
 	for _, v := range kept {
-		out[0] = out[0] + string(v.asm)
-		out[1] = out[1] + string(v.decl)
+		s.Write(v.asm)
+		decl.Write(v.decl)
 	}
 	test, err := searchTestFile(goarch, kept)
 	if err != nil {
 		return nil, err
 	}
-	for i, text := range out {
-		if err := os.WriteFile(filepath.Join(dir, names[i]), []byte(text), 0o644); err != nil {
-			return nil, err
-		}
+	if err := writePair(dir, names, &s, &decl); err != nil {
+		return nil, err
 	}
 	if err := os.WriteFile(filepath.Join(dir, names[2]), test, 0o644); err != nil {
 		return nil, err
@@ -902,7 +888,7 @@ func parseBenchSections(text string) []pickSection {
 			out = append(out, pickSection{core: core, runs: kept})
 		}
 	}
-	for _, line := range strings.Split(strings.ReplaceAll(text, "\r\n", "\n"), "\n") {
+	for _, line := range splitLines(text) {
 		if m := reCore.FindStringSubmatch(strings.TrimSpace(line)); m != nil {
 			flush()
 			core, lines = m[1], nil
@@ -1055,11 +1041,11 @@ type tunedFile map[string]map[string]map[string]*tunedEntry
 
 // tunedPath returns the file of the table, in _gen/gf256 beside the MLIR sources.
 func tunedPath() (string, error) {
-	root, err := packageRoot()
+	dir, err := toolDir("")
 	if err != nil {
 		return "", err
 	}
-	return filepath.Join(root, "_gen", "gf256", tunedName), nil
+	return filepath.Join(dir, tunedName), nil
 }
 
 // readTuned returns the table of a file, or an empty one where it is not there yet.

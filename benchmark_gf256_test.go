@@ -285,6 +285,23 @@ var gf256Workers = []struct {
 	{name: "auto", option: func(shardSize int) Option { return WithAutoGoroutines(shardSize) }},
 }
 
+// The options that pick a kernel family of amd64 as the widest instruction set of an encoder. The
+// benchmarks and the tests of the dispatch read these lists, which no other file spells out. They
+// are plain literals, so that appending to one copies it.
+var (
+	// avx512BWOptions leave AVX-512 without any GFNI, which is what the dispatch of the table
+	// answers to with a kernel of the AVX-512BW family.
+	avx512BWOptions = []Option{WithGFNI(false), WithAVXGFNI(false)}
+
+	// gfni256Options leave GFNI with AVX as the widest instruction set, which is that of the CPUs
+	// the 256-bit GFNI family is built for.
+	gfni256Options = []Option{WithGFNI(false), WithAVX512(false)}
+
+	// avx2Options leave AVX2 as the widest instruction set, which is what the dispatch of the table
+	// answers to with a kernel of the AVX2 family.
+	avx2Options = []Option{WithGFNI(false), WithAVX512(false), WithAVXGFNI(false)}
+)
+
 // gf256Kernels returns the kernel families of the running architecture, in the
 // order the benchmarks run them. The options of a family turn off the families
 // above it, because each family is the default only when nothing better is on.
@@ -302,19 +319,19 @@ func gf256Kernels() []gf256Kernel {
 				// and VL, which is what its kernels are built with, and the options of the path
 				// turn both forms of GFNI off.
 				name:    "avx512bw",
-				opts:    []Option{WithGFNI(false), WithAVXGFNI(false)},
+				opts:    avx512BWOptions,
 				present: func() bool { return defaultOptions.useAVX512 },
 				absent:  "CPU has no AVX-512F, BW and VL",
 			},
 			{
 				name:    "avxgfni",
-				opts:    []Option{WithGFNI(false), WithAVX512(false)},
+				opts:    gfni256Options,
 				present: func() bool { return defaultOptions.useAvxGNFI },
 				absent:  "CPU has no AVX GFNI",
 			},
 			{
 				name:    "avx2",
-				opts:    []Option{WithGFNI(false), WithAVX512(false), WithAVXGFNI(false)},
+				opts:    avx2Options,
 				present: func() bool { return defaultOptions.useAVX2 },
 				absent:  "CPU has no AVX2",
 			},

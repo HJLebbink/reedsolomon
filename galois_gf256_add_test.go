@@ -8,7 +8,6 @@ import (
 	"bytes"
 	"fmt"
 	"slices"
-	"sync/atomic"
 	"testing"
 )
 
@@ -38,19 +37,15 @@ func TestGF256AddEncodeIdx(t *testing.T) {
 				if err := e.Encode(shards); err != nil {
 					t.Fatal(err)
 				}
-				encoded := make([][]byte, parity)
-				for i := range encoded {
-					encoded[i] = bytes.Clone(shards[data+i])
-				}
+				encoded := cloneShards(shards[data:])
 
 				added := make([][]byte, parity)
-				// The bytes the calls find where they write, kept aside to build what must come out.
-				was := make([][]byte, parity)
 				for i := range added {
 					added[i] = make([]byte, size)
 					gf256FillPattern(added[i], i)
-					was[i] = bytes.Clone(added[i])
 				}
+				// The bytes the calls find where they write, kept aside to build what must come out.
+				was := cloneShards(added)
 				for j := range data {
 					if err := e.EncodeIdx(shards[j], j, added); err != nil {
 						t.Fatal(err)
@@ -94,10 +89,7 @@ func TestGF256AddDecodeIdx(t *testing.T) {
 							t.Fatal(err)
 						}
 						// Reconstruct of the same loss is the reference of the call.
-						want := make([][]byte, len(shards))
-						for i := range shards {
-							want[i] = bytes.Clone(shards[i])
-						}
+						want := cloneShards(shards)
 						for _, l := range gf256AddLost {
 							want[l] = nil
 						}
@@ -117,14 +109,13 @@ func TestGF256AddDecodeIdx(t *testing.T) {
 							given = append(given, i)
 						}
 						dst := make([][]byte, len(shards))
-						// The bytes the call finds where it writes, kept aside to build what must
-						// come out.
-						was := make([][]byte, len(shards))
 						for _, l := range gf256AddLost[:rebuild] {
 							dst[l] = make([]byte, size)
 							gf256FillPattern(dst[l], l)
-							was[l] = bytes.Clone(dst[l])
 						}
+						// The bytes the call finds where it writes, kept aside to build what must
+						// come out.
+						was := cloneShards(dst)
 						ext := e.(Extensions)
 						if whole {
 							if err := ext.DecodeIdx(dst, expectInput, input); err != nil {
@@ -176,16 +167,16 @@ func TestGF256AddChosen(t *testing.T) {
 			// EncodeIdx only hands the call to the kernel path from a shard of a whole round, so
 			// below r.o.perRound it runs the ordinary multiply of the package and reaches no row.
 			var want []string
-			if name := gf256AddRowName(1, parity); name != "" && size >= e.(*reedSolomon).o.perRound {
-				want = []string{name}
+			if size >= e.(*reedSolomon).o.perRound {
+				want = gf256RowNames(gf256FindRow(gf256Table, 1, parity, false, true))
 			}
-			counts := gf256CountKernels(t)
+			counts := gf256CountTable(t, gf256Table)
 			for j := range data {
 				if err := e.EncodeIdx(shards[j], j, shards[data:]); err != nil {
 					t.Fatal(err)
 				}
 			}
-			if got := gf256AddRan(counts, nil); !slices.Equal(got, want) {
+			if got := gf256RanKernels(counts, nil); !slices.Equal(got, want) {
 				t.Errorf("kernels that EncodeIdx of %d bytes ran: got %v, want %v", size, got, want)
 			}
 		})
@@ -213,15 +204,12 @@ func TestGF256AddChosen(t *testing.T) {
 				for _, l := range gf256AddLost[:rebuild] {
 					dst[l] = make([]byte, size)
 				}
-				counts := gf256CountKernels(t)
+				counts := gf256CountTable(t, gf256Table)
 				if err := e.(Extensions).DecodeIdx(dst, expectInput, input); err != nil {
 					t.Fatal(err)
 				}
-				var want []string
-				if name := gf256AddRowName(data, rebuild); name != "" {
-					want = []string{name}
-				}
-				if got := gf256AddRan(counts, nil); !slices.Equal(got, want) {
+				want := gf256RowNames(gf256FindRow(gf256Table, data, rebuild, false, true))
+				if got := gf256RanKernels(counts, nil); !slices.Equal(got, want) {
 					t.Errorf("kernels that DecodeIdx of %d bytes and %d outputs ran: got %v, want %v",
 						size, rebuild, got, want)
 				}
@@ -238,28 +226,4 @@ func gf256AddWant(got, want []byte) []byte {
 		out[k] = got[k] ^ want[k]
 	}
 	return out
-}
-
-// gf256AddRowName returns the name of the row of the table of the add form for inputs by outputs, or
-// the empty string when the table of the architecture holds none.
-func gf256AddRowName(inputs, outputs int) string {
-	for _, k := range gf256Table {
-		if k.inputs == inputs && k.outputs == outputs && k.add {
-			return k.name
-		}
-	}
-	return ""
-}
-
-// gf256AddRan returns the sorted names of the counted kernels that called more often than before,
-// which is how the test of one call ignores what the calls before it counted.
-func gf256AddRan(counts map[string]*atomic.Int32, before map[string]int32) []string {
-	var ran []string
-	for name, calls := range counts {
-		if calls.Load()-before[name] != 0 {
-			ran = append(ran, name)
-		}
-	}
-	slices.Sort(ran)
-	return ran
 }

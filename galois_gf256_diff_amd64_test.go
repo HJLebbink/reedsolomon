@@ -20,14 +20,14 @@ func gf256DiffFamilies() []gf256DiffFamily {
 		},
 		{
 			name:    "gfni256",
-			opts:    []Option{WithGFNI(false), WithAVX512(false)},
+			opts:    gfni256Options,
 			present: func() bool { return gf256Gfni256CPU && defaultOptions.useAvxGNFI && defaultOptions.useAVX2 },
 			tables:  func() []gf256KernelEntry { return gf256Gfni256Table },
 			foreign: gf256DiffNamesOf(gf256Table),
 		},
 		{
 			name:    "avx2",
-			opts:    []Option{WithGFNI(false), WithAVX512(false), WithAVXGFNI(false)},
+			opts:    avx2Options,
 			present: func() bool { return gf256Avx2CPU && codeGen && pshufb && defaultOptions.useAVX2 },
 			tables:  func() []gf256KernelEntry { return gf256Avx2Table },
 			foreign: slices.Concat(gf256DiffNamesOf(gf256Table), gf256DiffNamesOf(gf256Gfni256Table)),

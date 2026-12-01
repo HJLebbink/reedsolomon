@@ -110,34 +110,6 @@ var gf256Gfni256Table = []gf256KernelEntry{
 	{name: "mulGFNI256_12x4_32_mlir_u2l", inputs: 12, outputs: 4, bytes: 64, kernel: mulGFNI256_12x4_32_mlir_u2l},
 }
 
-// gf256CbitTable returns the parity rows of the default encode matrix of inputs data shards and
-// outputs parity shards, which the coefficient-bit kernels of that shape hold, or nil for a shape
-// without such kernels.
-func gf256CbitTable(inputs, outputs int) [][]byte {
-	if outputs != 4 {
-		return nil
-	}
-	switch inputs {
-	case 5:
-		return gf256Rows4(cbitMatrix5x4[0][:], cbitMatrix5x4[1][:], cbitMatrix5x4[2][:], cbitMatrix5x4[3][:])
-	case 6:
-		return gf256Rows4(cbitMatrix6x4[0][:], cbitMatrix6x4[1][:], cbitMatrix6x4[2][:], cbitMatrix6x4[3][:])
-	case 7:
-		return gf256Rows4(cbitMatrix7x4[0][:], cbitMatrix7x4[1][:], cbitMatrix7x4[2][:], cbitMatrix7x4[3][:])
-	case 8:
-		return gf256Rows4(cbitMatrix8x4[0][:], cbitMatrix8x4[1][:], cbitMatrix8x4[2][:], cbitMatrix8x4[3][:])
-	case 9:
-		return gf256Rows4(cbitMatrix9x4[0][:], cbitMatrix9x4[1][:], cbitMatrix9x4[2][:], cbitMatrix9x4[3][:])
-	case 10:
-		return gf256Rows4(cbitMatrix10x4[0][:], cbitMatrix10x4[1][:], cbitMatrix10x4[2][:], cbitMatrix10x4[3][:])
-	case 11:
-		return gf256Rows4(cbitMatrix11x4[0][:], cbitMatrix11x4[1][:], cbitMatrix11x4[2][:], cbitMatrix11x4[3][:])
-	case 12:
-		return gf256Rows4(cbitMatrix12x4[0][:], cbitMatrix12x4[1][:], cbitMatrix12x4[2][:], cbitMatrix12x4[3][:])
-	}
-	return nil
-}
-
 // gf256Gfni reports whether the encoder runs the kernels of gf256Table: the CPU has the features
 // they are built with, and the options of the encoder leave them enabled.
 func (r *reedSolomon) gf256Gfni() bool {
@@ -166,12 +138,8 @@ func (r *reedSolomon) gf256Avx2() bool {
 	return gf256Avx2CPU && r.o.useAVX2 && codeGen && pshufb && !r.o.useAvx512GFNI && !r.o.useAvxGNFI
 }
 
-// gf256Usable reports whether the encoder runs the kernels of one of the tables.
-func (r *reedSolomon) gf256Usable() bool {
-	return r.gf256Gfni() || r.gf256Gfni256() || r.gf256Avx512BW() || r.gf256Avx2()
-}
-
-// gf256Rows returns the table the encoder runs.
+// gf256Rows returns the table the encoder runs, or nil when none of the tables serves it. The
+// first family whose gate holds wins, so the tables never compete.
 func (r *reedSolomon) gf256Rows() []gf256KernelEntry {
 	switch {
 	case r.gf256Gfni():
@@ -180,8 +148,10 @@ func (r *reedSolomon) gf256Rows() []gf256KernelEntry {
 		return gf256Gfni256Table
 	case r.gf256Avx512BW():
 		return gf256Avx512BWTable
+	case r.gf256Avx2():
+		return gf256Avx2Table
 	}
-	return gf256Avx2Table
+	return nil
 }
 
 // gf256Call runs kernel k over n bytes from start. A kernel that is not tied to a matrix takes
@@ -197,13 +167,8 @@ func (r *reedSolomon) gf256Call(k *gf256KernelEntry, matrixRows, inputs, outputs
 	}
 	k.kernel(matrix, inputs, outputs, start, n)
 	if k.tail != nil {
-		if whole := n & (maxInt - (k.bytes - 1)); whole != n {
+		if whole := n &^ (k.bytes - 1); whole != n {
 			k.tail(matrix, inputs, outputs, start+whole, n-whole)
 		}
 	}
-}
-
-// gf256Rows4 returns the four rows as the parity rows of a matrix.
-func gf256Rows4(a, b, c, d []byte) [][]byte {
-	return [][]byte{a, b, c, d}
 }

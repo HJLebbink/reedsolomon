@@ -265,7 +265,7 @@ func (x *xtask) errorf(format string, args ...any) {
 
 // echo writes the output of a step, indented under the line that names it.
 func (x *xtask) echo(out []byte) {
-	for _, line := range strings.Split(strings.ReplaceAll(string(out), "\r\n", "\n"), "\n") {
+	for _, line := range splitLines(string(out)) {
 		if line = strings.TrimRight(line, " \t"); line == "" {
 			continue
 		}
