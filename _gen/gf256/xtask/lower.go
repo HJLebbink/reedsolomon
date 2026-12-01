@@ -1,0 +1,996 @@
+// Copyright 2026, Klaus Post/Minio Inc. See LICENSE for details.
+
+// The lower command: the machine code of the GF(2^8) kernels of _gen/gf256/mlir becomes the Go
+// assembly of the package.
+//
+// Each kernel is lowered with the LLVM tools: mlir-opt takes it from the dialects it is written
+// in to the LLVM dialect, mlir-translate turns that into LLVM IR, opt optimizes it with its
+// stack frame kept above the stack pointer, and llc writes Intel assembly for the target. The
+// body of the kernel function and the constant pool it reads are then assembled with llvm-mc,
+// and the bytes of the result go into a Go assembly file as QUAD, LONG, WORD and BYTE lines,
+// each commented with the instruction it holds. Nothing is rewritten into Go assembly syntax.
+// A listing that needs a relocation, because it reaches outside its own bytes, fails the run,
+// and so does a branch to anything that is not inside the kernel, and a write of a register the
+// Go runtime keeps to itself.
+//
+// The kernel gets a NOSPLIT function of its own, entered with the arguments in the registers of
+// the System V calling convention. The glue is a normal Go function: its frame holds the deepest
+// byte of stack the kernel reaches plus 128 more, it loads the Go arguments into those
+// registers, aligns the stack pointer to 16, and calls the kernel.
+
+package main
+
+import (
+	"bytes"
+	"fmt"
+	"math/bits"
+	"os"
+	"path/filepath"
+	"strconv"
+	"strings"
+)
+
+// arg is one Go argument of a kernel: the name the glue reads it under and its offset in the
+// frame. The register it goes to comes from the target, which names the calling convention.
+type arg struct {
+	name string
+	off  int
+}
+
+// target is one instruction set the body of the kernels is lowered to: its file under the MLIR
+// directory, which holds the hooks the body names and the types of one data vector and one
+// coefficient, the bytes one of its data vectors holds, the tools' flags that make it, and the
+// words the generated comment uses for it.
+type target struct {
+	name   string
+	file   string
+	goarch string // the GOARCH the kernels of the target run on, which names their files
+	width  int    // the bytes of one data vector
+
+	phrase     string // how the comment of a kernel of this target names the multiply it does
+	matrix     string // the sentence that says what the matrix argument of its kernels holds
+	matrixType string // the type of that argument in the Go declaration
+
+	// prefix names the kernels of the target, and namedWidth says whether the bytes of one data
+	// vector stand between the shape and the knobs of their name.
+	prefix     string
+	namedWidth bool
+
+	// triple, mcpu and attrs are what opt, llc and llvm-mc are given: the same target for all
+	// three, with the scheduling model of the CPU the kernels are timed on and the features the
+	// kernel uses. The registers Go keeps to itself are reserved from the register allocator, and
+	// the check of a kernel fails on a write of one of them.
+	triple string
+	mcpu   string
+	attrs  []string
+	// mc are the features llvm-mc is given. The registers the allocator is told to keep away
+	// from are no features of the machine, so they are not in the list.
+	mc []string
+	// intel tells whether the listing of the target is in Intel syntax, as every x86-64 one is.
+	intel bool
+	// regs are the registers of the calling convention the glue loads the Go arguments into, in
+	// the order of kernelArgs.
+	regs []string
+	// entry is the comment of the kernel bytes that says how the kernel is entered, broken at the
+	// column the comment of the generated file wraps at.
+	entry string
+	// coefShape is the type of one coefficient as the body writes it. For the nibble targets a
+	// coefficient is the pair of its tables, and for GFNI it is the affine transform, which is one
+	// data vector of the target.
+	coefShape string
+
+	// vectors are the settings of the U knob: the data vectors of one input per block iteration.
+	// They stop where the widest iteration covers two cache lines of an input, 128 bytes.
+	vectors []int
+	// coefBytes are the bytes one coefficient holds, which with the bytes of one data vector says
+	// how many vector registers the coefficients of a shape fill.
+	coefBytes int
+}
+
+// gfni512 is the AVX-512 GFNI target: one data vector holds 64 bytes, and one coefficient is one
+// affine transform.
+var gfni512 = &target{
+	name:       "gfni512",
+	file:       "gfni512.mlir",
+	goarch:     "amd64",
+	width:      64,
+	phrase:     "with the AVX-512 GFNI affine transform",
+	matrix:     "matrix holds the 8x8 bit matrix of input j by output i at matrix[j*%d+i], as genGFNIMatrix fills it.",
+	matrixType: "[]uint64",
+	prefix:     "mulGFNI",
+	namedWidth: true,
+	triple:     "x86_64-unknown-linux-gnu",
+	mcpu:       "sapphirerapids",
+	attrs:      []string{"+avx512f", "+avx512bw", "+avx512vl", "+gfni"},
+	mc:         []string{"+avx512f", "+avx512bw", "+avx512vl", "+gfni"},
+	intel:      true,
+	regs:       []string{"DI", "SI", "DX", "CX", "R8"},
+	entry:      "entered with the arguments in the registers of the System V\n// calling convention,",
+	coefShape:  "64 x i8",
+	vectors:    []int{1, 2},
+	coefBytes:  64,
+}
+
+// avx2 is the AVX2 target: one data vector holds 32 bytes. It holds kernels of the coefficient-bit
+// family only, for the x86 servers that have AVX2 and neither AVX-512 nor GFNI. A multiply by 2 is
+// arithmetic there, and a multiply by any other coefficient is a pair of vpshufb lookups, so the
+// target writes no @coef and no @mul and no kernel of the kernel table: a kernel
+// of the table of this target would fail the lowering for the missing hooks. The CPU model is
+// Haswell, the widest x86 the target may ask for: it has AVX2 and no AVX-512, so neither opt nor
+// llc can reach vpternlogq or a 512-bit register, which the cores the kernels are written for do
+// not have.
+var avx2 = &target{
+	name:       "avx2",
+	file:       "avx2.mlir",
+	goarch:     "amd64",
+	width:      32,
+	phrase:     "with a shift, a mask and an XOR",
+	matrix:     "matrix holds nothing this kernel reads.",
+	matrixType: "[]uint64",
+	prefix:     "mulAvx2",
+	namedWidth: false,
+	triple:     "x86_64-unknown-linux-gnu",
+	mcpu:       "haswell",
+	attrs:      []string{"+avx2"},
+	mc:         []string{"+avx2"},
+	intel:      true,
+	regs:       []string{"DI", "SI", "DX", "CX", "R8"},
+	entry:      "entered with the arguments in the registers of the System V\n// calling convention,",
+	coefShape:  "32 x i8",
+	vectors:    []int{1, 2, 4},
+	coefBytes:  32,
+}
+
+// neon is the NEON target: one data vector holds 16 bytes, and one coefficient is the pair of its
+// 16-byte nibble tables. The scheduling model is that of the Cortex-X925, and SHA3 is on, so that
+// LLVM may join three XORs into one eor3. SVE is
+// off although that core has it, because a kernel of this target is a NEON kernel: with SVE on, LLVM
+// masks a nibble with the SVE form of and, which needs the SVE registers of a machine the name of the
+// kernel does not promise.
+var neon = &target{
+	name:       "neon",
+	file:       "neon.mlir",
+	goarch:     "arm64",
+	width:      16,
+	phrase:     "with the NEON table lookups of both nibbles",
+	matrix:     "matrix holds the two 16-byte nibble tables of input j by output i in the block of 64 bytes at matrix[64*(j*%d+i):], the low-nibble table at the head of the block and the high-nibble table 32 bytes into it, as genCodeGenMatrix fills it for the vector length of 32.",
+	matrixType: "[]byte",
+	prefix:     "mulNeon",
+	triple:     "aarch64-unknown-linux-gnu",
+	mcpu:       "cortex-x925",
+	attrs: []string{
+		"+neon", "-sve", "-sve2", "-sme", "+sha3",
+		"+reserve-x18", "+reserve-x26", "+reserve-x27", "+reserve-x28",
+	},
+	mc:    []string{"+neon", "+sha3"},
+	regs:  []string{"R0", "R1", "R2", "R3", "R4"},
+	entry: "entered with the arguments in R0 to R4 of the Arm procedure call\n// standard,",
+	// coefShape is the pair of the two 16-byte tables of one coefficient.
+	coefShape: "2 x 16 x i8",
+	vectors:   []int{1, 2, 4},
+	coefBytes: 32,
+}
+
+// kernel is one MLIR kernel: the Go function of its glue, the target, shape and knobs its body is
+// written with, and the Go declaration of the glue. The glue loads kernelArgs.
+type kernel struct {
+	name   string
+	target *target
+
+	// inputs, outputs and vectors are the I, O and U of the body. hoist is its H knob: the
+	// coefficients are read before the block loop at true and inside it at false.
+	inputs  int
+	outputs int
+	vectors int
+	hoist   bool
+
+	// mcpu names the scheduling model opt and llc are given, empty for the one of the target: the
+	// search command lowers a variant of a target per scheduling model of its architecture.
+	mcpu string
+
+	doc []string
+	sig string
+
+	// body, when it is set, is the MLIR of the kernel in place of the body every kernel of the
+	// table shares, which is how the coefficient-bit kernels hand the network they write to the
+	// same lowering steps.
+	body []byte
+}
+
+// kernelArgs are the Go arguments every kernel of this package takes. The glue reads each of them
+// at the offset named, and the target says which register it goes to.
+var kernelArgs = []arg{
+	{"matrix_base", 0},
+	{"in_base", 24},
+	{"out_base", 48},
+	{"start", 72},
+	{"n", 80},
+}
+
+// bytes returns the bytes one iteration of the block loop of k covers.
+func (k *kernel) bytes() int { return k.vectors * k.target.width }
+
+// shift returns the shift that turns n into the number of whole blocks of a shard the kernel
+// writes, the log2 of the bytes one iteration covers.
+func (k *kernel) shift() int {
+	b := k.bytes()
+	if b&(b-1) != 0 {
+		panic(fmt.Sprintf("%s: %d bytes per iteration is no power of two", k.name, b))
+	}
+	return bits.TrailingZeros(uint(b))
+}
+
+// impl returns the part of the name of k that names its knobs: u1h for one data vector per input
+// and the coefficients read before the block loop, u2l for two of them and the reads inside it.
+func (k *kernel) impl() string {
+	h := "l"
+	if k.hoist {
+		h = "h"
+	}
+	return fmt.Sprintf("u%d%s", k.vectors, h)
+}
+
+// newKernel returns the kernel of the target and the shape with the settings of the two knobs,
+// with its name, its Go declaration and the comment of that declaration.
+func newKernel(t *target, inputs, outputs, vectors int, hoist bool) *kernel {
+	return newModelKernel(t, inputs, outputs, vectors, hoist, "")
+}
+
+// newModelKernel returns the kernel of the target and the shape with the settings of the two knobs
+// and of the scheduling model model: opt and llc are given that model, and its name stands in the
+// name of the kernel beside the knobs, so that two kernels that differ only in the model they were
+// lowered with can live in one package. The empty model is the one of the target, whose kernel
+// carries nothing for it.
+func newModelKernel(t *target, inputs, outputs, vectors int, hoist bool, model string) *kernel {
+	k := &kernel{
+		target:  t,
+		inputs:  inputs,
+		outputs: outputs,
+		vectors: vectors,
+		hoist:   hoist,
+	}
+	tail := "mlir_" + k.impl()
+	if model != "" {
+		tail += "_" + model
+	}
+	k.name = t.kernelName(inputs, outputs, tail)
+	return k.declare(docText(k))
+}
+
+// kernelName returns the name of a kernel of t with the shape: the prefix of the target, the
+// shape, the bytes of one data vector where the target puts them in a name, and then tail, which
+// names the family and the knobs.
+func (t *target) kernelName(inputs, outputs int, tail string) string {
+	if t.namedWidth {
+		return fmt.Sprintf("%s_%dx%d_%d_%s", t.prefix, inputs, outputs, t.width, tail)
+	}
+	return fmt.Sprintf("%s_%dx%d_%s", t.prefix, inputs, outputs, tail)
+}
+
+// declare fills in the Go declaration of the glue of k, whose name is set, and its comment from
+// the text doc, and returns k.
+func (k *kernel) declare(doc string) *kernel {
+	k.sig = fmt.Sprintf("%s(matrix %s, in [][]byte, out [][]byte, start int, n int)", k.name, k.target.matrixType)
+	k.doc = wrap(doc, docWidth)
+	return k
+}
+
+// docWidth is the column the comment of a generated declaration is wrapped at.
+const docWidth = 78
+
+// docText returns the comment of the Go declaration of the glue of k as one paragraph. The shape,
+// the bytes of an iteration and the place the coefficients are read in all come from the knobs, so
+// one text covers every kernel of the table.
+func docText(k *kernel) string {
+	where := "inside the block loop"
+	if k.hoist {
+		where = "before the block loop"
+	}
+	return fmt.Sprintf("%s takes %d inputs and produces %d outputs of a GF(2^8) matrix multiply, "+
+		"%d bytes at a time, %s. "+
+		fmt.Sprintf(k.target.matrix, k.outputs)+" "+
+		"The %d coefficients of the shape are read %s. "+
+		"The bytes of out from start+(n>>%d)<<%d on are left as they were.",
+		k.name, k.inputs, k.outputs, k.bytes(), k.target.phrase,
+		k.inputs*k.outputs, where, k.shift(), k.shift())
+}
+
+// wrap splits the words of text into lines of at most width columns, breaking between words.
+func wrap(text string, width int) []string {
+	var lines []string
+	line := ""
+	for _, word := range strings.Fields(text) {
+		if line != "" && len(line)+1+len(word) > width {
+			lines = append(lines, line)
+			line = word
+			continue
+		}
+		if line == "" {
+			line = word
+		} else {
+			line += " " + word
+		}
+	}
+	if line != "" {
+		lines = append(lines, line)
+	}
+	return lines
+}
+
+// kernelTargets are the targets the table of kernels holds kernels for, in the order the files of
+// their targets are written.
+var kernelTargets = []*target{gfni512, neon}
+
+// kernelShapes are the shapes the kernel table holds for each target: the counts of inputs and
+// outputs of the sets a storage server with 4 parity shards runs, which is 4 to 12 drives, and
+// of the reconstruct of 12 shards with one to three lost.
+var kernelShapes = map[*target][]shapeDim{
+	gfni512: {{4, 4}, {5, 4}, {6, 4}, {7, 4}, {8, 4}, {9, 4}, {10, 4}, {11, 4}, {12, 4}, {12, 1}, {12, 2}, {12, 3}},
+	neon:    {{4, 4}, {5, 4}, {6, 4}, {7, 4}, {8, 4}, {9, 4}, {11, 4}, {12, 4}, {12, 1}, {12, 2}, {12, 3}},
+}
+
+// kernels are the MLIR kernels of this package: every shape of every target with every setting of
+// the two knobs that searchKnobs allows for it. The 12 input kernels of the NEON target have no
+// hoisted reads, because the 96 tables of the shape do not fit in 32 vector registers.
+var kernels = tableKernels()
+
+// tableKernels returns the kernels of the table in the order they are written: by target, then by
+// shape, then by the knobs.
+func tableKernels() []*kernel {
+	var ks []*kernel
+	for _, t := range kernelTargets {
+		for _, sh := range kernelShapes[t] {
+			for _, kn := range searchKnobs(t, sh.inputs, sh.outputs) {
+				ks = append(ks, newKernel(t, sh.inputs, sh.outputs, kn.vectors, kn.hoist))
+			}
+		}
+	}
+	return ks
+}
+
+// files returns the generated files of the target: the assembly its kernels go into and the Go
+// declarations of their glue.
+func (t *target) files() []string {
+	return genFiles("galois_gf256", t.goarch)
+}
+
+// genFiles returns the pair of generated files of stem for goarch: the assembly of the kernels and
+// the Go declarations of their glue, in that order.
+func genFiles(stem, goarch string) []string {
+	return []string{stem + "_" + goarch + ".s", stem + "_" + goarch + ".go"}
+}
+
+// The fronts of the generated files after fileHead: the assembly includes the flags of TEXT, and
+// the Go file names the package.
+const (
+	asmHead = "#include \"textflag.h\"\n"
+	goHead  = "package reedsolomon\n"
+)
+
+// fileHead is the front of every generated file: the line that says which command wrote it, the
+// header of the package, and the build constraint build.
+func fileHead(generator, build string) string {
+	return fmt.Sprintf("// Code generated by command: %s. DO NOT EDIT.\n\n%s\n//go:build %s\n\n", generator, license, build)
+}
+
+// writePair writes the assembly s and the Go declarations decl into dir under the two names of
+// files, the assembly first.
+func writePair(dir string, files []string, s, decl *bytes.Buffer) error {
+	for i, out := range []*bytes.Buffer{s, decl} {
+		if err := os.WriteFile(filepath.Join(dir, files[i]), out.Bytes(), 0o644); err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
+// arm reports whether the target is a 64-bit Arm one, whose kernel bytes hold the machine code of
+// the Arm procedure call standard and whose glue follows it.
+func (t *target) arm() bool { return t.goarch == "arm64" }
+
+// toolFlags returns the flags opt and llc share for the kernel: the target, the scheduling model
+// the CPU is timed on, and the features the kernel uses, among them the registers of the Go runtime
+// that the register allocator must keep away from. The model of the kernel takes the place of the
+// one of its target, which is how the search lowers one target on several CPUs.
+func (t *target) toolFlags(k *kernel) []string {
+	mcpu := t.mcpu
+	if k.mcpu != "" {
+		mcpu = k.mcpu
+	}
+	flags := []string{
+		"-mtriple=" + t.triple,
+		"-mcpu=" + mcpu,
+		"-mattr=" + strings.Join(t.attrs, ","),
+	}
+	if t.intel {
+		flags = append(flags, "-x86-asm-syntax=intel")
+	}
+	return flags
+}
+
+// buildLine is the build constraint of the generated files, the line of galois_gen_amd64.go.
+const buildLine = "!appengine && !noasm && !nogen && !nopshufb && gc"
+
+// license is the header every file of this package starts with.
+const license = "// Copyright 2026, Klaus Post/Minio Inc. See LICENSE for details.\n"
+
+// generator names the command that writes the generated files, in the line Go's tools look for.
+const generator = "go run ./gf256/xtask lower"
+
+// kernelPaths are the places a command of the GF(2^8) tooling looks: the LLVM tools, the MLIR
+// sources, and the package the kernels go into.
+type kernelPaths struct {
+	llvm string
+	mlir string
+	out  string
+}
+
+// flags returns the flags of the three places, with the defaults the help shows.
+func (p *kernelPaths) flags() []flagSpec {
+	return []flagSpec{
+		{
+			name: "llvm", arg: "dir", value: &p.llvm,
+			usage: "the directory of the LLVM and MLIR tools, with mlir-opt, mlir-translate, opt, llc, llvm-mc and llvm-objdump (default: the LLVM_BIN environment variable, else PATH)",
+		},
+		{
+			name: "out", arg: "dir", value: &p.out,
+			usage: "the directory of the reedsolomon package to work on (default: the package root)",
+		},
+		{
+			name: "mlir", arg: "dir", value: &p.mlir,
+			usage: "the directory of the MLIR sources (default: _gen/gf256/mlir of the package root)",
+		},
+	}
+}
+
+// resolve fills in every place the flags left empty and checks that they are there.
+func (p *kernelPaths) resolve() error {
+	if p.llvm == "" {
+		p.llvm = os.Getenv("LLVM_BIN")
+	}
+	if p.llvm != "" && !isDir(p.llvm) {
+		return fmt.Errorf("the LLVM directory %s is no directory", p.llvm)
+	}
+	root, rootErr := packageRoot()
+	if p.out == "" {
+		if rootErr != nil {
+			return rootErr
+		}
+		p.out = root
+	}
+	if p.mlir == "" {
+		// The MLIR sources belong to the tool, and the directory the command runs from, which
+		// is _gen, holds them. A call from elsewhere falls back to _gen of the package.
+		candidate := filepath.Join("gf256", "mlir")
+		if !isDir(candidate) {
+			if rootErr != nil {
+				return fmt.Errorf("%s: no MLIR sources, name their directory with -mlir: %w", candidate, rootErr)
+			}
+			candidate = filepath.Join(root, "_gen", "gf256", "mlir")
+		}
+		p.mlir = candidate
+	}
+	if !isDir(p.mlir) {
+		return fmt.Errorf("the MLIR directory %s is no directory", p.mlir)
+	}
+	return nil
+}
+
+// isDir reports whether name is a directory.
+func isDir(name string) bool {
+	info, err := os.Stat(name)
+	return err == nil && info.IsDir()
+}
+
+// defaultRoot fills in an empty out with the package root.
+func defaultRoot(out *string) error {
+	if *out != "" {
+		return nil
+	}
+	root, err := packageRoot()
+	if err != nil {
+		return err
+	}
+	*out = root
+	return nil
+}
+
+// packageRoot returns the directory of the reedsolomon package that holds the kernels, the
+// directory that holds go.mod of the module and the _gen directory beside it.
+func packageRoot() (string, error) {
+	cwd, err := os.Getwd()
+	if err != nil {
+		return "", err
+	}
+	for dir := filepath.Clean(cwd); ; {
+		if isPackageRoot(dir) {
+			return dir, nil
+		}
+		up := filepath.Dir(dir)
+		if up == dir {
+			return "", fmt.Errorf("%s: no reedsolomon package found, run xtask from _gen or the package, or name it with -out", cwd)
+		}
+		dir = up
+	}
+}
+
+// isPackageRoot reports whether dir holds the go.mod of the reedsolomon module. The carriage
+// returns go away first, because a Windows checkout can hold CRLF.
+func isPackageRoot(dir string) bool {
+	text, err := os.ReadFile(filepath.Join(dir, "go.mod"))
+	if err != nil {
+		return false
+	}
+	return strings.Contains(strings.ReplaceAll(string(text), "\r", ""), "module github.com/klauspost/reedsolomon\n")
+}
+
+// lowerCmd is the lower command: it writes the machine code of the kernels into the package.
+type lowerCmd struct {
+	kernelPaths
+	check bool
+}
+
+func (c *lowerCmd) name() string { return "lower" }
+
+func (c *lowerCmd) summary() string {
+	return "lower the MLIR kernels into the Go assembly of the package"
+}
+
+func (c *lowerCmd) detail() string {
+	return "mlir-opt, mlir-translate, opt and llc turn each kernel into a listing, llvm-mc\n" +
+		"assembles its body and its constant pool, and the bytes go into byte-holding lines of\n" +
+		"the assembly file of its target, each commented with the instruction it holds. The glue\n" +
+		"of the kernel, which loads the Go arguments into the registers of the calling convention\n" +
+		"of the target, is written into the same file, and its declaration into the Go file of it.\n" +
+		"Two runs write the same bytes."
+}
+
+func (c *lowerCmd) flags() []flagSpec {
+	return append(c.kernelPaths.flags(), flagSpec{
+		name:  "check",
+		value: &c.check,
+		usage: "lower into a temporary directory and fail, naming each file that differs, when the committed files are not what this lowering writes",
+	})
+}
+
+// defaults leaves every flag of lower empty: the places the command looks in are filled in by
+// resolve once the flags are read.
+func (c *lowerCmd) defaults() {}
+
+func (c *lowerCmd) run(x *xtask, args []string) error {
+	if len(args) > 0 {
+		return fmt.Errorf("lower takes no arguments, not %s", strings.Join(args, " "))
+	}
+	if err := c.resolve(); err != nil {
+		return err
+	}
+	if c.check {
+		log, err := c.checkCommitted(x)
+		if err != nil {
+			return err
+		}
+		x.step("lower -check: %s", log)
+		return nil
+	}
+	names, err := c.lower(x, c.out)
+	if err != nil {
+		return err
+	}
+	x.step("wrote %s: %d kernels", strings.Join(names, ", "), len(kernels))
+	return nil
+}
+
+// lower writes the generated files of every kernel of every target into dir and returns their
+// names. The two files of a target hold the kernels of that target.
+func (c *lowerCmd) lower(x *xtask, dir string) ([]string, error) {
+	if err := os.MkdirAll(dir, 0o755); err != nil {
+		return nil, err
+	}
+	tmp, err := os.MkdirTemp("", "xtask-lower")
+	if err != nil {
+		return nil, err
+	}
+	defer os.RemoveAll(tmp)
+
+	d := &lowering{llvm: llvm{dir: c.llvm}, mlir: c.mlir, tmp: tmp}
+	var names []string
+	for _, t := range kernelTargets {
+		var s, decl bytes.Buffer
+		s.WriteString(fileHead(generator, buildLine) + asmHead)
+		decl.WriteString(fileHead(generator, buildLine) + goHead)
+
+		for _, k := range kernels {
+			if k.target != t {
+				continue
+			}
+			if !c.check {
+				// A check only wants to hear whether the files match, so the kernel it
+				// lowered is named when the run writes them.
+				x.step("%s from %s: %dx%d, U=%s", k.name, k.target.file,
+					k.inputs, k.outputs, k.impl())
+			}
+			if _, err := d.gen(&s, &decl, k); err != nil {
+				return nil, fmt.Errorf("%s: %w", k.name, err)
+			}
+		}
+		files := t.files()
+		if err := writePair(dir, files, &s, &decl); err != nil {
+			return nil, err
+		}
+		names = append(names, files...)
+	}
+	// The coefficient-bit kernels follow, into files of their own.
+	cnames, err := lowerCbit(d, x, dir, c.check)
+	if err != nil {
+		return nil, err
+	}
+	return append(names, cnames...), nil
+}
+
+// checkCommitted lowers into a temporary directory and returns the line of the status for a run
+// that passed. It fails when a file of the package differs from it, naming each file that differs.
+// The carriage returns go away before the comparison, because a Windows checkout can hold CRLF
+// where the tool wrote LF.
+func (c *lowerCmd) checkCommitted(x *xtask) (string, error) {
+	tmp, err := os.MkdirTemp("", "xtask-check")
+	if err != nil {
+		return "", err
+	}
+	defer os.RemoveAll(tmp)
+
+	names, err := c.lower(x, tmp)
+	if err != nil {
+		return "", err
+	}
+	var differing []string
+	for _, name := range names {
+		got, err := os.ReadFile(filepath.Join(tmp, name))
+		if err != nil {
+			return "", err
+		}
+		want, err := os.ReadFile(filepath.Join(c.out, name))
+		switch {
+		case os.IsNotExist(err):
+			differing = append(differing, filepath.Join(c.out, name)+" is missing from the package")
+			continue
+		case err != nil:
+			return "", err
+		}
+		if !bytes.Equal(bytes.ReplaceAll(got, []byte("\r"), nil), bytes.ReplaceAll(want, []byte("\r"), nil)) {
+			differing = append(differing, filepath.Join(c.out, name)+" differs from the lowering")
+		}
+	}
+	if len(differing) > 0 {
+		for _, d := range differing {
+			x.failf("%s", d)
+		}
+		return "", fmt.Errorf("run xtask lower: %d of the %d generated files of %s differ from the lowering",
+			len(differing), len(names), c.out)
+	}
+	return fmt.Sprintf("%d generated files of %s match the lowering", len(names), c.out), nil
+}
+
+// lowering is one run of the lowering steps: where the tools and the MLIR sources are, and the
+// temporary directory the steps of a kernel write to.
+type lowering struct {
+	llvm llvm
+	mlir string
+	tmp  string
+}
+
+// gen appends the kernel bytes and the glue of k to s, and its Go declaration to decl. It returns
+// the listing llc wrote for k, which is what the search command models with llvm-mca.
+func (d *lowering) gen(s, decl *bytes.Buffer, k *kernel) (string, error) {
+	text, err := d.kernelText(k)
+	if err != nil {
+		return "", err
+	}
+	llvm, err := d.llvm.tool("mlir-opt", append(append([]string{}, passes...), "-", "-o", "-"), text)
+	if err != nil {
+		return "", fmt.Errorf("mlir-opt: %w", err)
+	}
+	if err := checkStraightLine(llvm, k.name); err != nil {
+		return "", err
+	}
+	ir, err := d.llvm.tool("mlir-translate", []string{"--mlir-to-llvmir", "-", "-o", "-"}, llvm)
+	if err != nil {
+		return "", fmt.Errorf("mlir-translate: %w", err)
+	}
+	opt := append([]string{"-O3", "-force-attribute=noredzone"}, k.target.toolFlags(k)...)
+	ir, err = d.llvm.tool("opt", append(append(opt, "-"), "-o", "-"), ir)
+	if err != nil {
+		return "", fmt.Errorf("opt: %w", err)
+	}
+	llc := append([]string{"-O3", "-asm-verbose=false"}, k.target.toolFlags(k)...)
+	listing, err := d.llvm.tool("llc", append(append(llc, "-"), "-o", "-"), ir)
+	if err != nil {
+		return "", fmt.Errorf("llc: %w", err)
+	}
+	body, err := extract(string(listing), k.name)
+	if err != nil {
+		return "", err
+	}
+	stem := filepath.Join(d.tmp, k.name)
+	full, codeLen, err := d.llvm.assembleText(body, stem, k.target)
+	if err != nil {
+		return "", err
+	}
+	if codeLen > len(full) {
+		return "", fmt.Errorf("the code of %d bytes is longer than the %d byte listing", codeLen, len(full))
+	}
+	depth, err := k.target.maxStack(body)
+	if err != nil {
+		return "", err
+	}
+	obj, err := d.llvm.disassemble(stem+".o", k.target)
+	if err != nil {
+		return "", err
+	}
+	if err := k.target.checkRegisters(obj); err != nil {
+		return "", err
+	}
+
+	fmt.Fprintf(s, "\n// The machine code llc wrote for %s of %s: %d bytes of code and %d\n",
+		k.name, k.target.file, codeLen, len(full)-codeLen)
+	fmt.Fprintf(s, "// of constant pool, %s and %d bytes of stack below the pointer it is entered with.\n",
+		k.target.entry, depth)
+	fmt.Fprintf(s, "TEXT ·%sKernel(SB), NOSPLIT|NOFRAME, $0-0\n", k.name)
+	emitBytes(s, full[:codeLen], obj, k.target)
+	if len(full) > codeLen {
+		fmt.Fprintf(s, "\n// The constant pool the kernel reads by loads relative to the instruction pointer.\n")
+		emitBytes(s, full[codeLen:], nil, k.target)
+	}
+
+	frame, spare := k.target.framePlan(depth)
+	fmt.Fprintf(s, "\n// func %s\n", k.sig)
+	if spare > 0 {
+		fmt.Fprintf(s, "// The frame holds the %d bytes of stack the kernel reaches below the pointer it is\n", depth)
+		fmt.Fprintf(s, "// entered with. The glue moves the pointer up %d bytes before the call, so that\n", spare)
+		fmt.Fprintf(s, "// all of that stack is inside the frame, and %d more is there for the register\n", frameMargin)
+		fmt.Fprintf(s, "// save of the prologue and the alignment.\n")
+	} else {
+		fmt.Fprintf(s, "// The frame holds the %d bytes of stack the kernel reaches, plus %d more for the\n", depth, frameMargin)
+		fmt.Fprintf(s, "// return address of the call, the register save of the prologue and the alignment.\n")
+	}
+	fmt.Fprintf(s, "TEXT ·%s(SB), $%d-%d\n", k.name, frame, argSize(k))
+	fmt.Fprint(s, k.target.glue(k, spare))
+
+	fmt.Fprintf(decl, "\n// %s\n", strings.Join(k.doc, "\n// "))
+	fmt.Fprint(decl, "//\n//go:noescape\nfunc "+k.sig+"\n")
+	return string(listing), nil
+}
+
+// frameMargin is the stack the glue itself reaches below the frame it declares: the return
+// address of the call to the kernel, the register save of the Go assembly prologue, and the
+// alignment of the stack before the call.
+const frameMargin = 128
+
+// frameUnit is the alignment of the frame the glue declares.
+const frameUnit = 16
+
+// framePlan returns the frame the glue of a kernel that reaches depth declares and the number of
+// bytes the glue moves the stack pointer up before it calls the kernel.
+//
+// A kernel of the arm64 target opens a frame of its own below the pointer it is entered with, with
+// pre-index stores and a sub of the pointer, and gives it back before it returns. What Go reserves
+// against the stack bound is the frame of the glue, down to the pointer its prologue leaves, and the
+// prologue saves the frame record right there. So the glue moves the pointer up into its own frame
+// before the call and back down after it: the stack the kernel works in is then inside the frame
+// that was checked, and the frame record at the bottom of that frame is out of the way of it.
+func (t *target) framePlan(depth int) (frame, spare int) {
+	if !t.arm() {
+		return alignUp(frameMargin+depth, frameUnit), 0
+	}
+	spare = alignUp(depth+frameUnit, frameUnit)
+	if depth == 0 {
+		spare = 0
+	}
+	return alignUp(spare+depth+frameMargin, frameUnit), spare
+}
+
+// argSize returns the size of the argument frame of k, the top of its last argument.
+func argSize(k *kernel) int {
+	size := 0
+	for _, a := range kernelArgs {
+		if a.off+8 > size {
+			size = a.off + 8
+		}
+	}
+	return size
+}
+
+// glue returns the body of the glue function of k, whose TEXT line is already written with the
+// frame that holds the stack of the kernel. The glue loads the Go arguments into the registers the
+// calling convention of the target hands them in and calls the kernel bytes.
+func (t *target) glue(k *kernel, spare int) string {
+	if t.arm() {
+		return t.arm64Glue(k, spare)
+	}
+	return t.amd64Glue(k)
+}
+
+// amd64Glue returns the body of the glue function of k, which follows the System V convention.
+func (t *target) amd64Glue(k *kernel) string {
+	var b strings.Builder
+	for i, a := range kernelArgs {
+		fmt.Fprintf(&b, "\tMOVQ\t%s+%d(FP), %s\n", a.name, a.off, t.regs[i])
+	}
+	// The kernels align nothing themselves, and BP is inside none of them, so it holds the
+	// stack pointer across the call.
+	b.WriteString("\tMOVQ\tSP, BP\n\tANDQ\t$-16, SP\n")
+	fmt.Fprintf(&b, "\tCALL\t·%sKernel(SB)\n", k.name)
+	b.WriteString("\tMOVQ\tBP, SP\n\tRET\n")
+	return b.String()
+}
+
+func alignUp(n, unit int) int { return (n + unit - 1) / unit * unit }
+
+// commonFile and bodyFile are the two MLIR files every kernel is built from, beside the file of
+// its target: the names the kernels share, and the body they share.
+const (
+	commonFile = "common.mlir"
+	bodyFile   = "body.mlir"
+)
+
+// kernelText returns the MLIR of one kernel: the names the kernels share, the hooks of its target,
+// and the body with the name, the shape and the knobs of the kernel written into its marked lines.
+func (d *lowering) kernelText(k *kernel) ([]byte, error) {
+	var text []byte
+	for _, name := range []string{commonFile, k.target.file, bodyFile} {
+		var bs []byte
+		var err error
+		if name == bodyFile && k.body != nil {
+			bs = k.body
+		} else {
+			bs, err = os.ReadFile(filepath.Join(d.mlir, name))
+		}
+		if err != nil {
+			return nil, err
+		}
+		if name == bodyFile {
+			s, err := k.substitute(string(bs))
+			if err != nil {
+				return nil, err
+			}
+			bs = []byte(s)
+		}
+		text = append(text, bs...)
+	}
+	return text, nil
+}
+
+// marker starts the comment that names a line of the body the lower command rewrites.
+const marker = "// gf256:"
+
+// substitute returns the text of the body with the name, the shape and the knobs of k written into
+// the lines whose last comment names a marker. The body is whole MLIR as it stands, and a marker
+// the command does not know fails the run, so the body cannot ask for a knob the table of kernels
+// does not carry.
+func (k *kernel) substitute(text string) (string, error) {
+	// The carriage returns go away first, because a Windows checkout holds the lines of the body
+	// with one at their end, and the name of a marker is read to the end of its line.
+	lines := strings.Split(strings.ReplaceAll(text, "\r", ""), "\n")
+	for i, line := range lines {
+		if strings.HasPrefix(strings.TrimSpace(line), "//") {
+			continue
+		}
+		code, mark, ok := strings.Cut(line, marker)
+		if !ok {
+			continue
+		}
+		indent := code[:len(code)-len(strings.TrimLeft(code, " \t"))]
+		// The carriage return of a Windows checkout belongs to the line ending, not the marker.
+		mark = strings.TrimRight(mark, " \t\r")
+		if mark == "" || strings.ContainsAny(mark, " \t") {
+			return "", fmt.Errorf("%s: the marker of %q names nothing", k.name, line)
+		}
+		one, err := k.marked(strings.TrimRight(code[len(indent):], " \t"), mark)
+		if err != nil {
+			return "", err
+		}
+		lines[i] = indent + one + " " + marker + mark
+	}
+	return strings.Join(lines, "\n"), nil
+}
+
+// marked returns the code of a marked line of the body, without its comment, as k wants it. The
+// line keeps its own text and only the number or the name the marker stands for goes in, so the
+// body stays the one place its loops and its constants are written.
+func (k *kernel) marked(code, mark string) (string, error) {
+	switch mark {
+	case "name":
+		return replaceName(code, k.name)
+	case "vec":
+		return fmt.Sprintf("!vec = vector<%d x i8>", k.target.width), nil
+	case "coef":
+		return "!coef = vector<" + k.target.coefShape + ">", nil
+	case "acc":
+		return fmt.Sprintf("!acc = vector<%d x %d x %d x i8>",
+			k.outputs, k.vectors, k.target.width), nil
+	case "data":
+		return fmt.Sprintf("!data = vector<%d x %d x i8>", k.vectors, k.target.width), nil
+	case "coefs":
+		return fmt.Sprintf("!coefs = vector<%d x %d x %s>",
+			k.inputs, k.outputs, k.target.coefShape), nil
+	case "cB":
+		return replaceAfter(code, "arith.constant ", k.bytes())
+	case "cW":
+		return replaceAfter(code, "arith.constant ", k.target.width)
+	case "cO":
+		return replaceAfter(code, "arith.constant ", k.outputs)
+	case "cH":
+		hoist := 0
+		if k.hoist {
+			hoist = 1
+		}
+		return replaceAfter(code, "arith.constant ", hoist)
+	case "forI":
+		return replaceAfter(code, " to ", k.inputs)
+	case "forO":
+		return replaceAfter(code, " to ", k.outputs)
+	case "forU":
+		return replaceAfter(code, " to ", k.vectors)
+	}
+	return "", fmt.Errorf("%s: the marker gf256:%q names no knob of the table", k.name, mark)
+}
+
+// replaceName returns the line that defines a function with the name of that function set to name.
+func replaceName(line, name string) (string, error) {
+	at := strings.Index(line, "@")
+	if at < 0 {
+		return "", fmt.Errorf("no function name in %q", line)
+	}
+	rest := line[at+1:]
+	end := strings.IndexAny(rest, "( \t")
+	if end < 0 {
+		return "", fmt.Errorf("the function name of %q reaches the end of the line", line)
+	}
+	return line[:at+1] + name + rest[end:], nil
+}
+
+// replaceAfter returns the line with the digits that follow anchor set to value. A missing anchor
+// or a missing number is an error, so a marked line whose shape changed fails the run instead of
+// writing a kernel with the wrong constant in it.
+func replaceAfter(line, anchor string, value int) (string, error) {
+	at := strings.Index(line, anchor)
+	if at < 0 {
+		return "", fmt.Errorf("no %q in %q", anchor, line)
+	}
+	rest := line[at+len(anchor):]
+	n := 0
+	for n < len(rest) && rest[n] >= '0' && rest[n] <= '9' {
+		n++
+	}
+	if n == 0 {
+		return "", fmt.Errorf("no digits after %q in %q", anchor, line)
+	}
+	return line[:at+len(anchor)] + strconv.Itoa(value) + rest[n:], nil
+}
+
+// bodyOps are the operations of the dialects the body is written in that must not survive the
+// lowering: the constant loops are there to be unrolled away, and a call to a helper function that
+// outlived inlining would leave the kernel reaching outside its own bytes.
+var bodyOps = []string{"affine.for", "affine.yield", "scf.for", "scf.yield", "func.call"}
+
+// checkStraightLine fails when the lowering left a loop of the body or a call to one of its helpers
+// in the kernel: the block loop must hold straight-line code, the way the kernels written by hand
+// do, and the kernel bytes can hold no call outside themselves.
+func checkStraightLine(llvm []byte, name string) error {
+	for _, line := range strings.Split(string(llvm), "\n") {
+		t := strings.TrimSpace(line)
+		if strings.HasPrefix(t, "%") {
+			if i := strings.Index(t, "= "); i >= 0 {
+				t = t[i+2:]
+			}
+		}
+		for _, op := range bodyOps {
+			if !strings.HasPrefix(t, op) || len(t) == len(op) {
+				continue
+			}
+			if strings.ContainsAny(t[len(op):len(op)+1], " {(") {
+				return fmt.Errorf("%s: %s survived the lowering: %s", name, op, strings.TrimSpace(line))
+			}
+		}
+	}
+	return nil
+}

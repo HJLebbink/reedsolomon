@@ -24,3 +24,6 @@ _testmain.go
 *.prof
 
 .idea
+
+# The kernel variants the xtask search command lowers, which the package builds only under the gf256search tag.
+galois_gf256search_*

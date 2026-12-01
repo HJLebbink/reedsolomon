@@ -186,6 +186,9 @@ type reedSolomon struct {
 	o            options
 	mPoolSz      int
 	mPool        sync.Pool // Pool for temp matrices, etc
+	// gf256Fixed tells that the parity rows of the encoder are the rows that the kernels
+	// of the dispatch table tied to one matrix were built for. New sets it.
+	gf256Fixed bool
 }
 
 var _ = Extensions(&reedSolomon{})
@@ -617,6 +620,8 @@ func New(dataShards, parityShards int, opts ...Option) (Encoder, error) {
 		r.parity[i] = r.m[dataShards+i]
 	}
 
+	gf256Setup(&r)
+
 	if codeGen /* && r.o.useAVX2 */ {
 		paddedDS := r.dataShards
 		if codeGenPadInputs > 1 {
@@ -932,7 +937,11 @@ func (r *reedSolomon) codeSomeShards(matrixRows, inputs, outputs [][]byte, byteC
 	if end > len(inputs[0]) {
 		end = len(inputs[0])
 	}
-	if galMulGFNI, galMulGFNIXor, useGFNI := r.canGFNI(byteCount, len(inputs), len(outputs)); useGFNI {
+	if next, ok := r.gf256Run(matrixRows, inputs, outputs, 0, byteCount, clear); ok {
+		// The kernel wrote whole iterations from byte 0. The loop below takes the bytes it
+		// left, where the first input still overwrites.
+		start, end = next, len(inputs[0])
+	} else if galMulGFNI, galMulGFNIXor, useGFNI := r.canGFNI(byteCount, len(inputs), len(outputs)); useGFNI {
 		var gfni [codeGenMaxInputs * codeGenMaxOutputs]uint64
 		m := genGFNIMatrix(matrixRows, len(inputs), 0, len(outputs), gfni[:])
 		if clear {
@@ -1049,7 +1058,11 @@ func (r *reedSolomon) codeSomeShardsP(matrixRows, inputs, outputs [][]byte, byte
 	do := max(byteCount/gor, r.o.minSplitSize)
 
 	exec := func(start, stop int) {
-		if stop-start >= 64 {
+		if next, ok := r.gf256Run(matrixRows, inputs, outputs, start, stop, clear); ok {
+			// The kernel wrote whole iterations of its range. The loop below takes the
+			// bytes it left, where the first input still overwrites.
+			start = next
+		} else if stop-start >= 64 {
 			if useGFNI {
 				if clear {
 					start += (*galMulGFNI)(gfniMatrix, inputs, outputs, start, stop)
@@ -1209,6 +1222,12 @@ func (r *reedSolomon) codeSomeShardsAVXP(matrixRows, inputs, outputs [][]byte, b
 
 	exec := func(start, stop int) {
 		defer wg.Done()
+		if next, ok := r.gf256Run(matrixRows, inputs, outputs, start, stop, clear); ok {
+			// The kernel wrote whole iterations of its range, so the plan and the Go
+			// loops below only see the bytes it left, where the first input group
+			// still overwrites.
+			start = next
+		}
 		lstart, lstop := start, start+r.o.perRound
 		if lstop > stop {
 			lstop = stop
@@ -1356,6 +1375,12 @@ func (r *reedSolomon) codeSomeShardsGFNI(matrixRows, inputs, outputs [][]byte, b
 
 	exec := func(start, stop int) {
 		defer wg.Done()
+		if next, ok := r.gf256Run(matrixRows, inputs, outputs, start, stop, clear); ok {
+			// The kernel wrote whole iterations of its range, so the plan and the Go
+			// loops below only see the bytes it left, where the first input group
+			// still overwrites.
+			start = next
+		}
 		lstart, lstop := start, start+r.o.perRound
 		if lstop > stop {
 			lstop = stop

@@ -68,14 +68,23 @@ type gf256Shape struct {
 	lost   int
 }
 
-// gf256Shapes returns the layouts a storage server runs: a 16 drive layout
-// with 1 MiB blocks for encode and reconstruct, and the 8 drive and 4 drive
-// layouts for encode.
+// gf256Shapes returns the layouts a storage server runs: a 16 drive layout with 1 MiB blocks for
+// encode and reconstruct, the 8 drive and 4 drive layouts for encode, and the sets of 5 to 11 data
+// shards with 4 parity shards for encode, each at the shard size a 1 MiB block gives it.
 func gf256Shapes() []gf256Shape {
 	shapes := []gf256Shape{
 		{op: opEncode, name: "12x4", data: 12, parity: 4, size: storageShardSize},
 		{op: opEncode, name: "4x4", data: 4, parity: 4, size: 256 << 10},
 		{op: opEncode, name: "2x2", data: 2, parity: 2, size: 512 << 10},
+	}
+	for _, data := range []int{5, 6, 7, 8, 9, 10, 11} {
+		shapes = append(shapes, gf256Shape{
+			op:     opEncode,
+			name:   fmt.Sprintf("%dx4", data),
+			data:   data,
+			parity: 4,
+			size:   blockShardSize(data),
+		})
 	}
 	for _, lost := range []int{1, 2, 3, 4} {
 		shapes = append(shapes, gf256Shape{
@@ -88,6 +97,19 @@ func gf256Shapes() []gf256Shape {
 		})
 	}
 	return shapes
+}
+
+// blockShardSize returns the shard size a 1 MiB block gives an encoder of data data shards: 1 MiB
+// divided by them and rounded up to a multiple of 64, the bytes one iteration of a 64-byte kernel
+// covers.
+func blockShardSize(data int) int {
+	const blockSize = 1 << 20
+	return ceil64((blockSize + data - 1) / data)
+}
+
+// ceil64 rounds size up to a multiple of 64.
+func ceil64(size int) int {
+	return (size + 63) &^ 63
 }
 
 // gf256Kernel is one kernel family of the CPU, reached through options only.

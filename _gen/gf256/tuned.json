@@ -1,0 +1,110 @@
+{
+  "amd64": {
+    "sapphirerapids": {
+      "12x4": {
+        "variant": "gfni512_u2l_znver4",
+        "target": "gfni512",
+        "mcpu": "znver4",
+        "inputs": 12,
+        "outputs": 4,
+        "vectors": 2,
+        "mbps": {
+          "4096": 79304.315,
+          "87360": 80920.725
+        },
+        "base_mbps": {
+          "4096": 73511.98499999999,
+          "87360": 64557.835
+        }
+      },
+      "4x4": {
+        "variant": "gfni512_u1l_znver4",
+        "target": "gfni512",
+        "mcpu": "znver4",
+        "inputs": 4,
+        "outputs": 4,
+        "vectors": 1,
+        "mbps": {
+          "4096": 116466.065,
+          "87360": 101000.2
+        },
+        "base_mbps": {
+          "4096": 119646.92,
+          "87360": 97425.575
+        }
+      }
+    }
+  },
+  "arm64": {
+    "cortex-a725": {
+      "12x4": {
+        "variant": "neon_u1l_a725",
+        "target": "neon",
+        "mcpu": "cortex-a725",
+        "inputs": 12,
+        "outputs": 4,
+        "vectors": 1,
+        "mbps": {
+          "4096": 8239.33,
+          "87360": 6665.54
+        },
+        "base_mbps": {
+          "4096": 3702.23,
+          "87360": 3741.1949999999997
+        }
+      },
+      "4x4": {
+        "variant": "neon_u2h_x925",
+        "target": "neon",
+        "mcpu": "cortex-x925",
+        "inputs": 4,
+        "outputs": 4,
+        "vectors": 2,
+        "hoist": true,
+        "mbps": {
+          "4096": 11639.11,
+          "87360": 12253.015
+        },
+        "base_mbps": {
+          "4096": 3755.62,
+          "87360": 3791.375
+        }
+      }
+    },
+    "cortex-x925": {
+      "12x4": {
+        "variant": "neon_u1l_x925",
+        "target": "neon",
+        "mcpu": "cortex-x925",
+        "inputs": 12,
+        "outputs": 4,
+        "vectors": 1,
+        "mbps": {
+          "4096": 24496.005,
+          "87360": 19872.245
+        },
+        "base_mbps": {
+          "4096": 12097.145,
+          "87360": 11820.400000000001
+        }
+      },
+      "4x4": {
+        "variant": "neon_u2h_x925",
+        "target": "neon",
+        "mcpu": "cortex-x925",
+        "inputs": 4,
+        "outputs": 4,
+        "vectors": 2,
+        "hoist": true,
+        "mbps": {
+          "4096": 39930.965,
+          "87360": 45017.485
+        },
+        "base_mbps": {
+          "4096": 12258.735,
+          "87360": 12247.365
+        }
+      }
+    }
+  }
+}
