@@ -8,12 +8,17 @@
 // against the matrix product of the shape before it writes a kernel from it, and `xtask search
 // net` writes these files.
 //
+// A shape has up to two files, one per kind of XOR its targets have. A binary network holds only
+// binary XORs, for the targets that XOR two registers per instruction. A ternary network also holds
+// ternary XORs, for the targets that XOR three registers in one instruction. The kind ends the name
+// of the file, as in 12x4-2-binary.txt and 12x4-2-ternary.txt.
+//
 // The format: blank lines and lines that start with a `#` are ignored, the first two lines that
 // are not give the shape and the beta of every output, and every later line names one signal:
 //
 //	shape 12x4                  the counts of inputs and outputs of the network
 //	beta 145 145 145 145        the field element that folds the levels of each output
-//	t0 = xor in0 in2            an XOR gate of two or three operands
+//	t0 = xor in0 in2            a binary or a ternary XOR
 //	t1 = xor t0 in8 in11
 //	h0_7 = t1                   the Horner value of output 0 and level 7
 //	m0_7 = mul h0_7             the multiply by beta 0 of that value, which level 6 reads
@@ -23,7 +28,7 @@
 //
 // An operand is `zero`, the constant zero, `in<j>` for the input register j, or a name that an
 // earlier line defined. A gate holds one to three operands: one names a signal that is already
-// there, two or three are an XOR gate, since three is what one instruction of the target does. The
+// there, two are a binary XOR and three a ternary XOR. A binary network holds no ternary XOR. The
 // line of a multiply names its signal `m<i>_<k>`, which is the multiply by the beta of output i of
 // the Horner value of output i and level k, so the constant comes from the beta and a file cannot
 // name another one. The line of a Horner value names its signal `h<i>_<k>`: the XOR sum of the
@@ -47,15 +52,46 @@ import (
 // cbitNetsDirName is the directory of _gen/gf256 that holds the committed networks.
 const cbitNetsDirName = "nets"
 
-// cbitNetFileName returns the name of the committed network of the shape: the shape and the basis
-// its outputs fold their levels with, which is the shared beta of the shape or the betas of its
-// four outputs separated by dots.
-func cbitNetFileName(s cbitShape) string {
-	if b, ok := s.singleBeta(); ok {
-		return fmt.Sprintf("%dx%d-%d.txt", s.inputs, cbitOutputs, b)
+// cbitXor is the kind of XOR a network may hold, which is the kind the targets of its kernels have.
+type cbitXor int
+
+const (
+	// cbitBinary networks hold only binary XORs, for the targets without a ternary XOR: AVX2, GFNI
+	// on 256-bit registers, and NEON without SHA3.
+	cbitBinary cbitXor = iota
+	// cbitTernary networks also hold ternary XORs, for the targets that do one in one instruction:
+	// vpternlogq on AVX-512, and eor3 on NEON with SHA3.
+	cbitTernary
+)
+
+// String returns the kind as the name of a file and the -xor flags write it.
+func (k cbitXor) String() string {
+	if k == cbitTernary {
+		return "ternary"
 	}
-	return fmt.Sprintf("%dx%d-%s.txt", s.inputs, cbitOutputs,
-		strings.ReplaceAll(cbitBetaText(s.betas[:]), " ", "."))
+	return "binary"
+}
+
+// parseCbitXor reads the kind of XOR that a flag names.
+func parseCbitXor(s string) (cbitXor, bool) {
+	switch s {
+	case "binary":
+		return cbitBinary, true
+	case "ternary":
+		return cbitTernary, true
+	}
+	return 0, false
+}
+
+// cbitNetFileName returns the name of the committed network of the shape for a kind of XOR: the
+// shape, the basis its outputs fold their levels with, which is the shared beta of the shape or the
+// betas of its four outputs separated by dots, and the kind.
+func cbitNetFileName(s cbitShape, kind cbitXor) string {
+	if b, ok := s.singleBeta(); ok {
+		return fmt.Sprintf("%dx%d-%d-%s.txt", s.inputs, cbitOutputs, b, kind)
+	}
+	return fmt.Sprintf("%dx%d-%s-%s.txt", s.inputs, cbitOutputs,
+		strings.ReplaceAll(cbitBetaText(s.betas[:]), " ", "."), kind)
 }
 
 // cbitBetaText writes the beta of every output the way the beta line of a file of the nets directory
@@ -79,13 +115,13 @@ func cbitZeroSignals(k int) []int {
 	return sigs
 }
 
-// cbitNetPath returns the file a shape reads its network from, which is the empty string when no
-// directory of networks is known.
-func cbitNetPath(dir string, s cbitShape) string {
+// cbitNetPath returns the file a shape reads its network of a kind of XOR from, which is the empty
+// string when no directory of networks is known.
+func cbitNetPath(dir string, s cbitShape, kind cbitXor) string {
 	if dir == "" {
 		return ""
 	}
-	return filepath.Join(dir, cbitNetFileName(s))
+	return filepath.Join(dir, cbitNetFileName(s, kind))
 }
 
 // cbitNetEntry is one naming line of a network file.
@@ -580,11 +616,12 @@ func checkCbitNet(n *cbitNet) error {
 	return nil
 }
 
-// loadCbitNet returns the network of the shape that the committed file of the directory describes,
-// and whether the directory holds one. The network is checked against the matrix of the shape, so
-// that a file written by hand or damaged is an error rather than a kernel that writes other bytes.
-func loadCbitNet(dir string, s cbitShape, coef [][]byte) (*cbitNet, bool, error) {
-	path := cbitNetPath(dir, s)
+// loadCbitNet returns the network of the shape and kind of XOR that the committed file of the
+// directory describes, and whether the directory holds one. The network is checked against the
+// matrix of the shape, so that a file written by hand or damaged is an error rather than a kernel
+// that writes other bytes, and a binary network is checked to hold no ternary XOR.
+func loadCbitNet(dir string, s cbitShape, kind cbitXor, coef [][]byte) (*cbitNet, bool, error) {
+	path := cbitNetPath(dir, s, kind)
 	if path == "" {
 		return nil, false, nil
 	}
@@ -604,17 +641,21 @@ func loadCbitNet(dir string, s cbitShape, coef [][]byte) (*cbitNet, bool, error)
 		return nil, true, fmt.Errorf("%s: %w", filepath.Base(path), err)
 	}
 	n.path = path
+	if kind == cbitBinary && n.xor3 > 0 {
+		return nil, true, fmt.Errorf("%s: a binary network holds %d ternary XORs", filepath.Base(path), n.xor3)
+	}
 	if err := checkCbitNet(n); err != nil {
 		return nil, true, fmt.Errorf("%s: the network writes no matrix: %w", filepath.Base(path), err)
 	}
 	return n, true, nil
 }
 
-// cbitNetOfShape returns the network a kernel of the shape is generated from: the committed file
-// when the directory of networks holds one for the shape, the greedy pass otherwise.
-func cbitNetOfShape(dir string, s cbitShape) (*cbitNet, bool, error) {
+// cbitNetOfShape returns the network a kernel of the shape is generated from on the targets of a
+// kind of XOR: the committed file when the directory of networks holds one for the shape and kind,
+// the greedy pass otherwise. The greedy pass builds binary XORs only, so it serves both kinds.
+func cbitNetOfShape(dir string, s cbitShape, kind cbitXor) (*cbitNet, bool, error) {
 	coef := s.coef()
-	n, fromFile, err := loadCbitNet(dir, s, coef)
+	n, fromFile, err := loadCbitNet(dir, s, kind, coef)
 	if err != nil || fromFile {
 		return n, fromFile, err
 	}
@@ -633,8 +674,8 @@ func newCbitRand(seed uint64) *rand.Rand {
 // cbitNetText renders a network in the format of a file of the nets directory, so that a search can
 // write what it found and the lowering can read it back. The gates come in the order of the
 // operations that produced them, every Horner value and every multiply of every level follows from
-// the top down, and the outputs come last.
-func cbitNetText(s cbitShape, n *cbitNet) string {
+// the top down, and the outputs come last. The kind of XOR only names the targets in the comment.
+func cbitNetText(s cbitShape, kind cbitXor, n *cbitNet) string {
 	if n.live == nil {
 		n.countLive()
 	}
@@ -685,9 +726,9 @@ func cbitNetText(s cbitShape, n *cbitNet) string {
 	}
 
 	var b strings.Builder
-	fmt.Fprintf(&b, "# coefficient-bit XOR network of %d inputs and %d outputs of the default encode\n",
-		s.inputs, cbitOutputs)
-	fmt.Fprintf(&b, "# matrix, folded with beta %s: %d XOR gates, %d of them of three operands, and\n",
+	fmt.Fprintf(&b, "# %s coefficient-bit XOR network of %d inputs and %d outputs of the default\n",
+		kind, s.inputs, cbitOutputs)
+	fmt.Fprintf(&b, "# encode matrix, folded with beta %s: %d XORs, %d of them ternary, and\n",
 		s.betasLine(), n.xor2+n.xor3, n.xor3)
 	fmt.Fprintf(&b, "# %d multiplies per data vector. Written by go run ./gf256/xtask search net and\n",
 		n.mulLive)

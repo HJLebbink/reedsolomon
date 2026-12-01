@@ -290,7 +290,7 @@ func mulGFNI_12x4_64_cbit145_tail(matrix []uint64, in [][]byte, out [][]byte, st
 // written as the coordinates in the basis of beta 130 of the eight Horner levels
 // of each output: the XOR sum of the inputs of one coordinate goes through an
 // affine transform by beta 130, and the levels fold into one another by XOR,
-// which is 20 affine transforms and 54 XORs per data vector instead of 40 affine
+// which is 20 affine transforms and 52 XORs per data vector instead of 40 affine
 // transforms. No kernel of the family reads matrix, which is there because every
 // kernel of the package takes it. The bytes of out from start+(n>>6)<<6 on are
 // left as they were.
@@ -304,7 +304,7 @@ func mulGFNI256_10x4_32_cbit_u2(matrix []uint64, in [][]byte, out [][]byte, star
 // written as the coordinates in the basis of beta 130 of the eight Horner levels
 // of each output: the XOR sum of the inputs of one coordinate goes through an
 // affine transform by beta 130, and the levels fold into one another by XOR,
-// which is 20 affine transforms and 54 XORs per data vector instead of 40 affine
+// which is 20 affine transforms and 52 XORs per data vector instead of 40 affine
 // transforms. No kernel of the family reads matrix, which is there because every
 // kernel of the package takes it. The bytes of out from start+(n>>7)<<7 on are
 // left as they were.

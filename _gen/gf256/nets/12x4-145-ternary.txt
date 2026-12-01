@@ -1,5 +1,5 @@
-# coefficient-bit XOR network of 12 inputs and 4 outputs of the default encode
-# matrix, folded with beta 145, 145, 145, 145: 39 XOR gates, 25 of them of three operands, and
+# ternary coefficient-bit XOR network of 12 inputs and 4 outputs of the default
+# encode matrix, folded with beta 145, 145, 145, 145: 39 XORs, 25 of them ternary, and
 # 20 multiplies per data vector. Written by go run ./gf256/xtask search net and
 # read by go run ./gf256/xtask lower, which checks it against the matrix.
 shape 12x4

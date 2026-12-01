@@ -33,12 +33,12 @@ func cbitTestShape(t *testing.T) cbitShape {
 // written: the same gates, the same multiplies, and the same words on the same inputs.
 func TestCbitNetRoundTrip(t *testing.T) {
 	for _, s := range cbitShapes {
-		t.Run(cbitNetFileName(s), func(t *testing.T) {
+		t.Run(cbitNetFileName(s, cbitBinary), func(t *testing.T) {
 			coef := s.coef()
 			betas := s.betaSlice()
 			want := buildCbitNet(coef, betas)
-			text := cbitNetText(s, want)
-			nf, err := parseCbitNetText(cbitNetFileName(s), text)
+			text := cbitNetText(s, cbitBinary, want)
+			nf, err := parseCbitNetText(cbitNetFileName(s, cbitBinary), text)
 			if err != nil {
 				t.Fatalf("the text of the network of %dx%d does not parse:\n%s\n%v",
 					s.inputs, cbitOutputs, text, err)
@@ -77,8 +77,8 @@ func TestCbitNetRejectsWrongXor(t *testing.T) {
 	coef := s.coef()
 	betas := s.betaSlice()
 	base := buildCbitNet(coef, betas)
-	text := cbitNetText(s, base)
-	nf, err := parseCbitNetText(cbitNetFileName(s), text)
+	text := cbitNetText(s, cbitBinary, base)
+	nf, err := parseCbitNetText(cbitNetFileName(s, cbitBinary), text)
 	if err != nil {
 		t.Fatalf("the text of the network does not parse: %v", err)
 	}
@@ -101,9 +101,9 @@ func TestCbitNetRejectsWrongXor(t *testing.T) {
 		changed++
 	}
 	if changed == 0 {
-		t.Fatalf("the network of %s holds no gate to break", cbitNetFileName(s))
+		t.Fatalf("the network of %s holds no gate to break", cbitNetFileName(s, cbitBinary))
 	}
-	t.Logf("%d gates of %s were each changed and each one was refused", changed, cbitNetFileName(s))
+	t.Logf("%d gates of %s were each changed and each one was refused", changed, cbitNetFileName(s, cbitBinary))
 
 	// The other ways a file can be wrong are refused at the door, not by the check of the matrix.
 	badBeta := cloneCbitNetFile(nf)
@@ -177,11 +177,12 @@ func cloneCbitNetFile(nf *cbitNetFile) *cbitNetFile {
 }
 
 // TestCbitNetFileOfDirectory checks that a shape reads its network from the file of the directory and
-// falls back to the greedy pass when the directory holds no file of it.
+// falls back to the greedy pass when the directory holds no file of it, that the binary and the
+// ternary network of a shape are two files, and that a binary file holding a ternary XOR is refused.
 func TestCbitNetFileOfDirectory(t *testing.T) {
 	s := cbitTestShape(t)
 	dir := t.TempDir()
-	n, fromFile, err := cbitNetOfShape(dir, s)
+	n, fromFile, err := cbitNetOfShape(dir, s, cbitTernary)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -193,15 +194,18 @@ func TestCbitNetFileOfDirectory(t *testing.T) {
 	}
 	coef := s.coef()
 	betas := s.betaSlice()
-	text := cbitNetText(s, buildCbitNet(coef, betas))
-	path := cbitNetPath(dir, s)
-	if path != filepath.Join(dir, "12x4-145.txt") {
-		t.Errorf("the file of the shape is %s, want 12x4-145.txt", filepath.Base(path))
+	text := cbitNetText(s, cbitTernary, buildCbitNet(coef, betas))
+	path := cbitNetPath(dir, s, cbitTernary)
+	if path != filepath.Join(dir, "12x4-145-ternary.txt") {
+		t.Errorf("the ternary file of the shape is %s, want 12x4-145-ternary.txt", filepath.Base(path))
+	}
+	if got := filepath.Base(cbitNetPath(dir, s, cbitBinary)); got != "12x4-145-binary.txt" {
+		t.Errorf("the binary file of the shape is %s, want 12x4-145-binary.txt", got)
 	}
 	if err := os.WriteFile(path, []byte(text), 0o644); err != nil {
 		t.Fatal(err)
 	}
-	n, fromFile, err = cbitNetOfShape(dir, s)
+	n, fromFile, err = cbitNetOfShape(dir, s, cbitTernary)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -210,6 +214,25 @@ func TestCbitNetFileOfDirectory(t *testing.T) {
 	}
 	if n.path != path {
 		t.Errorf("the network names the file %q, want %q", n.path, path)
+	}
+	if _, fromFile, err := cbitNetOfShape(dir, s, cbitBinary); err != nil || fromFile {
+		t.Errorf("the binary network reads the ternary file: from file %v, error %v", fromFile, err)
+	}
+
+	// A binary network is for the targets without a ternary XOR, so its file may hold none.
+	ternary, _, err := searchCbitNet(s, cbitTernary, 2, 20261129)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if ternary.xor3 == 0 {
+		t.Fatal("the ternary search wrote no ternary XOR, so the test would not refuse one")
+	}
+	binPath := cbitNetPath(dir, s, cbitBinary)
+	if err := os.WriteFile(binPath, []byte(cbitNetText(s, cbitBinary, ternary)), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	if _, _, err := cbitNetOfShape(dir, s, cbitBinary); err == nil {
+		t.Error("a binary file with ternary XORs is accepted")
 	}
 
 	// A file that was damaged is an error of the caller, not a quiet return to the greedy pass. The
@@ -221,39 +244,45 @@ func TestCbitNetFileOfDirectory(t *testing.T) {
 	if err := os.WriteFile(path, []byte(bad), 0o644); err != nil {
 		t.Fatal(err)
 	}
-	if _, _, err := cbitNetOfShape(dir, s); err == nil {
+	if _, _, err := cbitNetOfShape(dir, s, cbitTernary); err == nil {
 		t.Error("a file with the beta of another shape is accepted")
 	}
 }
 
 // TestCbitNetSearchSeed runs the search of a shape twice with one seed and asks whether it wrote the
-// same network both times, which is what a committed file depends on.
+// same network both times, which is what a committed file depends on. A binary search may write no
+// ternary XOR.
 func TestCbitNetSearchSeed(t *testing.T) {
 	for _, s := range []cbitShape{cbitTestShape(t), cbitShapeOf(t, 10, "")} {
-		t.Run(cbitNetFileName(s), func(t *testing.T) {
-			const rounds = 12
-			const seed = 20261129
-			first, base, err := searchCbitNet(s, rounds, seed)
-			if err != nil {
-				t.Fatal(err)
-			}
-			second, _, err := searchCbitNet(s, rounds, seed)
-			if err != nil {
-				t.Fatal(err)
-			}
-			a, b := cbitNetText(s, first), cbitNetText(s, second)
-			if a != b {
-				t.Errorf("two runs of the search with the seed %d wrote different files:\n%s\n%s", seed, a, b)
-			}
-			if now, was := cbitNetCost(first), cbitNetCost(base); now > was {
-				t.Errorf("the search of %d rounds cost %d instructions, the greedy pass %d", rounds, now, was)
-			}
-			if err := checkCbitNet(first); err != nil {
-				t.Errorf("the searched network writes no matrix: %v", err)
-			}
-			t.Logf("%s: greedy %d, search %d instructions per data vector",
-				cbitNetFileName(s), cbitNetCost(base), cbitNetCost(first))
-		})
+		for _, kind := range []cbitXor{cbitBinary, cbitTernary} {
+			t.Run(cbitNetFileName(s, kind), func(t *testing.T) {
+				const rounds = 12
+				const seed = 20261129
+				first, base, err := searchCbitNet(s, kind, rounds, seed)
+				if err != nil {
+					t.Fatal(err)
+				}
+				second, _, err := searchCbitNet(s, kind, rounds, seed)
+				if err != nil {
+					t.Fatal(err)
+				}
+				a, b := cbitNetText(s, kind, first), cbitNetText(s, kind, second)
+				if a != b {
+					t.Errorf("two runs of the search with the seed %d wrote different files:\n%s\n%s", seed, a, b)
+				}
+				if now, was := cbitNetCost(first), cbitNetCost(base); now > was {
+					t.Errorf("the search of %d rounds cost %d instructions, the greedy pass %d", rounds, now, was)
+				}
+				if kind == cbitBinary && first.xor3 > 0 {
+					t.Errorf("the binary search wrote %d ternary XORs", first.xor3)
+				}
+				if err := checkCbitNet(first); err != nil {
+					t.Errorf("the searched network writes no matrix: %v", err)
+				}
+				t.Logf("%s: greedy %d, search %d instructions per data vector",
+					cbitNetFileName(s, kind), cbitNetCost(base), cbitNetCost(first))
+			})
+		}
 	}
 }
 
@@ -365,7 +394,7 @@ out3 = h3_0
 // is its row plus the multiply of the value above, and a multiply that two slots ask for is one atom.
 func TestCbitNetJobStructure(t *testing.T) {
 	for _, s := range cbitShapes {
-		t.Run(cbitNetFileName(s), func(t *testing.T) {
+		t.Run(cbitNetFileName(s, cbitTernary), func(t *testing.T) {
 			coef := s.coef()
 			betas := s.betaSlice()
 			j := newCbitJob(coef, betas)
@@ -426,7 +455,7 @@ func TestCbitNetJobStructure(t *testing.T) {
 					t.Errorf("the atom %d of the pool multiplies the dead value of output %d, level %d", v, i, k)
 				}
 			}
-			t.Logf("%s: %d atoms, %d targets", cbitNetFileName(s), len(j.vals), len(j.targets))
+			t.Logf("%s: %d atoms, %d targets", cbitNetFileName(s, cbitTernary), len(j.vals), len(j.targets))
 		})
 	}
 }

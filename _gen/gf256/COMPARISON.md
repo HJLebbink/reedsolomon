@@ -1,8 +1,8 @@
 # GF(2^8) kernels: avo and MLIR compared
 
 The package holds two sets of GF(2^8) matrix kernels. Both sets write the same bytes from the same
-coefficient data. The MLIR kernels differ from the avo kernels in how they are built and chosen.
-They also add a new method: the coefficient-bit kernel.
+coefficient data. The two sets come from different generators. The package also chooses a kernel
+from each set in a different way. The MLIR set adds a new method: the coefficient-bit kernel.
 
 ## Terms
 
@@ -25,25 +25,26 @@ They also add a new method: the coefficient-bit kernel.
 
 - **Result.** Both sets write the same output bytes. The tests in `galois_gf256_diff_test.go`
   compare Encode and Reconstruct with a byte-by-byte product, for shapes 1x1 to 16x8.
-- **Table method.** Both do one multiply per pair of input and output. They XOR each product into a
-  register per output. They store each output once per block.
+- **Table method.** Both sets do one multiply per pair of input and output. Both sets XOR each
+  product into a register per output. Both sets store each output once per block.
 - **GFNI multiply.** One `vgf2p8affineqb` multiplies a vector by one coefficient. `genGFNIMatrix`
   builds the 8x8 bit matrix of each coefficient.
 - **NEON multiply.** Two `tbl` lookups, one per half of a byte, and one XOR give the product.
   `genCodeGenMatrix` builds the lookup tables.
-- **Go signature.** Both use `func(matrix, in, out [][]byte, start, n int)`, as in
+- **Go signature.** Both sets use `func(matrix, in, out [][]byte, start, n int)`, as in
   `mulGFNI_10x4_64`.
-- **Output forms.** One form overwrites the outputs. The other XORs into them. Its name ends in
-  `Xor` in the avo set and in `_xor` in the MLIR set.
+- **Output forms.** One form overwrites the outputs. The other form XORs into the outputs. The name
+  of the second form ends in `Xor` in the avo set and in `_xor` in the MLIR set.
 - **Fallback.** A call that finds no MLIR kernel runs the avo kernels.
 - **Build.** Both sets are committed as generated files. Building the package needs Go only.
 
 ## What differs
 
-The MLIR kernels come from a different generator. LLVM compiles and schedules them. They cover fewer
-shapes than the avo kernels. Each shape they cover gets the variant that measured fastest.
+The MLIR kernels come from a different generator. LLVM compiles and schedules the MLIR kernels. The
+MLIR set has kernels for fewer shapes than the avo set. A call of any other shape runs the avo
+kernels. Each shape in the MLIR set gets the variant that measured fastest.
 
-### How they are built
+### How the two sets are built
 
 - **Generator.** On amd64, `_gen/gen.go` writes the avo kernels with the avo library. On arm64, two
   tools translate the avo AVX2 kernels to SVE, and then to NEON. `xtask lower` builds every MLIR
@@ -57,7 +58,7 @@ shapes than the avo kernels. Each shape they cover gets the variant that measure
 - **Size.** `galois_gen_amd64.s` has 136,000 lines, and `galois_gen_arm64.s` has 29,000. The MLIR
   assembly has 47,000 lines on amd64 and 85,000 lines on arm64.
 
-### How they run
+### How the two sets run
 
 - **Call from Go.** Go calls an avo kernel directly. It calls an MLIR kernel through a glue
   function. The glue function loads the Go arguments into the registers of the C calling
@@ -65,17 +66,17 @@ shapes than the avo kernels. Each shape they cover gets the variant that measure
 - **Data per loop pass.** An avo kernel moves a fixed 32 or 64 bytes per input on each loop pass.
   An MLIR kernel moves one, two or four vectors per input, chosen per shape.
 - **Coefficient loads.** An avo kernel loads as many coefficients into registers as fit before the
-  loop. It loads the rest inside the loop. An MLIR kernel loads all of them before the loop or all
-  of them inside it, chosen per shape.
+  loop. It loads the rest inside the loop. An MLIR kernel loads all its coefficients either before
+  the loop or inside the loop, chosen per shape.
 - **Ternary XOR.** Some avo kernels on amd64 use `vpternlogd`. The avo kernels on arm64 use
   none. In the MLIR kernels, LLVM forms `vpternlogq` on AVX-512. On Arm cores with SHA3, it forms
   `eor3`. AVX2 and Arm cores without SHA3 have no such instruction. Their MLIR kernels keep
   binary XORs.
 - **Last bytes of a call.** The avo kernels leave the bytes after the last whole loop pass to the
   Go byte loop. On AVX-512 GFNI, the MLIR shapes 4x4, 11x4 and 12x4 have a masked kernel that
-  writes those bytes. The other MLIR kernels leave them to the Go byte loop.
+  writes those bytes. The other MLIR kernels leave those bytes to the Go byte loop.
 
-### What they cover
+### What the two sets cover
 
 - **Methods.** The avo set has table kernels only. The MLIR set has table kernels and
   coefficient-bit kernels.
@@ -85,7 +86,7 @@ shapes than the avo kernels. Each shape they cover gets the variant that measure
 - **Shapes.** The avo set has every shape up to 10x10 on amd64. On arm64 it has only 10x1 to 10x10.
   There, a call with fewer than 10 inputs gets zero coefficients for the rest and does the work of
   10 inputs. The MLIR set has 14 shapes on amd64 and 45 on arm64. The Limits section of
-  [README.md](README.md) lists them.
+  [README.md](README.md) lists these shapes.
 - **Kernel choice.** The package picks an avo kernel by the count of inputs and outputs of the
   call. It picks an MLIR kernel from a dispatch table per CPU, by shape and output form.
 - **CPUs without AVX-512 GFNI.** Each of these CPUs gets its own MLIR kernels:
@@ -101,18 +102,20 @@ shapes than the avo kernels. Each shape they cover gets the variant that measure
 
 ## The coefficient-bit method
 
-A coefficient-bit kernel knows its matrix when it is built. It therefore replaces most multiplies
-with XORs. For 12x4 it needs 20 multiplies per data vector, where a table kernel needs 48. The avo
-set has no kernel of this kind.
+A coefficient-bit kernel splits each coefficient into its 8 bits. Each multiply by a coefficient
+then becomes XORs of inputs. A few multiplies by one fixed byte join the results. For 12x4 the
+kernel needs 20 multiplies per data vector, where a table kernel needs 48. The coefficients decide
+which inputs each XOR combines. The generator builds these XORs into the kernel. The kernel then
+works for one matrix only. The avo set has no kernel of this kind.
 
 The generator builds such a kernel in four steps:
 
-1. It writes each coefficient as 8 bits, in a basis made of the powers of one fixed byte value,
-   called beta. The subsection [What beta does](#what-beta-does) explains this.
+1. The generator writes each coefficient as 8 bits, in a basis made of the powers of one fixed byte
+   value, called beta. The subsection [What beta does](#what-beta-does) explains this.
 2. For each output and each bit k, the kernel XORs together the inputs whose coefficient has bit k
-   set. That gives 8 sums per output, y[0] to y[7].
+   set. This gives 8 sums per output, y[0] to y[7].
 3. Horner's rule, the usual way to evaluate a polynomial, joins the 8 sums with 7 multiplies by
-   beta. The formula below the list shows it.
+   beta. The formula below the list shows the rule.
 4. The generator shares work between outputs. It builds each repeated sum once. It builds each pair
    of inputs that several sums use once (Paar's method). Two outputs share a Horner step when their
    beta and their sums from that step up are equal.
@@ -138,13 +141,15 @@ For example, 3 is 1 XOR 2. A multiply of x by 3 is therefore `x XOR 2 * x`. A di
 each coefficient different bits. The bits decide which inputs go into each sum y[k]. The sums then
 decide how many XORs the outputs can share.
 
-Not every byte can be beta. Its eight powers must be independent: no XOR of one or more of them
-gives zero. Each coefficient then has exactly one set of bits. 240 of the 256 bytes pass this test.
+Not every byte can be beta. The eight powers of beta must be independent: no XOR of one or more of
+these powers gives zero. Each coefficient then has exactly one set of bits. 240 of the 256 bytes
+pass this test.
 
 **Beta decides the cost of a multiply.** A multiply by beta 2 doubles each byte. A CPU without GFNI
-doubles with three or four plain instructions. They add each byte to itself and XOR 0x1D into the
-bytes whose top bit was set. A CPU with GFNI multiplies by any beta with one `vgf2p8affineqb`. A CPU
-without GFNI can therefore run only kernels of beta 2.
+doubles with three or four plain instructions. These instructions add each byte to itself and XOR
+0x1D into the bytes whose top bit was set. A CPU with GFNI multiplies by any beta with one
+`vgf2p8affineqb`. The kernels of every other beta use that instruction. A CPU without GFNI runs only
+the kernels of beta 2.
 
 **The generator picks beta per shape.** A study scored each beta by the operations of the network
 that the greedy builder (steps 2 to 4 above) makes for it. `cbitShapes` in `xtask/cbit.go` lists
@@ -167,15 +172,17 @@ its 39 XORs are ternary.
 ### How the search finds smaller networks
 
 The greedy builder makes the network of every shape. `xtask search net` looks for a network with
-fewer gates. It writes what it finds to `nets/`, which holds one file so far: `nets/12x4-145.txt`.
+fewer gates and writes it to `nets/`. A file stays there only when its kernels measured faster.
+[README.md](README.md) lists the files.
 
 The search differs from the greedy builder in three ways:
 
 - **One problem for all values.** The greedy builder first builds the 8 sums of each output, and
   Horner's rule then joins them. The search writes every Horner value of every output as one XOR of
   inputs and multiply results. One gate can then serve values of different levels and outputs.
-- **Ternary XORs.** One instruction does a ternary XOR. The search therefore adds binary and ternary
-  XORs. The greedy builder adds binary XORs only.
+- **Two kinds of network.** A ternary network may hold ternary XORs, for the targets that do one in
+  one instruction: AVX-512 and NEON with SHA3. A binary network holds binary XORs only, for AVX2,
+  256-bit GFNI and NEON without SHA3. The greedy builder adds binary XORs only.
 - **Many tries.** The search runs its own greedy method 200 times. After the first run, it now and
   then takes a gate that is not the best, so the runs differ. After each run, it removes 1 to 4
   gates at random and builds the network again, 24 times. It keeps the network with the fewest
@@ -183,7 +190,7 @@ The search differs from the greedy builder in three ways:
 
 A seed fixes every random choice, so the same seed writes the same file on every machine. The
 search writes a file only when its network has fewer gates than the greedy one. `xtask lower`
-checks the network against the encode matrix before it builds a kernel from it.
+checks the network against the encode matrix before it builds a kernel from the network.
 
 The search saves instructions, not XOR work. A ternary XOR does the work of two binary XORs. Counted
 that way, the 39 gates hold 64 binary XORs, and the greedy network of beta 145 holds 63. Each
@@ -193,7 +200,7 @@ ternary XOR is still one instruction.
 The search is a heuristic too. It proves no lower bound, and no network of the package is proven
 minimal.
 
-### When the package runs it
+### When the package runs a coefficient-bit kernel
 
 The package runs a coefficient-bit kernel only when two conditions hold:
 
@@ -204,10 +211,10 @@ Every other call of the shape takes the table kernel.
 
 ## Measured speed
 
-On a Xeon, the MLIR kernels encode 12x4 1.6 times as fast as the avo kernels. On a Cortex-X925 they
-are 2.4 times as fast. Each row comes from the measurement made when its kernels were added. Compare
-the two numbers within a row: each row comes from its own measurement. Shards are 87,382 bytes
-where the row says so.
+On a Xeon, the MLIR kernels encode 12x4 1.6 times as fast as the avo kernels. On a Cortex-X925 the
+MLIR kernels are 2.4 times as fast. Each row comes from the measurement made when its kernels were
+added. Compare the two numbers within a row: each row comes from its own measurement. Shards are
+87,382 bytes where the row says so.
 
 | CPU               | Encode         | avo (MB/s) | MLIR (MB/s) | Speedup |
 | ----------------- | -------------- | ---------- | ----------- | ------- |
@@ -224,5 +231,5 @@ Two measurements compare MLIR kernels with each other:
 - With GFNI off, the AVX-512 coefficient-bit kernel encodes 12x4 at 43,229 MB/s. The AVX2
   coefficient-bit kernel reaches 33,822 MB/s.
 
-Nobody has timed the NEON kernels without SHA3 on a core without SHA3. `BenchmarkGF256Gate` measures
-them there.
+Nobody has timed the NEON kernels without SHA3 on a core without SHA3. `BenchmarkGF256Gate` is the
+benchmark to run on such a core.

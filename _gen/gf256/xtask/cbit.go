@@ -161,6 +161,24 @@ func (s cbitShape) vectors(f *cbitFamily) []int {
 	return nil
 }
 
+// xorKinds returns the kinds of XOR of the targets that generate kernels of the shape, binary
+// first, which are the kinds of network the shape needs.
+func (s cbitShape) xorKinds() []cbitXor {
+	var has [2]bool
+	for _, f := range cbitFamilies {
+		if len(s.variants(f)) > 0 {
+			has[f.xor] = true
+		}
+	}
+	var kinds []cbitXor
+	for _, k := range []cbitXor{cbitBinary, cbitTernary} {
+		if has[k] {
+			kinds = append(kinds, k)
+		}
+	}
+	return kinds
+}
+
 // cbitVariant is one kernel of a shape of the coefficient-bit family: the setting of the U knob of
 // the kernel, or the masked kernel of the bytes a call leaves below its last whole iteration.
 type cbitVariant struct {
@@ -213,6 +231,9 @@ const cbitStem = "galois_gf256cbit"
 type cbitFamily struct {
 	t *target
 
+	// xor is the kind of XOR the target has, which picks the network its kernels are built from.
+	xor cbitXor
+
 	// mul2 names the hook that multiplies every byte of a data vector by the beta of an output,
 	// and mulArg is the name of the operand it reads beside the vector, empty for the hook that
 	// reads none. A hook that reads none is arithmetic and multiplies by 2 alone, so the shape of
@@ -235,6 +256,7 @@ type cbitFamily struct {
 var cbitFamilies = []*cbitFamily{
 	{
 		t:    gfni512,
+		xor:  cbitTernary,
 		mul2: "@mul", mulArg: "%mb",
 		phrase:    "with the AVX-512 GFNI affine transform",
 		step:      "an affine transform by 2",
@@ -246,6 +268,7 @@ var cbitFamilies = []*cbitFamily{
 	// instructions.
 	{
 		t:    gfni256,
+		xor:  cbitBinary,
 		mul2: "@mul", mulArg: "%mb",
 		phrase:    "with the GFNI affine transform of a 256-bit register",
 		step:      "an affine transform by 2",
@@ -254,6 +277,7 @@ var cbitFamilies = []*cbitFamily{
 	},
 	{
 		t:         neon,
+		xor:       cbitTernary,
 		mul2:      "@mul2",
 		phrase:    "with a shift, a mask and an XOR",
 		step:      "a shift for the top bit, a mask of the reduction and an XOR",
@@ -261,9 +285,10 @@ var cbitFamilies = []*cbitFamily{
 		tableNoun: "multiplies by a coefficient",
 	},
 	// The NEON family of the cores without SHA3 does the same multiplies. It joins its sums with
-	// plain XORs, because those cores have no three-way XOR.
+	// binary XORs, because those cores have no ternary XOR.
 	{
 		t:         neonNoSHA3,
+		xor:       cbitBinary,
 		mul2:      "@mul2",
 		phrase:    "with a shift, a mask and an XOR",
 		step:      "a shift for the top bit, a mask of the reduction and an XOR",
@@ -274,6 +299,7 @@ var cbitFamilies = []*cbitFamily{
 	// the package otherwise runs the table kernels of two vpshufb lookups per input and output.
 	{
 		t:         avx2,
+		xor:       cbitBinary,
 		mul2:      "@mul2",
 		phrase:    "with a shift, a mask and an XOR",
 		step:      "a shift for the top bit, a mask of the reduction and an XOR",
@@ -285,6 +311,7 @@ var cbitFamilies = []*cbitFamily{
 	// transform, and one data vector holds twice the bytes of one of the AVX2 family.
 	{
 		t:      avx512bw,
+		xor:    cbitTernary,
 		mul2:   "@mul2",
 		phrase: "with an add, a mask of the sign bits and a masked XOR",
 		step: "a vpaddb of the vector with itself, a vpmovb2m of its sign bits into a mask register " +
@@ -1293,25 +1320,28 @@ func (e *cbitEmit) signal(s int, b *strings.Builder, off string) string {
 // writes one pair of files per architecture of the family, holding the kernels of every target of
 // it.
 func lowerCbit(d *lowering, x *xtask, dir, netsDir string, check bool) ([]string, error) {
-	// The network of a shape follows from its matrix and the beta of its outputs alone, so every
-	// target and every setting of the U knob of a shape shares one. A shape whose network is
-	// committed in the nets directory takes that one, which a search found.
-	nets := make([]*cbitNet, len(cbitShapes))
+	// The network of a shape follows from its matrix, the beta of its outputs and the kind of XOR of
+	// its target, so every target of one kind and every setting of the U knob of a shape shares one.
+	// A shape whose network of a kind is committed in the nets directory takes that one, which a
+	// search found.
+	nets := make([][2]*cbitNet, len(cbitShapes))
 	for i, s := range cbitShapes {
-		n, fromFile, err := cbitNetOfShape(netsDir, s)
-		if err != nil {
-			return nil, err
-		}
-		nets[i] = n
-		if !check {
-			source := "the greedy pass"
-			if fromFile {
-				source = "the committed network"
+		for _, kind := range s.xorKinds() {
+			n, fromFile, err := cbitNetOfShape(netsDir, s, kind)
+			if err != nil {
+				return nil, err
 			}
-			x.step("cbit %dx%d, betas %s from %s: %d ones, %d distinct rows, %d XOR gates"+
-				" (%d of three operands), %d multiplies",
-				s.inputs, cbitOutputs, s.betasLine(), source, n.ones, n.distinct, n.xor2+n.xor3,
-				n.xor3, n.mulLive)
+			nets[i][kind] = n
+			if !check {
+				source := "the greedy pass"
+				if fromFile {
+					source = "the committed network"
+				}
+				x.step("cbit %dx%d, betas %s, %s, from %s: %d ones, %d distinct rows, %d XORs"+
+					" (%d ternary), %d multiplies",
+					s.inputs, cbitOutputs, s.betasLine(), kind, source, n.ones, n.distinct,
+					n.xor2+n.xor3, n.xor3, n.mulLive)
+			}
 		}
 	}
 
@@ -1322,7 +1352,7 @@ func lowerCbit(d *lowering, x *xtask, dir, netsDir string, check bool) ([]string
 			a.decl.WriteString("\n" + cbitTables(f.t.goarch))
 		}
 		for i, sh := range cbitShapes {
-			n := nets[i]
+			n := nets[i][f.xor]
 			for _, v := range sh.variants(f) {
 				k := cbitKernel(f, sh, v.vectors, v.tail, n)
 				if !check {

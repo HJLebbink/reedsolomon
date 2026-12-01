@@ -20,7 +20,7 @@ changes or regenerates the kernels needs the LLVM tools.
 | `mlir/avx2.mlir`     | the loads, stores and multiplies of the AVX2 target                 |
 | `mlir/neon.mlir`     | the loads, stores and multiplies of the NEON target                 |
 | `xtask/`             | the developer tool that lowers, tests, times and searches           |
-| `nets/`              | the XOR network a shape keeps instead of building greedily          |
+| `nets/`              | the searched XOR networks that replace the greedy ones              |
 | `tuned.json`         | the fastest variant per shape that `xtask search` measured          |
 | `COMPARISON.md`      | how these kernels compare with the avo kernels of the package       |
 
@@ -35,9 +35,10 @@ Here `c[j][i]` is the coefficient of input j in output i, and `*` is the GF(2^8)
 bytes at one position. A table kernel reads the coefficients from an array that the caller builds. A
 coefficient-bit kernel has one matrix built into its code and reads no array.
 
-A kernel keeps the outputs of one block in vector registers, joins the products into them with XOR,
-and stores the block once. It writes whole iterations only. The call leaves the remaining bytes to
-the masked kernel of the row where the row has one, and to the byte loop of the package otherwise.
+A kernel keeps the outputs of one block in vector registers. It joins the products into those
+registers with XOR. It stores the block once. It writes whole iterations only. The call leaves the
+remaining bytes to the masked kernel of the row where the row has one, and to the byte loop of the
+package otherwise.
 
 ## Kernel families
 
@@ -86,16 +87,16 @@ in the form that the target multiplies with:
   byte.
 
 The kernel does one multiply per input and output and XORs each product into the accumulator of its
-output. For 12 inputs and 4 outputs that is 48 multiplies per data vector. The kernel shares nothing
-between them.
+output. For 12 inputs and 4 outputs that is 48 multiplies per data vector. The 48 multiplies share
+no work.
 
-`vgf2p8affineqb` knows no reduction polynomial. The matrix carries it. The package uses the
-polynomial x^8 + x^4 + x^3 + x^2 + 1, written 0x11D. A multiply by 2 shifts a byte left by one bit.
-When bit 7 drops out, the multiply XORs 0x1D into the byte, which flips bits 0, 2, 3 and 4. These
-four bits are the taps of the polynomial.
+`vgf2p8affineqb` knows no reduction polynomial. The matrix carries the polynomial. The package uses
+the polynomial x^8 + x^4 + x^3 + x^2 + 1, written 0x11D. A multiply by 2 shifts a byte left by one
+bit. When bit 7 drops out, the multiply XORs 0x1D into the byte, which flips bits 0, 2, 3 and 4.
+These four bits are the taps of the polynomial.
 
 A multiply by a fixed coefficient c is linear in the bits of a byte. An 8x8 bit matrix can
-therefore do it. The product of c and 2^b gives the output bits that input bit b flips.
+therefore do this multiply. The product of c and 2^b gives the output bits that input bit b flips.
 `gf2p811dMulMatrices` in `galois.go` holds the 256 matrices, and `gfAffine` in `xtask/cbit.go`
 builds the same ones. The matrix of 2 is `0x8001828488102040`. Counted from the high byte, byte k
 lists the input bits of output bit k:
@@ -108,7 +109,7 @@ Input bit 7 reaches output bits 0, 2, 3 and 4, which are the taps. The other ent
 by one bit.
 
 GFNI also has `vgf2p8mulb`, which multiplies two bytes directly. Its polynomial is fixed to the AES
-polynomial 0x11B, so the kernels do not use it.
+polynomial 0x11B, not the 0x11D of the package. The kernels therefore do not use `vgf2p8mulb`.
 
 ### Coefficient-bit kernels
 
@@ -132,20 +133,21 @@ Where beta is 2, the multiply is a doubling of every byte. Where the CPU has GFN
 beta is one affine transform. A CPU without GFNI runs only the kernels of beta 2, and its target
 writes the doubling plainly: a vector added to itself, with the reduction polynomial 0x1d XORed
 into the bytes whose top bit was set. On AVX-512 that is a `vpaddb`, a `vpmovb2m` of the sign bits
-into a mask register and a masked `vpxorq`. On AVX2 and NEON it is a shift, a mask and an XOR.
+into a mask register and a masked `vpxorq`. On AVX2 and NEON the doubling is a shift, a mask and an
+XOR.
 
 The generator gives each shape the betas that need the fewest operations for its matrix.
-`cbitShapes` in `xtask/cbit.go` lists them, and some shapes give each output a beta of its own.
+`cbitShapes` in `xtask/cbit.go` lists these betas. Some shapes give each output a beta of its own.
 12x4 has two versions. The one with beta 2 is built for every target. The one with beta 145 is built
-for AVX-512 GFNI only, and the dispatch runs it there.
+for AVX-512 GFNI only, and the dispatch runs that version there.
 
 The generator removes the work that the outputs repeat:
 
 - Rows that ask for the same set of inputs build that XOR sum once.
-- Paar's greedy pair elimination finds a pair of signals that at least two rows hold, makes its XOR
-  a signal of its own, and lets every row that holds the pair use it.
+- Paar's greedy pair elimination finds a pair of signals that at least two rows hold. It makes the
+  XOR of that pair a signal of its own. Every row that holds the pair then uses that signal.
 - Two outputs share a Horner step when their beta and their rows from that level upward are the
-  same. The multiply under such a step is then one instruction for all of them.
+  same. The multiply under such a step is then one instruction for all of those outputs.
 
 For the 12+4 matrix with beta 2, this leaves 66 XORs and 20 multiplies per data vector. The table
 kernel of the same shape needs 48 multiplies. LLVM folds chains of binary XORs, which combine two
@@ -161,8 +163,8 @@ No. The tool gives no proof of a lower bound, and the greedy builder does not re
   repeats that search. For the rows bc, abc, bd, abd and acd the least number is 5, with bc = b^c,
   abc = a^bc, bd = b^d, abd = a^bd and acd = abc^bd. The greedy builder uses 7, because it never
   XORs two whole rows.
-- The same gap shows at full size. For 12x4 with beta 145, the greedy builder needs 63 XOR gates. The
-  network that `xtask search net` found takes 39, and `nets/12x4-145.txt` holds it.
+- The same gap shows at full size. For 12x4 with beta 145, the greedy builder needs 63 binary XORs,
+  and `xtask search net -xor binary` finds a network of 57.
 - The general problem is to find the shortest linear program over GF(2). It is NP-hard, so no fast
   tool can promise the fewest XORs for every matrix.
 
@@ -172,14 +174,32 @@ counts.
 
 ## The XOR network of a shape
 
-The greedy pass above builds the network of every shape on its own. A shape can also keep its network
-in a text file in `nets`, named for the shape and for the basis its outputs fold with, for example
-`nets/12x4-145.txt`. `xtask lower` reads the file, checks the network against the encode matrix of
-the shape by applying it to all single-bit inputs and to random ones, and only then writes a kernel
-from it. A file that fails a check is an error of the lowering and no quiet return to the greedy
-pass, because the coefficients a kernel was built from would then be unknown. `xtask search net`
-looks for a cheaper network and writes these files; its `-seed` decides every choice the search
-makes, so the same seed writes the same file on every machine.
+The greedy pass above builds the network of every shape on its own. A shape can also keep its
+network in a text file in `nets`. A shape has up to two networks, one per kind of XOR its targets
+have:
+
+- A binary network holds binary XORs only. AVX2, the 256-bit GFNI target and NEON without SHA3
+  build their kernels from it.
+- A ternary network also holds ternary XORs. AVX-512 with and without GFNI and NEON with SHA3 build
+  their kernels from it, because they do a ternary XOR in one instruction.
+
+The name of a file gives the shape, the basis its outputs fold with, and the kind, for example
+`nets/12x4-145-ternary.txt`. `xtask lower` reads the file and checks the network against the
+encode matrix of the shape. The check applies the network to all single-bit inputs and to random
+ones. Only after that check does `xtask lower` write a kernel from the network. `xtask lower` also
+refuses a binary file that holds a ternary XOR. A file that fails a check is an
+error of the lowering and no quiet return to the greedy pass, because the coefficients a kernel was
+built from would then be unknown.
+
+`xtask search net` looks for a cheaper network of each kind a shape needs, or of the kind `-xor`
+names, and writes these files. Its `-seed` decides every choice the search makes, so the same seed
+writes the same file on every machine. A network with fewer gates is not always faster code, so a
+file stays in `nets` only when its kernels measured faster. Today `nets` holds two:
+
+- `12x4-145-ternary.txt` takes 39 XORs, 25 of them ternary, where the greedy pass needs 63 binary
+  XORs. The AVX-512 GFNI kernel of 12x4 runs this network.
+- `10x4-130-binary.txt` takes 52 binary XORs where the greedy pass needs 54. This network makes the
+  256-bit GFNI kernel of 10x4 about 5% faster on an i9-11900K.
 
 A file holds blank lines, comment lines that start with `#`, the shape, the beta of every output,
 and one line per signal:
@@ -204,10 +224,7 @@ and one line per signal:
   above. `out<i>` names the same signal as `h<i>_0`.
 - A gate the outputs never reach is left out, because the kernel pays for nothing it does not read.
 
-The network of `12x4` of beta 145 that `nets/12x4-145.txt` holds takes 39 XOR gates and 20 multiplies
-per data vector, where the greedy pass needs 63 XOR gates for the same outputs.
-
-## How the package uses them
+## How the package uses the kernels
 
 The tables in `galois_gf256_dispatch_amd64.go` and `galois_gf256_dispatch_arm64.go` name the kernel
 each shape runs. An encoder runs the first table of this list whose features its CPU has and its
@@ -226,10 +243,11 @@ A call runs a generated kernel when all of these hold:
 
 - The CPU has the features of one of the tables.
 - The options of the encoder leave those features on.
-- The call overwrites its outputs, or it accumulates into them. The generator writes both forms:
-  the plain one overwrites, and the one whose name ends in `_xor` reads an output where it writes
-  it and XORs its result into the bytes that stood there. A call takes the form that matches what
-  it does with its outputs, and only where the table holds a row of that form of its shape.
+- The call either overwrites its outputs or XORs into its outputs. The generator writes a kernel
+  form for each case. The plain form overwrites the outputs. The form whose name ends in `_xor`
+  reads each output and XORs its result into the bytes there. A call takes the form that matches
+  what the call does with its outputs. The call takes that form only where the table holds a row of
+  that form for its shape.
 - The table holds a row for the shape of the call.
 
 A coefficient-bit row applies only when the parity matrix of the encoder is the default matrix, and
@@ -242,16 +260,18 @@ one leaves those bytes to the rest of the package.
 The Go assembler cannot read LLVM output, so `xtask lower` writes the machine code itself:
 
 1. `mlir-opt` lowers the kernel to the LLVM dialect. `mlir-translate`, `opt -O3` and `llc` then
-   compile it for the CPU model of the target, which the table below lists. `llc` is also told which
-   feature flags the target may use, so that a kernel cannot reach an instruction its dispatch gate
-   does not promise.
+   compile the kernel for the CPU model of the target, which the table below lists. `xtask lower`
+   also tells `llc` which feature flags the target may use. A kernel then cannot reach an
+   instruction that its dispatch gate does not promise.
 2. `llvm-mc` assembles the code and its constant pool together, so the code reaches the pool without
    a relocation.
 3. The tool writes the bytes as `QUAD`, `LONG`, `WORD` and `BYTE` lines in a `NOSPLIT|NOFRAME`
    function. Each line carries the instruction as a comment.
 4. A glue function with the Go signature loads the arguments into the registers of the C calling
-   convention and calls the bytes. Its frame holds the deepest stack use of the kernel plus 128
-   bytes, so Go grows the goroutine stack before the kernel runs.
+   convention and calls the bytes. The frame of the glue function holds the deepest stack use of
+   the kernel plus 128 bytes. When the glue function starts, Go checks that the goroutine stack
+   can hold this frame. Go grows the stack when the frame does not fit. The kernel then always has
+   enough stack.
 
 | Target               | CPU model        |
 | -------------------- | ---------------- |
@@ -274,8 +294,8 @@ Two runs of `lower` write the same bytes.
 ## Requirements
 
 The kernels need these LLVM and MLIR tools: `mlir-opt`, `mlir-translate`, `opt`, `llc`, `llvm-mc`
-and `llvm-objdump`, and `llvm-mca` for `search gen`. The tool takes them from the directory given
-with `-llvm`, else from the `LLVM_BIN` environment variable, else from `PATH`.
+and `llvm-objdump`, and `llvm-mca` for `search gen`. `xtask` looks for these programs in the
+directory that `-llvm` names, else in the `LLVM_BIN` environment variable, else on `PATH`.
 
 The committed files come from LLVM 23.1.6. Another version may write other bytes, and `lower -check`
 then fails.
@@ -297,9 +317,9 @@ of a command.
 time, so that the saving of each kind is visible. For 12x4 with beta 2, the rows take 148 XORs when
 every row builds its own sums, 78 when identical rows are built once, and 43 with Paar's pair
 elimination. With the Horner XORs, the whole network takes 176, 101 and 66 XORs. The full level
-draws the committed network of the shape when `nets` holds one, so `-beta 145` shows the network
-with its ternary XORs. The command writes into the current directory unless `-dir` names
-another one. Render a document with Graphviz:
+draws the committed network of the kind `-xor` names, ternary by default, when `nets` holds one. So
+`-beta 145` shows the network with its ternary XORs. The command writes into the current directory
+unless `-dir` names another one. Render a document with Graphviz:
 
     go run ./gf256/xtask graph -dir /tmp/graphs
     dot -Tsvg /tmp/graphs/cbit-12x4-2-full.dot -o cbit-12x4-2-full.svg
@@ -343,8 +363,9 @@ The other limits:
   another matrix takes the table kernel of the shape.
 - In `gf256Table` of amd64, 7x4 and 9x4 have only a coefficient-bit kernel. A call of those shapes
   with another matrix runs the older kernels of the package.
-- The AVX-512 target without GFNI and the AVX2 target build coefficient-bit kernels only. Their
-  tables therefore serve the default 12x4 matrix and no other.
+- The AVX-512 target without GFNI and the AVX2 target build only the coefficient-bit kernels of
+  12x4. A coefficient-bit kernel works only for the matrix built into it. The dispatch
+  tables of these two targets therefore serve the default 12x4 matrix and no other.
 - Only `gf256Table` of amd64 has masked kernels, in its rows of 4x4, 11x4 and 12x4.
 - `lower` does not read `tuned.json`. A developer sets the dispatch rows by hand.
 - There is no SVE target.

@@ -50,7 +50,7 @@ func TestCbitDot(t *testing.T) {
 		t.Fatal(err)
 	}
 	for _, level := range []cbitLevel{cbitNone, cbitNaive, cbitFull} {
-		n, _, err := graphNet(two, level, nets)
+		n, _, err := graphNet(two, level, nets, cbitTernary)
 		if err != nil {
 			t.Fatal(err)
 		}
@@ -60,7 +60,7 @@ func TestCbitDot(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	n, source, err := graphNet(shipped, cbitFull, nets)
+	n, source, err := graphNet(shipped, cbitFull, nets, cbitTernary)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -68,7 +68,7 @@ func TestCbitDot(t *testing.T) {
 		t.Fatalf("the full level of 12x4 with beta 145 came from %q, want the committed network", source)
 	}
 	if n.xor3 == 0 {
-		t.Fatal("the committed network holds no gate of three operands, so the test would not draw one")
+		t.Fatal("the committed network holds no ternary XOR, so the test would not draw one")
 	}
 	drawings = append(drawings, drawing{"beta145-full", n})
 

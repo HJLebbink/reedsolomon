@@ -302,11 +302,14 @@ type cbitGreedy struct {
 	srcLim int
 	mix    float64
 	rnd    *rand.Rand
+
+	// kind is the kind of XOR the run may add: binary XORs only, or ternary XORs as well.
+	kind cbitXor
 }
 
 // newCbitGreedy returns the search of a job at its start, where every target is a sum of atoms.
-func newCbitGreedy(j *cbitJob, srcLim int, rnd *rand.Rand, mix float64) *cbitGreedy {
-	g := &cbitGreedy{j: j, srcLim: srcLim, rnd: rnd, mix: mix}
+func newCbitGreedy(j *cbitJob, kind cbitXor, srcLim int, rnd *rand.Rand, mix float64) *cbitGreedy {
+	g := &cbitGreedy{j: j, kind: kind, srcLim: srcLim, rnd: rnd, mix: mix}
 	g.vals = append([]uint64{}, j.vals...)
 	g.valIdx = make(map[uint64]int, len(g.vals)+64)
 	for v, m := range g.vals {
@@ -324,8 +327,8 @@ func newCbitGreedy(j *cbitJob, srcLim int, rnd *rand.Rand, mix float64) *cbitGre
 // rebuild returns the search of a job with the gates it can build already in its pool, skipping the
 // gates whose operands a ruin took away, which is how a network is rebuilt around the gates that
 // survived.
-func (j *cbitJob) rebuild(gates []cbitGate, srcLim int, rnd *rand.Rand, mix float64) *cbitGreedy {
-	g := newCbitGreedy(j, srcLim, rnd, mix)
+func (j *cbitJob) rebuild(gates []cbitGate, kind cbitXor, srcLim int, rnd *rand.Rand, mix float64) *cbitGreedy {
+	g := newCbitGreedy(j, kind, srcLim, rnd, mix)
 	for _, gt := range gates {
 		ops := make([]int, 0, len(gt.ops))
 		ok := len(gt.ops) >= 2
@@ -481,9 +484,10 @@ type cbitCand struct {
 	gain int
 }
 
-// candidates lists the XOR gates of two or three values of the pool that build a subset of a target
-// still outstanding. Only the widest values and the values of the current cut of a target are taken
-// as operands, which is what keeps the count of gates to look at sane.
+// candidates lists the binary XORs, and for a ternary run also the ternary XORs, of values of the
+// pool that build a subset of a target still outstanding. Only the widest values and the values of
+// the current cut of a target are taken as operands, which is what keeps the count of gates to look
+// at sane.
 func (g *cbitGreedy) candidates() []cbitCand {
 	seen := map[uint64]bool{}
 	var out []cbitCand
@@ -529,6 +533,9 @@ func (g *cbitGreedy) candidates() []cbitCand {
 			for b := a + 1; b < n; b++ {
 				push([]int{src[a], src[b]})
 			}
+		}
+		if g.kind != cbitTernary {
+			continue
 		}
 		for a := 0; a < n; a++ {
 			for b := a + 1; b < n; b++ {
@@ -656,12 +663,12 @@ func (g *cbitGreedy) prune() {
 	g.gates = kept
 }
 
-// searchCbitNet looks for the network of a shape. The rounds are the starts of the greedy, each of
-// which is destroyed and rebuilt a number of times, and the seed decides every choice the search
-// makes, so that the same seed gives the same network everywhere. It returns the network it found
-// beside the network of the greedy pass of the generator, which is what a kernel of the shape is
-// built from when the search found nothing cheaper.
-func searchCbitNet(s cbitShape, rounds int, seed uint64) (found, greedy *cbitNet, err error) {
+// searchCbitNet looks for the network of a shape for the targets of a kind of XOR. The rounds are
+// the starts of the greedy, each of which is destroyed and rebuilt a number of times, and the seed
+// decides every choice the search makes, so that the same seed gives the same network everywhere.
+// It returns the network it found beside the network of the greedy pass of the generator, which is
+// what a kernel of the shape is built from when the search found nothing cheaper.
+func searchCbitNet(s cbitShape, kind cbitXor, rounds int, seed uint64) (found, greedy *cbitNet, err error) {
 	coef := s.coef()
 	betas := s.betaSlice()
 	greedy = buildCbitNet(coef, betas)
@@ -674,7 +681,7 @@ func searchCbitNet(s cbitShape, rounds int, seed uint64) (found, greedy *cbitNet
 		if round > 0 {
 			mix = 0.25
 		}
-		g := newCbitGreedy(j, cbitSrcLim, rnd, mix)
+		g := newCbitGreedy(j, kind, cbitSrcLim, rnd, mix)
 		if g.run() < 0 {
 			continue
 		}
@@ -688,7 +695,7 @@ func searchCbitNet(s cbitShape, rounds int, seed uint64) (found, greedy *cbitNet
 			if gone == 0 {
 				continue
 			}
-			c := j.rebuild(split, cbitSrcLim, rnd, 0.25)
+			c := j.rebuild(split, kind, cbitSrcLim, rnd, 0.25)
 			if c.run() < 0 {
 				continue
 			}
@@ -872,6 +879,7 @@ func cbitNetCost(n *cbitNet) int { return n.xor2 + n.xor3 + n.mulLive }
 type searchNetCmd struct {
 	kernelPaths
 	shapes string
+	xor    string
 	rounds int
 	seed   int
 	force  bool
@@ -885,7 +893,9 @@ func (c *searchNetCmd) summary() string {
 
 func (c *searchNetCmd) detail() string {
 	return "The search cuts the Horner values of a shape into XOR gates of the atoms its outputs\n" +
-		"share, and keeps the network with the fewest gates. The seed decides every choice, so the\n" +
+		"share, and keeps the network with the fewest gates. A binary network holds binary XORs\n" +
+		"only, for the targets without a ternary XOR. A ternary network also holds ternary XORs,\n" +
+		"for the targets that do one in one instruction. The seed decides every choice, so the\n" +
 		"same seed writes the same file on every machine. A shape whose file would hold no cheaper\n" +
 		"network than the greedy pass of the generator is left without a file, unless -force says\n" +
 		"otherwise. Run go run ./gf256/xtask lower after a run of this command."
@@ -896,6 +906,10 @@ func (c *searchNetCmd) flags() []flagSpec {
 		{
 			name: "shape", arg: "list", value: &c.shapes,
 			usage: "the shapes to search, named by their counts with the beta of the outputs behind a slash to tell two of them apart, for example 12x4/145 (default: every shape of the family)",
+		},
+		{
+			name: "xor", arg: "kind", value: &c.xor,
+			usage: "the kind of network to search, binary or ternary (default: each kind that a target of the shape has)",
 		},
 		{
 			name: "rounds", arg: "n", value: &c.rounds,
@@ -938,21 +952,35 @@ func (c *searchNetCmd) run(x *xtask, args []string) error {
 	if err != nil {
 		return err
 	}
+	var only []cbitXor
+	if c.xor != "" {
+		k, ok := parseCbitXor(c.xor)
+		if !ok {
+			return fmt.Errorf("-xor %s: want binary or ternary", strconv.Quote(c.xor))
+		}
+		only = []cbitXor{k}
+	}
 	if err := os.MkdirAll(c.nets, 0o755); err != nil {
 		return err
 	}
 	wrote := 0
 	for _, s := range shapes {
-		name, now, was, err := c.searchOne(x, s)
-		if err != nil {
-			return err
+		kinds := only
+		if kinds == nil {
+			kinds = s.xorKinds()
 		}
-		if now >= was && !c.force {
-			x.printf("%s keeps the greedy pass: the search found %d instructions against its %d",
-				name, now, was)
-			continue
+		for _, kind := range kinds {
+			name, now, was, err := c.searchOne(x, s, kind)
+			if err != nil {
+				return err
+			}
+			if now >= was && !c.force {
+				x.printf("%s keeps the greedy pass: the search found %d instructions against its %d",
+					name, now, was)
+				continue
+			}
+			wrote++
 		}
-		wrote++
 	}
 	if wrote == 0 && !c.force {
 		x.printf("no shape of the family needed a file of %s", c.nets)
@@ -960,12 +988,13 @@ func (c *searchNetCmd) run(x *xtask, args []string) error {
 	return nil
 }
 
-// searchOne searches the network of one shape, reports what it cost against the greedy pass, and
-// writes the file of the shape. It returns the name of the shape and the counts of the network it
-// found and of the network of the greedy pass.
-func (c *searchNetCmd) searchOne(x *xtask, s cbitShape) (string, int, int, error) {
-	name := cbitNetFileName(s)
-	n, base, err := searchCbitNet(s, c.rounds, uint64(c.seed))
+// searchOne searches the network of one shape and kind of XOR, reports what it cost against the
+// greedy pass, and writes the file of the shape and kind. It returns the name of that file and the
+// counts of the network it found and of the network of the greedy pass. A count is instructions on
+// the targets of the kind, where a ternary XOR is one instruction.
+func (c *searchNetCmd) searchOne(x *xtask, s cbitShape, kind cbitXor) (string, int, int, error) {
+	name := cbitNetFileName(s, kind)
+	n, base, err := searchCbitNet(s, kind, c.rounds, uint64(c.seed))
 	if err != nil {
 		return name, 0, 0, err
 	}
@@ -977,8 +1006,8 @@ func (c *searchNetCmd) searchOne(x *xtask, s cbitShape) (string, int, int, error
 	}
 	// The file is read back and checked against the matrix before it is written, so that the
 	// search never leaves a file of the nets directory that the lowering would refuse.
-	path := cbitNetPath(c.nets, s)
-	text := cbitNetText(s, n)
+	path := cbitNetPath(c.nets, s, kind)
+	text := cbitNetText(s, kind, n)
 	nf, err := parseCbitNetText(filepath.Base(path), text)
 	if err != nil {
 		return name, now, was, err
@@ -991,6 +1020,9 @@ func (c *searchNetCmd) searchOne(x *xtask, s cbitShape) (string, int, int, error
 	}
 	if err := checkCbitNet(back); err != nil {
 		return name, now, was, fmt.Errorf("%s: %w", filepath.Base(path), err)
+	}
+	if kind == cbitBinary && back.xor3 > 0 {
+		return name, now, was, fmt.Errorf("%s: the binary search wrote %d ternary XORs", filepath.Base(path), back.xor3)
 	}
 	if err := os.WriteFile(path, []byte(text), 0o644); err != nil {
 		return name, now, was, err

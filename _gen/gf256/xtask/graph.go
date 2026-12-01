@@ -27,6 +27,7 @@ import (
 type graphCmd struct {
 	shape string
 	beta  int
+	xor   string
 	reuse string
 	dir   string
 }
@@ -45,8 +46,8 @@ several names is work that the network shares.
 The sharing levels differ in how much work the network does once for many outputs:
   none   every row and every Horner step is built again for each output that asks for it
   naive  identical rows are built once as plain chains, and Paar's pair elimination is left out
-  full   the network the generator ships: the committed file of the nets directory when the
-         shape has one, and the greedy network otherwise
+  full   the network the generator ships for the kind of XOR -xor names: the committed file of
+         the nets directory when the shape has one, and the greedy network otherwise
 
 Render a document with Graphviz: dot -Tsvg cbit-12x4-full.dot -o cbit-12x4-full.svg`
 }
@@ -57,6 +58,8 @@ func (c *graphCmd) flags() []flagSpec {
 			usage: "shape of the default encode matrix to draw, with the parity count of the family"},
 		{name: "beta", arg: "n", value: &c.beta,
 			usage: "the field element that every output folds its levels with"},
+		{name: "xor", arg: "kind", value: &c.xor,
+			usage: "the network the full level draws: binary, or ternary for the targets with a ternary XOR"},
 		{name: "reuse", arg: "list", value: &c.reuse,
 			usage: "comma-separated sharing levels to write: none, naive, full"},
 		{name: "dir", arg: "path", value: &c.dir,
@@ -65,7 +68,7 @@ func (c *graphCmd) flags() []flagSpec {
 }
 
 func (c *graphCmd) defaults() {
-	c.shape, c.beta, c.reuse, c.dir = "12x4", 2, "none,naive,full", "."
+	c.shape, c.beta, c.xor, c.reuse, c.dir = "12x4", 2, "ternary", "none,naive,full", "."
 }
 
 func (c *graphCmd) run(x *xtask, args []string) error {
@@ -79,6 +82,10 @@ func (c *graphCmd) run(x *xtask, args []string) error {
 	levels, err := graphLevels(c.reuse)
 	if err != nil {
 		return err
+	}
+	kind, ok := parseCbitXor(c.xor)
+	if !ok {
+		return fmt.Errorf("-xor %s: want binary or ternary", strconv.Quote(c.xor))
 	}
 	if c.dir == "-" && len(levels) != 1 {
 		return fmt.Errorf(`-dir "-" prints one document, so ask for exactly one level with -reuse`)
@@ -96,7 +103,7 @@ func (c *graphCmd) run(x *xtask, args []string) error {
 		nets = ""
 	}
 	for _, l := range levels {
-		n, source, err := graphNet(s, l, nets)
+		n, source, err := graphNet(s, l, nets, kind)
 		if err != nil {
 			return err
 		}
@@ -109,7 +116,7 @@ func (c *graphCmd) run(x *xtask, args []string) error {
 		if err := os.WriteFile(path, []byte(doc), 0o644); err != nil {
 			return err
 		}
-		x.step("%s: %d XORs (%d of three operands), %d multiplies, %s -> %s",
+		x.step("%s: %d XORs (%d ternary), %d multiplies, %s -> %s",
 			l, n.xor2+n.xor3, n.xor3, n.mulLive, source, path)
 	}
 	return nil
@@ -176,14 +183,14 @@ func graphLevels(list string) ([]cbitLevel, error) {
 }
 
 // graphNet returns the network the command draws for a shape at a level, and a few words that say
-// where it came from. Only the full level reads a committed network, because the other two levels
-// exist to show what the greedy builder saves.
-func graphNet(s cbitShape, level cbitLevel, nets string) (*cbitNet, string, error) {
+// where it came from. Only the full level reads a committed network of the kind of XOR, because the
+// other two levels exist to show what the greedy builder saves.
+func graphNet(s cbitShape, level cbitLevel, nets string, kind cbitXor) (*cbitNet, string, error) {
 	if level != cbitFull {
 		betas := s.betaSlice()
 		return buildCbitNetLevel(s.coef(), betas, level), "greedy builder", nil
 	}
-	n, fromFile, err := cbitNetOfShape(nets, s)
+	n, fromFile, err := cbitNetOfShape(nets, s, kind)
 	if err != nil {
 		return nil, "", err
 	}
